@@ -36,6 +36,11 @@
         </div>
       </li>
     </ul>
+    <button type="button" class="btn-carrito-nav" id="btnAbrirCarrito" title="Ver tu paquete de servicios">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="carrito-texto">Paquete</span>
+      <span class="carrito-badge" id="carritoBadge">0</span>
+    </button>
   </nav>
 
   <main class="vistas-container">
@@ -86,6 +91,65 @@
           </div>
         </div>
       </section>
+
+      <!-- MÉTODOS DE PAGO Y PREGUNTAS FRECUENTES -->
+      <section class="seccion-confianza">
+        <div class="confianza-grid">
+          <div class="pagos-box">
+            <h3><i class="fa-solid fa-wallet"></i> Medios de Pago en Colombia</h3>
+            <p>Paga fácil en pesos colombianos (COP) o dólares (USD) sin complicaciones.</p>
+            <div class="pagos-badges">
+              <span class="pago-pill"><i class="fa-solid fa-mobile-screen-button"></i> Nequi</span>
+              <span class="pago-pill"><i class="fa-solid fa-mobile-screen"></i> Daviplata</span>
+              <span class="pago-pill"><i class="fa-solid fa-building-columns"></i> Bancolombia</span>
+              <span class="pago-pill"><i class="fa-solid fa-money-bill-transfer"></i> PSE</span>
+              <span class="pago-pill"><i class="fa-regular fa-credit-card"></i> Tarjeta</span>
+            </div>
+          </div>
+
+          <div class="faq-box">
+            <h3><i class="fa-solid fa-circle-question"></i> Preguntas Frecuentes</h3>
+            <div class="faq-lista">
+              <div class="faq-item">
+                <button type="button" class="faq-pregunta">
+                  <span>¿Cuánto tarda la activación de un servicio?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-respuesta">
+                  <p>La activación se realiza en menos de 2 horas una vez confirmado el pago, con acompañamiento por WhatsApp o correo.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-pregunta">
+                  <span>¿Puedo combinar varios servicios en un solo paquete?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-respuesta">
+                  <p>Sí. En la pestaña Servicios puedes agregar dominio, hosting, VPN o SSL a tu paquete y enviarnos el pedido completo en un clic.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-pregunta">
+                  <span>¿Incluyen soporte técnico en español?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-respuesta">
+                  <p>Sí, todos nuestros planes incluyen soporte cercano para ayudarte a configurar tu dominio, correo, certificado SSL o VPN.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-pregunta">
+                  <span>¿Los precios en COP son fijos?</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-respuesta">
+                  <p>Mantenemos precios de referencia actualizados en pesos colombianos (~$3.500 COP por USD) para que sepas exactamente cuánto pagar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- VISTA 2: SERVICIOS -->
@@ -124,7 +188,7 @@
           <i class="fa-solid fa-globe"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge hosting">Hosting</span>
+          <div class="card-top-row"><span class="card-badge hosting">Hosting</span><button type="button" class="btn-detalles" data-servicio="Hosting Básico"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Hosting Básico</h3>
           <p>Ideal para páginas personales o portafolios. 5 GB de almacenamiento SSD y 1 dominio incluido.</p>
           <ul class="card-features">
@@ -133,11 +197,14 @@
             <li><i class="fa-solid fa-check"></i> SSL gratuito</li>
           </ul>
           <div class="card-precio" data-usd="8.99" data-cop="31500" data-periodo="/ mes"><div class="precio-principal">$31.500 COP <span>/ mes</span></div><div class="precio-secundario">≈ $8.99 USD / mes</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Hosting%20B%C3%A1sico" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Básico')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Hosting Básico"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Hosting%20B%C3%A1sico" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Básico')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -147,7 +214,7 @@
           <i class="fa-solid fa-globe"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge hosting">Hosting</span>
+          <div class="card-top-row"><span class="card-badge hosting">Hosting</span><button type="button" class="btn-detalles" data-servicio="Hosting Pro"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Hosting Pro</h3>
           <p>Para proyectos en crecimiento. Mayor capacidad, rendimiento y soporte prioritario.</p>
           <ul class="card-features">
@@ -156,11 +223,14 @@
             <li><i class="fa-solid fa-check"></i> Soporte 24/7</li>
           </ul>
           <div class="card-precio" data-usd="19.99" data-cop="70000" data-periodo="/ mes"><div class="precio-principal">$70.000 COP <span>/ mes</span></div><div class="precio-secundario">≈ $19.99 USD / mes</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Hosting%20Pro" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Pro')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Hosting Pro"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Hosting%20Pro" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Pro')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -171,7 +241,7 @@
           <i class="fa-solid fa-lock"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge vpn">VPN</span>
+          <div class="card-top-row"><span class="card-badge vpn">VPN</span><button type="button" class="btn-detalles" data-servicio="VPN Personal"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>VPN Personal</h3>
           <p>Navega de forma segura y anónima desde cualquier lugar con más de 50 servidores globales.</p>
           <ul class="card-features">
@@ -180,11 +250,14 @@
             <li><i class="fa-solid fa-check"></i> Sin límite de velocidad</li>
           </ul>
           <div class="card-precio" data-usd="4.99" data-cop="17500" data-periodo="/ mes"><div class="precio-principal">$17.500 COP <span>/ mes</span></div><div class="precio-secundario">≈ $4.99 USD / mes</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Personal')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="VPN Personal"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Personal')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -194,7 +267,7 @@
           <i class="fa-solid fa-lock"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge vpn">VPN</span>
+          <div class="card-top-row"><span class="card-badge vpn">VPN</span><button type="button" class="btn-detalles" data-servicio="VPN Familiar"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>VPN Familiar</h3>
           <p>Protege múltiples dispositivos simultáneamente. Perfecto para equipos y trabajo remoto.</p>
           <ul class="card-features">
@@ -203,11 +276,14 @@
             <li><i class="fa-solid fa-check"></i> Sin registros</li>
           </ul>
           <div class="card-precio" data-usd="9.99" data-cop="35000" data-periodo="/ mes"><div class="precio-principal">$35.000 COP <span>/ mes</span></div><div class="precio-secundario">≈ $9.99 USD / mes</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Familiar')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="VPN Familiar"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Familiar')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -218,7 +294,7 @@
           <i class="fa-solid fa-cloud"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge cloud">Cloud</span>
+          <div class="card-top-row"><span class="card-badge cloud">Cloud</span><button type="button" class="btn-detalles" data-servicio="Cloud Storage 100 GB"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Cloud Storage 100 GB</h3>
           <p>Almacena y accede a tus archivos desde cualquier dispositivo con respaldo automático.</p>
           <ul class="card-features">
@@ -227,11 +303,14 @@
             <li><i class="fa-solid fa-check"></i> Acceso multiplataforma</li>
           </ul>
           <div class="card-precio" data-usd="3.99" data-cop="14000" data-periodo="/ mes"><div class="precio-principal">$14.000 COP <span>/ mes</span></div><div class="precio-secundario">≈ $3.99 USD / mes</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 100GB')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Cloud Storage 100 GB"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 100GB')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -241,7 +320,7 @@
           <i class="fa-solid fa-cloud"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge cloud">Cloud</span>
+          <div class="card-top-row"><span class="card-badge cloud">Cloud</span><button type="button" class="btn-detalles" data-servicio="Cloud Storage 1 TB"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Cloud Storage 1 TB</h3>
           <p>Para usuarios exigentes. Almacenamiento premium con sincronización en tiempo real.</p>
           <ul class="card-features">
@@ -250,11 +329,14 @@
             <li><i class="fa-solid fa-check"></i> Cifrado AES-256</li>
           </ul>
           <div class="card-precio" data-usd="12.99" data-cop="45500" data-periodo="/ mes"><div class="precio-principal">$45.500 COP <span>/ mes</span></div><div class="precio-secundario">≈ $12.99 USD / mes</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 1TB')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Cloud Storage 1 TB"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 1TB')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -265,7 +347,7 @@
           <i class="fa-solid fa-earth-americas"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge dominios">Dominios</span>
+          <div class="card-top-row"><span class="card-badge dominios">Dominios</span><button type="button" class="btn-detalles" data-servicio="Dominio .com"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Dominio .com</h3>
           <p>Registra tu presencia en internet con el dominio más reconocido a nivel mundial.</p>
           <ul class="card-features">
@@ -274,11 +356,14 @@
             <li><i class="fa-solid fa-check"></i> Panel de control</li>
           </ul>
           <div class="card-precio" data-usd="12.99" data-cop="45500" data-periodo="/ año"><div class="precio-principal">$45.500 COP <span>/ año</span></div><div class="precio-secundario">≈ $12.99 USD / año</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Dominio%20.com" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .com')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Dominio .com"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Dominio%20.com" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .com')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -288,7 +373,7 @@
           <i class="fa-solid fa-earth-americas"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge dominios">Dominios</span>
+          <div class="card-top-row"><span class="card-badge dominios">Dominios</span><button type="button" class="btn-detalles" data-servicio="Dominio .co"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Dominio .co</h3>
           <p>El dominio colombiano para tu negocio o marca personal. Registro rápido y soporte local.</p>
           <ul class="card-features">
@@ -297,11 +382,14 @@
             <li><i class="fa-solid fa-check"></i> Renovación automática</li>
           </ul>
           <div class="card-precio" data-usd="18.99" data-cop="66500" data-periodo="/ año"><div class="precio-principal">$66.500 COP <span>/ año</span></div><div class="precio-secundario">≈ $18.99 USD / año</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Dominio%20.co" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .co')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Dominio .co"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Dominio%20.co" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .co')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -312,7 +400,7 @@
           <i class="fa-solid fa-shield-halved"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge seguridad">Seguridad</span>
+          <div class="card-top-row"><span class="card-badge seguridad">Seguridad</span><button type="button" class="btn-detalles" data-servicio="Certificado SSL"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Certificado SSL</h3>
           <p>Protege a tus visitantes con conexión HTTPS. Instalación asistida y renovación automática.</p>
           <ul class="card-features">
@@ -321,11 +409,14 @@
             <li><i class="fa-solid fa-check"></i> Compatible con todos los navegadores</li>
           </ul>
           <div class="card-precio" data-usd="6.99" data-cop="24500" data-periodo="/ año"><div class="precio-principal">$24.500 COP <span>/ año</span></div><div class="precio-secundario">≈ $6.99 USD / año</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Certificado SSL')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Certificado SSL"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Certificado SSL')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -335,7 +426,7 @@
           <i class="fa-solid fa-shield-halved"></i>
         </div>
         <div class="card-body">
-          <span class="card-badge seguridad">Seguridad</span>
+          <div class="card-top-row"><span class="card-badge seguridad">Seguridad</span><button type="button" class="btn-detalles" data-servicio="Antivirus Premium"><i class="fa-solid fa-circle-info"></i> Detalles</button></div>
           <h3>Antivirus Premium</h3>
           <p>Protección total contra malware, ransomware y phishing para todos tus dispositivos.</p>
           <ul class="card-features">
@@ -344,11 +435,14 @@
             <li><i class="fa-solid fa-check"></i> Actualizaciones automáticas</li>
           </ul>
           <div class="card-precio" data-usd="29.99" data-cop="105000" data-periodo="/ año"><div class="precio-principal">$105.000 COP <span>/ año</span></div><div class="precio-secundario">≈ $29.99 USD / año</div></div>
-          <div class="card-acciones">
-            <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
-            <button class="btn-wa-card" onclick="cotizarWhatsApp('Antivirus Premium')">
+          <div class="card-acciones-wrap">
+            <button type="button" class="btn-agregar-paquete" data-servicio="Antivirus Premium"><i class="fa-solid fa-plus"></i> Agregar al paquete</button>
+            <div class="card-acciones">
+              <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
+              <button class="btn-wa-card" onclick="cotizarWhatsApp('Antivirus Premium')">
               <i class="fab fa-whatsapp"></i> WhatsApp
             </button>
+            </div>
           </div>
         </div>
       </article>
@@ -450,6 +544,80 @@
     </div>
   </footer>
 
+  <!-- MODAL DETALLES DEL PLAN -->
+  <div class="modal-overlay" id="modalDetalles" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <button type="button" class="modal-cerrar" id="btnCerrarModal" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="card-badge" id="modalBadge">Servicio</span>
+      <h3 id="modalTitulo">Nombre del Servicio</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-specs-box">
+        <h4>¿Qué incluye este plan?</h4>
+        <ul class="modal-specs" id="modalSpecs"></ul>
+      </div>
+      <div class="modal-footer-info">
+        <div class="modal-precio" id="modalPrecio"></div>
+        <span class="modal-pagos"><i class="fa-solid fa-wallet"></i> Nequi · Daviplata · Bancolombia · PSE</span>
+      </div>
+      <div class="modal-acciones">
+        <button type="button" class="btn-agregar-paquete" id="btnModalAgregar">
+          <i class="fa-solid fa-plus"></i> Agregar al paquete
+        </button>
+        <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-cotizar" id="btnModalCotizar">
+          Solicitar cotización
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER CARRITO / ARMAR PAQUETE -->
+  <div class="carrito-overlay" id="carritoOverlay"></div>
+  <aside class="carrito-drawer" id="carritoDrawer" aria-label="Paquete de servicios">
+    <div class="carrito-header">
+      <div>
+        <h3><i class="fa-solid fa-box-open"></i> Tu Paquete</h3>
+        <span class="carrito-sub">Arma tu combo y envíanos el pedido</span>
+      </div>
+      <button type="button" class="carrito-cerrar" id="btnCerrarCarrito" aria-label="Cerrar paquete">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="carrito-items" id="carritoItems">
+      <!-- Se llena dinámicamente -->
+    </div>
+
+    <div class="carrito-footer" id="carritoFooter">
+      <div class="carrito-resumen">
+        <div class="resumen-fila">
+          <span>Total estimado (COP)</span>
+          <strong id="totalCop">$0 COP</strong>
+        </div>
+        <div class="resumen-fila secundario">
+          <span>Equivalente (USD)</span>
+          <span id="totalUsd">$0.00 USD</span>
+        </div>
+        <p class="resumen-nota" id="resumenNota"></p>
+      </div>
+      <div class="carrito-pagos-nota">
+        <i class="fa-solid fa-shield-halved"></i> Pagos por Nequi, Daviplata, Bancolombia o PSE
+      </div>
+      <div class="carrito-acciones">
+        <button type="button" class="btn-wa-paquete" id="btnEnviarPaqueteWA">
+          <i class="fab fa-whatsapp"></i> Enviar pedido por WhatsApp
+        </button>
+        <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-form-paquete" id="btnCotizarPaquete">
+          <i class="fa-solid fa-file-invoice"></i> Cotizar paquete en formulario
+        </a>
+        <button type="button" class="btn-vaciar-paquete" id="btnVaciarCarrito">
+          Vaciar paquete
+        </button>
+      </div>
+    </div>
+  </aside>
+
   <!-- WHATSAPP FLOTANTE -->
   <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20más%20sobre%20los%20servicios%20de%20Kloud.co"
      class="btn-whatsapp-flotante"
@@ -460,6 +628,160 @@
   </a>
 
   <script>
+    // Catálogo de especificaciones extendidas para el Modal de Detalles
+    const CATALOGO_SERVICIOS = {
+      'Hosting Básico': {
+        categoria: 'hosting',
+        badge: 'Hosting',
+        usd: 8.99,
+        cop: 31500,
+        periodo: '/ mes',
+        desc: 'Pensado para portafolios, landing pages y proyectos personales que necesitan estabilidad, velocidad SSD y configuración sencilla.',
+        specs: [
+          '5 GB de almacenamiento SSD NVMe de alta velocidad',
+          '1 dominio incluido o conectado sin costo adicional',
+          'Certificado SSL HTTPS gratuito con renovación automática',
+          'Hasta 5 cuentas de correo corporativo personalizadas',
+          'Soporte en español para subir tu primera web'
+        ]
+      },
+      'Hosting Pro': {
+        categoria: 'hosting',
+        badge: 'Hosting',
+        usd: 19.99,
+        cop: 70000,
+        periodo: '/ mes',
+        desc: 'Para tiendas, emprendimientos o múltiples proyectos web con alto tráfico y necesidad de respaldo constante.',
+        specs: [
+          '20 GB de almacenamiento SSD NVMe',
+          'Hasta 5 dominios alojados en la misma cuenta',
+          'Certificados SSL ilimitados y copias de seguridad diarias',
+          'Cuentas de correo corporativo ilimitadas',
+          'Soporte técnico prioritario 24/7 por WhatsApp y correo'
+        ]
+      },
+      'VPN Personal': {
+        categoria: 'vpn',
+        badge: 'VPN',
+        usd: 4.99,
+        cop: 17500,
+        periodo: '/ mes',
+        desc: 'Navega cifrado en redes Wi-Fi públicas, protege tu IP al jugar o estudiar y accede sin bloqueos geográficos.',
+        specs: [
+          'Licencia activa para 1 dispositivo (PC, Mac, Android o iOS)',
+          'Acceso a +50 servidores globales optimizados',
+          'Ancho de banda ilimitado y baja latencia para gaming',
+          'Política estricta de cero registros de navegación',
+          'Activación rápida con guía paso a paso'
+        ]
+      },
+      'VPN Familiar': {
+        categoria: 'vpn',
+        badge: 'VPN',
+        usd: 9.99,
+        cop: 35000,
+        periodo: '/ mes',
+        desc: 'Ideal para trabajo remoto, grupos de estudio o proteger todos tus dispositivos del hogar al mismo tiempo.',
+        specs: [
+          'Hasta 5 dispositivos conectados en simultáneo',
+          'Kill Switch automático para evitar fugas de conexión',
+          'Servidores de alta velocidad en América, Europa y Asia',
+          'Bloqueador integrado de rastreadores y sitios maliciosos',
+          'Soporte prioritario para configuración en routers o PC'
+        ]
+      },
+      'Cloud Storage 100 GB': {
+        categoria: 'cloud',
+        badge: 'Cloud',
+        usd: 3.99,
+        cop: 14000,
+        periodo: '/ mes',
+        desc: 'Mantén tus trabajos universitarios, fotos y documentos respaldados en la nube con acceso desde cualquier lugar.',
+        specs: [
+          '100 GB de espacio privado en la nube',
+          'Respaldo automático desde celular y computador',
+          'Compartición de archivos mediante enlaces seguros',
+          'Acceso web y app multiplataforma',
+          'Recuperación de archivos borrados hasta por 30 días'
+        ]
+      },
+      'Cloud Storage 1 TB': {
+        categoria: 'cloud',
+        badge: 'Cloud',
+        usd: 12.99,
+        cop: 45500,
+        periodo: '/ mes',
+        desc: 'Capacidad amplia para editores, desarrolladores y equipos remotos que manejan archivos pesados.',
+        specs: [
+          '1 TB (1.000 GB) de almacenamiento en la nube',
+          'Sincronización en tiempo real entre múltiples equipos',
+          'Cifrado AES-256 en reposo y tránsito',
+          'Historial de versiones para recuperar cambios anteriores',
+          'Soporte dedicado para migración inicial de carpetas'
+        ]
+      },
+      'Dominio .com': {
+        categoria: 'dominios',
+        badge: 'Dominios',
+        usd: 12.99,
+        cop: 45500,
+        periodo: '/ año',
+        desc: 'La extensión comercial más reconocida del mundo para darle identidad profesional a tu proyecto o negocio.',
+        specs: [
+          'Registro por 1 año a tu nombre',
+          'Gestión de registros DNS incluida sin costo',
+          'Protección de privacidad WHOIS para ocultar tus datos',
+          'Configuración asistida hacia tu hosting o GitHub Pages',
+          'Recordatorio previo antes de la fecha de renovación'
+        ]
+      },
+      'Dominio .co': {
+        categoria: 'dominios',
+        badge: 'Dominios',
+        usd: 18.99,
+        cop: 66500,
+        periodo: '/ año',
+        desc: 'Posiciona tu marca en Colombia o a nivel startup con una extensión corta, moderna y confiable.',
+        specs: [
+          'Registro inmediato por 1 año',
+          'Ideal para empresas colombianas y proyectos tech',
+          'Panel DNS completo y redirección web gratuita',
+          'Soporte local en español para conexión de dominio',
+          'Opción de renovación automática anual'
+        ]
+      },
+      'Certificado SSL': {
+        categoria: 'seguridad',
+        badge: 'Seguridad',
+        usd: 6.99,
+        cop: 24500,
+        periodo: '/ año',
+        desc: 'Activa el candado HTTPS en tu sitio web, protege formularios y evita alertas de "sitio no seguro" en Chrome.',
+        specs: [
+          'Cifrado SSL/TLS de 256 bits',
+          'Instalación asistida en tu servidor o hosting',
+          'Compatible con el 99.9% de navegadores y móviles',
+          'Mejora la confianza de tus clientes y el SEO en Google',
+          'Renovación y validación guiada cada año'
+        ]
+      },
+      'Antivirus Premium': {
+        categoria: 'seguridad',
+        badge: 'Seguridad',
+        usd: 29.99,
+        cop: 105000,
+        periodo: '/ año',
+        desc: 'Defensa completa para tus equipos contra virus, ransomware, enlaces falsos y robo de contraseñas.',
+        specs: [
+          'Licencia oficial válida para 3 dispositivos por 1 año',
+          'Escudo en tiempo real contra ransomware y malware',
+          'Protección anti-phishing para banca en línea y compras',
+          'Actualizaciones automáticas silenciosas de bajo consumo',
+          'Asistencia remota para instalación y primer escaneo'
+        ]
+      }
+    };
+
     // Cambio de vistas por pestañas (sin scroll vertical entre secciones)
     const mapaHash = {
       '#Principal': 'inicio',
@@ -501,10 +823,19 @@
       });
     });
 
-    // Abrir la vista correspondiente si viene con hash en la URL
     if (mapaHash[window.location.hash]) {
       activarVista(mapaHash[window.location.hash]);
     }
+
+    // Acordeón FAQ
+    document.querySelectorAll('.faq-pregunta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const estabaAbierto = item.classList.contains('abierto');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('abierto'));
+        if (!estabaAbierto) item.classList.add('abierto');
+      });
+    });
 
     // Copiar correo al portapapeles
     const btnCopiar = document.getElementById('btnCopiarCorreo');
@@ -533,7 +864,7 @@
       });
     });
 
-    // Selector de moneda (COP / USD) manteniendo ambas visibles
+    // Selector de moneda (COP / USD)
     function formatearCOP(valor) {
       return '$' + Number(valor).toLocaleString('es-CO') + ' COP';
     }
@@ -560,7 +891,206 @@
       });
     });
 
-    // WhatsApp desde tarjeta
+    // =====================
+    // MODAL DE DETALLES
+    // =====================
+    const modal = document.getElementById('modalDetalles');
+    let servicioModalActual = '';
+
+    function abrirModalDetalles(nombre) {
+      const info = CATALOGO_SERVICIOS[nombre];
+      if (!info) return;
+      servicioModalActual = nombre;
+
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = info.badge;
+      badge.className = 'card-badge ' + info.categoria;
+
+      document.getElementById('modalTitulo').textContent = nombre;
+      document.getElementById('modalDesc').textContent = info.desc;
+      document.getElementById('modalSpecs').innerHTML = info.specs
+        .map(s => `<li><i class="fa-solid fa-check"></i> ${s}</li>`)
+        .join('');
+      document.getElementById('modalPrecio').innerHTML =
+        `<strong>${formatearCOP(info.cop)}</strong> <span>${info.periodo}</span> <small>(≈ $${info.usd.toFixed(2)} USD)</small>`;
+      document.getElementById('btnModalCotizar').href = 'cotizacion.html?servicio=' + encodeURIComponent(nombre);
+
+      modal.classList.add('abierto');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function cerrarModalDetalles() {
+      modal.classList.remove('abierto');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.btn-detalles').forEach(btn => {
+      btn.addEventListener('click', () => abrirModalDetalles(btn.dataset.servicio));
+    });
+
+    document.getElementById('btnCerrarModal').addEventListener('click', cerrarModalDetalles);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) cerrarModalDetalles();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        cerrarModalDetalles();
+        cerrarCarrito();
+      }
+    });
+
+    // =====================
+    // CARRITO / PAQUETE
+    // =====================
+    const STORAGE_KEY = 'kloud_paquete_v1';
+    let paquete = [];
+    try {
+      paquete = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (!Array.isArray(paquete)) paquete = [];
+    } catch {
+      paquete = [];
+    }
+
+    const carritoDrawer = document.getElementById('carritoDrawer');
+    const carritoOverlay = document.getElementById('carritoOverlay');
+
+    function abrirCarrito() {
+      carritoDrawer.classList.add('abierto');
+      carritoOverlay.classList.add('abierto');
+    }
+
+    function cerrarCarrito() {
+      carritoDrawer.classList.remove('abierto');
+      carritoOverlay.classList.remove('abierto');
+    }
+
+    document.getElementById('btnAbrirCarrito').addEventListener('click', abrirCarrito);
+    document.getElementById('btnCerrarCarrito').addEventListener('click', cerrarCarrito);
+    carritoOverlay.addEventListener('click', cerrarCarrito);
+
+    function guardarYRenderizarPaquete() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(paquete));
+      const badge = document.getElementById('carritoBadge');
+      const itemsEl = document.getElementById('carritoItems');
+      const footerEl = document.getElementById('carritoFooter');
+
+      badge.textContent = paquete.length;
+
+      if (paquete.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="carrito-vacio">
+            <i class="fa-solid fa-box-open"></i>
+            <p>Tu paquete está vacío.</p>
+            <span>Agrega servicios del catálogo para cotizar o pedir todo junto.</span>
+          </div>`;
+        footerEl.style.display = 'none';
+        return;
+      }
+
+      footerEl.style.display = 'block';
+      let sumCopMes = 0, sumUsdMes = 0, sumCopAnio = 0, sumUsdAnio = 0;
+
+      itemsEl.innerHTML = paquete.map((nombre, idx) => {
+        const info = CATALOGO_SERVICIOS[nombre];
+        if (!info) return '';
+        if (info.periodo.includes('mes')) {
+          sumCopMes += info.cop;
+          sumUsdMes += info.usd;
+        } else {
+          sumCopAnio += info.cop;
+          sumUsdAnio += info.usd;
+        }
+        return `
+          <div class="carrito-item">
+            <div class="carrito-item-info">
+              <span class="card-badge ${info.categoria}">${info.badge}</span>
+              <strong>${nombre}</strong>
+              <span class="carrito-item-precio">${formatearCOP(info.cop)} ${info.periodo} · ≈ $${info.usd.toFixed(2)} USD</span>
+            </div>
+            <button type="button" class="btn-quitar-item" onclick="quitarDelPaquete(${idx})" title="Quitar">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>`;
+      }).join('');
+
+      const totalCop = sumCopMes + sumCopAnio;
+      const totalUsd = sumUsdMes + sumUsdAnio;
+      document.getElementById('totalCop').textContent = formatearCOP(totalCop);
+      document.getElementById('totalUsd').textContent = '≈ $' + totalUsd.toFixed(2) + ' USD';
+
+      const partes = [];
+      if (sumCopMes > 0) partes.push(`Mensuales: ${formatearCOP(sumCopMes)}/mes`);
+      if (sumCopAnio > 0) partes.push(`Anuales: ${formatearCOP(sumCopAnio)}/año`);
+      document.getElementById('resumenNota').textContent = partes.join('  |  ');
+
+      // Actualizar enlace de cotización con el paquete
+      const resumenTexto = paquete.map(n => {
+        const i = CATALOGO_SERVICIOS[n];
+        return `- ${n} (${formatearCOP(i.cop)} / $${i.usd.toFixed(2)} USD ${i.periodo})`;
+      }).join('\n') + `\nTotal primer pago: ${formatearCOP(totalCop)} (≈ $${totalUsd.toFixed(2)} USD)`;
+      document.getElementById('btnCotizarPaquete').href =
+        'cotizacion.html?paquete=' + encodeURIComponent(resumenTexto);
+    }
+
+    function agregarAlPaquete(nombre, botonEl) {
+      if (!CATALOGO_SERVICIOS[nombre]) return;
+      if (!paquete.includes(nombre)) {
+        paquete.push(nombre);
+        guardarYRenderizarPaquete();
+      }
+      if (botonEl) {
+        const textoOriginal = botonEl.innerHTML;
+        botonEl.innerHTML = '<i class="fa-solid fa-check"></i> Agregado';
+        botonEl.classList.add('agregado');
+        setTimeout(() => {
+          botonEl.innerHTML = textoOriginal;
+          botonEl.classList.remove('agregado');
+        }, 1200);
+      }
+      abrirCarrito();
+    }
+
+    function quitarDelPaquete(idx) {
+      paquete.splice(idx, 1);
+      guardarYRenderizarPaquete();
+    }
+
+    document.querySelectorAll('.btn-agregar-paquete[data-servicio]').forEach(btn => {
+      btn.addEventListener('click', () => agregarAlPaquete(btn.dataset.servicio, btn));
+    });
+
+    document.getElementById('btnModalAgregar').addEventListener('click', function() {
+      if (servicioModalActual) {
+        cerrarModalDetalles();
+        agregarAlPaquete(servicioModalActual, null);
+      }
+    });
+
+    document.getElementById('btnVaciarCarrito').addEventListener('click', () => {
+      paquete = [];
+      guardarYRenderizarPaquete();
+    });
+
+    document.getElementById('btnEnviarPaqueteWA').addEventListener('click', () => {
+      if (paquete.length === 0) return;
+      let totalCop = 0, totalUsd = 0;
+      const lineas = paquete.map(n => {
+        const i = CATALOGO_SERVICIOS[n];
+        totalCop += i.cop;
+        totalUsd += i.usd;
+        return `• ${n}: ${formatearCOP(i.cop)} (≈ $${i.usd.toFixed(2)} USD) ${i.periodo}`;
+      });
+      const mensaje =
+        `Hola Kloud.co, me interesa adquirir este paquete de servicios:\n\n` +
+        lineas.join('\n') +
+        `\n\nTotal estimado primer pago: ${formatearCOP(totalCop)} (≈ $${totalUsd.toFixed(2)} USD)`;
+      window.open('https://wa.me/573001234567?text=' + encodeURIComponent(mensaje), '_blank');
+    });
+
+    // Inicializar paquete al cargar
+    guardarYRenderizarPaquete();
+
+    // WhatsApp desde tarjeta individual
     function cotizarWhatsApp(servicio) {
       const msg = encodeURIComponent('Hola, me interesa cotizar: ' + servicio);
       window.open('https://wa.me/573001234567?text=' + msg, '_blank');
@@ -569,6 +1099,7 @@
 
 </body>
 </html>
+
 
 
 

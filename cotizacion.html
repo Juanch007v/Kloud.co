@@ -105,17 +105,28 @@
   </a>
 
   <script>
-    // Preseleccionar servicio si viene en la URL (?servicio=...)
+    // Preseleccionar servicio o paquete si viene en la URL (?servicio=... o ?paquete=...)
     const params = new URLSearchParams(window.location.search);
     const servicio = params.get('servicio');
+    const paquete = params.get('paquete');
+    const select = document.getElementById('servicioSelect');
+    const mensaje = document.getElementById('mensajeInput');
+
     if (servicio) {
-      const select = document.getElementById('servicioSelect');
       for (const option of select.options) {
         if (option.value === servicio) {
           option.selected = true;
           break;
         }
       }
+    } else if (paquete) {
+      for (const option of select.options) {
+        if (option.value === 'Otro / Consulta general') {
+          option.selected = true;
+          break;
+        }
+      }
+      mensaje.value = 'Hola Kloud.co, me gustaría cotizar el siguiente paquete de servicios:\n\n' + paquete;
     }
 
     // Formulario con mensaje de éxito
