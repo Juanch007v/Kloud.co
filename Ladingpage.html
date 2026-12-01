@@ -1,97 +1,468 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TecnoFormacion S.A.S.</title>
+    <title>Kloud.co — Servicios Digitales</title>
     <link rel="stylesheet" href="lading.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
+
+  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="logo-container">
-<img src="Tecnoformacion.png" class="logo">
-        <div class="logo-text">
-        <h1>TecnoFormacion S.A.S.</h1>
-       <span>Juan José Correa Villani</span>
+      <img src="logo-kloud-white-text.png" class="logo" alt="Logo Kloud.co">
+      <div class="logo-text"><span>Juan José Correa Villani</span></div>
     </div>
-</div>
-       <ul class="menu">
-            <li><a href="#Principal">Inicio</a></li>
-            <li><a href="#Aprendizaje">Cursos</a></li>
-            <li><a href="#Relacion">Nosotros</a></li>
-            <li><a href="#informacion">Contactos</a></li>
-        </ul>
-        </nav>
+    <ul class="menu">
+      <li><a href="#Principal">Inicio</a></li>
+      <li><a href="#catalogo">Servicios</a></li>
+      <li><a href="#Nosotros">Nosotros</a></li>
+      <li><a href="#informacion">Contacto</a></li>
+    </ul>
+  </nav>
 
-       </div>
-<section id= "Relacion" class="hero">
-    <div class="hero content">
- <h2>Aprende. Crea. Transforma.</h2>
-  <p>Impulsa tu futuro con nuestros cursos de programación, diseño web </p>
-<a href="#Aprendizaje" class="btn-hero">Ver Cursos</a>
+  <!-- HERO -->
+  <section id="Principal" class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">Proveedor de Servicios Digitales</p>
+      <h2>Tu nube, tus reglas.</h2>
+      <p>Hosting, VPN, dominios y cloud storage. Soluciones digitales rápidas, confiables y al mejor precio.</p>
+      <div class="hero-btns">
+        <a href="#catalogo" class="btn-hero">Ver Servicios</a>
+        <a href="#informacion" class="btn-hero-outline">Solicitar Cotización</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADÍSTICAS -->
+  <section class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-item">
+        <i class="fa-solid fa-users"></i>
+        <div>
+          <strong>+500</strong>
+          <span>Clientes activos</span>
         </div>
-    </section>
-
-   <section id="Aprendizaje" class="hero">
- <h2>Nuestros Cursos</h2>
-<div class="lading-grid">
-
-    <article class="lading-card">
-        <img src="Curso de hmtl.jpg" alt="Curso">
-        <div class="contenido">
-            <h3>Desarrollo Web con HTML, CSS</h3>
-            <p>Aprende a crear páginas web modernas y responsivas utilizando HTML y CSS desde cero, dominando la estructura y el diseño visual.</p>
-            <a href="" class="btn-lading">Ver Detalles</a>
-
-    </article>
-
-     <article class="lading-card">
-        <img src="Curso de java.jpg" alt="Cursos-java">
-        <div class="contenido">
-            <h3>Programación Orientada a Objetos con Java</h3>
-            <p>Comprende los fundamentos de la programación orientada a objetos y desarrolla aplicaciones sólidas usando Java..</p>
-            <a href="" class="btn-lading">Ver Detalles</a>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-server"></i>
+        <div>
+          <strong>99.9%</strong>
+          <span>Uptime garantizado</span>
         </div>
-    </article>
-
-     <article class="lading-card">
-        <img src="Progamacion desde cero.jpg" alt="progamacion">
-        <div class="contenido">
-            <h3>Programación desde Cero: De Principiante a Desarrollador</h3>
-            <p>Inicia tu camino en el mundo de la programación aprendiendo lógica, algoritmos y fundamentos esenciales paso a paso..</p>
-            <a href="" class="btn-lading">Ver Detalles</a>
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-headset"></i>
+        <div>
+          <strong>24/7</strong>
+          <span>Soporte técnico</span>
         </div>
-        </article>
-            </div>
-   </section>
-            
+      </div>
+      <div class="stat-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <strong>100%</strong>
+          <span>Conexiones seguras</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <section id="informacion" class="contacto">
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="seccion-catalogo">
+    <div class="seccion-header">
+      <h2>Nuestros Servicios</h2>
+      <p>Encuentra el plan ideal para tus necesidades digitales</p>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+      <button class="btn-filtro activo" data-filtro="todos">Todos</button>
+      <button class="btn-filtro" data-filtro="hosting">Hosting</button>
+      <button class="btn-filtro" data-filtro="vpn">VPN</button>
+      <button class="btn-filtro" data-filtro="cloud">Cloud</button>
+      <button class="btn-filtro" data-filtro="dominios">Dominios</button>
+      <button class="btn-filtro" data-filtro="seguridad">Seguridad</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="catalogo-grid" id="catalogoGrid">
+
+      <!-- HOSTING -->
+      <article class="servicio-card" data-categoria="hosting">
+        <div class="card-icono hosting">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge hosting">Hosting</span>
+          <h3>Hosting Básico</h3>
+          <p>Ideal para páginas personales o portafolios. 5 GB de almacenamiento SSD y 1 dominio incluido.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 5 GB SSD</li>
+            <li><i class="fa-solid fa-check"></i> 1 dominio incluido</li>
+            <li><i class="fa-solid fa-check"></i> SSL gratuito</li>
+          </ul>
+          <div class="card-precio">$8.99 <span>/ mes</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Básico')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="servicio-card" data-categoria="hosting">
+        <div class="card-icono hosting">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge hosting">Hosting</span>
+          <h3>Hosting Pro</h3>
+          <p>Para proyectos en crecimiento. Mayor capacidad, rendimiento y soporte prioritario.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 20 GB SSD</li>
+            <li><i class="fa-solid fa-check"></i> 5 dominios</li>
+            <li><i class="fa-solid fa-check"></i> Soporte 24/7</li>
+          </ul>
+          <div class="card-precio">$19.99 <span>/ mes</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Pro')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- VPN -->
+      <article class="servicio-card" data-categoria="vpn">
+        <div class="card-icono vpn">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge vpn">VPN</span>
+          <h3>VPN Personal</h3>
+          <p>Navega de forma segura y anónima desde cualquier lugar con más de 50 servidores globales.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 1 dispositivo</li>
+            <li><i class="fa-solid fa-check"></i> +50 servidores</li>
+            <li><i class="fa-solid fa-check"></i> Sin límite de velocidad</li>
+          </ul>
+          <div class="card-precio">$4.99 <span>/ mes</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Personal')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="servicio-card" data-categoria="vpn">
+        <div class="card-icono vpn">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge vpn">VPN</span>
+          <h3>VPN Familiar</h3>
+          <p>Protege múltiples dispositivos simultáneamente. Perfecto para equipos y trabajo remoto.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 5 dispositivos</li>
+            <li><i class="fa-solid fa-check"></i> Kill Switch incluido</li>
+            <li><i class="fa-solid fa-check"></i> Sin registros</li>
+          </ul>
+          <div class="card-precio">$9.99 <span>/ mes</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Familiar')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CLOUD -->
+      <article class="servicio-card" data-categoria="cloud">
+        <div class="card-icono cloud">
+          <i class="fa-solid fa-cloud"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge cloud">Cloud</span>
+          <h3>Cloud Storage 100 GB</h3>
+          <p>Almacena y accede a tus archivos desde cualquier dispositivo con respaldo automático.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 100 GB de almacenamiento</li>
+            <li><i class="fa-solid fa-check"></i> Respaldo automático</li>
+            <li><i class="fa-solid fa-check"></i> Acceso multiplataforma</li>
+          </ul>
+          <div class="card-precio">$3.99 <span>/ mes</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 100GB')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="servicio-card" data-categoria="cloud">
+        <div class="card-icono cloud">
+          <i class="fa-solid fa-cloud"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge cloud">Cloud</span>
+          <h3>Cloud Storage 1 TB</h3>
+          <p>Para usuarios exigentes. Almacenamiento premium con sincronización en tiempo real.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 1 TB de almacenamiento</li>
+            <li><i class="fa-solid fa-check"></i> Sincronización en tiempo real</li>
+            <li><i class="fa-solid fa-check"></i> Cifrado AES-256</li>
+          </ul>
+          <div class="card-precio">$12.99 <span>/ mes</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 1TB')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- DOMINIOS -->
+      <article class="servicio-card" data-categoria="dominios">
+        <div class="card-icono dominios">
+          <i class="fa-solid fa-earth-americas"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge dominios">Dominios</span>
+          <h3>Dominio .com</h3>
+          <p>Registra tu presencia en internet con el dominio más reconocido a nivel mundial.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> DNS gratuito</li>
+            <li><i class="fa-solid fa-check"></i> Privacidad WHOIS</li>
+            <li><i class="fa-solid fa-check"></i> Panel de control</li>
+          </ul>
+          <div class="card-precio">$12.99 <span>/ año</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .com')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="servicio-card" data-categoria="dominios">
+        <div class="card-icono dominios">
+          <i class="fa-solid fa-earth-americas"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge dominios">Dominios</span>
+          <h3>Dominio .co</h3>
+          <p>El dominio colombiano para tu negocio o marca personal. Registro rápido y soporte local.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Registro inmediato</li>
+            <li><i class="fa-solid fa-check"></i> Soporte en español</li>
+            <li><i class="fa-solid fa-check"></i> Renovación automática</li>
+          </ul>
+          <div class="card-precio">$18.99 <span>/ año</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .co')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SEGURIDAD -->
+      <article class="servicio-card" data-categoria="seguridad">
+        <div class="card-icono seguridad">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge seguridad">Seguridad</span>
+          <h3>Certificado SSL</h3>
+          <p>Protege a tus visitantes con conexión HTTPS. Instalación asistida y renovación automática.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Cifrado 256-bit</li>
+            <li><i class="fa-solid fa-check"></i> Instalación asistida</li>
+            <li><i class="fa-solid fa-check"></i> Compatible con todos los navegadores</li>
+          </ul>
+          <div class="card-precio">$6.99 <span>/ año</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Certificado SSL')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="servicio-card" data-categoria="seguridad">
+        <div class="card-icono seguridad">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="card-body">
+          <span class="card-badge seguridad">Seguridad</span>
+          <h3>Antivirus Premium</h3>
+          <p>Protección total contra malware, ransomware y phishing para todos tus dispositivos.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> 3 dispositivos</li>
+            <li><i class="fa-solid fa-check"></i> Protección en tiempo real</li>
+            <li><i class="fa-solid fa-check"></i> Actualizaciones automáticas</li>
+          </ul>
+          <div class="card-precio">$29.99 <span>/ año</span></div>
+          <div class="card-acciones">
+            <a href="#informacion" class="btn-cotizar">Solicitar</a>
+            <button class="btn-wa-card" onclick="cotizarWhatsApp('Antivirus Premium')">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="Nosotros" class="seccion-nosotros">
+    <div class="nosotros-contenido">
+      <div class="nosotros-texto">
+        <h2>¿Quiénes somos?</h2>
+        <p>Kloud.co es un proveedor de servicios digitales comprometido con ofrecer tecnología de calidad a precios accesibles. Atendemos a estudiantes, profesionales remotos y negocios que necesitan soluciones confiables en la nube.</p>
+        <p>Nuestro equipo combina experiencia técnica con atención personalizada, garantizando que cada cliente reciba exactamente lo que necesita.</p>
+      </div>
+      <div class="nosotros-valores">
+        <div class="valor-item">
+          <i class="fa-solid fa-bolt"></i>
+          <h4>Rapidez</h4>
+          <p>Activación inmediata de todos nuestros servicios.</p>
+        </div>
+        <div class="valor-item">
+          <i class="fa-solid fa-handshake"></i>
+          <h4>Confianza</h4>
+          <p>Transparencia total en precios y condiciones.</p>
+        </div>
+        <div class="valor-item">
+          <i class="fa-solid fa-headset"></i>
+          <h4>Soporte</h4>
+          <p>Asistencia técnica disponible cuando más lo necesitas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="informacion" class="contacto">
     <div class="container-form">
-        <form action="#" class="contact-form">
-            <h1>Formulario</h1>
-            <div class="form-row">
-                <input type="text" placeholder="Nombre completo..." required>
-                <input type="email" placeholder="Correo electronico..." required>
-            </div>
-            <div class="form-group">
-                <input type="text" placeholder="Asunto..." required>
-            </div>
-            <div class="form-group">
-                <textarea placeholder="Escribe tu mensaje aqui..." rows="4" required></textarea>
-            </div>
-            <button type="submit" class="btn-submit">Enviar mensaje</button>
-        </form>
-    </div>
-</section>
-
-<footer class="main-footer">
-    <div class="footer-container">
-        <p class="copyright">TecnoFormacion S.A.S. &copy; 2025</p>
-        <div class="footer-links">
-            <a href="#">Politica de privacidad</a>
-            <a href="#">Terminos de uso</a>
-            <a href="#">Redes sociales</a>
+      <div class="form-header">
+        <h2>Solicitar Cotización</h2>
+        <p>Completa el formulario y te respondemos en menos de 24 horas.</p>
+      </div>
+      <form action="#" class="contact-form" id="formContacto">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" placeholder="Tu nombre..." required>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="tu@correo.com" required>
+          </div>
         </div>
+        <div class="form-group">
+          <label>Servicio de interés</label>
+          <select required>
+            <option value="" disabled selected>Selecciona un servicio...</option>
+            <option>Hosting Básico</option>
+            <option>Hosting Pro</option>
+            <option>VPN Personal</option>
+            <option>VPN Familiar</option>
+            <option>Cloud Storage 100 GB</option>
+            <option>Cloud Storage 1 TB</option>
+            <option>Dominio .com</option>
+            <option>Dominio .co</option>
+            <option>Certificado SSL</option>
+            <option>Antivirus Premium</option>
+            <option>Otro / Consulta general</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Cuéntanos qué necesitas..." rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Cotización
+        </button>
+        <div class="form-exito" id="formExito">
+          <i class="fa-solid fa-circle-check"></i> Solicitud enviada. Te contactaremos pronto.
+        </div>
+      </form>
     </div>
-</footer>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>Kloud.co</strong>
+        <span>Servicios digitales confiables</span>
+      </div>
+      <p class="copyright">© 2025 Kloud.co — Todos los derechos reservados</p>
+      <div class="footer-links">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos de uso</a>
+        <a href="#">Soporte</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20más%20sobre%20los%20servicios%20de%20Kloud.co"
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     title="Contáctanos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Escríbenos</span>
+  </a>
+
+  <script>
+    // Filtro catálogo
+    document.querySelectorAll('.btn-filtro').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        const filtro = btn.dataset.filtro;
+        document.querySelectorAll('.servicio-card').forEach(card => {
+          card.style.display = (filtro === 'todos' || card.dataset.categoria === filtro) ? 'flex' : 'none';
+          if (card.style.display === 'flex') card.style.animation = 'fadeIn 0.4s ease';
+        });
+      });
+    });
+
+    // Formulario con mensaje de éxito
+    document.getElementById('formContacto').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const exito = document.getElementById('formExito');
+      exito.style.display = 'block';
+      this.reset();
+      setTimeout(() => { exito.style.display = 'none'; }, 6000);
+    });
+
+    // WhatsApp desde tarjeta
+    function cotizarWhatsApp(servicio) {
+      const msg = encodeURIComponent('Hola, me interesa cotizar: ' + servicio);
+      window.open('https://wa.me/573001234567?text=' + msg, '_blank');
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
