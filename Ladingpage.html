@@ -106,6 +106,15 @@
       <button class="btn-filtro" data-filtro="seguridad">Seguridad</button>
     </div>
 
+    <!-- SELECTOR DE MONEDA -->
+    <div class="moneda-toggle" aria-label="Selector de moneda">
+      <span class="moneda-label">Moneda principal:</span>
+      <div class="moneda-btns">
+        <button type="button" class="btn-moneda activo" data-moneda="cop">COP ($)</button>
+        <button type="button" class="btn-moneda" data-moneda="usd">USD ($)</button>
+      </div>
+    </div>
+
     <!-- GRID -->
     <div class="catalogo-grid" id="catalogoGrid">
 
@@ -123,7 +132,7 @@
             <li><i class="fa-solid fa-check"></i> 1 dominio incluido</li>
             <li><i class="fa-solid fa-check"></i> SSL gratuito</li>
           </ul>
-          <div class="card-precio">$8.99 <span>/ mes</span></div>
+          <div class="card-precio" data-usd="8.99" data-cop="31500" data-periodo="/ mes"><div class="precio-principal">$31.500 COP <span>/ mes</span></div><div class="precio-secundario">≈ $8.99 USD / mes</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Hosting%20B%C3%A1sico" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Básico')">
@@ -146,7 +155,7 @@
             <li><i class="fa-solid fa-check"></i> 5 dominios</li>
             <li><i class="fa-solid fa-check"></i> Soporte 24/7</li>
           </ul>
-          <div class="card-precio">$19.99 <span>/ mes</span></div>
+          <div class="card-precio" data-usd="19.99" data-cop="70000" data-periodo="/ mes"><div class="precio-principal">$70.000 COP <span>/ mes</span></div><div class="precio-secundario">≈ $19.99 USD / mes</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Hosting%20Pro" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Pro')">
@@ -170,7 +179,7 @@
             <li><i class="fa-solid fa-check"></i> +50 servidores</li>
             <li><i class="fa-solid fa-check"></i> Sin límite de velocidad</li>
           </ul>
-          <div class="card-precio">$4.99 <span>/ mes</span></div>
+          <div class="card-precio" data-usd="4.99" data-cop="17500" data-periodo="/ mes"><div class="precio-principal">$17.500 COP <span>/ mes</span></div><div class="precio-secundario">≈ $4.99 USD / mes</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Personal')">
@@ -193,7 +202,7 @@
             <li><i class="fa-solid fa-check"></i> Kill Switch incluido</li>
             <li><i class="fa-solid fa-check"></i> Sin registros</li>
           </ul>
-          <div class="card-precio">$9.99 <span>/ mes</span></div>
+          <div class="card-precio" data-usd="9.99" data-cop="35000" data-periodo="/ mes"><div class="precio-principal">$35.000 COP <span>/ mes</span></div><div class="precio-secundario">≈ $9.99 USD / mes</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('VPN Familiar')">
@@ -217,7 +226,7 @@
             <li><i class="fa-solid fa-check"></i> Respaldo automático</li>
             <li><i class="fa-solid fa-check"></i> Acceso multiplataforma</li>
           </ul>
-          <div class="card-precio">$3.99 <span>/ mes</span></div>
+          <div class="card-precio" data-usd="3.99" data-cop="14000" data-periodo="/ mes"><div class="precio-principal">$14.000 COP <span>/ mes</span></div><div class="precio-secundario">≈ $3.99 USD / mes</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 100GB')">
@@ -240,7 +249,7 @@
             <li><i class="fa-solid fa-check"></i> Sincronización en tiempo real</li>
             <li><i class="fa-solid fa-check"></i> Cifrado AES-256</li>
           </ul>
-          <div class="card-precio">$12.99 <span>/ mes</span></div>
+          <div class="card-precio" data-usd="12.99" data-cop="45500" data-periodo="/ mes"><div class="precio-principal">$45.500 COP <span>/ mes</span></div><div class="precio-secundario">≈ $12.99 USD / mes</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 1TB')">
@@ -264,7 +273,7 @@
             <li><i class="fa-solid fa-check"></i> Privacidad WHOIS</li>
             <li><i class="fa-solid fa-check"></i> Panel de control</li>
           </ul>
-          <div class="card-precio">$12.99 <span>/ año</span></div>
+          <div class="card-precio" data-usd="12.99" data-cop="45500" data-periodo="/ año"><div class="precio-principal">$45.500 COP <span>/ año</span></div><div class="precio-secundario">≈ $12.99 USD / año</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Dominio%20.com" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .com')">
@@ -287,7 +296,7 @@
             <li><i class="fa-solid fa-check"></i> Soporte en español</li>
             <li><i class="fa-solid fa-check"></i> Renovación automática</li>
           </ul>
-          <div class="card-precio">$18.99 <span>/ año</span></div>
+          <div class="card-precio" data-usd="18.99" data-cop="66500" data-periodo="/ año"><div class="precio-principal">$66.500 COP <span>/ año</span></div><div class="precio-secundario">≈ $18.99 USD / año</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Dominio%20.co" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .co')">
@@ -311,7 +320,7 @@
             <li><i class="fa-solid fa-check"></i> Instalación asistida</li>
             <li><i class="fa-solid fa-check"></i> Compatible con todos los navegadores</li>
           </ul>
-          <div class="card-precio">$6.99 <span>/ año</span></div>
+          <div class="card-precio" data-usd="6.99" data-cop="24500" data-periodo="/ año"><div class="precio-principal">$24.500 COP <span>/ año</span></div><div class="precio-secundario">≈ $6.99 USD / año</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Certificado SSL')">
@@ -334,7 +343,7 @@
             <li><i class="fa-solid fa-check"></i> Protección en tiempo real</li>
             <li><i class="fa-solid fa-check"></i> Actualizaciones automáticas</li>
           </ul>
-          <div class="card-precio">$29.99 <span>/ año</span></div>
+          <div class="card-precio" data-usd="29.99" data-cop="105000" data-periodo="/ año"><div class="precio-principal">$105.000 COP <span>/ año</span></div><div class="precio-secundario">≈ $29.99 USD / año</div></div>
           <div class="card-acciones">
             <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="btn-cotizar">Solicitar</a>
             <button class="btn-wa-card" onclick="cotizarWhatsApp('Antivirus Premium')">
@@ -524,6 +533,33 @@
       });
     });
 
+    // Selector de moneda (COP / USD) manteniendo ambas visibles
+    function formatearCOP(valor) {
+      return '$' + Number(valor).toLocaleString('es-CO') + ' COP';
+    }
+
+    function actualizarMoneda(monedaPrincipal) {
+      document.querySelectorAll('.card-precio').forEach(el => {
+        const usd = el.dataset.usd;
+        const cop = formatearCOP(el.dataset.cop);
+        const periodo = el.dataset.periodo;
+
+        if (monedaPrincipal === 'cop') {
+          el.innerHTML = `<div class="precio-principal">${cop} <span>${periodo}</span></div><div class="precio-secundario">≈ $${usd} USD ${periodo}</div>`;
+        } else {
+          el.innerHTML = `<div class="precio-principal">$${usd} USD <span>${periodo}</span></div><div class="precio-secundario">≈ ${cop} ${periodo}</div>`;
+        }
+      });
+    }
+
+    document.querySelectorAll('.btn-moneda').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-moneda').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        actualizarMoneda(btn.dataset.moneda);
+      });
+    });
+
     // WhatsApp desde tarjeta
     function cotizarWhatsApp(servicio) {
       const msg = encodeURIComponent('Hola, me interesa cotizar: ' + servicio);
@@ -533,6 +569,7 @@
 
 </body>
 </html>
+
 
 
 

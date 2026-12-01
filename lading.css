@@ -320,7 +320,51 @@ body.layout-app {
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 50px;
+    margin-bottom: 22px;
+}
+
+.moneda-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 42px;
+}
+
+.moneda-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #556;
+}
+
+.moneda-btns {
+    display: inline-flex;
+    background: #ffffff;
+    border: 1.5px solid #c5d2e8;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 4px;
+}
+
+.btn-moneda {
+    padding: 6px 14px;
+    border: none;
+    background: transparent;
+    color: #3a4a6b;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-moneda:hover {
+    color: #0057d9;
+}
+
+.btn-moneda.activo {
+    background: #0d1b40;
+    color: #ffffff;
 }
 
 .btn-filtro {
@@ -446,17 +490,30 @@ body.layout-app {
 }
 
 .card-precio {
-    font-size: 28px;
-    font-weight: 800;
-    color: #0057d9;
     border-top: 1px solid #eef0f5;
     padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
-.card-precio span {
+.precio-principal {
+    font-size: 23px;
+    font-weight: 800;
+    color: #0057d9;
+    line-height: 1.2;
+}
+
+.precio-principal span {
     font-size: 13px;
     color: #888;
     font-weight: 400;
+}
+
+.precio-secundario {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5c6b84;
 }
 
 .card-acciones {
