@@ -70,7 +70,14 @@ body {
     transition: color 0.25s;
 }
 
-.menu li a:hover { color: #00aaff; }
+.menu li a:hover,
+.menu li a.activo { color: #00aaff; }
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
 
 /* =====================
    HERO
@@ -469,6 +476,35 @@ body {
     background: #f5f7fa;
 }
 
+.pagina-cotizacion {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.contacto-standalone {
+    flex: 1;
+    padding: 60px 60px 80px;
+    background: #f5f7fa;
+}
+
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0057d9;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.btn-volver:hover {
+    color: #0040a8;
+    transform: translateX(-3px);
+}
+
 .container-form {
     max-width: 820px;
     margin: 0 auto;
@@ -571,7 +607,6 @@ body {
     border-radius: 6px;
     font-weight: 600;
     font-size: 14px;
-    display: none;
     align-items: center;
     gap: 10px;
     border: 1px solid #c8e6c9;
@@ -677,7 +712,7 @@ body {
    ===================== */
 @media (max-width: 900px) {
     .navbar { padding: 0 20px; }
-    .seccion-catalogo, .contacto, .seccion-nosotros, .stats-bar { padding: 50px 20px; }
+    .seccion-catalogo, .contacto, .contacto-standalone, .seccion-nosotros, .stats-bar { padding: 50px 20px; }
     .nosotros-contenido { grid-template-columns: 1fr; gap: 40px; }
     .form-row { grid-template-columns: 1fr; }
     .catalogo-grid { grid-template-columns: 1fr; }
