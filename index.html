@@ -18,7 +18,7 @@
       </a>
     </div>
     <div class="nav-right">
-      <ul class="menu">
+      <ul class="menu" id="menuPrincipal">
         <li><a href="#Principal" class="nav-tab activo" data-tab="inicio">Inicio</a></li>
         <li><a href="#catalogo" class="nav-tab" data-tab="servicios">Servicios</a></li>
         <li><a href="#Nosotros" class="nav-tab" data-tab="nosotros">Nosotros</a></li>
@@ -41,6 +41,9 @@
         <span class="carrito-texto">Paquete</span>
         <span class="carrito-badge" id="carritoBadge">0</span>
       </button>
+      <button type="button" class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </nav>
 
@@ -52,7 +55,7 @@
           <img src="favicon.png" class="hero-emblem" alt="Kloud.co">
           <div class="hero-brand-track">Kloud.co</div>
           <h2>Tu nube, tus reglas.</h2>
-          <p class="hero-sub">Hosting, VPN, dominios y cloud storage · Colombia</p>
+          <p class="hero-sub">Hosting, VPN, dominios y cloud · Colombia</p>
           <div class="hero-btns">
             <a href="#catalogo" class="btn-pill-primary" data-go-tab="servicios">Ver servicios</a>
             <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-outline">Solicitar cotización</a>
@@ -851,6 +854,27 @@
       }
     };
 
+    // Menú móvil hamburguesa
+    const btnMenuMovil = document.getElementById('btnMenuMovil');
+    const menuPrincipal = document.getElementById('menuPrincipal');
+
+    function cerrarMenuMovil() {
+      if (!menuPrincipal || !btnMenuMovil) return;
+      menuPrincipal.classList.remove('abierto');
+      btnMenuMovil.setAttribute('aria-expanded', 'false');
+      btnMenuMovil.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+
+    if (btnMenuMovil && menuPrincipal) {
+      btnMenuMovil.addEventListener('click', () => {
+        const abierto = menuPrincipal.classList.toggle('abierto');
+        btnMenuMovil.setAttribute('aria-expanded', String(abierto));
+        btnMenuMovil.innerHTML = abierto
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+    }
+
     // Cambio de vistas por pestañas
     const mapaHash = {
       '#Principal': 'inicio',
@@ -860,6 +884,7 @@
     };
 
     function activarVista(nombreTab) {
+      cerrarMenuMovil();
       document.querySelectorAll('.vista').forEach(v => v.classList.remove('vista-activa'));
       const vista = document.getElementById('vista-' + nombreTab);
       if (vista) vista.classList.add('vista-activa');

@@ -18,12 +18,15 @@
       </a>
     </div>
     <div class="nav-right">
-      <ul class="menu">
+      <ul class="menu" id="menuPrincipal">
         <li><a href="index.html#Principal">Inicio</a></li>
         <li><a href="index.html#catalogo">Servicios</a></li>
         <li><a href="index.html#Nosotros">Nosotros</a></li>
         <li><a href="index.html#contacto-directo">Contacto</a></li>
       </ul>
+      <button type="button" class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </nav>
 
@@ -106,6 +109,18 @@
   </a>
 
   <script>
+    const btnMenuMovil = document.getElementById('btnMenuMovil');
+    const menuPrincipal = document.getElementById('menuPrincipal');
+    if (btnMenuMovil && menuPrincipal) {
+      btnMenuMovil.addEventListener('click', () => {
+        const abierto = menuPrincipal.classList.toggle('abierto');
+        btnMenuMovil.setAttribute('aria-expanded', String(abierto));
+        btnMenuMovil.innerHTML = abierto
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+    }
+
     // Preseleccionar servicio o paquete si viene en la URL (?servicio=... o ?paquete=...)
     const params = new URLSearchParams(window.location.search);
     const servicio = params.get('servicio');
