@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -30,8 +30,8 @@
             <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer">
               <i class="fab fa-whatsapp"></i> Ir a WhatsApp
             </a>
-            <a href="mailto:juanjose.correa.villany@gmail.com?subject=Consulta%20Kloud.co">
-              <i class="fa-solid fa-envelope"></i> Enviar correo
+            <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i> Ir a Instagram
             </a>
           </div>
         </li>
@@ -224,11 +224,12 @@
         <div class="cierre-btns">
           <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-primary">Solicitar cotización</a>
           <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" class="btn-pill-outline">Escribir por WhatsApp</a>
+          <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline">Ir a Instagram</a>
           <a href="mailto:juanjose.correa.villany@gmail.com?subject=Consulta%20Kloud.co" class="btn-pill-outline">Enviar correo</a>
         </div>
         <div class="cierre-meta">
           <span>juanjose.correa.villany@gmail.com</span>
-          <span>@kloud.co</span>
+          <span>@kloudcol</span>
         </div>
       </section>
     </div>
@@ -579,17 +580,14 @@
 
           <div class="contacto-card">
             <div class="contacto-card-icono mail">
-              <i class="fa-solid fa-envelope"></i>
+              <i class="fab fa-instagram"></i>
             </div>
-            <h3>Correo electrónico</h3>
-            <p>Escríbenos directamente a <strong id="correoTexto">juanjose.correa.villany@gmail.com</strong>.</p>
+            <h3>Instagram</h3>
+            <p>Escríbenos directamente a <strong id="correoTexto">@kloudcol</strong>.</p>
             <div class="contacto-card-acciones">
-              <a href="mailto:juanjose.correa.villany@gmail.com?subject=Consulta%20Kloud.co" class="btn-contacto-mail">
-                <i class="fa-solid fa-paper-plane"></i> Enviar correo
+              <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer" class="btn-contacto-mail">
+                <i class="fab fa-instagram"></i> Ir a Instagram
               </a>
-              <button type="button" class="btn-copiar-correo" id="btnCopiarCorreo">
-                <i class="fa-regular fa-copy"></i> Copiar
-              </button>
             </div>
           </div>
         </div>
@@ -677,6 +675,9 @@
         <i class="fa-solid fa-wallet"></i> Pagos por Nequi, Daviplata, Bancolombia o PSE
       </div>
       <div class="carrito-acciones">
+        <button type="button" class="btn-pagar-paquete" id="btnAbrirPago" style="width:100%;padding:12px 16px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:600;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">
+          <i class="fa-solid fa-credit-card"></i> Pagar ahora (Nequi / Daviplata / Bancolombia)
+        </button>
         <button type="button" class="btn-wa-paquete" id="btnEnviarPaqueteWA">
           <i class="fab fa-whatsapp"></i> Enviar pedido por WhatsApp
         </button>
@@ -1186,6 +1187,99 @@
       const msg = encodeURIComponent('Hola, me interesa cotizar: ' + servicio);
       window.open('https://wa.me/573001234567?text=' + msg, '_blank');
     }
+  </script>
+
+  <!-- MODAL DE PAGO DIRECTO -->
+  <div id="modalPago" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.12);border-radius:16px;max-width:440px;width:100%;padding:24px;color:#f9fafb;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+      <button type="button" id="btnCerrarModalPago" aria-label="Cerrar" style="position:absolute;top:14px;right:14px;background:transparent;border:none;color:#9ca3af;font-size:1.25rem;cursor:pointer;">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 style="margin:0 0 6px;font-size:1.25rem;">Pagar tu paquete</h3>
+      <p style="margin:0 0 16px;color:#9ca3af;font-size:0.9rem;">Total a pagar: <strong id="pagoTotalCop" style="color:#38bdf8;">$0 COP</strong></p>
+
+      <div style="display:flex;gap:8px;margin-bottom:16px;" id="pagoMetodos">
+        <button type="button" class="pago-metodo-btn activo" data-metodo="Nequi" data-dato="300 123 4567" data-titular="Kloud.co" style="flex:1;padding:10px 8px;border-radius:10px;border:1px solid #38bdf8;background:rgba(56,189,248,0.15);color:#fff;font-weight:600;cursor:pointer;font-size:0.85rem;">Nequi</button>
+        <button type="button" class="pago-metodo-btn" data-metodo="Daviplata" data-dato="300 123 4567" data-titular="Kloud.co" style="flex:1;padding:10px 8px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#d1d5db;font-weight:600;cursor:pointer;font-size:0.85rem;">Daviplata</button>
+        <button type="button" class="pago-metodo-btn" data-metodo="Bancolombia" data-dato="000-000000-00 (Ahorros)" data-titular="Kloud.co" style="flex:1;padding:10px 8px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#d1d5db;font-weight:600;cursor:pointer;font-size:0.85rem;">Bancolombia</button>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;margin-bottom:16px;">
+        <div style="font-size:0.8rem;color:#9ca3af;margin-bottom:4px;">Transfiere a <strong id="pagoMetodoNombre" style="color:#fff;">Nequi</strong> (<span id="pagoTitular">Kloud.co</span>):</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <strong id="pagoDatoTexto" style="font-size:1.1rem;color:#38bdf8;letter-spacing:0.5px;">300 123 4567</strong>
+          <button type="button" id="btnCopiarDatoPago" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-size:0.8rem;cursor:pointer;">
+            <i class="fa-regular fa-copy"></i> Copiar
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="btnEnviarComprobanteWA" style="width:100%;padding:12px 16px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:600;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <i class="fab fa-whatsapp"></i> Enviar comprobante por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Modal de pago directo
+    const modalPago = document.getElementById('modalPago');
+    let metodoPagoActual = 'Nequi';
+
+    document.getElementById('btnAbrirPago').addEventListener('click', () => {
+      if (paquete.length === 0) return;
+      let totalCop = 0;
+      paquete.forEach(n => { totalCop += CATALOGO_SERVICIOS[n].cop; });
+      document.getElementById('pagoTotalCop').textContent = formatearCOP(totalCop);
+      modalPago.style.display = 'flex';
+    });
+
+    document.getElementById('btnCerrarModalPago').addEventListener('click', () => {
+      modalPago.style.display = 'none';
+    });
+
+    modalPago.addEventListener('click', (e) => {
+      if (e.target === modalPago) modalPago.style.display = 'none';
+    });
+
+    document.querySelectorAll('.pago-metodo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pago-metodo-btn').forEach(b => {
+          b.style.borderColor = 'rgba(255,255,255,0.15)';
+          b.style.background = 'rgba(255,255,255,0.04)';
+          b.style.color = '#d1d5db';
+        });
+        btn.style.borderColor = '#38bdf8';
+        btn.style.background = 'rgba(56,189,248,0.15)';
+        btn.style.color = '#fff';
+        metodoPagoActual = btn.dataset.metodo;
+        document.getElementById('pagoMetodoNombre').textContent = btn.dataset.metodo;
+        document.getElementById('pagoDatoTexto').textContent = btn.dataset.dato;
+        document.getElementById('pagoTitular').textContent = btn.dataset.titular;
+      });
+    });
+
+    document.getElementById('btnCopiarDatoPago').addEventListener('click', function() {
+      const dato = document.getElementById('pagoDatoTexto').textContent.trim();
+      navigator.clipboard.writeText(dato).then(() => {
+        this.innerHTML = '<i class="fa-solid fa-check"></i> Copiado';
+        setTimeout(() => { this.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar'; }, 2000);
+      });
+    });
+
+    document.getElementById('btnEnviarComprobanteWA').addEventListener('click', () => {
+      if (paquete.length === 0) return;
+      let totalCop = 0;
+      const lineas = paquete.map(n => {
+        const i = CATALOGO_SERVICIOS[n];
+        totalCop += i.cop;
+        return `• ${n}: ${formatearCOP(i.cop)}`;
+      });
+      const msg =
+        `Hola Kloud.co, ya realicé el pago por *${metodoPagoActual}*.\n\n` +
+        `Servicios:\n${lineas.join('\n')}\n\n` +
+        `Total pagado: ${formatearCOP(totalCop)}\nAdjunto mi comprobante de pago.`;
+      window.open('https://wa.me/573001234567?text=' + encodeURIComponent(msg), '_blank');
+    });
   </script>
 
 </body>
