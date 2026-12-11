@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Kloud.co VPN</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { width: 320px; background: #0a0a0a; color: #f8fafc; }
+    .header {
+      padding: 16px;
+      background: linear-gradient(135deg, #0f172a, #111827);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; transition: 0.2s; }
+    .dot.activo { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .title { font-weight: 700; font-size: 0.95rem; }
+    .sub { font-size: 0.75rem; color: #94a3b8; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #334155; border-radius: 999px; transition: 0.25s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: #22c55e; }
+    input:checked + .slider:before { transform: translateX(20px); }
+    .content { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.85rem;
+    }
+    select, input[type="text"] {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      background: #111827; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.82rem; outline: none;
+    }
+    .label { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; display: block; }
+    .footer { padding: 10px 16px 14px; text-align: center; font-size: 0.72rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span class="dot" id="statusDot"></span>
+      <div>
+        <div class="title">Kloud.co VPN</div>
+        <div class="sub" id="statusText">Desconectado</div>
+      </div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggleVpn">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="content">
+    <div>
+      <span class="label">Servidor</span>
+      <select id="servidorSelect">
+        <option value="us-mia-01.kloud.co">🇺🇸 Miami (us-mia-01)</option>
+        <option value="co-bog-01.kloud.co">🇨🇴 Bogotá (co-bog-01)</option>
+        <option value="es-mad-01.kloud.co">🇪🇸 Madrid (es-mad-01)</option>
+      </select>
+    </div>
+
+    <div>
+      <span class="label">Clave de licencia</span>
+      <input type="text" id="licenciaInput" placeholder="Ej: KLD-VPN-GSZ62C">
+    </div>
+
+    <div class="row">
+      <span>Kill Switch automático</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleKillSwitch" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <span>Bloqueo de rastreadores</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleTracker" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="footer" id="ipInfo">IP protegida: 10.8.0.2 · WireGuard</div>
+  <script src="popup.js"></script>
+</body>
+</html>

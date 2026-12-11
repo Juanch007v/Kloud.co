@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Cotización — Kloud.co</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lading.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="pagina-cotizacion">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo-kloud-white-text.png" class="logo" alt="Kloud.co">
+      </a>
+    </div>
+    <div class="nav-right">
+      <ul class="menu" id="menuPrincipal">
+        <li><a href="index.html#Principal">Inicio</a></li>
+        <li><a href="index.html#catalogo">Servicios</a></li>
+        <li><a href="index.html#Nosotros">Nosotros</a></li>
+        <li><a href="index.html#contacto-directo">Contacto</a></li>
+      </ul>
+      <button type="button" class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO COTIZACIÓN -->
+  <main class="contacto-standalone">
+    <div class="container-form">
+      <a href="index.html" class="btn-volver">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+      </a>
+      <div class="form-header">
+        <h2>Solicitar Cotización</h2>
+        <p>Completa el formulario y te respondemos en menos de 24 horas.</p>
+      </div>
+      <form action="#" class="contact-form" id="formContacto">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombreInput">Nombre completo</label>
+            <input type="text" id="nombreInput" placeholder="Tu nombre..." required>
+          </div>
+          <div class="form-group">
+            <label for="correoInput">Correo electrónico</label>
+            <input type="email" id="correoInput" placeholder="tu@correo.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="servicioSelect">Servicio de interés</label>
+          <select id="servicioSelect" required>
+            <option value="" disabled selected>Selecciona un servicio...</option>
+            <option value="Hosting Básico">Hosting Básico — $31.500 COP ($8.99 USD) / mes</option>
+            <option value="Hosting Pro">Hosting Pro — $70.000 COP ($19.99 USD) / mes</option>
+            <option value="VPN Personal">VPN Personal — $17.500 COP ($4.99 USD) / mes</option>
+            <option value="VPN Familiar">VPN Familiar — $35.000 COP ($9.99 USD) / mes</option>
+            <option value="Cloud Storage 100 GB">Cloud Storage 100 GB — $14.000 COP ($3.99 USD) / mes</option>
+            <option value="Cloud Storage 1 TB">Cloud Storage 1 TB — $45.500 COP ($12.99 USD) / mes</option>
+            <option value="Dominio .com">Dominio .com — $45.500 COP ($12.99 USD) / año</option>
+            <option value="Dominio .co">Dominio .co — $66.500 COP ($18.99 USD) / año</option>
+            <option value="Certificado SSL">Certificado SSL — $24.500 COP ($6.99 USD) / año</option>
+            <option value="Antivirus Premium">Antivirus Premium — $105.000 COP ($29.99 USD) / año</option>
+            <option value="Otro / Consulta general">Otro / Consulta general</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensajeInput">Mensaje</label>
+          <textarea id="mensajeInput" placeholder="Cuéntanos qué necesitas..." rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Cotización
+        </button>
+        <div class="form-exito" id="formExito">
+          <i class="fa-solid fa-circle-check"></i> Solicitud enviada. Te contactaremos pronto.
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>Kloud.co</strong>
+        <span>Servicios digitales · Colombia</span>
+      </div>
+      <p class="copyright">© 2026 Kloud.co</p>
+      <div class="footer-links">
+        <a href="index.html#catalogo">Servicios</a>
+        <a href="index.html#Nosotros">Nosotros</a>
+        <a href="index.html#contacto-directo">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20más%20sobre%20los%20servicios%20de%20Kloud.co"
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     title="Contáctanos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Escríbenos</span>
+  </a>
+
+  <script>
+    const btnMenuMovil = document.getElementById('btnMenuMovil');
+    const menuPrincipal = document.getElementById('menuPrincipal');
+    if (btnMenuMovil && menuPrincipal) {
+      btnMenuMovil.addEventListener('click', () => {
+        const abierto = menuPrincipal.classList.toggle('abierto');
+        btnMenuMovil.setAttribute('aria-expanded', String(abierto));
+        btnMenuMovil.innerHTML = abierto
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+    }
+
+    // Preseleccionar servicio o paquete si viene en la URL (?servicio=... o ?paquete=...)
+    const params = new URLSearchParams(window.location.search);
+    const servicio = params.get('servicio');
+    const paquete = params.get('paquete');
+    const select = document.getElementById('servicioSelect');
+    const mensaje = document.getElementById('mensajeInput');
+
+    if (servicio) {
+      for (const option of select.options) {
+        if (option.value === servicio) {
+          option.selected = true;
+          break;
+        }
+      }
+    } else if (paquete) {
+      for (const option of select.options) {
+        if (option.value === 'Otro / Consulta general') {
+          option.selected = true;
+          break;
+        }
+      }
+      mensaje.value = 'Hola Kloud.co, me gustaría cotizar el siguiente paquete de servicios:\n\n' + paquete;
+    }
+
+    // Formulario conectado al backend
+    document.getElementById('formContacto').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombreInput').value.trim();
+      const contacto = document.getElementById('correoInput').value.trim();
+      const servicio = document.getElementById('servicioSelect').value;
+      const notas = document.getElementById('mensajeInput').value.trim();
+      const exito = document.getElementById('formExito');
+
+      try {
+        const res = await fetch('/api/pedidos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre,
+            contacto,
+            servicios: [servicio],
+            notas
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'No se pudo enviar la solicitud');
+        }
+        exito.innerHTML = '<i class="fa-solid fa-circle-check"></i> Solicitud registrada (ID: <strong>' + data.id + '</strong>). Te contactaremos pronto.';
+        exito.style.display = 'flex';
+        this.reset();
+        setTimeout(() => { exito.style.display = 'none'; }, 7000);
+      } catch (err) {
+        alert('Error al enviar la solicitud: ' + err.message);
+      }
+    });
+  </script>
+
+</body>
+</html>

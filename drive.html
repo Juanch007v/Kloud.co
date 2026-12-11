@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kloud Drive — Almacenamiento en la Nube</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      height: 60px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; background: #0f172a;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand i { color: #38bdf8; }
+    .search-box {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 7px 16px; display: flex; align-items: center; gap: 8px; width: 320px; max-width: 50vw;
+    }
+    .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.85rem; }
+    .layout { display: flex; flex: 1; }
+    .sidebar {
+      width: 240px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 18px; background: #0b1120;
+    }
+    .btn-upload {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 12px; background: #fff; color: #0a0a0a;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none;
+    }
+    .nav-item {
+      padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
+    .storage-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.8rem; color: #94a3b8; }
+    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 8px 0; overflow: hidden; }
+    .bar-fill { height: 100%; width: 4%; background: #38bdf8; transition: 0.3s; }
+    .main { flex: 1; padding: 24px; }
+    .main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .file-card {
+      background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .file-top { display: flex; align-items: center; gap: 10px; }
+    .file-top i { font-size: 1.4rem; color: #38bdf8; }
+    .file-name { font-weight: 600; font-size: 0.88rem; word-break: break-all; }
+    .file-meta { font-size: 0.75rem; color: #94a3b8; }
+    .file-actions { display: flex; gap: 8px; margin-top: auto; }
+    .btn-sm {
+      flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 0.75rem; cursor: pointer;
+    }
+    .empty { text-align: center; padding: 60px 20px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i class="fa-solid fa-cloud"></i> Kloud Drive</div>
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass" style="color:#64748b;font-size:0.85rem;"></i>
+      <input type="text" id="buscarInput" placeholder="Buscar en tu unidad...">
+    </div>
+    <div style="font-size:0.8rem;color:#22c55e;"><i class="fa-solid fa-circle-check"></i> Respaldo activo</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <label class="btn-upload">
+        <i class="fa-solid fa-plus"></i> Subir archivo
+        <input type="file" id="inputSubir" multiple style="display:none;">
+      </label>
+      <div class="nav-item activo"><i class="fa-solid fa-hard-drive"></i> Mi Unidad</div>
+      <div class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i> Respaldos</div>
+      <div class="nav-item"><i class="fa-solid fa-trash"></i> Papelera</div>
+
+      <div class="storage-box">
+        <div>Almacenamiento</div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <div id="storageText">0 MB usados de 100 GB</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="main-header">
+        <h2 style="font-size:1.15rem;">Mi Unidad</h2>
+        <span id="fileCount" style="font-size:0.82rem;color:#94a3b8;">0 archivos</span>
+      </div>
+      <div class="grid" id="filesGrid"></div>
+      <div class="empty" id="emptyState">
+        <i class="fa-solid fa-cloud-arrow-up" style="font-size:2.5rem;margin-bottom:10px;display:block;"></i>
+        No hay archivos aún. Haz clic en <strong>+ Subir archivo</strong> para respaldarlos.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const capLabel = params.get('cap') || '100 GB';
+    let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
+
+    function guardar() {
+      localStorage.setItem('kloudDriveFiles', JSON.stringify(archivos));
+      render();
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function render() {
+      const q = document.getElementById('buscarInput').value.toLowerCase();
+      const filtrados = archivos.filter(a => a.nombre.toLowerCase().includes(q));
+      const grid = document.getElementById('filesGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      empty.style.display = filtrados.length === 0 ? 'block' : 'none';
+      document.getElementById('fileCount').textContent = `${filtrados.length} archivo(s)`;
+
+      const totalBytes = archivos.reduce((acc, a) => acc + a.size, 0);
+      document.getElementById('storageText').textContent = `${formatSize(totalBytes)} usados de ${capLabel}`;
+
+      filtrados.forEach((a, idx) => {
+        const card = document.createElement('div');
+        card.className = 'file-card';
+        card.innerHTML = `
+          <div class="file-top">
+            <i class="fa-solid fa-file-lines"></i>
+            <div class="file-name">${a.nombre}</div>
+          </div>
+          <div class="file-meta">${formatSize(a.size)} · ${a.fecha}</div>
+          <div class="file-actions">
+            <button class="btn-sm btn-del" data-idx="${idx}"><i class="fa-solid fa-trash"></i> Eliminar</button>
+          </div>
+        `;
+        card.querySelector('.btn-del').addEventListener('click', () => {
+          archivos.splice(idx, 1);
+          guardar();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('inputSubir').addEventListener('change', (e) => {
+      Array.from(e.target.files).forEach(file => {
+        archivos.unshift({
+          nombre: file.name,
+          size: file.size,
+          fecha: new Date().toLocaleDateString('es-CO')
+        });
+      });
+      e.target.value = '';
+      guardar();
+    });
+
+    document.getElementById('buscarInput').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
