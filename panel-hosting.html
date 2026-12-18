@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Hosting — Panel Kloud.co (Demo)</title>
+  <title>cPanel Hosting — Kloud.co (Demo)</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-    code { font-family: ui-monospace, Consolas, monospace; background: rgba(56,189,248,0.1); color: #7dd3fc; padding: 1px 6px; border-radius: 6px; font-size: 0.85em; }
-    .topbar {
-      height: 60px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap;
-    }
+    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand i { color: #38bdf8; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -21,77 +17,79 @@
     .pill.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
     .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
     .layout { display: flex; flex: 1; }
-    .sidebar {
-      width: 240px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-direction: column; gap: 6px; background: #0b1120;
-    }
-    .nav-item {
-      padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem;
-      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
-    }
-    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
-    .nav-item:hover { background: rgba(255,255,255,0.05); }
-    .storage-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.8rem; color: #94a3b8; }
-    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 8px 0; overflow: hidden; }
-    .bar-fill { height: 100%; background: #38bdf8; transition: 0.3s; }
-    .main { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; }
-    .hero-card {
-      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(56,189,248,0.1));
-      border: 1px solid rgba(34,197,94,0.35); border-radius: 16px; padding: 22px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    .hero-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
-    .hero-card p { font-size: 0.88rem; color: #cbd5e1; }
+    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; background: #0b1120; }
+    .nav-item { padding: 10px 14px; border-radius: 10px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: 0.15s; }
+    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; box-shadow: 0 0 0 1px rgba(56,189,248,0.15); }
+    .nav-item:hover { background: rgba(255,255,255,0.06); }
+    .sidebar-footer { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; }
+    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 7px 0 3px 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+    .bar-fill { height: 100%; background: #38bdf8; transition: width 0.5s ease; }
+    .main { flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; }
+    .hero-card { background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08)); border: 1px solid rgba(34,197,94,0.25); border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hero-card h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .hero-card p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; }
     .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
-    }
-    .btn.primary { background: #2563eb; border-color: #2563eb; }
-    .btn:hover { filter: brightness(1.15); }
-    .section-card {
-      background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 20px;
-    }
-    .section-card h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 9px; }
-    .section-card h3 i { color: #38bdf8; }
-    .datos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px 24px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
-    .datos-grid .label { color: #94a3b8; font-size: 0.78rem; display: block; }
-    .recursos { display: flex; flex-direction: column; gap: 14px; font-size: 0.85rem; color: #cbd5e1; }
-    .recurso-head { display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .herramientas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-    .tool-card {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px;
-      padding: 16px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .tool-card i.icono { font-size: 1.4rem; color: #38bdf8; }
-    .tool-card strong { font-size: 0.92rem; }
-    .tool-card p { font-size: 0.8rem; color: #94a3b8; flex: 1; }
-    .btn-sm {
-      padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.4);
-      background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 600;
-    }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.15s; }
+    .btn.primary { background: #2563eb; border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,0.25); }
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .section-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .section-header { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .section-header h3 { font-size: 1rem; display: flex; align-items: center; gap: 9px; }
+    .section-header h3 i { color: #38bdf8; }
+    .section-body { padding: 18px 20px; }
+    .datos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 26px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
+    .datos-grid .label { color: #94a3b8; font-size: 0.78rem; display: block; margin-bottom: 3px; }
+    .datos-grid .valor { color: #f8fafc; font-weight: 600; word-break: break-all; }
+    .recurso { display: flex; justify-content: space-between; margin-bottom: 11px; font-size: 0.85rem; color: #cbd5e1; }
+    .recurso span:first-child { color: #94a3b8; }
+    .tabla-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; color: #cbd5e1; }
+    th { text-align: left; color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.05em; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .badge { display: inline-block; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
+    .badge-ok { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.25); }
+    .badge-pendiente { background: rgba(234,179,8,0.12); color: #eab308; border: 1px solid rgba(234,179,8,0.25); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.78rem; color: #94a3b8; font-weight: 600; }
+    .form-group input { padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.88rem; outline: none; transition: 0.15s; }
+    .form-group input:focus { border-color: #38bdf8; background: rgba(255,255,255,0.08); }
+    .btn-sm { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 600; transition: 0.15s; }
     .btn-sm:hover { background: rgba(56,189,248,0.22); }
-    .correo-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .correo-form input {
-      flex: 1; min-width: 180px; padding: 9px 12px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.88rem; outline: none;
-    }
-    .correo-item { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #cbd5e1; }
-    .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; }
-    .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; }
-    @media (max-width: 760px) {
-      .layout { flex-direction: column; }
-      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .storage-box { margin-top: 12px; }
-    }
+    .btn-sm.rojo { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); color: #fca5a5; }
+    .btn-sm.rojo:hover { background: rgba(239,68,68,0.22); }
+    .btn-sm.verde { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); color: #86efac; }
+    .btn-sm.verde:hover { background: rgba(34,197,94,0.22); }
+    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+    .modal.activo { display: flex; }
+    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 460px; max-width: 92vw; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .modal-card h4 { font-size: 1.05rem; margin-bottom: 18px; color: #f8fafc; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+    .file-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.88rem; color: #cbd5e1; gap: 10px; }
+    .file-item:hover { background: rgba(255,255,255,0.03); }
+    .file-info { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
+    .file-info i { color: #38bdf8; font-size: 1.1rem; }
+    .file-info strong { color: #f8fafc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-info small { color: #64748b; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; padding: 4px 0; }
+    .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
+    .alert { padding: 12px 16px; border-radius: 10px; font-size: 0.85rem; margin-top: 12px; border: 1px solid; }
+    .alert.info { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.3); color: #7dd3fc; }
+    .alert.success { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: #86efac; }
+    .alert.warn { background: rgba(234,179,8,0.1); border-color: rgba(234,179,8,0.3); color: #fde047; }
+    .empty { text-align: center; padding: 40px 20px; color: #64748b; font-size: 0.88rem; }
+    .empty i { font-size: 2rem; margin-bottom: 10px; color: #94a3b8; display: block; }
+    @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><i class="fa-solid fa-server"></i> Panel de Hosting Kloud.co</div>
+    <div class="brand"><i class="fa-solid fa-server"></i> cPanel Hosting Kloud.co</div>
     <div class="topbar-right">
-      <span class="pill"><i class="fa-solid fa-globe"></i> <span id="topDominio">mi-proyecto.com</span></span>
+      <span class="pill"><i class="fa-solid fa-globe"></i> <code id="topDominio"></code></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Activo</span>
       <span class="pill demo">DEMO · SIMULACIÓN</span>
     </div>
@@ -100,15 +98,17 @@
   <div class="layout">
     <aside class="sidebar">
       <a class="nav-item activo" href="#resumen"><i class="fa-solid fa-gauge"></i> Resumen</a>
-      <a class="nav-item" href="#datos"><i class="fa-solid fa-key"></i> Datos de acceso</a>
-      <a class="nav-item" href="#archivos"><i class="fa-solid fa-folder-open"></i> Archivos</a>
-      <a class="nav-item" href="#correos"><i class="fa-solid fa-envelope"></i> Correos corporativos</a>
-      <a class="nav-item" href="#ssl"><i class="fa-solid fa-lock"></i> SSL / HTTPS</a>
-      <a class="nav-item" href="index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cart-shopping"></i> Seguir comprando</a>
-      <div class="storage-box">
-        <div>Almacenamiento SSD NVMe</div>
-        <div class="bar"><div class="bar-fill" style="width:3%;"></div></div>
-        <div id="storageText">0 MB usados</div>
+      <a class="nav-item" href="#archivos"><i class="fa-solid fa-folder-open"></i> Administrador de archivos</a>
+      <a class="nav-item" href="#bases"><i class="fa-solid fa-database"></i> Bases de datos MySQL</a>
+      <a class="nav-item" href="#correos"><i class="fa-solid fa-envelope"></i> Cuentas de correo</a>
+      <a class="nav-item" href="#instalar"><i class="fa-solid fa-rocket"></i> Instalador de apps</a>
+      <a class="nav-item" href="#backups"><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</a>
+      <a class="nav-item" href="#ftp"><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</a>
+      <a class="nav-item" href="#cron"><i class="fa-solid fa-clock"></i> Tareas programadas</a>
+      <div class="sidebar-footer">
+        <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Recursos de tu plan</div>
+        <div class="bar"><div class="bar-fill" id="barDisco"></div></div>
+        <div id="storageText">0 MB / 5 GB · 0%</div>
       </div>
     </aside>
 
@@ -118,188 +118,578 @@
       <section class="hero-card" id="resumen">
         <div>
           <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> ¡Tu hosting está activo!</h2>
-          <p id="heroDetalle">Orden KLD-DEMO · Plan Hosting Básico</p>
+          <p id="heroDetalle">Orden <code id="heroOrden"></code> · Plan <code id="heroPlan"></code></p>
           <p id="heroRenovacion"></p>
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn primary" id="btnVerSitio"><i class="fa-solid fa-globe"></i> Ver mi sitio</button>
-          <button type="button" class="btn" id="btnVerificarSslHero"><i class="fa-solid fa-lock"></i> Verificar HTTPS</button>
+          <button type="button" class="btn primary" id="btnVerSitio"><i class="fa-solid fa-globe"></i> Ver mi sitio web</button>
+          <button type="button" class="btn" id="btnFileManager"><i class="fa-solid fa-folder-open"></i> Subir archivos</button>
         </div>
       </section>
 
       <div class="demo-msg" id="demoMsg"></div>
 
-      <section class="section-card" id="datos">
-        <h3><i class="fa-solid fa-key"></i> Datos de tu hosting ya creado</h3>
-        <div class="datos-grid">
-          <div><span class="label">Plan contratado</span><strong id="datoPlan"></strong> · <span id="datoPrecio"></span></div>
-          <div><span class="label">Orden</span><code id="datoOrden"></code></div>
-          <div><span class="label">Panel de control</span><code id="datoPanel"></code></div>
-          <div><span class="label">Usuario</span><code id="datoUsuario"></code></div>
-          <div><span class="label">Contraseña</span><code>••••••••••</code> <span style="color:#94a3b8;">(enviada a tu correo)</span></div>
-          <div><span class="label">FTP / SSH</span><code>ftp.kloud.co:21</code></div>
-          <div><span class="label">Dominio principal</span><code id="datoDominio"></code></div>
-          <div><span class="label">Dominios incluidos</span><span id="datoDominios"></span></div>
-          <div><span class="label">Certificado SSL</span><code><i class="fa-solid fa-lock"></i> Activo · HTTPS</code></div>
-          <div><span class="label">Renovación</span><span id="datoRenovacion"></span></div>
-        </div>
-      </section>
-
+      <!-- Resumen de cuenta -->
       <section class="section-card">
-        <h3><i class="fa-solid fa-chart-pie"></i> Recursos de tu plan</h3>
-        <div class="recursos">
-          <div>
-            <div class="recurso-head"><span>Almacenamiento SSD NVMe</span><span id="recDiscoUso"></span></div>
-            <div class="bar"><div class="bar-fill" style="width:3%;"></div></div>
-          </div>
-          <div>
-            <div class="recurso-head"><span>Correos corporativos</span><span id="recCorreosUso"></span></div>
-            <div class="bar"><div class="bar-fill" id="recCorreosBar" style="width:5%;"></div></div>
-          </div>
-          <div>
-            <div class="recurso-head"><span>Dominios</span><span id="recDominiosUso"></span></div>
-            <div class="bar"><div class="bar-fill" style="width:20%;"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-card" id="archivosYCorreos">
-        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Herramientas de tu hosting</h3>
-        <div class="herramientas">
-          <div class="tool-card" id="archivos">
-            <i class="fa-solid fa-folder-open icono"></i>
-            <strong>Administrador de archivos</strong>
-            <p>Sube y organiza los archivos de tu página web.</p>
-            <button type="button" class="btn-sm" data-demo="Archivos: aquí subirías index.html, imágenes y carpetas de tu sitio.">Abrir archivos</button>
-          </div>
-          <div class="tool-card">
-            <i class="fa-solid fa-database icono"></i>
-            <strong>Bases de datos</strong>
-            <p>Crea y administra las bases de datos de tu sitio o tienda.</p>
-            <button type="button" class="btn-sm" data-demo="Bases de datos: aquí crearías la base de datos de tu sitio (demo).">Crear base de datos</button>
-          </div>
-          <div class="tool-card">
-            <i class="fa-solid fa-globe icono"></i>
-            <strong>Dominios y DNS</strong>
-            <p>Dominios conectados y registros DNS de tu hosting.</p>
-            <button type="button" class="btn-sm" data-demo="Dominios y DNS: tu dominio ya apunta a este hosting (demo).">Ver dominios</button>
-          </div>
-          <div class="tool-card" id="ssl">
-            <i class="fa-solid fa-lock icono"></i>
-            <strong>Certificado SSL</strong>
-            <p>Candado HTTPS activo con renovación automática.</p>
-            <button type="button" class="btn-sm" data-demo="HTTPS activo: candado válido, renovación automática (demo).">Verificar HTTPS</button>
-          </div>
-          <div class="tool-card">
-            <i class="fa-solid fa-clock-rotate-left icono"></i>
-            <strong>Copias de seguridad</strong>
-            <p id="respaldoTexto"></p>
-            <button type="button" class="btn-sm" data-demo="Copias de seguridad: tu sitio queda respaldado según tu plan (demo).">Ver respaldos</button>
-          </div>
-          <div class="tool-card">
-            <i class="fa-solid fa-life-ring icono"></i>
-            <strong>Soporte Kloud.co</strong>
-            <p>Ayuda en español para subir tu primera web y configurar correos.</p>
-            <a class="btn-sm" style="text-align:center;text-decoration:none;" href="https://wa.me/573001234567?text=Hola%2C%20necesito%20soporte%20con%20mi%20hosting" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+        <div class="section-header"><h3><i class="fa-solid fa-key"></i> Datos de tu cuenta de hosting</h3></div>
+        <div class="section-body">
+          <div class="datos-grid">
+            <div><span class="label">Plan contratado</span><span class="valor" id="datoPlan"></span></div>
+            <div><span class="label">Precio mensual</span><span class="valor" id="datoPrecio"></span></div>
+            <div><span class="label">Orden de compra</span><span class="valor" id="datoOrden"></span></div>
+            <div><span class="label">Panel de control</span><span class="valor" id="datoPanel">cpanel.kloud.co</span></div>
+            <div><span class="label">Usuario cPanel</span><span class="valor" id="datoUsuario"></span></div>
+            <div><span class="label">Contraseña</span><span class="valor">••••••••••</span> <span style="color:#94a3b8;">(enviada a tu correo)</span></div>
+            <div><span class="label">FTP / SSH</span><span class="valor">ftp.kloud.co · puerto 21</span></div>
+            <div><span class="label">Dominio principal</span><span class="valor" id="datoDominio"></span></div>
+            <div><span class="label">IP del servidor</span><span class="valor">190.85.12.40</span></div>
+            <div><span class="label">Certificado SSL</span><span class="valor"><i class="fa-solid fa-lock" style="color:#22c55e;"></i> Activo · HTTPS</span></div>
+            <div><span class="label">Renovación</span><span class="valor" id="datoRenovacion"></span></div>
           </div>
         </div>
       </section>
 
+      <!-- ADMINISTRADOR DE ARCHIVOS -->
+      <section class="section-card" id="archivos">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-folder-open"></i> Administrador de archivos</h3>
+          <button type="button" class="btn-sm verde" id="btnSubirArchivo"><i class="fa-solid fa-cloud-arrow-up"></i> Subir archivo</button>
+          <button type="button" class="btn-sm" id="btnNuevaCarpeta"><i class="fa-solid fa-folder-plus"></i> Nueva carpeta</button>
+        </div>
+        <div class="section-body">
+          <div class="form-row" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label>Ruta actual</label>
+              <input type="text" id="rutaActual" value="/public_html" readonly style="cursor:default;">
+            </div>
+          </div>
+          <div id="listaArchivos" style="min-height:260px;"></div>
+          <div class="empty" id="emptyArchivos" style="display:none;"><i class="fa-solid fa-folder"></i> La carpeta está vacía. Sube tus archivos (index.html, imágenes, CSS, etc.).</div>
+        </div>
+      </section>
+
+      <!-- BASES DE DATOS -->
+      <section class="section-card" id="bases">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-database"></i> Bases de datos MySQL</h3>
+          <button type="button" class="btn-sm verde" id="btnCrearBD"><i class="fa-solid fa-plus"></i> Crear base de datos</button>
+        </div>
+        <div class="section-body">
+          <div id="listaBases" style="min-height:150px;"></div>
+          <div class="empty" id="emptyBases" style="display:none;"><i class="fa-solid fa-database"></i> No hay bases de datos creadas aún.</div>
+          <div class="alert info" style="margin-top:14px;"><strong>phpMyAdmin:</strong> Accede a <code>tu-dominio.com/phpmyadmin</code> para administrar tus bases de datos visualmente (demo).</div>
+        </div>
+      </section>
+
+      <!-- CORREOS -->
       <section class="section-card" id="correos">
-        <h3><i class="fa-solid fa-envelope"></i> Correos corporativos — <span id="correosTituloLimite"></span></h3>
-        <div class="correo-form">
-          <input type="text" id="correoNuevo" placeholder="ej: contacto, ventas, info...">
-          <button type="button" class="btn-sm" id="btnCrearCorreo">Crear correo (demo)</button>
+        <div class="section-header">
+          <h3><i class="fa-solid fa-envelope"></i> Cuentas de correo corporativo</h3>
+          <div class="form-row" style="gap:8px;">
+            <div class="form-group" style="min-width:200px;">
+              <label>Nuevo correo</label>
+              <input type="text" id="nuevoCorreo" placeholder="ej: contacto, ventas...">
+            </div>
+            <button type="button" class="btn-sm verde" id="btnCrearCorreo"><i class="fa-solid fa-plus"></i> Crear</button>
+          </div>
         </div>
-        <div id="listaCorreos"></div>
+        <div class="section-body">
+          <div id="listaCorreos" style="min-height:150px;"></div>
+        </div>
       </section>
+
+      <!-- INSTALADOR DE APPS -->
+      <section class="section-card" id="instalar">
+        <div class="section-header"><h3><i class="fa-solid fa-rocket"></i> Instalador de aplicaciones (1 clic)</h3></div>
+        <div class="section-body">
+          <div class="grid-cards" id="gridApps"></div>
+        </div>
+      </section>
+
+      <!-- BACKUPS -->
+      <section class="section-card" id="backups">
+        <div class="section-header"><h3><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</h3></div>
+        <div class="section-body">
+          <div class="form-row" style="gap:8px;">
+            <button type="button" class="btn-sm verde" id="btnCrearBackup"><i class="fa-solid fa-download"></i> Generar respaldo completo</button>
+            <button type="button" class="btn-sm" id="btnRestaurarBackup"><i class="fa-solid fa-upload"></i> Restaurar respaldo</button>
+          </div>
+          <div id="listaBackups" style="margin-top:14px;min-height:120px;"></div>
+        </div>
+      </section>
+
+      <!-- FTP -->
+      <section class="section-card" id="ftp">
+        <div class="section-header"><h3><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</h3></div>
+        <div class="section-body">
+          <div id="listaFTP" style="min-height:120px;"></div>
+          <div class="alert info"><strong>Datos FTP:</strong> Servidor: <code>ftp.kloud.co</code> · Usuario: <code id="ftpUsuario"></code> · Puerto: <code>21</code></div>
+        </div>
+      </section>
+
+      <!-- CRON -->
+      <section class="section-card" id="cron">
+        <div class="section-header"><h3><i class="fa-solid fa-clock"></i> Tareas programadas (Cron jobs)</h3></div>
+        <div class="section-body">
+          <div id="listaCron" style="min-height:120px;"></div>
+          <div class="alert info">Programa scripts PHP, Python o comandos del servidor para que se ejecuten automáticamente (demo).</div>
+        </div>
+      </section>
+
     </main>
   </div>
 
+  <!-- MODAL: Subir archivo -->
+  <div class="modal" id="modalSubir">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-cloud-arrow-up"></i> Subir archivo al servidor</h4>
+      <input type="file" id="inputSubirArchivo" multiple>
+      <div style="margin-top:12px;font-size:0.8rem;color:#94a3b8;">Sube index.html, imágenes, CSS, JS y otros archivos de tu sitio web.</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarSubir">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarSubir"><i class="fa-solid fa-cloud-arrow-up"></i> Subir archivo(s)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Nueva carpeta -->
+  <div class="modal" id="modalCarpeta">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-folder-plus"></i> Nueva carpeta</h4>
+      <div class="form-group">
+        <label>Nombre de la carpeta</label>
+        <input type="text" id="inputNuevaCarpeta" placeholder="ej: img, css, backup...">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarCarpeta">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarCarpeta"><i class="fa-solid fa-folder-plus"></i> Crear carpeta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Crear base de datos -->
+  <div class="modal" id="modalBD">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-database"></i> Crear base de datos MySQL</h4>
+      <div class="form-group">
+        <label>Nombre de la base de datos</label>
+        <input type="text" id="inputNombreBD" placeholder="ej: mi_sitio_db">
+      </div>
+      <div class="form-group" style="margin-top:14px;">
+        <label>Usuario de la base de datos</label>
+        <input type="text" id="inputUsuarioBD" placeholder="ej: usuario_db">
+      </div>
+      <div class="form-group" style="margin-top:14px;">
+        <label>Contraseña</label>
+        <input type="text" id="inputClaveBD" placeholder="Contraseña automática" value="kloud_8xK2mP9v">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarBD">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarBD"><i class="fa-solid fa-database"></i> Crear base de datos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Crear correo -->
+  <div class="modal" id="modalCorreo">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-envelope"></i> Crear cuenta de correo</h4>
+      <div class="form-group">
+        <label>Nombre del correo</label>
+        <input type="text" id="inputNombreCorreo" placeholder="ej: contacto">
+        <span style="font-size:0.75rem;color:#94a3b8;">@ <span id="dominioCorreo"></span></span>
+      </div>
+      <div class="form-group" style="margin-top:14px;">
+        <label>Contraseña</label>
+        <input type="text" id="inputClaveCorreo" placeholder="Contraseña">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarCorreo">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarCorreo"><i class="fa-solid fa-envelope"></i> Crear correo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Ver sitio -->
+  <div class="modal" id="modalSitio">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-globe"></i> Vista previa de tu sitio web</h4>
+      <div style="background:#0b1120;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;min-height:300px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.9rem;">
+        Tu sitio web cargaría aquí.<br>
+        <span style="font-size:0.8rem;">Sube un archivo <code>index.html</code> desde el Administrador de archivos para ver tu página publicada.</span>
+      </div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button type="button" class="btn primary" id="cerrarSitio"><i class="fa-solid fa-globe"></i> Abrir en nueva pestaña</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Generar respaldo -->
+  <div class="modal" id="modalBackup">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-download"></i> Generar respaldo completo</h4>
+      <div class="form-group">
+        <label>¿Qué incluir en el respaldo?</label>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal;font-size:0.88rem;color:#cbd5e1;"><input type="checkbox" checked> Archivos del sitio (<code>/public_html</code>)</label>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal;font-size:0.88rem;color:#cbd5e1;"><input type="checkbox" checked> Bases de datos MySQL</label>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal;font-size:0.88rem;color:#cbd5e1;"><input type="checkbox"> Cuentas de correo</label>
+      </div>
+      <div class="demo-msg" id="msgBackup" style="margin-top:10px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarBackup">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarBackup"><i class="fa-solid fa-download"></i> Descargar respaldo (.zip)</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    /* ---------- Datos del plan ---------- */
     const params = new URLSearchParams(location.search);
     const PLANES = {
-      'Hosting Básico': {
-        precio: '$31.500 COP / mes · ≈ $8.99 USD',
-        gb: '5 GB', dominiosTexto: '1 dominio incluido', dominiosUso: '1 / 1',
-        correosLimite: 'Hasta 5', correosMax: 5,
-        respaldo: 'Bajo solicitud'
-      },
-      'Hosting Pro': {
-        precio: '$70.000 COP / mes · ≈ $19.99 USD',
-        gb: '20 GB', dominiosTexto: 'Hasta 5 dominios', dominiosUso: '1 / 5',
-        correosLimite: 'Ilimitadas', correosMax: Infinity,
-        respaldo: 'Copias de seguridad automáticas diarias'
-      }
+      'Hosting Básico': { precio: '$31.500 COP / mes · ≈ $8.99 USD', gb: '5 GB', dominios: '1 dominio incluido', correos: 'Hasta 5', respaldo: 'Bajo solicitud', maxCorreos: 5 },
+      'Hosting Pro': { precio: '$70.000 COP / mes · ≈ $19.99 USD', gb: '20 GB', dominios: 'Hasta 5 dominios', correos: 'Ilimitadas', respaldo: 'Copias de seguridad automáticas diarias', maxCorreos: Infinity }
     };
     const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Hosting Básico';
     const esPro = planNombre === 'Hosting Pro';
     const plan = PLANES[planNombre];
-    const ordenId = params.get('orden') || 'KLD-DEMO';
+    const ordenId = params.get('orden') || 'KLD-' + Math.floor(Math.random()*9000+1000);
     const dominio = params.get('dominio') || 'mi-proyecto.com';
     const usuarioHosting = 'cliente_' + ordenId.toLowerCase().replace(/[^a-z0-9_]/g, '');
-    const renovacion = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-      .toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+    const renovacion = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
 
     const $ = id => document.getElementById(id);
     $('topDominio').textContent = dominio;
-    $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre}`;
+    $('heroOrden').textContent = ordenId;
+    $('heroPlan').textContent = planNombre;
     $('heroRenovacion').textContent = `Precio ${plan.precio} · Se renueva el ${renovacion}`;
     $('datoPlan').textContent = planNombre;
     $('datoPrecio').textContent = plan.precio;
     $('datoOrden').textContent = ordenId;
-    $('datoPanel').textContent = `cpanel.kloud.co/${usuarioHosting}`;
     $('datoUsuario').textContent = usuarioHosting;
     $('datoDominio').textContent = dominio;
-    $('datoDominios').textContent = plan.dominiosTexto;
     $('datoRenovacion').textContent = `${renovacion} (por mes)`;
-    $('storageText').textContent = `0 MB usados de ${plan.gb}`;
-    $('recDiscoUso').textContent = `0 MB / ${plan.gb} · 0% usado`;
-    $('recDominiosUso').textContent = plan.dominiosUso;
-    $('respaldoTexto').textContent = plan.respaldo;
-    $('correosTituloLimite').textContent = plan.correosLimite;
+    $('storageText').textContent = `0 MB / ${plan.gb} · 0% usado`;
+    $('barDisco').style.width = '3%';
+    $('ftpUsuario').textContent = usuarioHosting;
+    $('dominioCorreo').textContent = dominio;
 
-    const correos = [`info@${dominio}`];
-    function renderCorreos() {
-      $('listaCorreos').innerHTML = correos
-        .map(c => `<div class="correo-item"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> <code>${c}</code></div>`)
-        .join('');
-      $('recCorreosUso').textContent = `${correos.length} / ${plan.correosLimite === 'Ilimitadas' ? '∞' : plan.correosMax} creadas`;
-      $('recCorreosBar').style.width = plan.correosMax === Infinity
-        ? '5%'
-        : Math.max(5, Math.round(correos.length / plan.correosMax * 100)) + '%';
-    }
-    renderCorreos();
-
+    /* ---------- Mensajes demo ---------- */
     function mostrarMensaje(texto) {
-      $('demoMsg').textContent = `✓ ${texto}`;
+      $('demoMsg').textContent = '✓ ' + texto;
+      setTimeout(() => { $('demoMsg').textContent = ''; }, 5000);
     }
 
-    $('btnCrearCorreo').addEventListener('click', () => {
-      const nombreCorreo = $('correoNuevo').value.trim().toLowerCase();
-      if (!nombreCorreo || !/^[a-z0-9._-]+$/.test(nombreCorreo)) {
-        mostrarMensaje('Escribe solo el nombre del correo (ej: ventas).');
-        return;
+    /* ---------- Estado persistente (localStorage) ---------- */
+    const STORAGE_KEY = 'kloudHosting_' + ordenId;
+    function cargarEstado() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+    function guardarEstado(e) { localStorage.setItem(STORAGE_KEY, JSON.stringify(e)); }
+    let estado = cargarEstado();
+    if (!estado.archivos) estado.archivos = [
+      { nombre: 'index.html', tipo: 'archivo', tamano: '2.1 KB', fecha: new Date().toLocaleDateString('es-CO') },
+      { nombre: 'css', tipo: 'carpeta', tamano: '-', fecha: new Date().toLocaleDateString('es-CO') },
+      { nombre: 'img', tipo: 'carpeta', tamano: '-', fecha: new Date().toLocaleDateString('es-CO') }
+    ];
+    if (!estado.bases) estado.bases = [];
+    if (!estado.correos) estado.correos = [`info@${dominio}`];
+    if (!estado.backups) estado.backups = [];
+    if (!estado.ftp) estado.ftp = [{ usuario: usuarioHosting, clave: '••••••••••' }];
+    if (!estado.cron) estado.cron = [];
+    guardarEstado(estado);
+
+    /* ---------- Administrador de archivos ---------- */
+    function renderArchivos() {
+      const cont = $('listaArchivos');
+      const empty = $('emptyArchivos');
+      cont.innerHTML = '';
+      if (estado.archivos.length === 0) { empty.style.display = 'block'; cont.style.display = 'none'; return; }
+      empty.style.display = 'none'; cont.style.display = 'block';
+      estado.archivos.forEach((f, i) => {
+        const esCarpeta = f.tipo === 'carpeta';
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fa-solid ${esCarpeta ? 'fa-folder' : 'fa-file-lines'}" style="color:${esCarpeta ? '#f59e0b' : '#38bdf8'};"></i>
+            <div>
+              <strong>${escapar(f.nombre)}</strong>
+              <small>${esCarpeta ? 'Carpeta' : f.tamano} · ${f.fecha}</small>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${!esCarpeta ? `<button class="btn-sm" onclick="eliminarArchivo(${i})" title="Eliminar"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>` : ''}
+            <button class="btn-sm" onclick="abrirCarpeta(${i})" title="${esCarpeta ? 'Abrir carpeta' : 'Abrir archivo'}"><i class="fa-solid ${esCarpeta ? 'fa-right-long' : 'fa-eye'}"></i></button>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+    window.eliminarArchivo = function(i) {
+      if (!confirm('¿Eliminar este archivo permanentemente? (demo)')) return;
+      estado.archivos.splice(i, 1);
+      guardarEstado(estado);
+      renderArchivos();
+      mostrarMensaje('Archivo eliminado (demo).');
+    };
+    window.abrirCarpeta = function(i) {
+      if (estado.archivos[i].tipo === 'carpeta') {
+        mostrarMensaje('Abriendo carpeta ' + estado.archivos[i].nombre + ' (demo).');
+      } else {
+        mostrarMensaje('Vista previa de ' + estado.archivos[i].nombre + ' (demo).');
       }
-      if (correos.length >= plan.correosMax) {
-        mostrarMensaje(`Tu plan ${planNombre} permite ${plan.correosLimite} correos: ya llegaste al límite (demo).`);
-        return;
-      }
-      correos.push(`${nombreCorreo}@${dominio}`);
-      $('correoNuevo').value = '';
+    };
+    $('btnSubirArchivo').onclick = () => { $('modalSubir').classList.add('activo'); $('inputSubirArchivo').value = ''; };
+    $('cerrarSubir').onclick = () => { $('modalSubir').classList.remove('activo'); };
+    $('confirmarSubir').onclick = () => {
+      const files = $('inputSubirArchivo').files;
+      if (files.length === 0) return;
+      Array.from(files).forEach(file => {
+        estado.archivos.unshift({ nombre: file.name, tipo: 'archivo', tamano: (file.size/1024).toFixed(1) + ' KB', fecha: new Date().toLocaleDateString('es-CO') });
+      });
+      guardarEstado(estado);
+      renderArchivos();
+      $('modalSubir').classList.remove('activo');
+      mostrarMensaje(files.length + ' archivo(s) subido(s) al servidor (demo).');
+    };
+    $('btnNuevaCarpeta').onclick = () => { $('modalCarpeta').classList.add('activo'); $('inputNuevaCarpeta').value = ''; };
+    $('cerrarCarpeta').onclick = () => { $('modalCarpeta').classList.remove('activo'); };
+    $('confirmarCarpeta').onclick = () => {
+      const nom = $('inputNuevaCarpeta').value.trim();
+      if (!nom) return;
+      estado.archivos.push({ nombre: nom, tipo: 'carpeta', tamano: '-', fecha: new Date().toLocaleDateString('es-CO') });
+      guardarEstado(estado);
+      renderArchivos();
+      $('modalCarpeta').classList.remove('activo');
+      mostrarMensaje('Carpeta "' + nom + '" creada (demo).');
+    };
+
+    /* ---------- Bases de datos ---------- */
+    function renderBases() {
+      const cont = $('listaBases');
+      const empty = $('emptyBases');
+      cont.innerHTML = '';
+      if (estado.bases.length === 0) { empty.style.display = 'block'; cont.style.display = 'none'; return; }
+      empty.style.display = 'none'; cont.style.display = 'block';
+      estado.bases.forEach((b, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fa-solid fa-database" style="color:#ef4444;"></i>
+            <div><strong>${escapar(b.nombre)}</strong><small>Usuario: ${b.usuario} · MySQL 8.0</small></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm" onclick="eliminarBD(${i})" title="Eliminar BD"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+    window.eliminarBD = function(i) {
+      if (!confirm('¿Eliminar esta base de datos y todos sus datos? (demo)')) return;
+      estado.bases.splice(i, 1);
+      guardarEstado(estado);
+      renderBases();
+      mostrarMensaje('Base de datos eliminada (demo).');
+    };
+    $('btnCrearBD').onclick = () => { $('modalBD').classList.add('activo'); };
+    $('cerrarBD').onclick = () => { $('modalBD').classList.remove('activo'); };
+    $('confirmarBD').onclick = () => {
+      const nom = $('inputNombreBD').value.trim();
+      const usr = $('inputUsuarioBD').value.trim();
+      const cla = $('inputClaveBD').value.trim();
+      if (!nom || !usr || !cla) { mostrarMensaje('Completa todos los campos.'); return; }
+      estado.bases.push({ nombre: nom, usuario: usr, clave: cla, fecha: new Date().toLocaleDateString('es-CO') });
+      guardarEstado(estado);
+      renderBases();
+      $('modalBD').classList.remove('activo');
+      mostrarMensaje('Base de datos "' + nom + '" creada. Usuario: ' + usr + ' (demo).');
+    };
+
+    /* ---------- Correos ---------- */
+    function renderCorreos() {
+      const cont = $('listaCorreos');
+      cont.innerHTML = '';
+      if (estado.correos.length === 0) { cont.innerHTML = '<div class="empty"><i class="fa-solid fa-envelope"></i> No hay cuentas de correo.</div>'; return; }
+      estado.correos.forEach((c, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fa-solid fa-envelope" style="color:#22c55e;"></i>
+            <div><strong>${escapar(c)}</strong><small>IMAP · SMTP · Webmail</small></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${i > 0 ? `<button class="btn-sm rojo" onclick="eliminarCorreo(${i})" title="Eliminar"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>` : `<span class="badge badge-ok">Principal</span>`}
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+    window.eliminarCorreo = function(i) {
+      estado.correos.splice(i, 1);
+      guardarEstado(estado);
       renderCorreos();
-      mostrarMensaje(`Correo ${nombreCorreo}@${dominio} creado (demo).`);
+      mostrarMensaje('Cuenta de correo eliminada (demo).');
+    };
+    $('btnCrearCorreo').onclick = () => {
+      const nom = $('nuevoCorreo').value.trim().toLowerCase();
+      if (!nom || !/^[a-z0-9._-]+$/.test(nom)) { mostrarMensaje('Usa solo letras, números, puntos y guiones.'); return; }
+      if (estado.correos.length >= plan.maxCorreos && plan.maxCorreos !== Infinity) { mostrarMensaje('Límite de correos alcanzado en tu plan (demo).'); return; }
+      const correo = nom + '@' + dominio;
+      estado.correos.push(correo);
+      guardarEstado(estado);
+      renderCorreos();
+      $('nuevoCorreo').value = '';
+      mostrarMensaje('Correo ' + correo + ' creado (demo).');
+    };
+
+    /* ---------- Instalador de apps ---------- */
+    const APPS = [
+      { nombre: 'WordPress', icono: 'fa-brands fa-wordpress', descripcion: 'Crea tu blog o sitio web en minutos.', color: '#21759b' },
+      { nombre: 'PrestaShop', icono: 'fa-brands fa-opencart', descripcion: 'Tienda online completa con carrito de compras.', color: '#179bd7' },
+      { nombre: 'Joomla', icono: 'fa-brands fa-joomla', descripcion: 'Sistema de gestión de contenido flexible.', color: '#327dc1' },
+      { nombre: 'Magento', icono: 'fa-brands fa-magento', descripcion: 'E-commerce potente para tiendas grandes.', color: '#ff6600' },
+      { nombre: 'Drupal', icono: 'fa-brands fa-drupal', descripcion: 'Plataforma web robusta y escalable.', color: '#0073b1' }
+    ];
+    function renderApps() {
+      const grid = $('gridApps');
+      grid.innerHTML = APPS.map(a => `
+        <div class="section-card" style="padding:0;overflow:hidden;">
+          <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:12px;">
+            <i class="${a.icono}" style="font-size:1.5rem;color:${a.color};"></i>
+            <div><strong>${a.nombre}</strong><div style="font-size:0.78rem;color:#94a3b8;">${a.descripcion}</div></div>
+          </div>
+          <div style="padding:14px 20px;display:flex;justify-content:flex-end;">
+            <button class="btn-sm" onclick="instalarApp('${a.nombre}')" style="background:${a.color};border-color:${a.color};"><i class="fa-solid fa-download"></i> Instalar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    window.instalarApp = function(nombre) {
+      mostrarMensaje('Instalando ' + nombre + ' en tu hosting... (demo)');
+      setTimeout(() => {
+        mostrarMensaje(nombre + ' instalado correctamente en ' + dominio + ' (demo).');
+      }, 1500);
+    };
+
+    /* ---------- Backups ---------- */
+    function renderBackups() {
+      const cont = $('listaBackups');
+      cont.innerHTML = '';
+      if (estado.backups.length === 0) { cont.innerHTML = '<div class="empty"><i class="fa-solid fa-clock-rotate-left"></i> No hay respaldos generados aún.</div>'; return; }
+      estado.backups.forEach((b, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fa-solid fa-download" style="color:#38bdf8;"></i>
+            <div><strong>Respaldo ${i+1}</strong><small>${b.tamano} · ${b.fecha}</small></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm" onclick="descargarBackup(${i})"><i class="fa-solid fa-download"></i></button>
+            <button class="btn-sm rojo" onclick="eliminarBackup(${i})"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+    window.descargarBackup = function(i) {
+      mostrarMensaje('Descargando respaldo ' + estado.backups[i].nombre + '... (demo)');
+    };
+    window.eliminarBackup = function(i) {
+      estado.backups.splice(i, 1);
+      guardarEstado(estado);
+      renderBackups();
+      mostrarMensaje('Respaldo eliminado (demo).');
+    };
+    $('btnCrearBackup').onclick = () => { $('modalBackup').classList.add('activo'); $('msgBackup').textContent = ''; };
+    $('cerrarBackup').onclick = () => { $('modalBackup').classList.remove('activo'); };
+    $('confirmarBackup').onclick = () => {
+      const tamano = (Math.random() * 50 + 5).toFixed(1) + ' MB';
+      const fecha = new Date().toLocaleDateString('es-CO');
+      estado.backups.push({ nombre: 'backup_' + ordenId + '_' + fecha, tamano: tamano, fecha: fecha });
+      guardarEstado(estado);
+      renderBackups();
+      $('modalBackup').classList.remove('activo');
+      mostrarMensaje('Respaldo generado: ' + tamano + ' · listo para descargar (demo).');
+    };
+    $('btnRestaurarBackup').onclick = () => {
+      if (estado.backups.length === 0) { mostrarMensaje('No hay respaldos disponibles para restaurar (demo).'); return; }
+      mostrarMensaje('Restaurando respaldo más reciente... (demo)');
+    };
+
+    /* ---------- FTP ---------- */
+    function renderFTP() {
+      const cont = $('listaFTP');
+      cont.innerHTML = '';
+      estado.ftp.forEach((f, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fa-solid fa-cloud-arrow-up" style="color:#8b5cf6;"></i>
+            <div><strong>${escapar(f.usuario)}</strong><small>Puerto 21 · SFTP disponible</small></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm" onclick="copiarClaveFTP(${i})"><i class="fa-solid fa-copy"></i></button>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+    window.copiarClaveFTP = function(i) {
+      mostrarMensaje('Clave FTP copiada al portapapeles (demo).');
+    };
+
+    /* ---------- Cron ---------- */
+    function renderCron() {
+      const cont = $('listaCron');
+      cont.innerHTML = '';
+      if (estado.cron.length === 0) { cont.innerHTML = '<div class="empty"><i class="fa-solid fa-clock"></i> No hay tareas programadas.</div>'; return; }
+      estado.cron.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `
+          <div class="file-info">
+            <i class="fa-solid fa-clock" style="color:#f59e0b;"></i>
+            <div><strong>${escapar(t.comando)}</strong><small>${t.expresion} · ${t.ultimo || 'Nunca'}</small></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm rojo" onclick="eliminarCron(${i})"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>
+          </div>
+        `;
+        cont.appendChild(item);
+      });
+    }
+    window.eliminarCron = function(i) {
+      estado.cron.splice(i, 1);
+      guardarEstado(estado);
+      renderCron();
+      mostrarMensaje('Tarea programada eliminada (demo).');
+    };
+
+    /* ---------- Acciones principales ---------- */
+    $('btnVerSitio').onclick = () => { $('modalSitio').classList.add('activo'); };
+    $('cerrarSitio').onclick = () => { $('modalSitio').classList.remove('activo'); };
+    $('btnFileManager').onclick = () => { document.getElementById('archivos').scrollIntoView({ behavior: 'smooth' }); };
+
+    /* Inicializar */
+    renderArchivos();
+    renderBases();
+    renderCorreos();
+    renderApps();
+    renderBackups();
+    renderFTP();
+    renderCron();
+
+    /* Cerrar modales al hacer clic fuera */
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('activo'); });
     });
 
-    $('btnVerSitio').addEventListener('click', () => {
-      mostrarMensaje(`Tu sitio ${dominio} ya está en línea con este hosting (página de demostración).`);
-    });
-    $('btnVerificarSslHero').addEventListener('click', () => {
-      mostrarMensaje(`HTTPS activo: candado válido en ${dominio}, renovación automática.`);
-    });
-    document.querySelectorAll('[data-demo]').forEach(btn => {
-      btn.addEventListener('click', () => mostrarMensaje(btn.dataset.demo));
-    });
+    function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   </script>
 </body>
 </html>

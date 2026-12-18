@@ -7,54 +7,56 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-    .topbar {
-      height: 60px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex; align-items: center; justify-content: space-between; background: #0f172a;
-    }
+    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand i { color: #38bdf8; }
-    .search-box {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px; padding: 7px 16px; display: flex; align-items: center; gap: 8px; width: 320px; max-width: 50vw;
-    }
+    .search-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 7px 16px; display: flex; align-items: center; gap: 8px; width: 320px; max-width: 50vw; }
     .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.85rem; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #22c55e; }
     .layout { display: flex; flex: 1; }
-    .sidebar {
-      width: 240px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-direction: column; gap: 18px; background: #0b1120;
-    }
-    .btn-upload {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 16px; border-radius: 12px; background: #fff; color: #0a0a0a;
-      font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none;
-    }
-    .nav-item {
-      padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem;
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-    }
+    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 18px; background: #0b1120; }
+    .btn-upload { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 12px; background: #fff; color: #0a0a0a; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; transition: 0.15s; }
+    .btn-upload:hover { filter: brightness(0.95); }
+    .nav-item { padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.15s; }
     .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
-    .storage-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.8rem; color: #94a3b8; }
-    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 8px 0; overflow: hidden; }
-    .bar-fill { height: 100%; width: 4%; background: #38bdf8; transition: 0.3s; }
-    .main { flex: 1; padding: 24px; }
-    .main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .file-card {
-      background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
-    }
+    .nav-item:hover { background: rgba(255,255,255,0.06); }
+    .storage-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; }
+    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 7px 0 3px 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+    .bar-fill { height: 100%; width: 4%; background: #38bdf8; transition: width 0.5s ease; }
+    .main { flex: 1; padding: 28px; }
+    .main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .file-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s; cursor: default; }
+    .file-card:hover { border-color: rgba(56,189,248,0.3); background: rgba(255,255,255,0.03); }
     .file-top { display: flex; align-items: center; gap: 10px; }
-    .file-top i { font-size: 1.4rem; color: #38bdf8; }
-    .file-name { font-weight: 600; font-size: 0.88rem; word-break: break-all; }
-    .file-meta { font-size: 0.75rem; color: #94a3b8; }
-    .file-actions { display: flex; gap: 8px; margin-top: auto; }
-    .btn-sm {
-      flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 0.75rem; cursor: pointer;
-    }
+    .file-top i { font-size: 1.5rem; color: #38bdf8; }
+    .file-top i.carpeta { color: #f59e0b; }
+    .file-name { font-weight: 600; font-size: 0.9rem; word-break: break-all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+    .file-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.05); }
+    .btn-sm { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #e2e8f0; font-size: 0.75rem; cursor: pointer; transition: 0.15s; }
+    .btn-sm:hover { border-color: rgba(56,189,248,0.5); color: #fff; }
+    .btn-sm.rojo { border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+    .btn-sm.rojo:hover { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.6); }
     .empty { text-align: center; padding: 60px 20px; color: #64748b; }
+    .empty i { font-size: 2.5rem; margin-bottom: 10px; color: #94a3b8; display: block; }
+    .breadcrumb { font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .breadcrumb a { color: #38bdf8; text-decoration: none; cursor: pointer; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+    .modal.activo { display: flex; }
+    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 420px; max-width: 90vw; max-height: 85vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .modal-card h4 { font-size: 1.05rem; margin-bottom: 18px; color: #f8fafc; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+    .preview-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
+    .preview-modal.activo { display: flex; }
+    .preview-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; width: 560px; max-width: 90vw; max-height: 80vh; padding: 24px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .preview-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: #cbd5e1; font-size: 1.5rem; cursor: pointer; }
+    .preview-content { max-height: 60vh; overflow-y: auto; color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
+    .preview-img { max-width: 100%; max-height: 60vh; border-radius: 8px; display: block; margin: 0 auto; }
+    @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
   </style>
 </head>
 <body>
@@ -64,7 +66,7 @@
       <i class="fa-solid fa-magnifying-glass" style="color:#64748b;font-size:0.85rem;"></i>
       <input type="text" id="buscarInput" placeholder="Buscar en tu unidad...">
     </div>
-    <div style="font-size:0.8rem;color:#22c55e;"><i class="fa-solid fa-circle-check"></i> Respaldo activo</div>
+    <div class="topbar-right"><i class="fa-solid fa-circle-check"></i> Respaldo automático activo</div>
   </header>
 
   <div class="layout">
@@ -78,7 +80,7 @@
       <div class="nav-item"><i class="fa-solid fa-trash"></i> Papelera</div>
 
       <div class="storage-box">
-        <div>Almacenamiento</div>
+        <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Almacenamiento</div>
         <div class="bar"><div class="bar-fill" id="barFill"></div></div>
         <div id="storageText">0 MB usados de 100 GB</div>
       </div>
@@ -86,80 +88,220 @@
 
     <main class="main">
       <div class="main-header">
-        <h2 style="font-size:1.15rem;">Mi Unidad</h2>
-        <span id="fileCount" style="font-size:0.82rem;color:#94a3b8;">0 archivos</span>
+        <div class="breadcrumb" id="breadcrumb"><i class="fa-solid fa-hard-drive"></i> <span id="rutaActual">Mi Unidad</span></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-sm" id="btnNuevaCarpeta"><i class="fa-solid fa-folder-plus"></i> Carpeta</button>
+          <button type="button" class="btn-sm verde" id="btnSubirArchivo"><i class="fa-solid fa-cloud-arrow-up"></i> Subir</button>
+        </div>
       </div>
+      <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:10px;" id="fileCount">0 archivo(s)</div>
       <div class="grid" id="filesGrid"></div>
-      <div class="empty" id="emptyState">
-        <i class="fa-solid fa-cloud-arrow-up" style="font-size:2.5rem;margin-bottom:10px;display:block;"></i>
-        No hay archivos aún. Haz clic en <strong>+ Subir archivo</strong> para respaldarlos.
-      </div>
+      <div class="empty" id="emptyState"><i class="fa-solid fa-cloud-arrow-up"></i> No hay archivos aún. Haz clic en <strong>+ Subir</strong> para respaldarlos.</div>
     </main>
+  </div>
+
+  <!-- MODAL: Nueva carpeta -->
+  <div class="modal" id="modalCarpeta">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-folder-plus"></i> Nueva carpeta</h4>
+      <div style="margin-bottom:18px;font-size:0.82rem;color:#94a3b8;">Nombre de la carpeta:</div>
+      <input type="text" id="inputNuevaCarpeta" placeholder="ej: Documentos, Fotos, Trabajo..." style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:#fff;font-size:0.88rem;">
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarCarpeta">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarCarpeta"><i class="fa-solid fa-folder-plus"></i> Crear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Renombrar -->
+  <div class="modal" id="modalRenombrar">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-pen"></i> Renombrar</h4>
+      <div style="margin-bottom:18px;font-size:0.82rem;color:#94a3b8;">Nuevo nombre:</div>
+      <input type="text" id="inputNuevoNombre" style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:#fff;font-size:0.88rem;">
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarRenombrar">Cancelar</button>
+        <button type="button" class="btn primary" id="confirmarRenombrar"><i class="fa-solid fa-pen"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW: Ver archivo -->
+  <div class="preview-modal" id="modalPreview">
+    <div class="preview-card">
+      <button type="button" class="preview-close" id="cerrarPreview"><i class="fa-solid fa-xmark"></i></button>
+      <h4 style="margin-bottom:12px;font-size:1rem;color:#f8fafc;" id="previewNombre"></h4>
+      <div class="preview-content" id="previewContenido"></div>
+    </div>
   </div>
 
   <script>
     const params = new URLSearchParams(location.search);
     const capLabel = params.get('cap') || '100 GB';
+    let rutaActual = [];
     let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
+    if (!Array.isArray(archivos)) archivos = [];
+    let renombrarIdx = null;
 
-    function guardar() {
-      localStorage.setItem('kloudDriveFiles', JSON.stringify(archivos));
-      render();
-    }
+    const $ = id => document.getElementById(id);
+    const mostrarMensaje = (texto) => {
+      const msg = document.createElement('div');
+      msg.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#22c55e;color:#000;padding:10px 20px;border-radius:8px;font-size:0.85rem;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.3);';
+      msg.textContent = '✓ ' + texto;
+      document.body.appendChild(msg);
+      setTimeout(() => msg.remove(), 3000);
+    };
 
     function formatSize(bytes) {
       if (bytes < 1024) return bytes + ' B';
       if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
       return (bytes / 1048576).toFixed(2) + ' MB';
     }
+    function formatDate(iso) {
+      if (!iso) return '-';
+      return new Date(iso).toLocaleDateString('es-CO');
+    }
+    function getIcon(nombre) {
+      const ext = nombre.split('.').pop().toLowerCase();
+      const map = { pdf: 'fa-file-pdf', doc: 'fa-file-word', docx: 'fa-file-word', xls: 'fa-file-excel', xlsx: 'fa-file-excel', ppt: 'fa-file-powerpoint', pptx: 'fa-file-powerpoint', zip: 'fa-file-zipper', rar: 'fa-file-zipper', jpg: 'fa-file-image', jpeg: 'fa-file-image', png: 'fa-file-image', gif: 'fa-file-image', mp4: 'fa-file-video', mp3: 'fa-file-audio', txt: 'fa-file-lines', html: 'fa-file-code', css: 'fa-file-code', js: 'fa-file-code', json: 'fa-file-code', php: 'fa-file-code', sql: 'fa-database' };
+      return map[ext] || 'fa-file-lines';
+    }
+    function getColor(ext) {
+      const map = { pdf: '#e74c3c', doc: '#2e74b5', docx: '#2e74b5', xls: '#2e9e3b', xlsx: '#2e9e3b', ppt: '#d24726', pptx: '#d24726', zip: '#7d6dff', rar: '#7d6dff', jpg: '#38bdf8', jpeg: '#38bdf8', png: '#38bdf8', gif: '#38bdf8', mp4: '#8b5cf6', mp3: '#8b5cf6', txt: '#94a3b8', html: '#e34f26', css: '#264de4', js: '#f7df1e', json: '#292929', php: '#777bb3', sql: '#00758f' };
+      return map[ext] || '#94a3b8';
+    }
 
+    function obtenerRutaMostrar() {
+      return rutaActual.length === 0 ? 'Mi Unidad' : rutaActual.join(' / ');
+    }
+    function filtrarArchivos() {
+      const q = $('buscarInput').value.toLowerCase();
+      return archivos.filter(a => a.nombre.toLowerCase().includes(q) && a.ruta.join('/') === rutaActual.join('/'));
+    }
     function render() {
-      const q = document.getElementById('buscarInput').value.toLowerCase();
-      const filtrados = archivos.filter(a => a.nombre.toLowerCase().includes(q));
-      const grid = document.getElementById('filesGrid');
-      const empty = document.getElementById('emptyState');
+      const filtrados = filtrarArchivos();
+      const grid = $('filesGrid');
+      const empty = $('emptyState');
+      const count = $('fileCount');
+      const breadcrumb = $('rutaActual');
       grid.innerHTML = '';
-
       empty.style.display = filtrados.length === 0 ? 'block' : 'none';
-      document.getElementById('fileCount').textContent = `${filtrados.length} archivo(s)`;
+      count.textContent = `${filtrados.length} archivo(s)`;
+      breadcrumb.textContent = obtenerRutaMostrar();
 
-      const totalBytes = archivos.reduce((acc, a) => acc + a.size, 0);
-      document.getElementById('storageText').textContent = `${formatSize(totalBytes)} usados de ${capLabel}`;
+      const totalBytes = archivos.reduce((acc, a) => (a.ruta.join('/') === rutaActual.join('/') ? acc + a.size : acc), 0);
+      $('storageText').textContent = `${formatSize(totalBytes)} usados de ${capLabel}`;
+      $('barFill').style.width = Math.min(100, (totalBytes / (100 * 1024 * 1024)) * 100) + '%';
 
       filtrados.forEach((a, idx) => {
+        const esCarpeta = a.tipo === 'carpeta';
+        const ext = a.nombre.split('.').pop().toLowerCase();
         const card = document.createElement('div');
         card.className = 'file-card';
         card.innerHTML = `
           <div class="file-top">
-            <i class="fa-solid fa-file-lines"></i>
+            <i class="fa-solid ${getIcon(a.nombre)} ${esCarpeta ? 'carpeta' : ''}" style="color:${getColor(ext)};"></i>
             <div class="file-name">${a.nombre}</div>
           </div>
-          <div class="file-meta">${formatSize(a.size)} · ${a.fecha}</div>
+          <div class="file-meta">${formatSize(a.size)} · ${formatDate(a.fecha)}</div>
           <div class="file-actions">
-            <button class="btn-sm btn-del" data-idx="${idx}"><i class="fa-solid fa-trash"></i> Eliminar</button>
+            ${!esCarpeta ? `<button class="btn-sm" onclick="previsualizar(${idx})" title="Ver"><i class="fa-solid fa-eye"></i></button>` : `<button class="btn-sm" onclick="abrirCarpeta(${idx})" title="Abrir"><i class="fa-solid fa-right-long"></i></button>`}
+            <button class="btn-sm" onclick="renombrar(${idx})" title="Renombrar"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn-sm rojo" onclick="eliminar(${idx})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
           </div>
         `;
-        card.querySelector('.btn-del').addEventListener('click', () => {
-          archivos.splice(idx, 1);
-          guardar();
-        });
         grid.appendChild(card);
       });
     }
+    function abrirCarpeta(idx) {
+      const a = archivos[idx];
+      if (a.tipo === 'carpeta') {
+        rutaActual.push(a.nombre);
+        render();
+      }
+    }
+    function subirPadre() {
+      if (rutaActual.length > 0) {
+        rutaActual.pop();
+        render();
+      }
+    }
+    window.previsualizar = function(idx) {
+      const a = archivos[idx];
+      if (a.tipo === 'carpeta') return;
+      $('previewNombre').textContent = a.nombre;
+      const ext = a.nombre.split('.').pop().toLowerCase();
+      const cont = $('previewContenido');
+      const imgExts = ['jpg','jpeg','png','gif','webp'];
+      if (imgExts.includes(ext)) {
+        cont.innerHTML = `<img src="data:${a.mime || 'application/octet-stream'};base64,${a.contenido || ''}" class="preview-img" alt="${a.nombre}">`;
+      } else {
+        cont.textContent = a.contenido || '(No hay contenido para previsualizar en esta demostración.)';
+      }
+      $('modalPreview').classList.add('activo');
+    };
+    window.renombrar = function(idx) {
+      renombrarIdx = idx;
+      $('inputNuevoNombre').value = archivos[idx].nombre;
+      $('modalRenombrar').classList.add('activo');
+    };
+    window.eliminar = function(idx) {
+      if (!confirm('¿Eliminar este elemento permanentemente? (demo)')) return;
+      archivos.splice(idx, 1);
+      guardar();
+      render();
+      mostrarMensaje('Elemento eliminado (demo).');
+    };
 
-    document.getElementById('inputSubir').addEventListener('change', (e) => {
+    function guardar() {
+      localStorage.setItem('kloudDriveFiles', JSON.stringify(archivos));
+      render();
+    }
+
+    $('inputSubir').addEventListener('change', (e) => {
       Array.from(e.target.files).forEach(file => {
         archivos.unshift({
           nombre: file.name,
+          tipo: 'archivo',
+          tamano: file.size,
           size: file.size,
-          fecha: new Date().toLocaleDateString('es-CO')
+          fecha: new Date().toISOString(),
+          ruta: [...rutaActual],
+          mime: file.type,
+          contenido: ''
         });
       });
       e.target.value = '';
       guardar();
+      mostrarMensaje('Archivo(s) subido(s) a Kloud Drive (demo).');
     });
+    $('btnSubirArchivo').onclick = () => { $('inputSubir').value = ''; $('inputSubir').click(); };
+    $('btnNuevaCarpeta').onclick = () => { $('modalCarpeta').classList.add('activo'); $('inputNuevaCarpeta').value = ''; };
+    $('cerrarCarpeta').onclick = () => { $('modalCarpeta').classList.remove('activo'); };
+    $('confirmarCarpeta').onclick = () => {
+      const nom = $('inputNuevaCarpeta').value.trim();
+      if (!nom) return;
+      archivos.push({ nombre: nom, tipo: 'carpeta', size: 0, fecha: new Date().toISOString(), ruta: [...rutaActual] });
+      $('modalCarpeta').classList.remove('activo');
+      guardar();
+      mostrarMensaje('Carpeta creada (demo).');
+    };
+    $('cerrarRenombrar').onclick = () => { $('modalRenombrar').classList.remove('activo'); };
+    $('confirmarRenombrar').onclick = () => {
+      const nom = $('inputNuevoNombre').value.trim();
+      if (!nom || renombrarIdx === null) return;
+      archivos[renombrarIdx].nombre = nom;
+      $('modalRenombrar').classList.remove('activo');
+      guardar();
+      mostrarMensaje('Archivo renombrado (demo).');
+      renombrarIdx = null;
+    };
+    $('cerrarPreview').onclick = () => { $('modalPreview').classList.remove('activo'); };
+    $('buscarInput').addEventListener('input', render);
 
-    document.getElementById('buscarInput').addEventListener('input', render);
+    // Click en breadcrumb para subir de nivel
+    $('breadcrumb').addEventListener('click', () => { subirPadre(); });
+
     render();
   </script>
 </body>
