@@ -307,9 +307,14 @@
             <div class="card-acciones-wrap">
               <button type="button" class="btn-agregar-paquete" data-servicio="Hosting Básico"><i class="fa-solid fa-plus"></i> <span data-i18n="catalogo.btnAgregarPaquete">Agregar al paquete</span></button>
               <div class="card-acciones">
-                <button type="button" class="btn-probar-demo" onclick="window.location.href='panel-hosting.html'"><span>Probar demo</span></button>
+                <button type="button" class="btn-cotizar btn-solicitar-toggle" aria-expanded="false" aria-controls="opciones-hosting-basico"><span data-i18n="catalogo.btnSolicitar">Solicitar</span> <i class="fa-solid fa-chevron-down"></i></button>
                 <button type="button" class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Básico')"><i class="fab fa-whatsapp"></i> <span data-i18n="catalogo.btnWhatsapp">WhatsApp</span></button>
-              </div></div>
+              </div>
+              <div class="solicitar-opciones" id="opciones-hosting-basico" hidden>
+                <a href="cotizacion.html?servicio=Hosting%20B%C3%A1sico" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'">Probar demo</button>
+              </div>
+            </div>
           </article>
 
           <article class="servicio-card" data-categoria="hosting">
@@ -331,9 +336,14 @@
             <div class="card-acciones-wrap">
               <button type="button" class="btn-agregar-paquete" data-servicio="Hosting Pro"><i class="fa-solid fa-plus"></i> <span data-i18n="catalogo.btnAgregarPaquete">Agregar al paquete</span></button>
               <div class="card-acciones">
-                <button type="button" class="btn-probar-demo" onclick="window.location.href='panel-hosting.html'"><span>Probar demo</span></button>
+                <button type="button" class="btn-cotizar btn-solicitar-toggle" aria-expanded="false" aria-controls="opciones-hosting-pro"><span data-i18n="catalogo.btnSolicitar">Solicitar</span> <i class="fa-solid fa-chevron-down"></i></button>
                 <button type="button" class="btn-wa-card" onclick="cotizarWhatsApp('Hosting Pro')"><i class="fab fa-whatsapp"></i> <span data-i18n="catalogo.btnWhatsapp">WhatsApp</span></button>
-              </div></div>
+              </div>
+              <div class="solicitar-opciones" id="opciones-hosting-pro" hidden>
+                <a href="cotizacion.html?servicio=Hosting%20Pro" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'">Probar demo</button>
+              </div>
+            </div>
           </article>
 
           <!-- VPN -->
@@ -361,7 +371,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-personal" hidden>
                 <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion opcion-comprar" data-comprar-servicio="VPN Personal" data-i18n="catalogo.btnComprarAhora"><i class="fa-solid fa-credit-card"></i> <span data-i18n="catalogo.btnComprarAhora">Comprar ahora</span></button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para VPN Personal')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -390,7 +400,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-familiar" hidden>
                 <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion opcion-comprar" data-comprar-servicio="VPN Familiar" data-i18n="catalogo.btnComprarAhora"><i class="fa-solid fa-credit-card"></i> <span data-i18n="catalogo.btnComprarAhora">Comprar ahora</span></button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para VPN Familiar')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -415,9 +425,14 @@
             <div class="card-acciones-wrap">
               <button type="button" class="btn-agregar-paquete" data-servicio="Cloud Storage 100 GB"><i class="fa-solid fa-plus"></i> <span data-i18n="catalogo.btnAgregarPaquete">Agregar al paquete</span></button>
               <div class="card-acciones">
-                <button type="button" class="btn-probar-demo" onclick="window.location.href='drive.html'"><span>Probar demo</span></button>
+                <button type="button" class="btn-cotizar btn-solicitar-toggle" aria-expanded="false" aria-controls="opciones-cloud-100gb"><span data-i18n="catalogo.btnSolicitar">Solicitar</span> <i class="fa-solid fa-chevron-down"></i></button>
                 <button type="button" class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 100 GB')"><i class="fab fa-whatsapp"></i> <span data-i18n="catalogo.btnWhatsapp">WhatsApp</span></button>
-              </div></div>
+              </div>
+              <div class="solicitar-opciones" id="opciones-cloud-100gb" hidden>
+                <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html'">Probar demo</button>
+              </div>
+            </div>
           </article>
 
           <article class="servicio-card" data-categoria="cloud">
@@ -439,9 +454,14 @@
             <div class="card-acciones-wrap">
               <button type="button" class="btn-agregar-paquete" data-servicio="Cloud Storage 1 TB"><i class="fa-solid fa-plus"></i> <span data-i18n="catalogo.btnAgregarPaquete">Agregar al paquete</span></button>
               <div class="card-acciones">
-                <button type="button" class="btn-probar-demo" onclick="window.location.href='drive.html'"><span>Probar demo</span></button>
+                <button type="button" class="btn-cotizar btn-solicitar-toggle" aria-expanded="false" aria-controls="opciones-cloud-1tb"><span data-i18n="catalogo.btnSolicitar">Solicitar</span> <i class="fa-solid fa-chevron-down"></i></button>
                 <button type="button" class="btn-wa-card" onclick="cotizarWhatsApp('Cloud Storage 1 TB')"><i class="fab fa-whatsapp"></i> <span data-i18n="catalogo.btnWhatsapp">WhatsApp</span></button>
-              </div></div>
+              </div>
+              <div class="solicitar-opciones" id="opciones-cloud-1tb" hidden>
+                <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html'">Probar demo</button>
+              </div>
+            </div>
           </article>
 
           <!-- DOMINIOS -->
@@ -464,9 +484,14 @@
             <div class="card-acciones-wrap">
               <button type="button" class="btn-agregar-paquete" data-servicio="Dominio .com"><i class="fa-solid fa-plus"></i> <span data-i18n="catalogo.btnAgregarPaquete">Agregar al paquete</span></button>
               <div class="card-acciones">
-                <button type="button" class="btn-probar-demo" onclick="window.location.href='panel-dominio.html'"><span>Probar demo</span></button>
+                <button type="button" class="btn-cotizar btn-solicitar-toggle" aria-expanded="false" aria-controls="opciones-dominio-com"><span data-i18n="catalogo.btnSolicitar">Solicitar</span> <i class="fa-solid fa-chevron-down"></i></button>
                 <button type="button" class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .com')"><i class="fab fa-whatsapp"></i> <span data-i18n="catalogo.btnWhatsapp">WhatsApp</span></button>
-              </div></div>
+              </div>
+              <div class="solicitar-opciones" id="opciones-dominio-com" hidden>
+                <a href="cotizacion.html?servicio=Dominio%20.com" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'">Probar demo</button>
+              </div>
+            </div>
           </article>
 
           <article class="servicio-card" data-categoria="dominios">
@@ -488,9 +513,14 @@
             <div class="card-acciones-wrap">
               <button type="button" class="btn-agregar-paquete" data-servicio="Dominio .co"><i class="fa-solid fa-plus"></i> <span data-i18n="catalogo.btnAgregarPaquete">Agregar al paquete</span></button>
               <div class="card-acciones">
-                <button type="button" class="btn-probar-demo" onclick="window.location.href='panel-dominio.html'"><span>Probar demo</span></button>
+                <button type="button" class="btn-cotizar btn-solicitar-toggle" aria-expanded="false" aria-controls="opciones-dominio-co"><span data-i18n="catalogo.btnSolicitar">Solicitar</span> <i class="fa-solid fa-chevron-down"></i></button>
                 <button type="button" class="btn-wa-card" onclick="cotizarWhatsApp('Dominio .co')"><i class="fab fa-whatsapp"></i> <span data-i18n="catalogo.btnWhatsapp">WhatsApp</span></button>
-              </div></div>
+              </div>
+              <div class="solicitar-opciones" id="opciones-dominio-co" hidden>
+                <a href="cotizacion.html?servicio=Dominio%20.co" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'">Probar demo</button>
+              </div>
+            </div>
           </article>
 
           <!-- SEGURIDAD -->
@@ -518,7 +548,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-certificado-ssl" hidden>
                 <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion opcion-comprar" data-comprar-servicio="Certificado SSL" data-i18n="catalogo.btnComprarAhora"><i class="fa-solid fa-credit-card"></i> <span data-i18n="catalogo.btnComprarAhora">Comprar ahora</span></button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para Certificado SSL')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -547,7 +577,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-antivirus-premium" hidden>
                 <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion opcion-comprar" data-comprar-servicio="Antivirus Premium" data-i18n="catalogo.btnComprarAhora"><i class="fa-solid fa-credit-card"></i> <span data-i18n="catalogo.btnComprarAhora">Comprar ahora</span></button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para Antivirus Premium')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -934,10 +964,18 @@
     // Cerrar dropdown al hacer click fuera del contenedor
     document.addEventListener('click', (e) => {
       const dropdown = document.querySelector('.nav-dropdown');
-      if (!dropdown) return;
-      if (!dropdown.contains(e.target)) {
+      if (dropdown && !dropdown.contains(e.target)) {
         dropdown.classList.remove('abierto');
       }
+      // Cerrar menús "Solicitar" al hacer click fuera
+      document.querySelectorAll('.solicitar-opciones').forEach(p => {
+        const toggle = document.querySelector(`[aria-controls="${p.id}"]`);
+        if (toggle && !toggle.contains(e.target) && !p.contains(e.target)) {
+          p.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.classList.remove('abierto');
+        }
+      });
     });
 
     // Cerrar dropdown al presionar Escape
