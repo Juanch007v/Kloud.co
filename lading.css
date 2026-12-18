@@ -786,48 +786,35 @@ body.layout-app {
 }
 
 .moneda-toggle {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .moneda-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #94a3b8;
-    font-size: 13px;
+    font-size: 12.5px;
+    color: var(--muted);
 }
 
 .moneda-btns {
     display: inline-flex;
-    align-items: center;
-    padding: 3px;
-    border-radius: 999px;
-    background: #0f172a;
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
     gap: 2px;
 }
 
 .btn-moneda {
-    padding: 5px 12px;
-    border: none;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
+    padding: 5px 13px;
     border: none;
     background: transparent;
-    color: #94a3b8;
+    color: var(--muted);
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.18s ease;
-}
-
-.btn-moneda.activo {
-    background: #2563eb;
-    color: #ffffff;
+    transition: all 0.2s ease;
 }
 
 /* Toggle idioma único */
@@ -1007,6 +994,7 @@ body.layout-app {
     gap: 8px;
     margin-top: 4px;
     position: relative;
+    overflow: visible;
 }
 
 .btn-agregar-paquete {
@@ -1104,7 +1092,7 @@ body.layout-app {
     top: calc(100% + 6px);
     left: 0;
     right: 0;
-    z-index: 50;
+    z-index: 1000;
     display: none;
     flex-direction: column;
     gap: 4px;
@@ -2224,14 +2212,9 @@ body.layout-app {
 
     .moneda-toggle { 
       display: flex !important;
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      gap: 8px !important;
-      width: 100% !important;
+      gap: 10px !important;
     }
-    .moneda-label { color: #94a3b8 !important; font-size: 13px !important; }
-    .moneda-btns { width: 100% !important; justify-content: flex-start !important; }
-    .btn-moneda { padding: 5px 12px; font-size: 12px !important; width: 100% !important; text-align: center !important; }
+    .btn-moneda { padding: 6px 12px; font-size: 12px; }
 
     /* Controles de orden en móvil - compactos y alineados */
     .controles-orden {
