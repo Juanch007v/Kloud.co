@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.local
+data/
+guardar-clave.ps1
+render-fix.ps1

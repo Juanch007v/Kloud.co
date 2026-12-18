@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Kloud.co VPN",
+  "version": "1.0.0",
+  "description": "Extensión oficial de Kloud.co VPN para activar y gestionar tu conexión segura.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kloud.co VPN"
+  },
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

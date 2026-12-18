@@ -1,0 +1,16 @@
+{
+  "name": "kloud-co",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kloud.co — sitio web y backend de pedidos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  }
+}
