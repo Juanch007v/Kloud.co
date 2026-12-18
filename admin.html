@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizaciones — Kloud.co Admin</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b0c10; color: #e5e7eb; padding: 24px 16px 80px; line-height: 1.5; }
+        .contenedor { max-width: 1000px; margin: 0 auto; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+        h1 { font-size: 22px; letter-spacing: -0.2px; }
+        .sub { color: #9ca3af; font-size: 13px; margin-bottom: 18px; }
+        .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .estado-pendiente { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .estado-contactado { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+        /* Acceso */
+        .acceso { max-width: 420px; margin: 30px auto; border: 1px solid #26303a; border-radius: 14px; background: #10121a; padding: 26px; }
+        .acceso h2 { font-size: 18px; margin-bottom: 8px; }
+        .acceso p { color: #9ca3af; font-size: 13px; margin-bottom: 16px; }
+        .acceso input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #26303a; background: #0a0a0c; color: #f5f5f7; font-size: 14px; margin-bottom: 12px; }
+        .acceso button { width: 100%; padding: 12px; border-radius: 10px; border: none; background: #38bdf8; color: #000; font-weight: 700; font-size: 14px; cursor: pointer; }
+        .acceso button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .aviso { font-size: 12.5px; padding: 10px 12px; border-radius: 10px; margin-bottom: 16px; display: none; }
+        .aviso.error { background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); color: #fca5a5; }
+        .aviso.ok { background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.35); color: #86efac; }
+        /* Panel */
+        .panel { display: none; }
+        .panel-activo { display: block; }
+        .barra { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+        .btn { padding: 8px 12px; border-radius: 8px; border: 1px solid #26303a; background: #10121a; color: #e5e7eb; font-size: 13px; cursor: pointer; }
+        .btn:hover { border-color: #38bdf8; }
+        .btn.primary { background: #38bdf8; color: #000; border-color: #38bdf8; font-weight: 700; }
+        .btn.danger { background: rgba(248, 113, 113, 0.15); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+        .btn.small { padding: 6px 10px; font-size: 12px; }
+        .btn.ghost { background: transparent; border-color: transparent; color: #9ca3af; }
+        .btn.ghost:hover { color: #38bdf8; }
+        .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+        input[type="search"], select { padding: 8px 10px; border-radius: 8px; border: 1px solid #26303a; background: #0a0a0c; color: #f5f5f7; font-size: 13px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .stat { border: 1px solid #1e1e24; border-radius: 12px; background: #0f1016; padding: 14px 16px; }
+        .stat .valor { font-size: 22px; font-weight: 800; color: #f5f5f7; }
+        .stat .label { font-size: 12px; color: #9ca3af; margin-top: 4px; }
+        .stat .sub { font-size: 12px; color: #6b7280; }
+        table { width: 100%; border-collapse: collapse; background: #0f1016; border: 1px solid #1e1e24; border-radius: 12px; overflow: hidden; }
+        th { background: #161821; color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 12px; text-align: left; font-weight: 700; }
+        td { padding: 12px; border-bottom: 1px solid #1e1e24; font-size: 13.5px; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #14161f; }
+        .codigo { font-family: ui-monospace, SFMono-Regular, monospace; font-weight: 700; color: #38bdf8; font-size: 13px; }
+        .fecha { color: #9ca3af; font-size: 12.5px; font-family: ui-monospace, monospace; }
+        .cliente { color: #f5f5f7; font-weight: 600; }
+        .contacto { color: #cbd5e1; font-size: 12.5px; word-break: break-all; }
+        .servicios { color: #9ca3af; font-size: 12.5px; }
+        .total { font-family: ui-monospace, monospace; font-weight: 700; color: #fbbf24; font-size: 13px; }
+        .acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+        .empty { text-align: center; padding: 40px; color: #9ca3af; }
+        .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); padding: 20px; }
+        .modal-activo { display: flex; }
+        .modal-card { background: #0f1016; border: 1px solid #1e1e24; border-radius: 14px; width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; padding: 24px; position: relative; }
+        .modal-cerrar { position: absolute; top: 12px; right: 16px; background: transparent; border: none; color: #9ca3af; font-size: 18px; cursor: pointer; }
+        .modal h3 { font-size: 17px; margin-bottom: 2px; }
+        .modal .meta { font-size: 12.5px; color: #9ca3af; margin-bottom: 16px; }
+        .modal table { width: 100%; margin-bottom: 16px; }
+        .modal td { padding: 6px 0; font-size: 13px; }
+        .modal .clave { color: #6b7280; width: 34%; }
+        .modal .val { color: #e5e7eb; }
+        .seccion { margin-top: 18px; border-top: 1px solid #1e1e24; padding-top: 12px; }
+        .seccion:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+        .chip-estado { padding: 4px 10px; border-radius: 8px; border: 1px solid #26303a; background: #0a0a0c; color: #e5e7eb; font-size: 12px; cursor: pointer; }
+        .chip-estado:hover { border-color: #38bdf8; }
+        .texto-peq { font-size: 12px; color: #9ca3af; }
+        .api-info { font-size: 12px; color: #9ca3af; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+  <div class="contenedor">
+    <!-- Pantalla de acceso (clave sencilla del dueño) -->
+    <div id="pantallaAcceso" class="acceso">
+      <h2>Kloud.co — Cotizaciones (solo dueño/admin)</h2>
+      <p>Acceso interno. Escribe la clave de administración para ver el historial de cotizaciones solicitadas.</p>
+      <input type="password" id="claveInput" placeholder="Clave de administración" autocomplete="current-password">
+      <button type="button" id="btnDesbloquear">Desbloquear panel</button>
+      <div class="aviso error" id="avisoAcceso">Clave incorrecta.</div>
+      <p class="texto-peq" style="margin-top:8px;">Esta clave solo controla la vista local de este navegador. En GitHub Pages los datos quedan guardados en localStorage (solo este equipo/navegador).</p>
+    </div>
+
+    <!-- Panel de administración -->
+    <div id="panelAdmin" class="panel">
+      <header>
+        <div>
+          <h1>Cotizaciones solicitadas</h1>
+          <p class="sub">Historial interno de Kloud.co. Código KLD-..., fecha, cliente, contacto, servicios, subtotal, descuento y total estimado.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn ghost btn-small" id="btnApiEstado">API: desconfigurada</button>
+          <button type="button" class="btn ghost btn-small" id="btnCerrar">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <div class="aviso error" id="aviso"></div>
+      <div class="api-info" id="infoApi">Leyendo cotizaciones guardadas en este navegador (localStorage). Configura API_BASE_URL para sincronizar con un servidor.</div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><div class="valor" id="statTotal">0</div><div class="label">Cotizaciones</div><div class="sub" id="statMonto">Total estimado: $0 COP</div></div>
+        <div class="stat"><div class="valor" id="statPendiente">0</div><div class="label">Pendientes</div></div>
+        <div class="stat"><div class="valor" id="statContactado">0</div><div class="label">Contactados</div></div>
+        <div class="stat"><div class="valor" id="statPromedio">0</div><div class="label">Promedio</div></div>
+      </div>
+
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar por código, cliente, contacto o servicios...">
+        <select id="filtroEstado">
+          <option value="todos">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="contactado">Contactado</option>
+        </select>
+        <button type="button" class="btn primary" id="btnExportarCsv">Exportar CSV</button>
+        <button type="button" class="btn" id="btnExportarJson">Exportar JSON</button>
+        <button type="button" class="btn" id="btnRecargarLocal">Recargar localStorage</button>
+        <button type="button" class="btn danger btn-small" id="btnVaciarTodo">Vaciar todo</button>
+      </div>
+
+      <div style="overflow:auto;border-radius:12px;border:1px solid #1e1e24;">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th style="width:14%">Código</th>
+              <th style="width:16%">Fecha / hora</th>
+              <th style="width:17%">Cliente</th>
+              <th style="width:17%">Contacto</th>
+              <th style="width:16%">Servicios</th>
+              <th style="width:9%">Subtotal</th>
+              <th style="width:8%">Descuento</th>
+              <th style="width:9%">Total</th>
+              <th style="width:11%">Estado</th>
+              <th style="width:13%">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="vacio" style="display:none;">No hay cotizaciones registradas aún.</div>
+    </div>
+  </div>
+
+  <!-- Modal detalle -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button type="button" class="modal-cerrar" id="btnCerrarModal">✕</button>
+      <h3 id="modalTitulo">Cotización <span id="modalCodigo"></span></h3>
+      <div class="modal meta" id="modalMeta">—</div>
+      <div class="seccion">
+        <strong style="color:#9ca3af;font-size:12px;text-transform:uppercase;">Cliente y contacto</strong>
+        <table>
+          <tr><td class="clave">Nombre</td><td class="val" id="detNombre">—</td></tr>
+          <tr><td class="clave">WhatsApp / correo</td><td class="val" id="detContacto">—</td></tr>
+        </table>
+      </div>
+      <div class="seccion">
+        <strong style="color:#9ca3af;font-size:12px;text-transform:uppercase;">Servicios elegidos</strong>
+        <table id="detServicios"></table>
+      </div>
+      <div class="seccion">
+        <strong style="color:#9ca3af;font-size:12px;text-transform:uppercase;">Resumen económico</strong>
+        <table>
+          <tr><td class="clave">Subtotal</td><td class="val" id="detSubtotal">—</td></tr>
+          <tr><td class="clave">Descuento por paquete</td><td class="val" id="detDescuento">—</td></tr>
+          <tr><td class="clave">TOTAL ESTIMADO</td><td class="val" id="detTotal" style="color:#fbbf24;font-weight:700;">—</td></tr>
+          <tr><td class="clave">Estado</td><td class="val"><span id="detEstado" class="badge estado-pendiente">pendiente</span></td></tr>
+        </table>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button type="button" class="btn btn-small chip-estado" id="btnEstadoPendiente">Marcar pendiente</button>
+          <button type="button" class="btn btn-small chip-estado" id="btnEstadoContactado">Marcar contactado</button>
+          <button type="button" class="btn danger btn-small" id="btnBorrarDetalle">Borrar esta cotización</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== CONFIGURACIÓN ====================
+    // Clave sencilla de acceso para el dueño (cámbiala si quieres).
+    const CLAVE_ADMIN = 'kloud-admin-2026';
+    const SESION_KEY = 'kloud_admin_sesion_v1';
+    const STORAGE_KEY = 'kloud_cotizaciones_v1';
+
+    // Endpoint opcional (déjalo '' para solo localStorage).
+    // Ejemplos: 'https://kloud-backend.onrender.com'  o  'https://tuservidor.com/api'
+    const API_BASE_URL = '';
+
+    // ==================== ESTADO ====================
+    let cotizaciones = [];
+    let filaSeleccionada = null;
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // Debug: recargar desde localStorage manualmente
+    window.recargarCotizaciones = async () => {
+      cotizaciones = leerLocal();
+      render();
+      console.log('[admin] Recargadas desde localStorage:', cotizaciones.length);
+    };
+
+    function mostrarAviso(texto, esError) {
+      const aviso = $('#aviso');
+      aviso.textContent = texto;
+      aviso.className = 'aviso ' + (esError ? 'error' : 'ok');
+      aviso.style.display = 'block';
+      setTimeout(() => { aviso.style.display = 'none'; }, 5000);
+    }
+
+    function escapar(texto) {
+      return String(texto == null ? '' : texto).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function moneda(cop) {
+      return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(cop);
+    }
+
+    // ==================== ACCESO ====================
+    function estaDesbloqueado() {
+      return sessionStorage.getItem(SESION_KEY) === '1';
+    }
+
+    function mostrarPantalla(desbloqueado) {
+      $('#pantallaAcceso').style.display = desbloqueado ? 'none' : 'block';
+      $('#panelAdmin').className = desbloqueado ? 'panel panel-activo' : 'panel';
+      if (desbloqueado) cargar();
+    }
+
+    $('#btnDesbloquear').addEventListener('click', () => {
+      const clave = $('#claveInput').value.trim();
+      if (!clave) { mostrarAvisoAcceso(true); return; }
+      if (clave === CLAVE_ADMIN) {
+        sessionStorage.setItem(SESION_KEY, '1');
+        $('#claveInput').value = '';
+        mostrarPantalla(true);
+      } else {
+        mostrarAvisoAcceso(true);
+      }
+    });
+    $('#claveInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#btnDesbloquear').click(); });
+
+    function mostrarAvisoAcceso(esError) {
+      const aviso = $('#avisoAcceso');
+      aviso.style.display = 'block';
+      setTimeout(() => { aviso.style.display = 'none'; }, 4000);
+    }
+
+    $('#btnCerrar').addEventListener('click', () => {
+      sessionStorage.removeItem(SESION_KEY);
+      mostrarPantalla(false);
+    });
+
+    // ==================== DATOS ====================
+    async function cargar() {
+      const local = leerLocal();
+      const remota = await leerRemota();
+      // Combinar: servidor primero, luego locales (evitar duplicados por id)
+      const mapa = {};
+      for (const c of remota) mapa[c.id] = { ...c, origen: 'servidor' };
+      for (const c of local) {
+        if (!mapa[c.id]) mapa[c.id] = { ...c, origen: 'local' };
+      }
+      cotizaciones = Object.values(mapa).sort((a, b) => (b.fecha || '') - (a.fecha || ''));
+      render();
+    }
+
+    function leerLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    function guardarLocal(arr) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+
+    async function leerRemota() {
+      if (!API_BASE_URL) return [];
+      try {
+        const base = API_BASE_URL.replace(/\/$/, '');
+        const res = await fetch(base + '/api/pedidos', {
+          headers: { 'X-Admin-Token': CLAVE_ADMIN }
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+        const pedidos = data.pedidos || data || [];
+        return Array.isArray(pedidos) ? pedidos.map(normalizarRemoto) : [];
+      } catch { return []; }
+    }
+
+    function normalizarRemoto(p) {
+      return {
+        id: p.id || ('KLD-' + Date.now().toString(36).toUpperCase()),
+        fecha: p.fecha || '',
+        fechaDisplay: p.fecha ? new Date(p.fecha).toLocaleString('es-CO', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }) : '',
+        nombre: p.nombre || '',
+        contacto: p.contacto || '',
+        servicios: (p.servicios || []).map(s => ({ nombre: typeof s === 'string' ? s : s.nombre, cop: 0, usd: 0, periodo: '' })),
+        subtotal: p.total || 0,
+        descuento: 0,
+        total: p.total || 0,
+        moneda: p.moneda || 'COP',
+        estado: p.estado || 'pendiente'
+      };
+    }
+
+    function filtrados() {
+      const q = $('#buscar').value.toLowerCase().trim();
+      const est = $('#filtroEstado').value;
+      return cotizaciones.filter(c => {
+        const texto = (c.id + ' ' + c.nombre + ' ' + c.contacto + ' ' + (c.servicios || []).map(s => s.nombre).join(' ')).toLowerCase();
+        const coincideTexto = !q || texto.includes(q);
+        const coincideEstado = est === 'todos' || c.estado === est;
+        return coincideTexto && coincideEstado;
+      });
+    }
+
+    function render() {
+      const lista = filtrados();
+      const cuerpo = $('#cuerpo');
+      cuerpo.innerHTML = '';
+      $('#vacio').style.display = lista.length ? 'none' : 'block';
+
+      // Stats
+      const total = cotizaciones.length;
+      const monto = cotizaciones.reduce((s, c) => s + (c.total || 0), 0);
+      const pendiente = cotizaciones.filter(c => c.estado === 'pendiente').length;
+      const contactado = cotizaciones.filter(c => c.estado === 'contactado').length;
+      $('#statTotal').textContent = total;
+      $('#statMonto').textContent = 'Total estimado: ' + moneda(monto);
+      $('#statPendiente').textContent = pendiente;
+      $('#statContactado').textContent = contactado;
+      $('#statPromedio').textContent = total ? moneda(Math.round(monto / total)) : '$0';
+
+      const btnApi = $('#btnApiEstado');
+      btnApi.textContent = API_BASE_URL ? ('API: ' + API_BASE_URL) : 'API: desconfigurada';
+      btnApi.className = API_BASE_URL ? 'btn ghost btn-small' : 'btn ghost btn-small';
+
+      for (const c of lista) {
+        const tr = document.createElement('tr');
+        const serviciosTxt = (c.servicios || []).map(s => s.nombre).join(', ') || '—';
+        const serviciosShort = serviciosTxt.length > 30 ? serviciosTxt.slice(0, 27) + '…' : serviciosTxt;
+        tr.innerHTML =
+          '<td><span class="codigo" title="' + escapar(c.id) + '">' + escapar(c.id) + '</span></td>' +
+          '<td><span class="fecha" title="' + escapar(c.fecha) + '">' + escapar(c.fechaDisplay || c.fecha) + '</span></td>' +
+          '<td class="cliente" title="' + escapar(c.nombre) + '">' + escapar(c.nombre) + '</td>' +
+          '<td class="contacto" title="' + escapar(c.contacto) + '">' + escapar(c.contacto) + '</td>' +
+          '<td class="servicios" title="' + escapar(serviciosTxt) + '">' + escapar(serviciosShort) + '</td>' +
+          '<td>' + moneda(c.subtotal || 0) + '</td>' +
+          '<td>' + (c.descuento > 0 ? '-' + moneda(c.descuento) : '$0') + '</td>' +
+          '<td class="total">' + moneda(c.total || 0) + '</td>' +
+          '<td><span class="badge ' + (c.estado === 'contactado' ? 'estado-contactado' : 'estado-pendiente') + '">' + (c.estado === 'contactado' ? 'Contactado' : 'Pendiente') + '</span></td>' +
+          '<td>' +
+            '<button type="button" class="btn btn-small btn-ver" data-id="' + escapar(c.id) + '">Ver</button>' +
+            '<button type="button" class="btn btn-small btn-estado" data-id="' + escapar(c.id) + '" data-estado="' + (c.estado === 'pendiente' ? 'contactado' : 'pendiente') + '">' + (c.estado === 'pendiente' ? 'Contactado' : 'Pendiente') + '</button>' +
+            '<button type="button" class="btn btn-small btn-borrar danger" data-id="' + escapar(c.id) + '">Borrar</button>' +
+          '</td>';
+        cuerpo.appendChild(tr);
+      }
+
+      $$('.btn-ver').forEach(btn => btn.addEventListener('click', () => abrirDetalle(btn.dataset.id)));
+      $$('.btn-estado').forEach(btn => btn.addEventListener('click', () => cambiarEstado(btn.dataset.id, btn.dataset.estado)));
+      $$('.btn-borrar').forEach(btn => btn.addEventListener('click', () => borrarUno(btn.dataset.id)));
+    }
+
+    // ==================== ACCIONES ====================
+    function cambiarEstado(id, nuevoEstado) {
+      const idx = cotizaciones.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cotizaciones[idx].estado = nuevoEstado;
+      guardarLocal(cotizaciones);
+      if (API_BASE_URL) sincronizarRemoto(cotizaciones[idx]); // mejor esfuerzo, no bloqueante
+      render();
+      mostrarAviso('Estado actualizado a ' + (nuevoEstado === 'contactado' ? 'contactado' : 'pendiente'), false);
+    }
+
+    async function borrarUno(id) {
+      if (!confirm('¿Borrar esta cotización? Esta acción no se deshace.')) return;
+      cotizaciones = cotizaciones.filter(c => c.id !== id);
+      guardarLocal(cotizaciones);
+      if (API_BASE_URL) {
+        try {
+          const base = API_BASE_URL.replace(/\/$/, '');
+          await fetch(base + '/api/pedidos/' + id, { method: 'DELETE' });
+        } catch {}
+      }
+      render();
+      mostrarAviso('Cotización borrada.', false);
+    }
+
+    $('#btnVaciarTodo').addEventListener('click', () => {
+      if (!confirm('¿Vaciar todo el historial de cotizaciones? Se borrarán todos los registros de este navegador.')) return;
+      cotizaciones = [];
+      guardarLocal([]);
+      render();
+      mostrarAviso('Historial vaciado.', false);
+    });
+
+    $('#buscar').addEventListener('input', render);
+    $('#filtroEstado').addEventListener('change', render);
+
+    // ==================== DETALLE ====================
+    function abrirDetalle(id) {
+      const c = cotizaciones.find(x => x.id === id);
+      if (!c) return;
+      filaSeleccionada = c;
+      $('#modalCodigo').textContent = c.id;
+      $('#modalTitulo').textContent = 'Cotización';
+      $('#modalMeta').textContent = (c.fechaDisplay || c.fecha) + '  ·  Origen: ' + (c.origen || 'local') + '  ·  Moneda: ' + (c.moneda || 'COP');
+      $('#detNombre').textContent = c.nombre || '—';
+      $('#detContacto').textContent = c.contacto || '—';
+      const detEstado = $('#detEstado');
+      detEstado.textContent = c.estado === 'contactado' ? 'Contactado' : 'Pendiente';
+      detEstado.className = 'badge ' + (c.estado === 'contactado' ? 'estado-contactado' : 'estado-pendiente');
+
+      const tablaServicios = $('#detServicios');
+      tablaServicios.innerHTML = '';
+      for (const s of (c.servicios || [])) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td class="val" style="width:50%">' + escapar(s.nombre) + '</td>' +
+          '<td class="val" style="text-align:right">' + (s.cop ? moneda(s.cop) : '$0') + (s.periodo ? ' /' + s.periodo : '') + '</td>';
+        tablaServicios.appendChild(tr);
+      }
+
+      $('#detSubtotal').textContent = moneda(c.subtotal || 0);
+      $('#detDescuento').textContent = (c.descuento > 0 ? '-' + moneda(c.descuento) : '$0');
+      $('#detTotal').textContent = moneda(c.total || 0);
+
+      $('#btnEstadoPendiente').style.display = c.estado === 'pendiente' ? 'none' : 'inline-block';
+      $('#btnEstadoContactado').style.display = c.estado === 'contactado' ? 'none' : 'inline-block';
+
+      $('#modal').className = 'modal modal-activo';
+    }
+
+    $('#btnCerrarModal').addEventListener('click', () => { $('#modal').className = 'modal'; filaSeleccionada = null; });
+    $('#modal').addEventListener('click', (e) => { if (e.target === $('#modal')) { $('#modal').className = 'modal'; filaSeleccionada = null; } });
+
+    $('#btnEstadoPendiente').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'pendiente'); $('#modal').className = 'modal'; });
+    $('#btnEstadoContactado').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'contactado'); $('#modal').className = 'modal'; });
+
+    $('#btnBorrarDetalle').addEventListener('click', () => {
+      if (!filaSeleccionada) return;
+      if (!confirm('¿Borrar esta cotización?')) return;
+      borrarUno(filaSeleccionada.id);
+      $('#modal').className = 'modal';
+      filaSeleccionada = null;
+    });
+
+    // ==================== EXPORTAR ====================
+    $('#btnExportarCsv').addEventListener('click', () => {
+      const lista = filtrados();
+      const filas = lista.map(c =>
+        '"' + escapar(c.id) + '","' + escapar(c.fecha) + '","' + escapar(c.fechaDisplay || c.fecha) + '","' + escapar(c.nombre) + '","' + escapar(c.contacto) + '","' + escapar((c.servicios || []).map(s => s.nombre).join('; ')) + '",' + (c.subtotal || 0) + ',' + (c.descuento || 0) + ',' + (c.total || 0) + ',"' + (c.moneda || 'COP') + '","' + (c.estado || 'pendiente') + '"'
+      );
+      const csv = 'codigo,fecha,fecha_display,cliente,contacto,servicios,subtotal,descuento,total,moneda,estado\n' + filas.join('\n');
+      descargar('cotizaciones-kloud.csv', csv, 'text/csv');
+    });
+
+    $('#btnExportarJson').addEventListener('click', () => {
+      const json = JSON.stringify(cotizaciones, null, 2);
+      descargar('cotizaciones-kloud.json', json, 'application/json');
+    });
+
+    $('#btnRecargarLocal').addEventListener('click', () => {
+      cotizaciones = leerLocal();
+      render();
+      mostrarAviso('Recargado desde localStorage (' + cotizaciones.length + ')', false);
+    });
+
+    function descargar(nombre, contenido, tipo) {
+      const blob = new Blob([contenido], { type: tipo });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nombre;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Sincronización de estado hacia servidor (mejor esfuerzo, no crítico en estático)
+    async function sincronizarRemoto(cotizacion) {
+      if (!API_BASE_URL) return;
+      try {
+        const base = API_BASE_URL.replace(/\/$/, '');
+        await fetch(base + '/api/pedidos/' + cotizacion.id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Token': CLAVE_ADMIN },
+          body: JSON.stringify({ estado: cotizacion.estado })
+        });
+      } catch {}
+    }
+
+    // Auto-recargar cuando otra pestaña/ventana guarde en localStorage
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'kloud_cotizaciones_v1' && estaDesbloqueado()) {
+        console.log('[admin] storage event detectado, recargando...');
+        cotizaciones = leerLocal();
+        render();
+        mostrarAviso('🔄 Nueva cotización detectada (' + cotizaciones.length + ' total)', false);
+      }
+    });
+
+    // Iniciar
+    if (estaDesbloqueado()) {
+      mostrarPantalla(true);
+    } else {
+      mostrarPantalla(false);
+    }
+  </script>
+</body>
+</html>
