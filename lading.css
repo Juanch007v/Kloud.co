@@ -2214,38 +2214,27 @@ body.layout-app {
     }
 
     .moneda-toggle { 
-        display: flex;
-        width: 100%;
-        justify-content: flex-start;
-        margin-top: 8px;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+      width: 100% !important;
     }
     .btn-moneda { padding: 6px 12px; font-size: 12px; }
 
     /* Controles de orden en móvil - compactos y alineados */
     .controles-orden {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-        justify-content: flex-end;
-        width: 100%;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: 100% !important;
     }
-    .controles-orden select {
-        flex: 1 1 210px;
-        min-width: 0;
-        max-width: 100%;
-        padding: 8px 12px;
-        font-size: 13px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text);
-    }
+    .controles-orden select,
     .controles-orden button {
-        padding: 8px 14px;
-        font-size: 13px;
-        white-space: nowrap;
-        flex-shrink: 0;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
 
     /* Modal móvil */
