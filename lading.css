@@ -787,9 +787,6 @@ body.layout-app {
 
 .moneda-toggle {
     display: flex;
-    width: 100%;
-    justify-content: flex-start;
-    margin-top: 8px;
     align-items: center;
     gap: 10px;
 }
