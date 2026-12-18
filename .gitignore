@@ -4,3 +4,9 @@ node_modules/
 data/
 guardar-clave.ps1
 render-fix.ps1
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.svg
+*.webp
