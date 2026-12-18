@@ -751,9 +751,12 @@ body.layout-app {
 
 .filtros {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
+.filtros::-webkit-scrollbar { display: none; }
 
 .btn-filtro {
     padding: 8px 18px;
@@ -766,6 +769,8 @@ body.layout-app {
     cursor: pointer;
     font-family: inherit;
     transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .btn-filtro:hover {
@@ -2223,7 +2228,7 @@ body.layout-app {
     .controles-orden select {
         flex: 1;
         min-width: 180px;
-        max-width: 280px;
+        max-width: 190px;
         padding: 8px 12px;
         font-size: 13px;
         border-radius: 8px;
