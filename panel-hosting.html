@@ -59,6 +59,8 @@
     .form-group input:focus { border-color: #38bdf8; background: rgba(255,255,255,0.08); }
     .btn-sm { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 600; transition: 0.15s; }
     .btn-sm:hover { background: rgba(56,189,248,0.22); }
+    .btn-volver { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-volver:hover { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.15); }
     .btn-sm.rojo { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); color: #fca5a5; }
     .btn-sm.rojo:hover { background: rgba(239,68,68,0.22); }
     .btn-sm.verde { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); color: #86efac; }
@@ -89,9 +91,12 @@
   <header class="topbar">
     <div class="brand"><i class="fa-solid fa-server"></i> cPanel Hosting Kloud.co</div>
     <div class="topbar-right">
+      <a href="index.html#catalogo" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
       <span class="pill"><i class="fa-solid fa-globe"></i> <code id="topDominio"></code></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Activo</span>
       <span class="pill demo">DEMO · SIMULACIÓN</span>
+      <button type="button" class="btn-sm" id="btnVerLogs"><i class="fa-solid fa-file-lines"></i> Ver logs</button>
+      <button type="button" class="btn-sm" id="btnTerminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
     </div>
   </header>
 
@@ -674,6 +679,18 @@
     $('btnVerSitio').onclick = () => { $('modalSitio').classList.add('activo'); };
     $('cerrarSitio').onclick = () => { $('modalSitio').classList.remove('activo'); };
     $('btnFileManager').onclick = () => { document.getElementById('archivos').scrollIntoView({ behavior: 'smooth' }); };
+    $('btnVerLogs').onclick = () => {
+      mostrarMensaje('Mostrando logs del servidor (demo)…');
+      setTimeout(() => {
+        mostrarMensaje('Logs: [2026-12-18 14:00] Inicio de sesión cPanel · [2026-12-18 14:05] Subida de archivo index.html · [2026-12-18 14:10] Backup completado.');
+      }, 800);
+    };
+    $('btnTerminal').onclick = () => {
+      mostrarMensaje('Abriendo terminal SSH (demo)…');
+      setTimeout(() => {
+        mostrarMensaje('Terminal: ssh cliente_' + ordenId + '@cpanel.kloud.co · Puerto 22 · Sesión simulada activa.');
+      }, 800);
+    };
 
     /* Inicializar */
     renderArchivos();
