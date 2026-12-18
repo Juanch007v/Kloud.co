@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiInventario SENA — Consulta Rápida y Documentos</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c1d95'/%3E%3Cpath d='M18 16h20l8 8v24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='%23ffffff'/%3E%3Cpath d='M38 16v8h8' fill='%23ddd6fe'/%3E%3Crect x='22' y='30' width='20' height='4' rx='2' fill='%2339a900'/%3E%3Crect x='22' y='38' width='14' height='4' rx='2' fill='%234c1d95'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --sena-purple: #4c1d95;
+      --sena-purple-dark: #2e1065;
+      --sena-purple-light: #7c3aed;
+      --sena-green: #39a900;
+      --gov-blue: #3366cc;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.09);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .gov-bar {
+      background: var(--gov-blue);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .db-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .db-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+    .db-dot.offline { background: #fbbf24; }
+
+    header.topbar {
+      background: linear-gradient(135deg, var(--sena-purple-dark) 0%, var(--sena-purple) 60%, #6d28d9 100%);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: 0.03em;
+    }
+
+    .brand h1 { font-size: 19px; font-weight: 700; }
+    .brand p { font-size: 12.5px; color: rgba(255, 255, 255, 0.84); }
+
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .btn-primary { background: var(--sena-green); border-color: var(--sena-green); color: #fff; }
+    .btn-primary:hover { background: #2f8c00; }
+    .btn-purple { background: var(--sena-purple); border-color: var(--sena-purple); color: #fff; }
+    .btn-purple:hover { background: var(--sena-purple-dark); }
+    .btn-glass { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.25); }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-icon { padding: 4px 7px; font-size: 11.5px; border-radius: 6px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; }
+    .btn-icon:hover { background: #f3e8ff; border-color: #c4b5fd; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 72px;
+    }
+
+    /* Buscador Principal Ultra-Cómodo */
+    .super-search-card {
+      background: linear-gradient(120deg, #4c1d95, #5b21b6 55%, #7c3aed);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .super-search-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .super-search-top h2 { font-size: 20px; font-weight: 700; }
+    .kbd-hint {
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #f8fafc;
+    }
+
+    .big-search-wrap {
+      display: flex;
+      gap: 10px;
+      background: #fff;
+      padding: 6px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .big-search-wrap input {
+      border: none;
+      box-shadow: none !important;
+      font-size: 15px;
+      padding: 10px 14px;
+      flex: 1;
+      background: transparent;
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .quick-pills-label { font-size: 12px; color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+    .quick-pill {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .quick-pill:hover { background: rgba(255, 255, 255, 0.3); }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 3px; }
+    .kpi-sub { font-size: 12px; color: var(--sena-green); margin-top: 2px; font-weight: 600; }
+
+    /* Pestañas rápidas + Barra de herramientas */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: #c4b5fd; color: var(--sena-purple); }
+    .tab-btn.active {
+      background: var(--sena-purple);
+      border-color: var(--sena-purple);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-left {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sena-purple-light);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    .toolbar-left select { width: auto; min-width: 165px; }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: #fff;
+      color: var(--sena-purple);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .b-bueno { background: #dcfce7; color: #166534; }
+    .b-regular { background: #fef3c7; color: #92400e; }
+    .b-mantenimiento { background: #dbeafe; color: #1e40af; }
+    .b-baja { background: #fee2e2; color: #991b1b; }
+    .b-doc { background: #f3e8ff; color: #6b21a8; }
+
+    /* Tarjetas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .asset-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #c4b5fd;
+    }
+
+    .asset-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .placa-wrap { display: inline-flex; align-items: center; gap: 5px; }
+
+    .placa-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #f5f3ff;
+      color: var(--sena-purple);
+      border: 1px solid #ddd6fe;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .asset-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .asset-title:hover { color: var(--sena-purple); }
+
+    .asset-meta {
+      display: grid;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .asset-meta strong { color: #334155; }
+
+    .asset-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      gap: 8px;
+    }
+
+    .price-text { font-weight: 800; font-size: 14px; color: var(--sena-purple-dark); }
+
+    /* Expedientes Agrupados por Cuentadante */
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .group-header {
+      background: #faf5ff;
+      padding: 14px 18px;
+      border-bottom: 1px solid #ede9fe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .group-header:hover { background: #f3e8ff; }
+    .group-body { padding: 14px 18px; }
+
+    /* Tabla */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr:hover td { background: #faf5ff; }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: fadeUp 0.16s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+    .modal-header h3 { font-size: 17px; font-weight: 700; }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .close-btn:hover { background: #e2e8f0; color: var(--text); }
+
+    .modal-body { padding: 20px 22px; }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border-radius: 0 0 16px 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #334155; }
+
+    /* Dropzone de documento */
+    .upload-box {
+      border: 2px dashed #c4b5fd;
+      background: #faf5ff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .upload-box:hover, .upload-box.drag { border-color: var(--sena-purple); background: #f3e8ff; }
+    .upload-box p { font-size: 13px; color: var(--sena-purple-dark); font-weight: 600; }
+    .upload-box small { font-size: 11.5px; color: var(--muted); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .detail-item span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .detail-item strong { font-size: 13.5px; color: var(--text); }
+
+    .status-pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+    .status-pill-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-pill-btn.active { border-color: var(--sena-purple); background: #f3e8ff; color: var(--sena-purple); }
+
+    .doc-preview-frame {
+      width: 100%;
+      height: 360px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 2000;
+      display: none;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .gov-bar, header.topbar, .super-search-card, .kpi-grid, .tabs-bar, .toolbar, #resultsContainer, .toast, .no-print {
+        display: none !important;
+      }
+      .modal-backdrop { position: static; background: none; display: block !important; padding: 0; }
+      .modal { box-shadow: none; max-height: none; max-width: 100%; }
+      .close-btn, .modal-footer, .status-pills { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-bar">
+    <span>SISTEMA OPTIMIZADO DE INVENTARIOS Y DOCUMENTOS • SENA / SACB</span>
+    <span class="db-pill" id="dbStatusBadge">
+      <span class="db-dot" id="dbDot"></span>
+      <span id="dbStatusText">Conectando a base de datos...</span>
+    </span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">SENA</div>
+        <div>
+          <h1>MiInventario SENA — Consulta Fácil</h1>
+          <p>Base de datos rápida de actas, documentos, placas y cuentadantes (sin CAPTCHA)</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-glass" onclick="openImportModal()">📥 Importar Excel / CSV</button>
+        <button class="btn btn-glass" onclick="exportarCSV()">📊 Exportar CSV</button>
+        <button class="btn btn-primary" onclick="openFormModal()">➕ Nuevo Bien / Documento</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Buscador Principal Unificado -->
+    <section class="super-search-card">
+      <div class="super-search-top">
+        <div>
+          <h2>¿Qué documento, placa o cuentadante necesitas consultar?</h2>
+        </div>
+        <span class="kbd-hint">Atajo: presiona <strong>/</strong> para buscar • <strong>Esc</strong> para cerrar</span>
+      </div>
+      <div class="big-search-wrap">
+        <input type="text" id="globalSearch" placeholder="Escribe cédula/NIT, placa (ej: SENA-2024-00812), nombre del cuentadante, acta, ambiente o equipo..." oninput="renderInventario()">
+        <button class="btn btn-purple" onclick="renderInventario()">🔍 Buscar</button>
+        <button class="btn" onclick="resetFiltros()" title="Limpiar búsqueda">Limpiar</button>
+      </div>
+      <div class="quick-pills">
+        <span class="quick-pills-label">Accesos rápidos:</span>
+        <span id="quickPillsContainer" style="display:flex; gap:6px; flex-wrap:wrap;"></span>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Bienes / Documentos</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiFiltrados">Mostrando todos</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cuentadantes</div>
+        <div class="kpi-value" id="kpiCuentadantes">0</div>
+        <div class="kpi-sub">Con bienes asignados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Valor Total</div>
+        <div class="kpi-value" id="kpiValor">$0</div>
+        <div class="kpi-sub">Registrado en base de datos</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Documentos Adjuntos</div>
+        <div class="kpi-value" id="kpiDocs">0</div>
+        <div class="kpi-sub" id="kpiManto">0 requieren revisión</div>
+      </div>
+    </section>
+
+    <!-- Pestañas Rápidas -->
+    <section class="tabs-bar">
+      <button class="tab-btn active" id="tabAll" onclick="setTab('all')">📦 Todos los Bienes</button>
+      <button class="tab-btn" id="tabGrouped" onclick="setTab('grouped')">👤 Por Cuentadante (Expedientes)</button>
+      <button class="tab-btn" id="tabDocs" onclick="setTab('docs')">📎 Con Documento / Acta PDF</button>
+      <button class="tab-btn" id="tabReview" onclick="setTab('review')">🔧 Por Revisar / Mantenimiento</button>
+    </section>
+
+    <!-- Barra de filtros y orden -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <select id="filterEstado" onchange="renderInventario()">
+          <option value="">Todos los estados</option>
+          <option value="Bueno">Bueno</option>
+          <option value="Regular">Regular</option>
+          <option value="En Mantenimiento">En Mantenimiento</option>
+          <option value="De Baja">De Baja</option>
+        </select>
+        <select id="filterCentro" onchange="renderInventario()">
+          <option value="">Todos los centros</option>
+        </select>
+        <select id="sortOrder" onchange="renderInventario()">
+          <option value="recent">Orden: Más recientes</option>
+          <option value="placa">Orden: Placa (A-Z)</option>
+          <option value="valor">Orden: Mayor valor</option>
+          <option value="cuentadante">Orden: Cuentadante (A-Z)</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <div class="view-toggle" id="viewToggleBox">
+          <button id="btnViewCards" class="active" onclick="setView('cards')">🗂️ Tarjetas</button>
+          <button id="btnViewTable" onclick="setView('table')">📋 Tabla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados -->
+    <section id="resultsContainer"></section>
+  </main>
+
+  <!-- Modal Detalle / Ficha Técnica + Visor de Documentos -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Ficha del Bien y Documento</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="btnDeleteItem">🗑️ Eliminar</button>
+        <button class="btn" id="btnDuplicateItem">📑 Duplicar</button>
+        <button class="btn" id="btnEditItem">✏️ Editar</button>
+        <button class="btn btn-purple" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Crear / Editar Bien -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="formModalTitle">Registrar Bien o Documento</h3>
+        <button class="close-btn" onclick="closeModal('formModal')">&times;</button>
+      </div>
+      <form id="assetForm" onsubmit="guardarBien(event)">
+        <div class="modal-body">
+          <input type="hidden" id="fId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Placa del Bien *</label>
+              <input type="text" id="fPlaca" required placeholder="Ej: SENA-2025-00120">
+            </div>
+            <div class="form-group">
+              <label>Documento / NIT Cuentadante *</label>
+              <input type="text" id="fDocumento" required placeholder="Ej: 1020304050">
+            </div>
+            <div class="form-group full">
+              <label>Nombre Completo del Cuentadante *</label>
+              <input type="text" id="fCuentadante" required placeholder="Ej: Carlos Alberto Restrepo">
+            </div>
+            <div class="form-group">
+              <label>Tipo de Cuentadante</label>
+              <select id="fTipoCuentadante">
+                <option value="Cuentadante Individual">Cuentadante Individual</option>
+                <option value="Cuentadante Múltiple">Cuentadante Múltiple</option>
+                <option value="Gestor de Almacén">Gestor de Almacén</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Cargo / Rol</label>
+              <input type="text" id="fCargo" placeholder="Ej: Instructor Telemática">
+            </div>
+            <div class="form-group full">
+              <label>Descripción del Bien *</label>
+              <input type="text" id="fDescripcion" required placeholder="Ej: Computador Portátil Lenovo ThinkPad T14">
+            </div>
+            <div class="form-group">
+              <label>Marca</label>
+              <input type="text" id="fMarca" placeholder="Ej: Lenovo / Dell / HP">
+            </div>
+            <div class="form-group">
+              <label>Modelo</label>
+              <input type="text" id="fModelo" placeholder="Ej: ThinkPad T14">
+            </div>
+            <div class="form-group">
+              <label>Serial</label>
+              <input type="text" id="fSerie" placeholder="Ej: PF3X992A">
+            </div>
+            <div class="form-group">
+              <label>Estado de Conservación</label>
+              <select id="fEstado">
+                <option value="Bueno">Bueno</option>
+                <option value="Regular">Regular</option>
+                <option value="En Mantenimiento">En Mantenimiento</option>
+                <option value="De Baja">De Baja</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Valor (COP)</label>
+              <input type="number" id="fValor" min="0" step="1000" placeholder="4500000">
+            </div>
+            <div class="form-group">
+              <label>Fecha de Asignación</label>
+              <input type="date" id="fFecha">
+            </div>
+            <div class="form-group">
+              <label>Regional</label>
+              <input type="text" id="fRegional" value="Distrito Capital">
+            </div>
+            <div class="form-group">
+              <label>Centro de Formación</label>
+              <input type="text" id="fCentro" placeholder="Ej: CEET / ASTIN">
+            </div>
+            <div class="form-group">
+              <label>Sede</label>
+              <input type="text" id="fSede" placeholder="Ej: Complejo Sur">
+            </div>
+            <div class="form-group">
+              <label>Ambiente / Ubicación</label>
+              <input type="text" id="fAmbiente" placeholder="Ej: Ambiente 302">
+            </div>
+            <div class="form-group">
+              <label>Número de Acta SACB</label>
+              <input type="text" id="fActa" placeholder="Ej: SACB-ACT-2025-001">
+            </div>
+
+            <!-- Subida cómoda de archivo real -->
+            <div class="form-group full">
+              <label>Documento / Acta Adjunta (PDF, Foto, Word o Excel)</label>
+              <div class="upload-box" id="uploadDropzone" onclick="document.getElementById('fDocFile').click()">
+                <input type="file" id="fDocFile" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx" style="display:none" onchange="subirDocumentoArchivo(this.files[0])">
+                <p id="uploadLabel">📎 Haz clic o arrastra un archivo PDF / imagen aquí para alojarlo</p>
+                <small id="uploadSub">Se guardará directamente en la base de datos del servidor</small>
+              </div>
+              <input type="hidden" id="fPdfUrl">
+              <input type="hidden" id="fDocNombre">
+              <div id="uploadedFileInfo" style="margin-top:6px; display:none; align-items:center; justify-content:space-between; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid var(--border); font-size:12.5px;">
+                <span id="uploadedFileName"></span>
+                <button type="button" class="btn btn-sm btn-danger" onclick="quitarDocumentoAdjunto()">Quitar</button>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Observaciones del Documento</label>
+              <textarea id="fObservaciones" rows="2" placeholder="Detalles adicionales, accesorios o novedades..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('formModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btnGuardarBien">💾 Guardar en Base de Datos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Importación Masiva -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Importar Documentos / Inventario desde Excel o CSV</h3>
+        <button class="close-btn" onclick="closeModal('importModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <p style="font-size:13px; color:var(--muted);">
+            Copia las celdas desde <strong>Excel</strong> o sube un archivo <strong>.csv</strong>. Detectamos las columnas automáticamente.
+          </p>
+          <button type="button" class="btn btn-sm" onclick="descargarPlantillaCSV()">⬇️ Descargar Plantilla Excel/CSV</button>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Subir archivo (.csv o .txt)</label>
+          <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="leerArchivoCSV(event)">
+        </div>
+        <div class="form-group">
+          <label>O pega aquí las filas copiadas de Excel / MiInventario</label>
+          <textarea id="csvPasteArea" rows="7" placeholder="placa;documento;cuentadante;descripcion;marca;estado;valor;ambiente;numeroActa
+SENA-2025-1001;1020304050;Carlos Restrepo;Monitor Dell 27 pulgadas;Dell;Bueno;1200000;Ambiente 302;SACB-ACT-2025-01"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('importModal')">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="procesarImportacion()">⚡ Importar a la Base de Datos</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FALLBACK_DATA = [
+      {
+        id: "INV-001", placa: "SENA-2024-00812", documento: "1020304050", cuentadante: "Carlos Alberto Restrepo Vélez",
+        cargo: "Instructor Área Telemática", tipoCuentadante: "Cuentadante Individual",
+        descripcion: "Servidor Rack Dell PowerEdge R750 2x Xeon Gold 64GB RAM", marca: "Dell", modelo: "PowerEdge R750",
+        serie: "CN-08T9X4-192", regional: "Distrito Capital", centro: "Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)",
+        sede: "Complejo Sur", ambiente: "Ambiente 302 - Redes y Servidores", estado: "Bueno", valor: 18500000,
+        fechaAsignacion: "2024-03-15", numeroActa: "SACB-ACT-2024-0412",
+        observaciones: "Equipo en operación con fuente redundante y rieles de montaje."
+      },
+      {
+        id: "INV-003", placa: "SENA-2022-00561", documento: "1020304050", cuentadante: "Carlos Alberto Restrepo Vélez",
+        cargo: "Instructor Área Telemática", tipoCuentadante: "Cuentadante Individual",
+        descripcion: "Portátil HP ProBook 450 G9 Core i7 16GB SSD 512GB", marca: "HP", modelo: "ProBook 450 G9",
+        serie: "5CD2391KL8", regional: "Distrito Capital", centro: "Centro de Electricidad, Electrónica y Telecomunicaciones (CEET)",
+        sede: "Complejo Sur", ambiente: "Ambiente 302 - Redes y Servidores", estado: "Bueno", valor: 4350000,
+        fechaAsignacion: "2022-05-10", numeroActa: "SACB-ACT-2022-0115",
+        observaciones: "Entregado con cargador original y morral corporativo SENA."
+      }
+    ];
+
+    const LOCAL_KEY = 'sena_inventario_optimizado_v1';
+    let inventario = [];
+    let currentView = 'cards';
+    let currentTab = 'all';
+    let usingServerDb = false;
+
+    const moneyFmt = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function copiarTexto(texto, etiqueta = 'Copiado') {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(texto).then(() => showToast(`📋 ${etiqueta}: ${texto}`));
+      } else {
+        showToast(`📋 ${texto}`);
+      }
+    }
+
+    function estadoClass(estado) {
+      const e = String(estado || '').toLowerCase();
+      if (e.includes('buen')) return 'b-bueno';
+      if (e.includes('regular')) return 'b-regular';
+      if (e.includes('manten')) return 'b-mantenimiento';
+      return 'b-baja';
+    }
+
+    async function cargarInventario() {
+      const dot = document.getElementById('dbDot');
+      const txt = document.getElementById('dbStatusText');
+
+      try {
+        const res = await fetch('/api/inventario');
+        if (!res.ok) throw new Error('API no disponible');
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          inventario = data.items;
+          usingServerDb = true;
+          dot.classList.remove('offline');
+          txt.textContent = 'Base de Datos Activa (Servidor)';
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(inventario));
+        } else {
+          throw new Error('Formato inválido');
+        }
+      } catch {
+        usingServerDb = false;
+        dot.classList.add('offline');
+        txt.textContent = 'Modo Local (Navegador)';
+        const saved = localStorage.getItem(LOCAL_KEY);
+        inventario = saved ? JSON.parse(saved) : [...FALLBACK_DATA];
+        if (!saved) localStorage.setItem(LOCAL_KEY, JSON.stringify(inventario));
+      }
+
+      poblarFiltrosYAtajos();
+      renderInventario();
+    }
+
+    function poblarFiltrosYAtajos() {
+      const selectCentro = document.getElementById('filterCentro');
+      const valActual = selectCentro.value;
+      const centros = [...new Set(inventario.map(i => i.centro).filter(Boolean))].sort();
+      selectCentro.innerHTML = '<option value="">Todos los centros</option>' +
+        centros.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      selectCentro.value = valActual;
+
+      // Pills rápidos por cuentadante
+      const docsMap = new Map();
+      inventario.forEach(i => {
+        if (i.documento) docsMap.set(i.documento, i.cuentadante || i.documento);
+      });
+      const pillsBox = document.getElementById('quickPillsContainer');
+      const docPills = Array.from(docsMap.entries()).slice(0, 4).map(([doc, nom]) =>
+        `<span class="quick-pill" onclick="buscarRapido('${escapeHtml(doc)}')">👤 ${escapeHtml(nom.split(' ').slice(0, 2).join(' '))} (${escapeHtml(doc)})</span>`
+      );
+      const placaPills = inventario.slice(0, 2).map(i =>
+        `<span class="quick-pill" onclick="buscarRapido('${escapeHtml(i.placa)}')">🏷️ ${escapeHtml(i.placa)}</span>`
+      );
+      pillsBox.innerHTML = [...docPills, ...placaPills].join('');
+    }
+
+    function buscarRapido(texto) {
+      document.getElementById('globalSearch').value = texto;
+      renderInventario();
+    }
+
+    function resetFiltros() {
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('filterEstado').value = '';
+      document.getElementById('filterCentro').value = '';
+      setTab('all');
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const map = { all: 'tabAll', grouped: 'tabGrouped', docs: 'tabDocs', review: 'tabReview' };
+      document.getElementById(map[tab]).classList.add('active');
+      document.getElementById('viewToggleBox').style.display = tab === 'grouped' ? 'none' : 'inline-flex';
+      renderInventario();
+    }
+
+    function getFiltrados() {
+      const q = document.getElementById('globalSearch').value.toLowerCase().trim();
+      const est = document.getElementById('filterEstado').value.toLowerCase();
+      const centro = document.getElementById('filterCentro').value;
+      const sort = document.getElementById('sortOrder').value;
+
+      let lista = inventario.filter(i => {
+        if (currentTab === 'docs' && !i.documentoPdfUrl) return false;
+        if (currentTab === 'review' && String(i.estado || '').toLowerCase() === 'bueno') return false;
+        if (est && String(i.estado || '').toLowerCase() !== est) return false;
+        if (centro && i.centro !== centro) return false;
+        if (q) {
+          const texto = [
+            i.placa, i.documento, i.cuentadante, i.descripcion, i.marca,
+            i.modelo, i.serie, i.ambiente, i.centro, i.numeroActa, i.sede, i.observaciones
+          ].join(' ').toLowerCase();
+          if (!texto.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'placa') lista.sort((a, b) => String(a.placa).localeCompare(String(b.placa)));
+      else if (sort === 'valor') lista.sort((a, b) => (Number(b.valor) || 0) - (Number(a.valor) || 0));
+      else if (sort === 'cuentadante') lista.sort((a, b) => String(a.cuentadante).localeCompare(String(b.cuentadante)));
+
+      return lista;
+    }
+
+    function actualizarKPIs(filtrados) {
+      document.getElementById('kpiTotal').textContent = filtrados.length;
+      document.getElementById('kpiFiltrados').textContent = filtrados.length === inventario.length
+        ? 'Catálogo completo'
+        : `De ${inventario.length} totales`;
+
+      const cuentadantes = new Set(filtrados.map(i => i.documento).filter(Boolean));
+      document.getElementById('kpiCuentadantes').textContent = cuentadantes.size;
+
+      const valorTotal = filtrados.reduce((acc, i) => acc + (Number(i.valor) || 0), 0);
+      document.getElementById('kpiValor').textContent = moneyFmt.format(valorTotal);
+
+      const conDocs = filtrados.filter(i => i.documentoPdfUrl).length;
+      const revisar = filtrados.filter(i => String(i.estado || '').toLowerCase() !== 'bueno').length;
+      document.getElementById('kpiDocs').textContent = conDocs;
+      document.getElementById('kpiManto').textContent = `${revisar} requieren revisión`;
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.getElementById('btnViewCards').classList.toggle('active', view === 'cards');
+      document.getElementById('btnViewTable').classList.toggle('active', view === 'table');
+      renderInventario();
+    }
+
+    function renderCardHtml(item) {
+      return `
+        <article class="asset-card">
+          <div>
+            <div class="asset-top">
+              <div class="placa-wrap">
+                <span class="placa-tag">${escapeHtml(item.placa)}</span>
+                <button class="btn-icon" title="Copiar placa" onclick="copiarTexto('${escapeHtml(item.placa)}', 'Placa copiada')">📋</button>
+              </div>
+              <div style="display:flex; gap:5px; align-items:center;">
+                ${item.documentoPdfUrl ? '<span class="badge b-doc" title="Tiene documento adjunto">📎 PDF</span>' : ''}
+                <span class="badge ${estadoClass(item.estado)}">${escapeHtml(item.estado || 'Bueno')}</span>
+              </div>
+            </div>
+            <div class="asset-title" onclick="verDetalle('${escapeHtml(item.placa)}')">${escapeHtml(item.descripcion)}</div>
+            <div class="asset-meta">
+              <div>👤 <strong>Cuentadante:</strong> ${escapeHtml(item.cuentadante)} (${escapeHtml(item.documento)})</div>
+              <div>📍 <strong>Ubicación:</strong> ${escapeHtml(item.ambiente || item.sede || 'Sin ubicación')}</div>
+              <div>📄 <strong>Acta:</strong> ${escapeHtml(item.numeroActa || 'Sin acta')} • <strong>Marca:</strong> ${escapeHtml(item.marca || 'N/A')}</div>
+            </div>
+          </div>
+          <div class="asset-footer">
+            <span class="price-text">${moneyFmt.format(Number(item.valor) || 0)}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" title="Duplicar para registrar uno similar" onclick="duplicarBien('${escapeHtml(item.placa)}')">📑</button>
+              <button class="btn btn-sm btn-purple" onclick="verDetalle('${escapeHtml(item.placa)}')">👁️ Abrir Ficha</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderInventario() {
+      const lista = getFiltrados();
+      actualizarKPIs(lista);
+      const container = document.getElementById('resultsContainer');
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>No se encontraron documentos ni bienes</h3>
+            <p style="margin: 8px 0 14px;">Prueba limpiando los filtros o registra un nuevo bien.</p>
+            <button class="btn btn-purple" onclick="resetFiltros()">Ver todo el inventario</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentTab === 'grouped') {
+        const grupos = new Map();
+        lista.forEach(item => {
+          const key = item.documento || 'Sin Documento';
+          if (!grupos.has(key)) {
+            grupos.set(key, {
+              documento: key,
+              cuentadante: item.cuentadante || 'Sin Nombre',
+              cargo: item.cargo || '',
+              items: [],
+              valor: 0
+            });
+          }
+          const g = grupos.get(key);
+          g.items.push(item);
+          g.valor += Number(item.valor) || 0;
+        });
+
+        container.innerHTML = Array.from(grupos.values()).map((g, idx) => `
+          <div class="group-card">
+            <div class="group-header" onclick="document.getElementById('grp_${idx}').style.display = document.getElementById('grp_${idx}').style.display === 'none' ? 'block' : 'none'">
+              <div>
+                <strong style="font-size:15.5px; color:var(--sena-purple-dark);">👤 ${escapeHtml(g.cuentadante)}</strong>
+                <span class="placa-tag" style="margin-left:8px;">NIT/CC: ${escapeHtml(g.documento)}</span>
+                ${g.cargo ? `<span style="font-size:12px; color:var(--muted); margin-left:8px;">${escapeHtml(g.cargo)}</span>` : ''}
+              </div>
+              <div style="display:flex; gap:12px; align-items:center;">
+                <span class="badge b-doc">${g.items.length} bien(es)</span>
+                <strong class="price-text">${moneyFmt.format(g.valor)}</strong>
+              </div>
+            </div>
+            <div class="group-body" id="grp_${idx}">
+              <div class="cards-grid">${g.items.map(renderCardHtml).join('')}</div>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      if (currentView === 'cards') {
+        container.innerHTML = `<div class="cards-grid">${lista.map(renderCardHtml).join('')}</div>`;
+      } else {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Placa</th>
+                  <th>Descripción del Bien</th>
+                  <th>Cuentadante / NIT</th>
+                  <th>Ambiente / Centro</th>
+                  <th>Acta / Doc</th>
+                  <th>Estado</th>
+                  <th>Valor</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${lista.map(item => `
+                  <tr>
+                    <td>
+                      <div class="placa-wrap">
+                        <span class="placa-tag">${escapeHtml(item.placa)}</span>
+                        <button class="btn-icon" title="Copiar placa" onclick="copiarTexto('${escapeHtml(item.placa)}', 'Placa')">📋</button>
+                      </div>
+                    </td>
+                    <td><strong>${escapeHtml(item.descripcion)}</strong><br><small style="color:var(--muted)">${escapeHtml(item.marca)} ${escapeHtml(item.modelo)} • S/N: ${escapeHtml(item.serie || '-')}</small></td>
+                    <td>${escapeHtml(item.cuentadante)}<br><small style="color:var(--muted)">Doc: ${escapeHtml(item.documento)}</small></td>
+                    <td>${escapeHtml(item.ambiente || '-')}<br><small style="color:var(--muted)">${escapeHtml(item.centro || '')}</small></td>
+                    <td>
+                      ${escapeHtml(item.numeroActa || '-')}
+                      ${item.documentoPdfUrl ? `<br><span class="badge b-doc">📎 Adjunto</span>` : ''}
+                    </td>
+                    <td><span class="badge ${estadoClass(item.estado)}">${escapeHtml(item.estado)}</span></td>
+                    <td><strong>${moneyFmt.format(Number(item.valor) || 0)}</strong></td>
+                    <td style="white-space:nowrap;">
+                      <button class="btn btn-sm" title="Duplicar" onclick="duplicarBien('${escapeHtml(item.placa)}')">📑</button>
+                      <button class="btn btn-sm btn-purple" onclick="verDetalle('${escapeHtml(item.placa)}')">Ficha</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function esImagen(url) {
+      return /\.(png|jpg|jpeg|webp|gif)(\?|$)/i.test(url || '') || String(url || '').startsWith('data:image/');
+    }
+
+    function esPdf(url) {
+      return /\.pdf(\?|$)/i.test(url || '') || String(url || '').startsWith('data:application/pdf');
+    }
+
+    async function cambiarEstadoRapido(placa, nuevoEstado) {
+      const item = inventario.find(i => i.placa === placa);
+      if (!item) return;
+      const actualizado = { ...item, estado: nuevoEstado };
+
+      if (usingServerDb) {
+        try {
+          const res = await fetch('/api/inventario', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(actualizado)
+          });
+          if (res.ok) {
+            await cargarInventario();
+            verDetalle(placa);
+            showToast(`✅ Estado actualizado a "${nuevoEstado}"`);
+            return;
+          }
+        } catch {}
+      }
+
+      const idx = inventario.findIndex(i => i.placa === placa);
+      if (idx >= 0) inventario[idx] = actualizado;
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(inventario));
+      renderInventario();
+      verDetalle(placa);
+      showToast(`✅ Estado actualizado a "${nuevoEstado}"`);
+    }
+
+    function verDetalle(placa) {
+      const item = inventario.find(i => i.placa === placa);
+      if (!item) return;
+
+      const estados = ['Bueno', 'Regular', 'En Mantenimiento', 'De Baja'];
+      let previewHtml = '';
+      if (item.documentoPdfUrl) {
+        if (esImagen(item.documentoPdfUrl)) {
+          previewHtml = `<img src="${escapeHtml(item.documentoPdfUrl)}" alt="Documento adjunto" style="max-width:100%; max-height:360px; border-radius:10px; margin-top:10px; border:1px solid var(--border);">`;
+        } else if (esPdf(item.documentoPdfUrl)) {
+          previewHtml = `<iframe class="doc-preview-frame" src="${escapeHtml(item.documentoPdfUrl)}"></iframe>`;
+        }
+      }
+
+      document.getElementById('detailTitle').textContent = `Ficha Técnica • ${item.placa}`;
+      document.getElementById('detailBody').innerHTML = `
+        <div style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="placa-tag" style="font-size:14px;">${escapeHtml(item.placa)}</span>
+            <button class="btn-icon" onclick="copiarTexto('${escapeHtml(item.placa)}', 'Placa')">📋 Copiar</button>
+            <span class="badge ${estadoClass(item.estado)}">${escapeHtml(item.estado)}</span>
+          </div>
+          <strong style="font-size:18px; color:var(--sena-purple-dark);">${moneyFmt.format(Number(item.valor) || 0)}</strong>
+        </div>
+
+        <h4 style="font-size:17px; margin-bottom:6px;">${escapeHtml(item.descripcion)}</h4>
+
+        <div class="status-pills">
+          <span style="font-size:12px; color:var(--muted); align-self:center; font-weight:600;">Cambio rápido de estado:</span>
+          ${estados.map(est => `
+            <button class="status-pill-btn ${item.estado === est ? 'active' : ''}" onclick="cambiarEstadoRapido('${escapeHtml(item.placa)}', '${est}')">${est}</button>
+          `).join('')}
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item"><span>Cuentadante</span><strong>${escapeHtml(item.cuentadante)}</strong></div>
+          <div class="detail-item"><span>Documento (NIT / CC)</span><strong>${escapeHtml(item.documento)}</strong></div>
+          <div class="detail-item"><span>Tipo de Custodia</span><strong>${escapeHtml(item.tipoCuentadante || 'Individual')}</strong></div>
+          <div class="detail-item"><span>Cargo</span><strong>${escapeHtml(item.cargo || '-')}</strong></div>
+          <div class="detail-item"><span>Marca / Modelo</span><strong>${escapeHtml(item.marca || '-')} / ${escapeHtml(item.modelo || '-')}</strong></div>
+          <div class="detail-item"><span>Número de Serie</span><strong>${escapeHtml(item.serie || '-')}</strong></div>
+          <div class="detail-item"><span>Regional</span><strong>${escapeHtml(item.regional || '-')}</strong></div>
+          <div class="detail-item"><span>Centro de Formación</span><strong>${escapeHtml(item.centro || '-')}</strong></div>
+          <div class="detail-item"><span>Sede</span><strong>${escapeHtml(item.sede || '-')}</strong></div>
+          <div class="detail-item"><span>Ambiente / Ubicación</span><strong>${escapeHtml(item.ambiente || '-')}</strong></div>
+          <div class="detail-item"><span>Número de Acta SACB</span><strong>${escapeHtml(item.numeroActa || '-')}</strong></div>
+          <div class="detail-item"><span>Fecha Asignación</span><strong>${escapeHtml(item.fechaAsignacion || '-')}</strong></div>
+        </div>
+
+        <div style="margin-top:12px; padding:12px 14px; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:13px;">
+          <strong>Observaciones:</strong> ${escapeHtml(item.observaciones || 'Sin observaciones registradas.')}
+        </div>
+
+        ${item.documentoPdfUrl ? `
+          <div style="margin-top:14px; padding:12px; background:#f8fafc; border:1px solid var(--border); border-radius:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong>📎 Documento Adjunto: ${escapeHtml(item.documentoNombre || 'Archivo de soporte')}</strong>
+              <a href="${escapeHtml(item.documentoPdfUrl)}" target="_blank" download class="btn btn-sm btn-purple">⬇️ Abrir / Descargar</a>
+            </div>
+            ${previewHtml}
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('btnEditItem').onclick = () => {
+        closeModal('detailModal');
+        openFormModal(item);
+      };
+      document.getElementById('btnDuplicateItem').onclick = () => {
+        closeModal('detailModal');
+        duplicarBien(item.placa);
+      };
+      document.getElementById('btnDeleteItem').onclick = () => eliminarBien(item.placa);
+
+      openModal('detailModal');
+    }
+
+    function duplicarBien(placa) {
+      const orig = inventario.find(i => i.placa === placa);
+      if (!orig) return;
+      const copia = { ...orig, id: '', placa: '', serie: '' };
+      openFormModal(copia, true);
+      showToast('📑 Plantilla duplicada: ingresa la nueva placa y serial.');
+    }
+
+    function actualizarUiArchivo(url, nombre) {
+      const info = document.getElementById('uploadedFileInfo');
+      document.getElementById('fPdfUrl').value = url || '';
+      document.getElementById('fDocNombre').value = nombre || '';
+      if (url) {
+        info.style.display = 'flex';
+        document.getElementById('uploadedFileName').textContent = `📎 ${nombre || 'Documento adjunto listo'}`;
+      } else {
+        info.style.display = 'none';
+        document.getElementById('uploadedFileName').textContent = '';
+      }
+    }
+
+    function quitarDocumentoAdjunto() {
+      actualizarUiArchivo('', '');
+      document.getElementById('fDocFile').value = '';
+    }
+
+    async function subirDocumentoArchivo(file) {
+      if (!file) return;
+      const label = document.getElementById('uploadLabel');
+      label.textContent = `⏳ Subiendo "${file.name}"...`;
+
+      const reader = new FileReader();
+      reader.onload = async e => {
+        const dataUrl = e.target.result;
+        if (usingServerDb) {
+          try {
+            const res = await fetch('/api/documentos', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ filename: file.name, contentBase64: dataUrl })
+            });
+            const data = await res.json();
+            if (res.ok && data.ok) {
+              actualizarUiArchivo(data.url, file.name);
+              label.textContent = '📎 Haz clic o arrastra otro archivo para reemplazar';
+              showToast(`✅ Documento "${file.name}" alojado en el servidor.`);
+              return;
+            }
+          } catch {}
+        }
+        actualizarUiArchivo(dataUrl, file.name);
+        label.textContent = '📎 Haz clic o arrastra otro archivo para reemplazar';
+        showToast(`✅ Documento "${file.name}" adjuntado localmente.`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openFormModal(item = null, esDuplicado = false) {
+      document.getElementById('formModalTitle').textContent = esDuplicado
+        ? 'Duplicar Bien (Nueva Placa)'
+        : (item ? `Editar Bien ${item.placa}` : 'Registrar Nuevo Bien / Documento');
+
+      document.getElementById('fId').value = item ? (item.id || '') : '';
+      document.getElementById('fPlaca').value = item ? (item.placa || '') : '';
+      document.getElementById('fDocumento').value = item ? (item.documento || '') : '';
+      document.getElementById('fCuentadante').value = item ? (item.cuentadante || '') : '';
+      document.getElementById('fTipoCuentadante').value = item ? (item.tipoCuentadante || 'Cuentadante Individual') : 'Cuentadante Individual';
+      document.getElementById('fCargo').value = item ? (item.cargo || '') : '';
+      document.getElementById('fDescripcion').value = item ? (item.descripcion || '') : '';
+      document.getElementById('fMarca').value = item ? (item.marca || '') : '';
+      document.getElementById('fModelo').value = item ? (item.modelo || '') : '';
+      document.getElementById('fSerie').value = item ? (item.serie || '') : '';
+      document.getElementById('fEstado').value = item ? (item.estado || 'Bueno') : 'Bueno';
+      document.getElementById('fValor').value = item ? (item.valor || 0) : '';
+      document.getElementById('fFecha').value = item ? (item.fechaAsignacion || '') : new Date().toISOString().split('T')[0];
+      document.getElementById('fRegional').value = item ? (item.regional || 'Distrito Capital') : 'Distrito Capital';
+      document.getElementById('fCentro').value = item ? (item.centro || '') : '';
+      document.getElementById('fSede').value = item ? (item.sede || '') : '';
+      document.getElementById('fAmbiente').value = item ? (item.ambiente || '') : '';
+      document.getElementById('fActa').value = item ? (item.numeroActa || '') : '';
+      document.getElementById('fObservaciones').value = item ? (item.observaciones || '') : '';
+      document.getElementById('uploadLabel').textContent = '📎 Haz clic o arrastra un archivo PDF / imagen aquí para alojarlo';
+      actualizarUiArchivo(item ? (item.documentoPdfUrl || '') : '', item ? (item.documentoNombre || '') : '');
+
+      openModal('formModal');
+      setTimeout(() => document.getElementById('fPlaca').focus(), 80);
+    }
+
+    async function guardarBien(e) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('fId').value || undefined,
+        placa: document.getElementById('fPlaca').value.trim().toUpperCase(),
+        documento: document.getElementById('fDocumento').value.trim(),
+        cuentadante: document.getElementById('fCuentadante').value.trim(),
+        tipoCuentadante: document.getElementById('fTipoCuentadante').value,
+        cargo: document.getElementById('fCargo').value.trim(),
+        descripcion: document.getElementById('fDescripcion').value.trim(),
+        marca: document.getElementById('fMarca').value.trim(),
+        modelo: document.getElementById('fModelo').value.trim(),
+        serie: document.getElementById('fSerie').value.trim(),
+        estado: document.getElementById('fEstado').value,
+        valor: Number(document.getElementById('fValor').value) || 0,
+        fechaAsignacion: document.getElementById('fFecha').value,
+        regional: document.getElementById('fRegional').value.trim(),
+        centro: document.getElementById('fCentro').value.trim(),
+        sede: document.getElementById('fSede').value.trim(),
+        ambiente: document.getElementById('fAmbiente').value.trim(),
+        numeroActa: document.getElementById('fActa').value.trim(),
+        documentoPdfUrl: document.getElementById('fPdfUrl').value.trim(),
+        documentoNombre: document.getElementById('fDocNombre').value.trim(),
+        observaciones: document.getElementById('fObservaciones').value.trim()
+      };
+
+      if (usingServerDb) {
+        try {
+          const res = await fetch('/api/inventario', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Error guardando');
+          await cargarInventario();
+          closeModal('formModal');
+          showToast('✅ Guardado en la base de datos.');
+          return;
+        } catch {
+          showToast('⚠️ Error en servidor, guardando localmente...');
+        }
+      }
+
+      const idx = inventario.findIndex(i => i.placa === payload.placa);
+      if (idx >= 0) inventario[idx] = { ...inventario[idx], ...payload };
+      else inventario.unshift({ ...payload, id: 'INV-' + Date.now().toString(36).toUpperCase() });
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(inventario));
+      poblarFiltrosYAtajos();
+      renderInventario();
+      closeModal('formModal');
+      showToast('✅ Guardado localmente.');
+    }
+
+    async function eliminarBien(placa) {
+      if (!confirm(`¿Seguro que deseas eliminar el bien con placa ${placa}?`)) return;
+
+      if (usingServerDb) {
+        try {
+          await fetch(`/api/inventario?placa=${encodeURIComponent(placa)}`, { method: 'DELETE' });
+          await cargarInventario();
+          closeModal('detailModal');
+          showToast(`🗑️ Bien ${placa} eliminado.`);
+          return;
+        } catch {}
+      }
+
+      inventario = inventario.filter(i => i.placa !== placa);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(inventario));
+      poblarFiltrosYAtajos();
+      renderInventario();
+      closeModal('detailModal');
+      showToast(`🗑️ Bien ${placa} eliminado.`);
+    }
+
+    function openImportModal() {
+      document.getElementById('csvPasteArea').value = '';
+      openModal('importModal');
+    }
+
+    function descargarPlantillaCSV() {
+      const plantilla = [
+        'placa;documento;cuentadante;descripcion;marca;modelo;serie;centro;ambiente;estado;valor;numeroActa;observaciones',
+        'SENA-2026-0001;1020304050;Carlos Alberto Restrepo;Monitor Dell 27 pulgadas;Dell;P2723D;SN-99102;CEET;Ambiente 302;Bueno;1200000;SACB-ACT-2026-01;En perfecto estado'
+      ].join('\n');
+      const blob = new Blob(['\uFEFF' + plantilla], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'plantilla-inventario-sena.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('⬇️ Plantilla CSV descargada.');
+    }
+
+    function leerArchivoCSV(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { document.getElementById('csvPasteArea').value = e.target.result; };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    async function procesarImportacion() {
+      const raw = document.getElementById('csvPasteArea').value.trim();
+      if (!raw) return showToast('Pega o sube un archivo CSV primero.');
+
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return showToast('Debe haber encabezados y al menos una fila.');
+
+      const sep = lines[0].includes('\t') ? '\t' : (lines[0].includes(';') ? ';' : ',');
+      const headers = lines[0].split(sep).map(h => h.trim().toLowerCase());
+
+      const nuevos = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(sep).map(c => c.trim().replace(/^"|"$/g, ''));
+        if (cols.length < 2) continue;
+        const obj = {};
+        headers.forEach((h, idx) => {
+          const val = cols[idx] || '';
+          if (h.includes('placa')) obj.placa = val.toUpperCase();
+          else if (h.includes('doc') || h.includes('nit') || h.includes('ced')) obj.documento = val;
+          else if (h.includes('cuentadante') || h.includes('responsable')) obj.cuentadante = val;
+          else if (h.includes('desc') || h.includes('nombre') || h.includes('bien') || h.includes('elemento')) obj.descripcion = val;
+          else if (h.includes('marca')) obj.marca = val;
+          else if (h.includes('modelo')) obj.modelo = val;
+          else if (h.includes('serie') || h.includes('serial')) obj.serie = val;
+          else if (h.includes('centro')) obj.centro = val;
+          else if (h.includes('ambiente') || h.includes('ubic')) obj.ambiente = val;
+          else if (h.includes('estado')) obj.estado = val || 'Bueno';
+          else if (h.includes('valor') || h.includes('precio')) obj.valor = Number(val.replace(/[^\d]/g, '')) || 0;
+          else if (h.includes('acta')) obj.numeroActa = val;
+          else if (h.includes('obs')) obj.observaciones = val;
+        });
+        if (obj.placa && obj.descripcion) nuevos.push(obj);
+      }
+
+      if (nuevos.length === 0) {
+        return showToast('No se detectaron filas con "placa" y "descripcion".');
+      }
+
+      if (usingServerDb) {
+        try {
+          const res = await fetch('/api/inventario/bulk', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: nuevos })
+          });
+          if (res.ok) {
+            await cargarInventario();
+            closeModal('importModal');
+            showToast(`⚡ ${nuevos.length} bienes importados.`);
+            return;
+          }
+        } catch {}
+      }
+
+      nuevos.forEach(n => {
+        const idx = inventario.findIndex(x => x.placa === n.placa);
+        if (idx >= 0) inventario[idx] = { ...inventario[idx], ...n };
+        else inventario.unshift(n);
+      });
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(inventario));
+      poblarFiltrosYAtajos();
+      renderInventario();
+      closeModal('importModal');
+      showToast(`⚡ ${nuevos.length} bienes importados localmente.`);
+    }
+
+    function exportarCSV() {
+      const lista = getFiltrados();
+      if (lista.length === 0) return showToast('No hay registros para exportar.');
+
+      const cols = ['placa', 'documento', 'cuentadante', 'descripcion', 'marca', 'modelo', 'serie', 'regional', 'centro', 'sede', 'ambiente', 'estado', 'valor', 'fechaAsignacion', 'numeroActa', 'observaciones'];
+      const filas = [
+        cols.join(';'),
+        ...lista.map(item => cols.map(c => `"${String(item[c] || '').replace(/"/g, '""')}"`).join(';'))
+      ];
+      const blob = new Blob(['\uFEFF' + filas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `inventario-sena-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📊 Archivo CSV descargado.');
+    }
+
+    // Drag & drop en la zona de carga de archivo
+    const dz = document.getElementById('uploadDropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('drag');
+      if (e.dataTransfer.files.length) subirDocumentoArchivo(e.dataTransfer.files[0]);
+    });
+
+    // Cerrar modales con clic afuera o Esc; atajo "/" o Ctrl+K para buscar
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      } else if ((e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) || (e.ctrlKey && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        document.getElementById('globalSearch').focus();
+      }
+    });
+
+    cargarInventario();
+  </script>
+</body>
+</html>
