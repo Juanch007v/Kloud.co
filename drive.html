@@ -8,24 +8,36 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; z-index: 10; position: sticky; top: 0; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand i { color: #38bdf8; }
     .search-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 7px 16px; display: flex; align-items: center; gap: 8px; width: 320px; max-width: 50vw; }
     .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 100%; font-size: 0.85rem; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #22c55e; }
-    .layout { display: flex; flex: 1; }
-    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 18px; background: #0b1120; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #cbd5e1; }
+    .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
+    .btn-volver { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-volver:hover { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.15); }
+    .layout { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; background: #0b1120; overflow-y: auto; flex-shrink: 0; }
+    .nav-item { padding: 10px 14px; border-radius: 10px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: 0.15s; border: none; background: transparent; text-align: left; width: 100%; font-family: inherit; }
+    .nav-item[aria-selected="true"] { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; box-shadow: 0 0 0 1px rgba(56,189,248,0.15); }
+    .nav-item:hover { background: rgba(255,255,255,0.06); }
     .btn-upload { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 12px; background: #fff; color: #0a0a0a; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; transition: 0.15s; }
     .btn-upload:hover { filter: brightness(0.95); }
-    .nav-item { padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.15s; }
-    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
-    .nav-item:hover { background: rgba(255,255,255,0.06); }
-    .storage-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; }
+    .sidebar-footer { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 14px; }
     .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 7px 0 3px 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
-    .bar-fill { height: 100%; width: 4%; background: #38bdf8; transition: width 0.5s ease; }
-    .main { flex: 1; padding: 28px; }
+    .bar-fill { height: 100%; background: #38bdf8; transition: width 0.5s ease; }
+    .capacidad-select { margin-top: 10px; }
+    .capacidad-select label { display: block; font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; font-weight: 600; }
+    .capacidad-btn { display: block; width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: #cbd5e1; font-size: 0.82rem; text-align: left; cursor: pointer; transition: 0.15s; margin-bottom: 4px; font-family: inherit; }
+    .capacidad-btn:hover { border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); color: #fff; }
+    .capacidad-btn.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
+    .main { flex: 1; overflow-y: auto; padding: 28px; max-width: none; }
+    .tabpanel { display: none; animation: fadeIn 0.2s ease; }
+    .tabpanel.is-active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
     .file-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s; cursor: default; }
@@ -40,6 +52,8 @@
     .btn-sm:hover { border-color: rgba(56,189,248,0.5); color: #fff; }
     .btn-sm.rojo { border-color: rgba(239,68,68,0.4); color: #fca5a5; }
     .btn-sm.rojo:hover { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.6); }
+    .btn-sm.verde { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); color: #86efac; }
+    .btn-sm.verde:hover { background: rgba(34,197,94,0.22); }
     .empty { text-align: center; padding: 60px 20px; color: #64748b; }
     .empty i { font-size: 2.5rem; margin-bottom: 10px; color: #94a3b8; display: block; }
     .breadcrumb { font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
@@ -47,7 +61,7 @@
     .breadcrumb a:hover { text-decoration: underline; }
     .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
     .modal.activo { display: flex; }
-    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 420px; max-width: 90vw; max-height: 85vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 460px; max-width: 92vw; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
     .modal-card h4 { font-size: 1.05rem; margin-bottom: 18px; color: #f8fafc; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
     .preview-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
@@ -56,6 +70,12 @@
     .preview-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: #cbd5e1; font-size: 1.5rem; cursor: pointer; }
     .preview-content { max-height: 60vh; overflow-y: auto; color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
     .preview-img { max-width: 100%; max-height: 60vh; border-radius: 8px; display: block; margin: 0 auto; }
+    .s3-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+    .s3-card h3 { font-size: 1rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .s3-card h3 i { color: #38bdf8; }
+    .cred-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); margin-bottom: 10px; font-size: 0.85rem; color: #cbd5e1; }
+    .cred-row code { color: #fbbf24; background: rgba(251,191,36,0.1); padding: 2px 6px; border-radius: 4px; }
+    .endpoint-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 8px; border: 1px solid rgba(34,197,94,0.2); background: rgba(34,197,94,0.05); color: #86efac; font-size: 0.85rem; margin-top: 10px; }
     @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
   </style>
 </head>
@@ -67,19 +87,24 @@
       <input type="text" id="buscarInput" placeholder="Buscar en tu unidad...">
     </div>
     <div class="topbar-right"><i class="fa-solid fa-circle-check"></i> Respaldo automático activo</div>
+    <a href="index.html#catalogo" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
   </header>
 
   <div class="layout">
     <aside class="sidebar">
-      <label class="btn-upload">
-        <i class="fa-solid fa-plus"></i> Subir archivo
+      <button class="nav-item" data-tab="archivos" aria-selected="true"><i class="fa-solid fa-hard-drive"></i> Mis archivos</button>
+      <button class="nav-item" data-tab="credenciales"><i class="fa-solid fa-key"></i> Credenciales S3</button>
+      <label class="btn-upload"><i class="fa-solid fa-plus"></i> Subir archivo
         <input type="file" id="inputSubir" multiple style="display:none;">
       </label>
-      <div class="nav-item activo"><i class="fa-solid fa-hard-drive"></i> Mi Unidad</div>
-      <div class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i> Respaldos</div>
-      <div class="nav-item"><i class="fa-solid fa-trash"></i> Papelera</div>
-
-      <div class="storage-box">
+      <div class="capacidad-select">
+        <label>Capacidad del plan</label>
+        <button type="button" class="capacidad-btn activo" data-cap="100">100 GB</button>
+        <button type="button" class="capacidad-btn" data-cap="500">500 GB</button>
+        <button type="button" class="capacidad-btn" data-cap="1024">1 TB</button>
+        <button type="button" class="capacidad-btn" data-cap="2048">2 TB</button>
+      </div>
+      <div class="sidebar-footer">
         <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Almacenamiento</div>
         <div class="bar"><div class="bar-fill" id="barFill"></div></div>
         <div id="storageText">0 MB usados de 100 GB</div>
@@ -87,16 +112,39 @@
     </aside>
 
     <main class="main">
-      <div class="main-header">
-        <div class="breadcrumb" id="breadcrumb"><i class="fa-solid fa-hard-drive"></i> <span id="rutaActual">Mi Unidad</span></div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn-sm" id="btnNuevaCarpeta"><i class="fa-solid fa-folder-plus"></i> Carpeta</button>
-          <button type="button" class="btn-sm verde" id="btnSubirArchivo"><i class="fa-solid fa-cloud-arrow-up"></i> Subir</button>
+      <!-- Archivos -->
+      <section class="tabpanel is-active" role="tabpanel" data-tab="archivos" id="archivos">
+        <div class="main-header">
+          <div class="breadcrumb" id="breadcrumb"><i class="fa-solid fa-hard-drive"></i> <span id="rutaActual">Mi Unidad</span></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-sm" id="btnNuevaCarpeta"><i class="fa-solid fa-folder-plus"></i> Carpeta</button>
+            <button type="button" class="btn-sm verde" id="btnSubirArchivo"><i class="fa-solid fa-cloud-arrow-up"></i> Subir</button>
+          </div>
         </div>
-      </div>
-      <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:10px;" id="fileCount">0 archivo(s)</div>
-      <div class="grid" id="filesGrid"></div>
-      <div class="empty" id="emptyState"><i class="fa-solid fa-cloud-arrow-up"></i> No hay archivos aún. Haz clic en <strong>+ Subir</strong> para respaldarlos.</div>
+        <div style="font-size:0.82rem;color:#94a3b8;margin-bottom:10px;" id="fileCount">0 archivo(s)</div>
+        <div class="grid" id="filesGrid"></div>
+        <div class="empty" id="emptyState"><i class="fa-solid fa-cloud-arrow-up"></i> No hay archivos aún. Haz clic en <strong>+ Subir</strong> para respaldarlos.</div>
+      </section>
+
+      <!-- Credenciales S3 -->
+      <section class="tabpanel" role="tabpanel" data-tab="credenciales" id="credenciales">
+        <div class="s3-card">
+          <h3><i class="fa-solid fa-key"></i> Credenciales de acceso S3</h3>
+          <div class="cred-row">
+            <div><strong>Access Key ID</strong></div>
+            <div><code id="s3AccessKey">KLD-****-****</code> <button type="button" class="btn-sm" onclick="copiarTexto('s3AccessKey')"><i class="fa-solid fa-copy"></i></button></div>
+          </div>
+          <div class="cred-row">
+            <div><strong>Secret Access Key</strong></div>
+            <div><code id="s3SecretKey">****-****-****</code> <button type="button" class="btn-sm" onclick="copiarTexto('s3SecretKey')"><i class="fa-solid fa-copy"></i></button></div>
+          </div>
+          <div class="endpoint-row">
+            <div><strong>Endpoint</strong></div>
+            <div><code>s3.kloud.co</code> | Región: <code>us-east-1 (Miami)</code></div>
+          </div>
+          <p style="font-size:0.78rem;color:#94a3b8;margin-top:14px;">Usa estas credenciales con cualquier cliente S3 compatible (AWS CLI, Cyberduck, etc.) para subir archivos directamente a tu unidad Kloud Drive.</p>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -141,6 +189,7 @@
     let rutaActual = [];
     let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
     if (!Array.isArray(archivos)) archivos = [];
+    let capacidadSeleccionada = 100; // GB
     let renombrarIdx = null;
 
     const $ = id => document.getElementById(id);
@@ -157,10 +206,7 @@
       if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
       return (bytes / 1048576).toFixed(2) + ' MB';
     }
-    function formatDate(iso) {
-      if (!iso) return '-';
-      return new Date(iso).toLocaleDateString('es-CO');
-    }
+    function formatDate(iso) { if (!iso) return '-'; return new Date(iso).toLocaleDateString('es-CO'); }
     function getIcon(nombre) {
       const ext = nombre.split('.').pop().toLowerCase();
       const map = { pdf: 'fa-file-pdf', doc: 'fa-file-word', docx: 'fa-file-word', xls: 'fa-file-excel', xlsx: 'fa-file-excel', ppt: 'fa-file-powerpoint', pptx: 'fa-file-powerpoint', zip: 'fa-file-zipper', rar: 'fa-file-zipper', jpg: 'fa-file-image', jpeg: 'fa-file-image', png: 'fa-file-image', gif: 'fa-file-image', mp4: 'fa-file-video', mp3: 'fa-file-audio', txt: 'fa-file-lines', html: 'fa-file-code', css: 'fa-file-code', js: 'fa-file-code', json: 'fa-file-code', php: 'fa-file-code', sql: 'fa-database' };
@@ -171,9 +217,7 @@
       return map[ext] || '#94a3b8';
     }
 
-    function obtenerRutaMostrar() {
-      return rutaActual.length === 0 ? 'Mi Unidad' : rutaActual.join(' / ');
-    }
+    function obtenerRutaMostrar() { return rutaActual.length === 0 ? 'Mi Unidad' : rutaActual.join(' / '); }
     function filtrarArchivos() {
       const q = $('buscarInput').value.toLowerCase();
       return archivos.filter(a => a.nombre.toLowerCase().includes(q) && a.ruta.join('/') === rutaActual.join('/'));
@@ -190,8 +234,9 @@
       breadcrumb.textContent = obtenerRutaMostrar();
 
       const totalBytes = archivos.reduce((acc, a) => (a.ruta.join('/') === rutaActual.join('/') ? acc + a.size : acc), 0);
-      $('storageText').textContent = `${formatSize(totalBytes)} usados de ${capLabel}`;
-      $('barFill').style.width = Math.min(100, (totalBytes / (100 * 1024 * 1024)) * 100) + '%';
+      const capBytes = capacidadSeleccionada * 1024 * 1024 * 1024;
+      $('storageText').textContent = `${formatSize(totalBytes)} usados de ${capacidadSeleccionada} GB`;
+      $('barFill').style.width = Math.min(100, (totalBytes / capBytes) * 100) + '%';
 
       filtrados.forEach((a, idx) => {
         const esCarpeta = a.tipo === 'carpeta';
@@ -208,6 +253,7 @@
             ${!esCarpeta ? `<button class="btn-sm" onclick="previsualizar(${idx})" title="Ver"><i class="fa-solid fa-eye"></i></button>` : `<button class="btn-sm" onclick="abrirCarpeta(${idx})" title="Abrir"><i class="fa-solid fa-right-long"></i></button>`}
             <button class="btn-sm" onclick="renombrar(${idx})" title="Renombrar"><i class="fa-solid fa-pen"></i></button>
             <button class="btn-sm rojo" onclick="eliminar(${idx})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+            <button class="btn-sm" onclick="descargar(${idx})" title="Descargar"><i class="fa-solid fa-download"></i></button>
           </div>
         `;
         grid.appendChild(card);
@@ -215,17 +261,12 @@
     }
     function abrirCarpeta(idx) {
       const a = archivos[idx];
-      if (a.tipo === 'carpeta') {
-        rutaActual.push(a.nombre);
-        render();
-      }
+      if (a.tipo === 'carpeta') { rutaActual.push(a.nombre); render(); }
     }
     function subirPadre() {
-      if (rutaActual.length > 0) {
-        rutaActual.pop();
-        render();
-      }
+      if (rutaActual.length > 0) { rutaActual.pop(); render(); }
     }
+    $('breadcrumb').addEventListener('click', subirPadre);
     window.previsualizar = function(idx) {
       const a = archivos[idx];
       if (a.tipo === 'carpeta') return;
@@ -252,6 +293,11 @@
       render();
       mostrarMensaje('Elemento eliminado (demo).');
     };
+    window.descargar = function(idx) {
+      const a = archivos[idx];
+      if (a.tipo === 'carpeta') { mostrarMensaje('No se pueden descargar carpetas (demo).'); return; }
+      mostrarMensaje('Descargando ' + a.nombre + '... (demo)');
+    };
 
     function guardar() {
       localStorage.setItem('kloudDriveFiles', JSON.stringify(archivos));
@@ -260,16 +306,7 @@
 
     $('inputSubir').addEventListener('change', (e) => {
       Array.from(e.target.files).forEach(file => {
-        archivos.unshift({
-          nombre: file.name,
-          tipo: 'archivo',
-          tamano: file.size,
-          size: file.size,
-          fecha: new Date().toISOString(),
-          ruta: [...rutaActual],
-          mime: file.type,
-          contenido: ''
-        });
+        archivos.unshift({ nombre: file.name, tipo: 'archivo', size: file.size, fecha: new Date().toISOString(), ruta: [...rutaActual], mime: file.type, contenido: '' });
       });
       e.target.value = '';
       guardar();
@@ -299,8 +336,50 @@
     $('cerrarPreview').onclick = () => { $('modalPreview').classList.remove('activo'); };
     $('buscarInput').addEventListener('input', render);
 
-    // Click en breadcrumb para subir de nivel
-    $('breadcrumb').addEventListener('click', () => { subirPadre(); });
+    /* ---------- Sistema de pestañas ---------- */
+    const TABS = ['archivos', 'credenciales'];
+    const navItems = document.querySelectorAll('.nav-item[data-tab]');
+    const panels = document.querySelectorAll('.tabpanel');
+    function setHashNoScroll(hash) { if (history.pushState) history.pushState(null, null, hash); else location.hash = hash; }
+    function activarTabla(tab) {
+      if (!TABS.includes(tab)) return;
+      navItems.forEach(item => { const active = item.dataset.tab === tab; item.setAttribute('aria-active', active ? 'true' : 'false'); item.setAttribute('aria-selected', active ? 'true' : 'false'); });
+      panels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.tab === tab));
+      setHashNoScroll('#' + tab);
+    }
+    navItems.forEach(item => item.addEventListener('click', () => activarTabla(item.dataset.tab)));
+    const hashInicial = location.hash.replace('#', '');
+    if (hashInicial && TABS.includes(hashInicial)) activarTabla(hashInicial);
+    window.addEventListener('hashchange', () => { const h = location.hash.replace('#',''); if (h && TABS.includes(h)) activarTabla(h); });
+
+    /* ---------- Capacidad ---------- */
+    function generarClaves() {
+      const accessKey = 'KLD' + Math.random().toString(36).substring(2, 12).toUpperCase();
+      const secretKey = Math.random().toString(36).substring(2, 24) + Math.random().toString(36).substring(2, 24);
+      return { accessKey, secretKey };
+    }
+    let claves = generarClaves();
+    $('s3AccessKey').textContent = claves.accessKey;
+    $('s3SecretKey').textContent = claves.secretKey;
+    window.copiarTexto = function(id) {
+      const el = $(id);
+      navigator.clipboard.writeText(el.textContent).then(() => {
+        const original = el.textContent;
+        el.textContent = '¡Copiado!';
+        setTimeout(() => { el.textContent = original; }, 1500);
+      });
+    };
+    document.querySelectorAll('.capacidad-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.capacidad-btn').forEach(b => { b.classList.remove('activo'); b.style.borderColor = 'rgba(255,255,255,0.1)'; b.style.color = '#cbd5e1'; });
+        btn.classList.add('activo');
+        btn.style.borderColor = 'rgba(34,197,94,0.4)';
+        btn.style.color = '#22c55e';
+        capacidadSeleccionada = parseInt(btn.dataset.cap);
+        render();
+        mostrarMensaje('Capacidad actualizada a ' + capacidadSeleccionada + ' GB (demo).');
+      });
+    });
 
     render();
   </script>

@@ -1556,35 +1556,12 @@
             <div class="cloud-msg" style="font-size:0.78rem;margin-top:6px;"></div>
           `;
 
-          // Botón: Abrir Drive (simula en modal)
+          // Botón: Abrir Drive (navegación directa a drive.html, sin panel incrustado)
           card.querySelector('.btn-cloud-demo-drive').addEventListener('click', () => {
             const msg = card.querySelector('.cloud-msg');
             msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.cloud.cargando')}`;
             setTimeout(() => {
-              msg.innerHTML = `
-                <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;max-height:200px;overflow:auto;">
-                  <strong>${t('simulacion.cloud.driveAbierto')}</strong><br>
-                  <code>drive.kloud.co / ${usuarioCloud}</code><br>
-                  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:0.7rem;">
-                    <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                      <i class="fa-solid fa-folder" style="color:#fbbf24;"></i> <span>Documentos</span>
-                    </div>
-                    <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                      <i class="fa-solid fa-folder" style="color:#fbbf24;"></i> <span>Backups</span>
-                    </div>
-                    <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                      <i class="fa-solid fa-folder" style="color:#fbbf24;"></i> <span>Fotos</span>
-                    </div>
-                    <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                      <i class="fa-solid fa-file" style="color:#7dd3fc;"></i> <span>README.md</span> <span style="color:#9ca3af;">(1.2 KB)</span>
-                    </div>
-                  </div>
-                  <div style="margin-top:8px;padding:6px;background:rgba(34,197,94,0.1);border-radius:6px;font-size:0.65rem;color:#22c55e;">
-                    <span>●</span> S3 API: <code>s3.kloud.co</code> | Access Key: <code>KLD...${usuarioCloud.slice(-6)}</code>
-                  </div>
-                  <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                </div>
-              `;
+              window.location.href = 'drive.html';
             }, 400);
           });
 
@@ -1661,175 +1638,14 @@
             <div class="dominio-msg" style="font-size:0.78rem;margin-top:6px;"></div>
           `;
 
-          // Botón: Abrir panel (simula en modal)
+          // Botón: Abrir panel (navegación directa a panel-dominio.html, sin panel incrustado)
           card.querySelector('.btn-dominio-demo-panel').addEventListener('click', () => {
             const msg = card.querySelector('.dominio-msg');
             msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.dominios.cargando')}`;
             setTimeout(() => {
-              msg.innerHTML = `
-                <div class="dominio-panel-simulado" style="
-                  background:#0b0b0f;
-                  border:1px solid #1e1e24;
-                  border-radius:12px;
-                  overflow:hidden;
-                  font-size:0.7rem;
-                  color:#e5e7eb;
-                  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-                  max-width:380px;
-                  box-shadow:0 20px 40px rgba(0,0,0,0.6);
-                ">
-                  <!-- Header estilo WHM -->
-                  <div style="
-                    background:linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%);
-                    border-bottom:1px solid #2d2d44;
-                    padding:12px 16px;
-                    display:flex;
-                    align-items:center;
-                    justify-content:space-between;
-                  ">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                      <div style="width:32px;height:32px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border-radius:8px;display:flex;align-items:center;justify-content:center;">
-                        <i class="fa-solid fa-globe" style="color:#000;font-size:14px;"></i>
-                      </div>
-                      <div>
-                        <div style="font-weight:700;font-size:13px;color:#fff;">Panel de Dominios - Kloud.co</div>
-                        <div style="font-size:11px;color:#9ca3af;">${dominio}</div>
-                      </div>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                      <span style="font-size:10px;padding:3px 8px;background:rgba(34,197,94,0.2);color:#22c55e;border-radius:999px;border:1px solid rgba(34,197,94,0.4);font-weight:600;">
-                        <i class="fa-solid fa-circle" style="font-size:6px;margin-right:4px;"></i> ${t('simulacion.dominios.registrado')}
-                      </span>
-                      <button onclick="this.closest('.dominio-panel-simulado').remove()" style="width:24px;height:24px;border:none;background:rgba(255,255,255,0.1);color:#9ca3af;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;">✕</button>
-                    </div>
-                  </div>
-
-                  <!-- Info principal -->
-                  <div style="padding:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#12121a;border-bottom:1px solid #2d2d44;">
-                    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:12px;">
-                      <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">${t('simulacion.dominios.dominio')}</div>
-                      <div style="font-weight:700;font-size:13px;color:#fff;font-family:ui-monospace,monospace;">${dominio}</div>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:12px;">
-                      <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">${t('simulacion.dominios.estado')}</div>
-                      <div style="font-weight:700;font-size:13px;color:#22c55e;display:flex;align-items:center;gap:6px;">
-                        <i class="fa-solid fa-circle" style="font-size:6px;"></i> ${t('simulacion.dominios.registrado')}
-                      </div>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:12px;">
-                      <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">${t('simulacion.dominios.vence')}</div>
-                      <div style="font-weight:700;font-size:13px;color:#fbbf24;">${venceDominio}</div>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:12px;">
-                      <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">${t('simulacion.dominios.privacidad')}</div>
-                      <div style="font-weight:700;font-size:13px;color:#22c55e;display:flex;align-items:center;gap:6px;">
-                        <i class="fa-solid fa-shield-halved" style="font-size:10px;"></i> ${t('simulacion.dominios.activada')}
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Nameservers -->
-                  <div style="padding:12px 16px;border-bottom:1px solid #2d2d44;background:#12121a;">
-                    <div style="font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">${t('simulacion.dominios.nameservers')}</div>
-                    <div style="display:flex;flex-direction:column;gap:6px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:6px;">
-                        <div style="display:flex;align-items:center;gap:8px;">
-                          <i class="fa-solid fa-server" style="color:#38bdf8;font-size:12px;"></i>
-                          <span style="font-size:11px;color:#e5e7eb;">ns1.kloud.co</span>
-                        </div>
-                        <span style="font-size:10px;color:#22c55e;font-weight:600;">${t('simulacion.dominios.activo')}</span>
-                      </div>
-                      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:6px;">
-                        <div style="display:flex;align-items:center;gap:8px;">
-                          <i class="fa-solid fa-server" style="color:#38bdf8;font-size:12px;"></i>
-                          <span style="font-size:11px;color:#e5e7eb;">ns2.kloud.co</span>
-                        </div>
-                        <span style="font-size:10px;color:#22c55e;font-weight:600;">${t('simulacion.dominios.activo')}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Actions Grid -->
-                  <div style="padding:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
-                    ${[
-                      {icon:'fa-solid fa-dns', label:t('simulacion.dominios.gestionarDns'), desc:t('simulacion.dominios.editarRegistros'), color:'#fbbf24', btnClass:'btn-dns'},
-                      {icon:'fa-solid fa-rotate-right', label:t('simulacion.dominios.renovar'), desc:t('simulacion.dominios.extenderAnio'), color:'#22c55e', btnClass:'btn-renovar'},
-                      {icon:'fa-solid fa-lock', label:t('simulacion.dominios.privacidad'), desc:t('simulacion.dominios.whoisPrivado'), color:'#38bdf8', btnClass:'btn-whois'},
-                      {icon:'fa-solid fa-share-nodes', label:t('simulacion.dominios.transferir'), desc:t('simulacion.dominios.moverRegistrador'), color:'#c4b5fd', btnClass:'btn-transfer'}
-                    ].map(a => `
-                      <button class="${a.btnClass}" style="
-                        background:rgba(255,255,255,0.03);
-                        border:1px solid ${a.color}40;
-                        border-radius:8px;
-                        padding:12px;
-                        display:flex;
-                        align-items:flex-start;
-                        gap:10px;
-                        cursor:pointer;
-                        text-align:left;
-                        transition:all 0.2s;
-                        color:inherit;
-                      " onmouseover="this.style.background='${a.color}15';this.style.borderColor='${a.color}'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='${a.color}40'">
-                        <div style="width:36px;height:36px;background:${a.color}20;border:1px solid ${a.color}40;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                          <i class="${a.icon}" style="color:${a.color};font-size:14px;"></i>
-                        </div>
-                        <div style="flex:1;min-width:0;">
-                          <div style="font-weight:600;font-size:12px;color:#fff;">${a.label}</div>
-                          <div style="font-size:10px;color:#9ca3af;margin-top:2px;">${a.desc}</div>
-                        </div>
-                      </button>
-                    `).join('')}
-                  </div>
-
-                  <!-- Footer -->
-                  <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #2d2d44;background:#12121a;">
-                    <button onclick="this.closest('.dominio-panel-simulado').remove()" style="flex:1;padding:8px 12px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:11px;font-weight:700;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                    <button style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;color:#e5e7eb;font-size:11px;font-weight:600;cursor:pointer;">${t('simulacion.dominios.verHistorial')}</button>
-                  </div>
-                </div>
-              `;
-
-              // Event listeners para botones del panel
-              msg.querySelector('.btn-dns').addEventListener('click', () => {
-                const m = card.querySelector('.dominio-msg');
-                m.innerHTML = `
-                  <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;max-height:250px;overflow:auto;">
-                    <strong>${t('simulacion.dominios.dnsRecords')}</strong>
-                    <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:0.7rem;">
-                      <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <code style="color:#7dd3fc;">A</code> <code>@</code> <code>181.XX.XX.XX</code> <span style="color:#9ca3af;">TTL 3600</span>
-                      </div>
-                      <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <code style="color:#7dd3fc;">CNAME</code> <code>www</code> <code>${dominio}</code> <span style="color:#9ca3af;">TTL 3600</span>
-                      </div>
-                      <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <code style="color:#7dd3fc;">MX</code> <code>@</code> <code>mail.${dominio}</code> <span style="color:#9ca3af;">Prioridad 10</span>
-                      </div>
-                      <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <code style="color:#7dd3fc;">TXT</code> <code>@</code> <code>"v=spf1 include:_spf.kloud.co ~all"</code> <span style="color:#9ca3af;">TTL 3600</span>
-                      </div>
-                      <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <code style="color:#7dd3fc;">NS</code> <code>@</code> <code>ns1.kloud.co</code> <span style="color:#9ca3af;">TTL 3600</span>
-                      </div>
-                      <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <code style="color:#7dd3fc;">NS</code> <code>@</code> <code>ns2.kloud.co</code> <span style="color:#9ca3af;">TTL 3600</span>
-                      </div>
-                    </div>
-                    <button onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                  </div>
-                `;
-              });
-
-              msg.querySelector('.btn-renovar').addEventListener('click', () => {
-                const m = card.querySelector('.dominio-msg');
-                m.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.dominios.renovando')}`;
-                setTimeout(() => {
-                  const nuevaFecha = new Date(Date.now() + 730 * 24 * 60 * 60 * 1000).toLocaleDateString(locale);
-                  m.innerHTML = `
-                    <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
-                      <span style="color:#22c55e;">●</span> ${t('simulacion.dominios.renovadoOk')}<br>
-                      <code>${dominio}</code> → Vence: <code>${nuevaFecha}</code> (+2 años)<br>
-                      <span style="color:#22c55e;">●</span> Factura: <code>FAC-${ordenId}-REN</code><br>
+              window.location.href = 'panel-dominio.html';
+            }, 400);
+          });
                       <span style="color:#22c55e;">●</span> ${t('simulacion.dominios.autoRenovacion')}<br>
                       <button onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
                     </div>
@@ -1841,85 +1657,6 @@
                 const m = card.querySelector('.dominio-msg');
                 m.innerHTML = `
                   <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
-                    <strong>${t('simulacion.dominios.whoisPrivado')}</strong>
-                    <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:0.7rem;">
-                      <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <span>Registrante</span> <span style="color:#22c55e;">${t('simulacion.dominios.privado')}</span>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <span>Organización</span> <span style="color:#22c55e;">${t('simulacion.dominios.privado')}</span>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <span>Email</span> <span style="color:#22c55e;">privacy@kloud.co</span>
-                      </div>
-                      <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                        <span>Teléfono</span> <span style="color:#22c55e;">+57.300XXXXXXX</span>
-                      </div>
-                    </div>
-                    <button onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                  </div>
-                `;
-              });
-
-              msg.querySelector('.btn-transfer').addEventListener('click', () => {
-                const m = card.querySelector('.dominio-msg');
-                m.innerHTML = `
-                  <div style="background:rgba(196,181,253,0.1);border:1px solid rgba(196,181,253,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
-                    <strong>${t('simulacion.dominios.transferir')}</strong>
-                    <div style="margin-top:8px;font-size:0.7rem;color:#9ca3af;line-height:1.6;">
-                      ${t('simulacion.dominios.transferInfo')}<br><br>
-                      <strong>${t('simulacion.dominios.codigoAuth')}:</strong><br>
-                      <code style="background:rgba(255,255,255,0.1);padding:4px 8px;border-radius:4px;display:block;margin-top:4px;">KLD-${ordenId}-AUTH-${Math.random().toString(36).substring(2,8).toUpperCase()}</code>
-                    </div>
-                    <button onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                  </div>
-                `;
-              });
-            }, 400);
-          });
-
-          // Botón: Gestionar DNS
-          card.querySelector('.btn-dominio-demo-dns').addEventListener('click', () => {
-            const msg = card.querySelector('.dominio-msg');
-            msg.innerHTML = `
-              <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
-                <strong>${t('simulacion.dominios.dnsRecords')}</strong>
-                <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:0.7rem;">
-                  <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                    <code style="color:#7dd3fc;">A</code> <code>@</code> <code>181.XX.XX.XX</code> <span style="color:#9ca3af;">TTL 3600</span>
-                  </div>
-                  <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                    <code style="color:#7dd3fc;">CNAME</code> <code>www</code> <code>mi-proyecto${ext}</code> <span style="color:#9ca3af;">TTL 3600</span>
-                  </div>
-                  <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                    <code style="color:#7dd3fc;">MX</code> <code>@</code> <code>mail.mi-proyecto${ext}</code> <span style="color:#9ca3af;">Prioridad 10</span>
-                  </div>
-                  <div style="display:flex;gap:8px;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
-                    <code style="color:#7dd3fc;">TXT</code> <code>@</code> <code>"v=spf1 include:_spf.kloud.co ~all"</code> <span style="color:#9ca3af;">TTL 3600</span>
-                  </div>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-              </div>
-            `;
-          });
-
-          // Botón: Renovar
-          card.querySelector('.btn-dominio-demo-renovar').addEventListener('click', () => {
-            const msg = card.querySelector('.dominio-msg');
-            msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.dominios.renovando')}`;
-            setTimeout(() => {
-              const nuevaFecha = new Date(Date.now() + 730 * 24 * 60 * 60 * 1000).toLocaleDateString(locale);
-              msg.innerHTML = `
-                <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
-                  <span style="color:#22c55e;">●</span> ${t('simulacion.dominios.renovadoOk')}<br>
-                  <code>${dominio}</code> → Vence: <code>${nuevaFecha}</code> (+2 años)<br>
-                  <span style="color:#22c55e;">●</span> Factura: <code>FAC-${ordenId}-REN</code><br>
-                  <span style="color:#22c55e;">●</span> ${t('simulacion.dominios.autoRenovacion')}<br>
-                  <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                </div>
-              `;
-            }, 800);
-          });
         } else if (info.categoria === 'seguridad') {
           const esSsl = nombre === 'Certificado SSL';
           const licencia = `SEC-${ordenId}`;

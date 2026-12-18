@@ -3,29 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Dominio — Constructor de Sitios Kloud.co (Demo)</title>
+  <title>Panel de Dominios — Kloud.co (Demo)</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; z-index: 10; position: sticky; top: 0; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand i { color: #38bdf8; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pill { font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #cbd5e1; }
     .pill.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
     .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
-    .layout { display: flex; flex: 1; }
-    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; background: #0b1120; }
-    .nav-item { padding: 10px 14px; border-radius: 10px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: 0.15s; }
-    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; box-shadow: 0 0 0 1px rgba(56,189,248,0.15); }
+    .btn-volver { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-volver:hover { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.15); }
+    .layout { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; background: #0b1120; overflow-y: auto; flex-shrink: 0; }
+    .nav-item { padding: 10px 14px; border-radius: 10px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: 0.15s; border: none; background: transparent; text-align: left; width: 100%; font-family: inherit; }
+    .nav-item[aria-selected="true"] { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; box-shadow: 0 0 0 1px rgba(56,189,248,0.15); }
     .nav-item:hover { background: rgba(255,255,255,0.06); }
-    .sidebar-footer { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; }
+    .sidebar-footer { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 14px; }
     .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 7px 0 3px 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
     .bar-fill { height: 100%; background: #38bdf8; transition: width 0.5s ease; }
-    .main { flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; }
-    .hero-card { background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08)); border: 1px solid rgba(34,197,94,0.25); border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .main { flex: 1; overflow-y: auto; padding: 28px; max-width: none; }
+    .tabpanel { display: none; animation: fadeIn 0.2s ease; }
+    .tabpanel.is-active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-card { background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08)); border: 1px solid rgba(34,197,94,0.25); border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
     .hero-card h2 { font-size: 1.35rem; margin-bottom: 4px; word-break: break-all; }
     .hero-card p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; }
     .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -34,7 +39,7 @@
     .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .section-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .section-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; margin-bottom: 20px; }
     .section-header { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .section-header h3 { font-size: 1rem; display: flex; align-items: center; gap: 9px; }
     .section-header h3 i { color: #38bdf8; }
@@ -42,6 +47,8 @@
     .datos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 26px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
     .datos-grid .label { color: #94a3b8; font-size: 0.78rem; display: block; margin-bottom: 3px; }
     .datos-grid .valor { color: #f8fafc; font-weight: 600; word-break: break-all; }
+    .recurso { display: flex; justify-content: space-between; margin-bottom: 11px; font-size: 0.85rem; color: #cbd5e1; }
+    .recurso span:first-child { color: #94a3b8; }
     .tabla-wrap { overflow-x: auto; margin-top: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; color: #cbd5e1; }
     th { text-align: left; color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.05em; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
@@ -63,21 +70,27 @@
     .btn-sm.verde:hover { background: rgba(34,197,94,0.22); }
     .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
     .modal.activo { display: flex; }
-    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 520px; max-width: 92vw; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 460px; max-width: 92vw; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
     .modal-card h4 { font-size: 1.05rem; margin-bottom: 18px; color: #f8fafc; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-    .dns-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.88rem; color: #cbd5e1; gap: 10px; }
-    .dns-info { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
-    .dns-info strong { color: #f8fafc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dns-info small { color: #64748b; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dns-tipo { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(56,189,248,0.15); color: #38bdf8; margin-right: 8px; }
+    .file-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.88rem; color: #cbd5e1; gap: 10px; }
+    .file-item:hover { background: rgba(255,255,255,0.03); }
+    .file-info { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
+    .file-info i { color: #38bdf8; font-size: 1.1rem; }
+    .file-info strong { color: #f8fafc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-info small { color: #64748b; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; padding: 4px 0; }
     .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
     .alert { padding: 12px 16px; border-radius: 10px; font-size: 0.85rem; margin-top: 12px; border: 1px solid; }
     .alert.info { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.3); color: #7dd3fc; }
     .alert.success { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: #86efac; }
+    .alert.warn { background: rgba(234,179,8,0.1); border-color: rgba(234,179,8,0.3); color: #fde047; }
     .empty { text-align: center; padding: 40px 20px; color: #64748b; font-size: 0.88rem; }
     .empty i { font-size: 2rem; margin-bottom: 10px; color: #94a3b8; display: block; }
+    .progress-wrap { margin-top: 12px; }
+    .progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: #38bdf8; transition: width 0.3s ease; }
+    .progress-text { font-size: 0.8rem; color: #94a3b8; }
     .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #cbd5e1; }
     .switch-row small { display: block; color: #94a3b8; font-size: 0.78rem; }
     .conmutador { position: relative; width: 46px; height: 24px; flex-shrink: 0; }
@@ -86,22 +99,20 @@
     .conmutador .pista::after { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s; }
     .conmutador input:checked + .pista { background: #22c55e; }
     .conmutador input:checked + .pista::after { transform: translateX(22px); }
-
-    /* Website Builder Preview */
-    .builder-preview { background: #0b1120; border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; height: 420px; display: flex; flex-direction: column; }
+    .builder-preview { background: #0b1120; border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; height: 420px; display: flex; flex-direction: column; margin-top: 16px; }
     .builder-frame { flex: 1; border: none; width: 100%; background: #fff; }
     .builder-toolbar { display: flex; gap: 8px; padding: 10px; background: #111827; border-top: 1px solid rgba(255,255,255,0.08); border-radius: 0 0 10px 10px; flex-wrap: wrap; }
     .builder-toolbar .btn-sm { white-space: nowrap; }
-    .editable { cursor: pointer; transition: 0.2s; }
-    .editable:hover { outline: 2px solid #38bdf8; outline-offset: -2px; border-radius: 4px; background: rgba(56,189,248,0.1); }
-
+    .editor-panel { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 20px; margin-top: 16px; }
+    .color-picker { width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; background: none; }
     @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><i class="fa-solid fa-globe"></i> Panel de Dominio Kloud.co</div>
+    <div class="brand"><i class="fa-solid fa-globe"></i> Panel de Dominios Kloud.co</div>
     <div class="topbar-right">
+      <a href="index.html#catalogo" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
       <span class="pill"><code id="topDominio"></code></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Registrado</span>
       <span class="pill demo">DEMO · SIMULACIÓN</span>
@@ -110,13 +121,10 @@
 
   <div class="layout">
     <aside class="sidebar">
-      <a class="nav-item activo" href="#resumen"><i class="fa-solid fa-gauge"></i> Resumen</a>
-      <a class="nav-item" href="#constructor"><i class="fa-solid fa-paintbrush"></i> Constructor de sitios</a>
-      <a class="nav-item" href="#dns"><i class="fa-solid fa-table-list"></i> Zona DNS</a>
-      <a class="nav-item" href="#subdominios"><i class="fa-solid fa-layer-group"></i> Subdominios</a>
-      <a class="nav-item" href="#redirecciones"><i class="fa-solid fa-right-left"></i> Redirecciones</a>
-      <a class="nav-item" href="#renovacion"><i class="fa-solid fa-rotate"></i> Renovación</a>
-      <a class="nav-item" href="panel-hosting.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-server"></i> Mi hosting cPanel</a>
+      <button class="nav-item" data-tab="resumen" aria-selected="true"><i class="fa-solid fa-gauge"></i> Resumen</button>
+      <button class="nav-item" data-tab="dns"><i class="fa-solid fa-table-list"></i> DNS y Nameservers</button>
+      <button class="nav-item" data-tab="creador"><i class="fa-solid fa-paintbrush"></i> Creador de páginas</button>
+      <button class="nav-item" data-tab="traslado"><i class="fa-solid fa-share-nodes"></i> Trasladar página existente</button>
       <div class="sidebar-footer">
         <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Nameservers</div>
         <code>ns1.kloud.co</code><br>
@@ -125,134 +133,143 @@
     </aside>
 
     <main class="main">
-      <a class="volver" href="index.html#catalogo"><i class="fa-solid fa-arrow-left"></i> Volver a los servicios</a>
-
-      <section class="hero-card" id="resumen">
-        <div>
-          <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> <span id="heroDominio"></span></h2>
-          <p id="heroDetalle"></p>
-          <p id="heroVencimiento"></p>
+      <!-- Resumen -->
+      <section class="tabpanel is-active" role="tabpanel" data-tab="resumen" id="resumen">
+        <div class="hero-card">
+          <div>
+            <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> <span id="heroDominio"></span></h2>
+            <p id="heroDetalle"></p>
+            <p id="heroVencimiento"></p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-tab="creador"><i class="fa-solid fa-paintbrush"></i> Crear página web</button>
+            <button type="button" class="btn" id="btnComprobarDNS"><i class="fa-solid fa-satellite-dish"></i> Comprobar DNS</button>
+          </div>
         </div>
-        <div class="hero-actions">
-          <button type="button" class="btn primary" id="btnAbrirSitio"><i class="fa-solid fa-desktop"></i> Abrir mi sitio web</button>
-          <button type="button" class="btn" id="btnComprobarHero"><i class="fa-solid fa-satellite-dish"></i> Comprobar DNS</button>
-        </div>
-      </section>
-
-      <div class="demo-msg" id="demoMsg"></div>
-
-      <!-- CONSTRUCTOR DE SITIOS WEB -->
-      <section class="section-card" id="constructor">
-        <div class="section-header">
-          <h3><i class="fa-solid fa-paintbrush"></i> Constructor de sitios web</h3>
-          <button type="button" class="btn-sm verde" id="btnGuardarSitio"><i class="fa-solid floppy-disk"></i> Guardar cambios</button>
-          <button type="button" class="btn-sm" id="btnPrevisualizarSitio"><i class="fa-solid fa-eye"></i> Previsualizar</button>
-        </div>
-        <div class="section-body">
-          <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:12px;">Edita el contenido de tu sitio web directamente desde aquí. Los cambios se reflejan al instante en tu dominio.</p>
-          <div class="builder-preview">
-            <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
-            <div class="builder-toolbar">
-              <button type="button" class="btn-sm" onclick="editarSitio('titulo')"><i class="fa-solid fa-heading"></i> Título</button>
-              <button type="button" class="btn-sm" onclick="editarSitio('subtitulo')"><i class="fa-solid fa-paragraph"></i> Subtítulo</button>
-              <button type="button" class="btn-sm" onclick="editarSitio('descripcion')"><i class="fa-solid fa-text-width"></i> Descripción</button>
-              <button type="button" class="btn-sm" onclick="editarSitio('color')"><i class="fa-solid fa-palette"></i> Color primario</button>
+        <div class="demo-msg" id="demoMsg"></div>
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-id-card"></i> Datos del registro</h3></div>
+          <div class="section-body">
+            <div class="datos-grid">
+              <div><span class="label">Dominio</span><span class="valor" id="datoDominio"></span></div>
+              <div><span class="label">Plan</span><span class="valor" id="datoPlan"></span></div>
+              <div><span class="label">Orden de compra</span><span class="valor" id="datoOrden"></span></div>
+              <div><span class="label">Precio</span><span class="valor" id="datoPrecio"></span></div>
+              <div><span class="label">Titular</span><span class="valor">Cliente Kloud.co (demo)</span></div>
+              <div><span class="label">Registrado</span><span class="valor" id="datoRegistro"></span></div>
+              <div><span class="label">Vence</span><span class="valor" id="datoVencimiento"></span></div>
+              <div><span class="label">Privacidad WHOIS</span><span class="valor"><i class="fa-solid fa-lock" style="color:#22c55e;"></i> Activada</span></div>
+              <div><span class="label">Estado</span><span class="valor"><span class="badge badge-ok">Activo</span></span></div>
             </div>
           </div>
-          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-            <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:#cbd5e1;"><input type="checkbox" id="swSitioActivo" checked style="accent-color:#38bdf8;"> Sitio publicado y visible</label>
-            <span class="badge badge-ok">En línea</span>
+        </section>
+      </section>
+
+      <!-- DNS y Nameservers -->
+      <section class="tabpanel" role="tabpanel" data-tab="dns" id="dns">
+        <section class="section-card">
+          <div class="section-header">
+            <h3><i class="fa-solid fa-table-list"></i> Zona DNS de tu dominio</h3>
+            <button type="button" class="btn-sm verde" id="btnAgregarDNS"><i class="fa-solid fa-plus"></i> Agregar registro</button>
           </div>
-        </div>
-      </section>
-
-      <!-- DATOS DEL REGISTRO -->
-      <section class="section-card">
-        <div class="section-header"><h3><i class="fa-solid fa-id-card"></i> Datos del registro</h3></div>
-        <div class="section-body">
-          <div class="datos-grid">
-            <div><span class="label">Dominio</span><span class="valor" id="datoDominio"></span></div>
-            <div><span class="label">Plan</span><span class="valor" id="datoPlan"></span></div>
-            <div><span class="label">Orden de compra</span><span class="valor" id="datoOrden"></span></div>
-            <div><span class="label">Precio</span><span class="valor" id="datoPrecio"></span></div>
-            <div><span class="label">Titular</span><span class="valor">Cliente Kloud.co (demo)</span></div>
-            <div><span class="label">Registrado</span><span class="valor" id="datoRegistro"></span></div>
-            <div><span class="label">Vence</span><span class="valor" id="datoVencimiento"></span></div>
-            <div><span class="label">Privacidad WHOIS</span><span class="valor"><i class="fa-solid fa-lock" style="color:#22c55e;"></i> Activada</span></div>
-            <div><span class="label">Estado</span><span class="valor"><span class="badge badge-ok">Activo</span></span></div>
+          <div class="section-body">
+            <div id="listaDNS"></div>
+            <p style="font-size:0.78rem;color:#94a3b8;margin-top:10px;">La gestión DNS está incluida sin costo. Estos registros apuntan tu dominio a tu hosting Kloud.co.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- ZONA DNS -->
-      <section class="section-card" id="dns">
-        <div class="section-header">
-          <h3><i class="fa-solid fa-table-list"></i> Zona DNS de tu dominio</h3>
-          <button type="button" class="btn-sm verde" id="btnAgregarDNS"><i class="fa-solid fa-plus"></i> Agregar registro</button>
-        </div>
-        <div class="section-body">
-          <div id="listaDNS" style="min-height:150px;"></div>
-          <p style="font-size:0.78rem;color:#94a3b8;margin-top:10px;">La gestión DNS está incluida sin costo. Estos registros apuntan tu dominio a tu hosting Kloud.co.</p>
-        </div>
-      </section>
-
-      <!-- SUBDOMINIOS -->
-      <section class="section-card" id="subdominios">
-        <div class="section-header"><h3><i class="fa-solid fa-layer-group"></i> Subdominios</h3></div>
-        <div class="section-body">
-          <div class="form-row" style="gap:8px;">
-            <div class="form-group" style="min-width:160px;">
-              <label>Nombre</label>
-              <input type="text" id="nuevoSub" placeholder="ej: blog, tienda...">
+        </section>
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-server"></i> Nameservers</h3></div>
+          <div class="section-body">
+            <div class="datos-grid">
+              <div><span class="label">NS Primario</span><span class="valor">ns1.kloud.co</span></div>
+              <div><span class="label">NS Secundario</span><span class="valor">ns2.kloud.co</span></div>
+              <div><span class="label">Estado</span><span class="valor"><span class="badge badge-ok">Activos</span></span></div>
             </div>
-            <div class="form-group" style="min-width:160px;">
-              <label>Apunta a</label>
-              <input type="text" id="apuntaSub" placeholder="ej: 190.85.12.40">
+            <div class="switch-row">
+              <div>Propagación automática<small>Los cambios de DNS se aplican en la red global en minutos.</small></div>
+              <label class="conmutador"><input type="checkbox" checked><span class="pista"></span></label>
             </div>
-            <button type="button" class="btn-sm verde" id="btnCrearSub"><i class="fa-solid fa-plus"></i> Crear</button>
           </div>
-          <div id="listaSubdominios" style="margin-top:14px;min-height:100px;"></div>
-        </div>
+        </section>
       </section>
 
-      <!-- REDIRECCIONES -->
-      <section class="section-card" id="redirecciones">
-        <div class="section-header"><h3><i class="fa-solid fa-right-left"></i> Redirecciones de URL</h3></div>
-        <div class="section-body">
-          <div class="form-row" style="gap:8px;">
-            <div class="form-group" style="min-width:180px;">
-              <label>Desde</label>
-              <input type="text" id="desdeRedir" placeholder="ej: /oferta">
-            </div>
-            <div class="form-group" style="min-width:240px;">
-              <label>Hacia</label>
-              <input type="text" id://haciaRedir" placeholder="ej: https://otro-sitio.com">
-            </div>
-            <button type="button" class="btn-sm verde" id="btnCrearRedir"><i class="fa-solid fa-plus"></i> Crear</button>
+      <!-- Creador de páginas -->
+      <section class="tabpanel" role="tabpanel" data-tab="creador" id="creador">
+        <section class="section-card">
+          <div class="section-header">
+            <h3><i class="fa-solid fa-paintbrush"></i> Creador de páginas web</h3>
+            <button type="button" class="btn-sm verde" id="btnGuardarSitio"><i class="fa-solid fa-floppy-disk"></i> Guardar cambios</button>
+            <button type="button" class="btn-sm" id="btnPrevisualizarSitio"><i class="fa-solid fa-eye"></i> Previsualizar</button>
           </div>
-          <div id="listaRedirecciones" style="margin-top:14px;min-height:100px;"></div>
-        </div>
+          <div class="section-body">
+            <div class="form-row" style="margin-bottom:14px;">
+              <div class="form-group" style="min-width:200px;">
+                <label>Título del sitio</label>
+                <input type="text" id="sitioTitulo" value="Mi Sitio Web">
+              </div>
+              <div class="form-group" style="min-width:200px;">
+                <label>Subtítulo</label>
+                <input type="text" id="sitioSubtitulo" value="Bienvenido a mi página en Kloud.co">
+              </div>
+              <div class="form-group" style="min-width:160px;">
+                <label>Color primario</label>
+                <input type="color" id="sitioColor" value="#38bdf8" class="color-picker">
+              </div>
+            </div>
+            <div class="builder-preview">
+              <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
+              <div class="builder-toolbar">
+                <button type="button" class="btn-sm" onclick="editarSitio('titulo')"><i class="fa-solid fa-heading"></i> Título</button>
+                <button type="button" class="btn-sm" onclick="editarSitio('subtitulo')"><i class="fa-solid fa-paragraph"></i> Subtítulo</button>
+                <button type="button" class="btn-sm" onclick="editarSitio('descripcion')"><i class="fa-solid fa-text-width"></i> Descripción</button>
+                <button type="button" class="btn-sm" onclick="editarSitio('color')"><i class="fa-solid fa-palette"></i> Color</button>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:#cbd5e1;"><input type="checkbox" id="swSitioActivo" checked style="accent-color:#38bdf8;"> Sitio publicado y visible</label>
+              <span class="badge badge-ok">En línea</span>
+            </div>
+          </div>
+        </section>
       </section>
 
-      <!-- RENOVACIÓN -->
-      <section class="section-card" id="renovacion">
-        <div class="section-header"><h3><i class="fa-solid fa-rotate"></i> Renovación y privacidad</h3></div>
-        <div class="section-body">
-          <div class="switch-row">
-            <div>Renovación automática<small>Renueva <span class="renuevaTexto"></span> antes de que venza, sin perder tu dominio.</small></div>
-            <label class="conmutador"><input type="checkbox" id="swRenovacion" checked><span class="pista"></span></label>
+      <!-- Trasladar página existente -->
+      <section class="tabpanel" role="tabpanel" data-tab="traslado" id="traslado">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-share-nodes"></i> Trasladar página existente</h3></div>
+          <div class="section-body">
+            <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:14px;">Migra tu sitio web de otro proveedor a Kloud.co. Ingresa los datos de tu dominio actual y simulamos el traslado paso a paso.</p>
+            <div class="form-row" style="margin-bottom:14px;">
+              <div class="form-group" style="min-width:240px;">
+                <label>Dominio origen</label>
+                <input type="text" id="trasladoDominio" placeholder="ej: mi-sitio.com">
+              </div>
+              <div class="form-group" style="min-width:200px;">
+                <label>Código EPP / Auth</label>
+                <input type="text" id="trasladoEpp" placeholder="Código de autorización">
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom:14px;">
+              <div class="form-group" style="min-width:200px;">
+                <label>Registro A (IP)</label>
+                <input type="text" id="trasladoIP" value="181.XX.XX.XX">
+              </div>
+              <div class="form-group" style="min-width:200px;">
+                <label>CNAME www</label>
+                <input type="text" id="trasladoCNAME" value="@dominio">
+              </div>
+            </div>
+            <button type="button" class="btn primary" id="btnIniciarTraslado"><i class="fa-solid fa-truck"></i> Iniciar traslado simulado</button>
+            <div id="trasladoProgress" style="margin-top:16px; display:none;">
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" id="trasladoFill"></div></div>
+                <div class="progress-text" id="trasladoTexto">Preparando traslado...</div>
+              </div>
+              <div id="trasladoLog" style="margin-top:10px; font-family:ui-monospace; font-size:0.75rem; color:#cbd5e1; max-height:200px; overflow-y:auto; background:#0b0b0f; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px;"></div>
+            </div>
           </div>
-          <div class="switch-row">
-            <div>Protección de privacidad WHOIS<small>Oculta tus datos personales en el registro público del dominio.</small></div>
-            <label class="conmutador"><input type="checkbox" id="swWhois" checked><span class="pista"></span></label>
-          </div>
-          <div class="switch-row">
-            <div>Recordatorio por correo<small>Aviso previo a la fecha de renovación.</small></div>
-            <label class="conmutador"><input type="checkbox" id="swAviso" checked><span class="pista"></span></label>
-          </div>
-        </div>
+        </section>
       </section>
-
     </main>
   </div>
 
@@ -313,18 +330,43 @@
     $('datoPrecio').textContent = plan.precio;
     $('datoRegistro').textContent = formatoFecha(hoy);
     $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
-    document.querySelectorAll('.renuevaTexto').forEach(el => { el.textContent = plan.precio; });
 
     function mostrarMensaje(texto) {
       $('demoMsg').textContent = '✓ ' + texto;
       setTimeout(() => { $('demoMsg').textContent = ''; }, 5000);
     }
 
+    /* ---------- Sistema de pestañas (SPA) ---------- */
+    const TABS = ['resumen','dns','creador','traslado'];
+    const navItems = document.querySelectorAll('.nav-item[data-tab]');
+    const panels = document.querySelectorAll('.tabpanel');
+
+    function setHashNoScroll(hash) {
+      if (history.pushState) history.pushState(null, null, hash);
+      else location.hash = hash;
+    }
+
+    function activarTabla(tab) {
+      if (!TABS.includes(tab)) return;
+      navItems.forEach(item => {
+        const active = item.dataset.tab === tab;
+        item.setAttribute('aria-active', active ? 'true' : 'false');
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.tab === tab));
+      setHashNoScroll('#' + tab);
+    }
+
+    navItems.forEach(item => item.addEventListener('click', () => activarTabla(item.dataset.tab)));
+    const hashInicial = location.hash.replace('#', '');
+    if (hashInicial && TABS.includes(hashInicial)) activarTabla(hashInicial);
+    window.addEventListener('hashchange', () => { const h = location.hash.replace('#',''); if (h && TABS.includes(h)) activarTabla(h); });
+
+    function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
     /* ---------- Estado persistente ---------- */
     const STORAGE_KEY = 'kloudDominio_' + ordenId;
-    function cargarEstado() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
-    }
+    function cargarEstado() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } }
     function guardarEstado(e) { localStorage.setItem(STORAGE_KEY, JSON.stringify(e)); }
     let estado = cargarEstado();
     if (!estado.dns) estado.dns = [
@@ -333,97 +375,26 @@
       { tipo: 'MX', nombre: '@', valor: 'mail.kloud.co (prioridad 10)', ttl: '3600' },
       { tipo: 'TXT', nombre: '@', valor: 'v=spf1 include:kloud.co ~all', ttl: '3600' }
     ];
-    if (!estado.subdominios) estado.subdominios = [];
-    if (!estado.redirecciones) estado.redirecciones = [];
-    if (!estado.sitio) estado.sitio = {
-      titulo: 'Mi Sitio Web — ' + dominio,
-      subtitulo: 'Bienvenidos a mi página en Kloud.co',
-      descripcion: 'Este es un sitio web creado con Kloud.co Hosting. ¡Bienvenido!',
-      color: '#38bdf8'
-    };
+    if (!estado.traslados) estado.traslados = [];
+    if (!estado.sitio) estado.sitio = { titulo: 'Mi Sitio Web — ' + dominio, subtitulo: 'Bienvenidos a mi página en Kloud.co', descripcion: 'Este es un sitio web creado con Kloud.co Hosting.', color: '#38bdf8' };
     guardarEstado(estado);
 
-    /* ---------- Constructor de sitios web ---------- */
-    function renderSitio() {
-      const s = estado.sitio;
-      const html = `
-        <!DOCTYPE html>
-        <html lang="es">
-        <head>
-          <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>${escapar(s.titulo)}</title>
-          <style>
-            * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-            body { background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
-            .container { max-width: 700px; padding: 40px; border-radius: 24px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
-            h1 { font-size: 2.5rem; margin-bottom: 12px; color: ${s.color || '#38bdf8'}; }
-            h2 { font-size: 1.25rem; color: #cbd5e1; margin-bottom: 18px; font-weight: 400; }
-            p { color: #94a3b8; line-height: 1.6; font-size: 1rem; max-width: 500px; margin: 0 auto; }
-            .badge { display: inline-block; margin-top: 24px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.4); color: #38bdf8; font-size: 0.85rem; background: rgba(56,189,248,0.1); }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <h1>${escapar(s.titulo)}</h1>
-            <h2>${escapar(s.subtitulo)}</h2>
-            <p>${escapar(s.descripcion)}</p>
-            <div class="badge">Hosted by Kloud.co · Demo</div>
-          </div>
-        </body>
-        </html>
-      `;
-      const frame = $('frameSitio');
-      const doc = frame.contentDocument || frame.contentWindow.document;
-      doc.open();
-      doc.write(html);
-      doc.close();
-    }
-    function editarSitio(campo) {
-      const valores = {
-        titulo: 'Título del sitio',
-        subtitulo: 'Subtítulo',
-        descripcion: 'Descripción del sitio',
-        color: 'Color primario (hex)'
-      };
-      const actual = estado.sitio[campo] || '';
-      const nuevo = prompt(`Editar ${valores[campo]}:`, actual);
-      if (nuevo === null) return;
-      if (campo === 'color' && nuevo && !/^#[0-9A-Fa-f]{6}$/.test(nuevo)) {
-        mostrarMensaje('Usa un color hex válido (ej: #38bdf8).');
-        return;
-      }
-      estado.sitio[campo] = nuevo || estado.sitio[campo];
-      guardarEstado(estado);
-      renderSitio();
-      mostrarMensaje(`${valores[campo]} actualizado (demo).`);
-    }
-    $('btnGuardarSitio').onclick = () => {
-      mostrarMensaje('Cambios guardados en tu sitio web (demo).');
+    /* ---------- Resumen ---------- */
+    $('btnComprobarDNS').onclick = () => {
+      mostrarMensaje(`Comprobando propagación de ${dominio} en el mundo (demo)…`);
+      setTimeout(() => mostrarMensaje(`DNS propagado: ${dominio} resuelve correctamente.`), 1500);
     };
-    $('btnPrevisualizarSitio').onclick = () => {
-      renderSitio();
-      mostrarMensaje('Previsualizando cambios (demo).');
-    };
-    $('swSitioActivo').addEventListener('change', e => {
-      mostrarMensaje(e.target.checked ? 'Sitio publicado y visible en línea.' : 'Sitio oculto temporalmente (demo).');
-    });
-    $('btnAbrirSitio').onclick = () => {
-      renderSitio();
-      mostrarMensaje('Abriendo ' + dominio + ' en nueva pestaña (demo).');
-    };
-    renderSitio();
 
-    /* ---------- Zona DNS ---------- */
+    /* ---------- DNS ---------- */
     function renderDNS() {
       const cont = $('listaDNS');
       cont.innerHTML = '';
       estado.dns.forEach((d, i) => {
         const item = document.createElement('div');
-        item.className = 'dns-item';
+        item.className = 'file-item';
         item.innerHTML = `
-          <div class="dns-info">
-            <span class="dns-tipo">${d.tipo}</span>
+          <div class="file-info">
+            <span style="font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(56,189,248,0.15);color:#38bdf8;margin-right:8px;">${d.tipo}</span>
             <strong>${escapar(d.nombre)}</strong>
             <small>${d.tipo === 'MX' ? 'prioridad 10 → ' : ''}${escapar(d.valor)}</small>
           </div>
@@ -455,125 +426,78 @@
       $('modalDNS').classList.remove('activo');
       mostrarMensaje('Registro ' + tipo + ' agregado a la zona DNS (demo).');
     };
-
-    /* ---------- Subdominios ---------- */
-    function renderSubdominios() {
-      const cont = $('listaSubdominios');
-      cont.innerHTML = '';
-      if (estado.subdominios.length === 0) { cont.innerHTML = '<div class="empty"><i class="fa-solid fa-layer-group"></i> No hay subdominios creados.</div>'; return; }
-      estado.subdominios.forEach((s, i) => {
-        const item = document.createElement('div');
-        item.className = 'dns-item';
-        item.innerHTML = `
-          <div class="dns-info">
-            <i class="fa-solid fa-layer-group" style="color:#8b5cf6;"></i>
-            <strong>${escapar(s.nombre)}.${dominio}</strong>
-            <small>Apunta a: ${escapar(s.valor)}</small>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-sm rojo" onclick="eliminarSub(${i})" title="Eliminar"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>
-          </div>
-        `;
-        cont.appendChild(item);
-      });
-    }
-    window.eliminarSub = function(i) {
-      estado.subdominios.splice(i, 1);
-      guardarEstado(estado);
-      renderSubdominios();
-      mostrarMensaje('Subdominio eliminado (demo).');
-    };
-    $('btnCrearSub').onclick = () => {
-      const nom = $('nuevoSub').value.trim();
-      const val = $('apuntaSub').value.trim();
-      if (!nom || !val) { mostrarMensaje('Completa nombre y destino.'); return; }
-      estado.subdominios.push({ nombre: nom, valor: val });
-      guardarEstado(estado);
-      renderSubdominios();
-      $('nuevoSub').value = ''; $('apuntaSub').value = '';
-      mostrarMensaje('Subdominio ' + nom + '.' + dominio + ' creado (demo).');
-    };
-
-    /* ---------- Redirecciones ---------- */
-    function renderRedirecciones() {
-      const cont = $('listaRedirecciones');
-      cont.innerHTML = '';
-      if (estado.redirecciones.length === 0) { cont.innerHTML = '<div class="empty"><i class="fa-solid fa-right-left"></i> No hay redirecciones configuradas.</div>'; return; }
-      estado.redirecciones.forEach((r, i) => {
-        const item = document.createElement('div');
-        item.className = 'dns-item';
-        item.innerHTML = `
-          <div class="dns-info">
-            <i class="fa-solid fa-right-left" style="color:#f59e0b;"></i>
-            <strong>${escapar(r.desde)}</strong>
-            <small>→ ${escapar(r.hacia)}</small>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-sm rojo" onclick="eliminarRedir(${i})" title="Eliminar"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>
-          </div>
-        `;
-        cont.appendChild(item);
-      });
-    }
-    window.eliminarRedir = function(i) {
-      estado.redirecciones.splice(i, 1);
-      guardarEstado(estado);
-      renderRedirecciones();
-      mostrarMensaje('Redirección eliminada (demo).');
-    };
-    $('btnCrearRedir').onclick = () => {
-      const desde = $('desdeRedir').value.trim();
-      const hacia = $('haciaRedir').value.trim();
-      if (!desde || !hacia) { mostrarMensaje('Completa ambos campos.'); return; }
-      estado.redirecciones.push({ desde, hacia });
-      guardarEstado(estado);
-      renderRedirecciones();
-      $('desdeRedir').value = ''; $('haciaRedir').value = '';
-      mostrarMensaje('Redirección creada: ' + desde + ' → ' + hacia + ' (demo).');
-    };
-
-    /* ---------- Propagación DNS ---------- */
-    const servidores = ['Bogotá, CO','Medellín, CO','Miami, EE. UU.','Ciudad de México','Madrid, ES','Fráncfort, DE','Sídney, AU','Tokio, JP'];
-    let propagando = false;
-    function comprobarPropagacion() {
-      if (propagando) return;
-      propagando = true;
-      $('btnComprobarHero').disabled = true;
-      mostrarMensaje(`Comprobando propagación de ${dominio} en el mundo (demo)…`);
-      servidores.forEach((s, i) => {
-        setTimeout(() => {
-          if (i === servidores.length - 1) {
-            propagando = false;
-            $('btnComprobarHero').disabled = false;
-            mostrarMensaje(`DNS propagado: ${dominio} resuelve correctamente en todo el mundo.`);
-          }
-        }, 350 * (i + 1));
-      });
-    }
-    $('btnComprobarHero').onclick = comprobarPropagacion;
-
-    /* ---------- Switches renovación ---------- */
-    $('swRenovacion').addEventListener('change', e => {
-      mostrarMensaje(e.target.checked ? 'Renovación automática activada.' : 'Renovación automática desactivada (demo).');
-    });
-    $('swWhois').addEventListener('change', e => {
-      mostrarMensaje(e.target.checked ? 'Privacidad WHOIS activada.' : 'Privacidad WHOIS desactivada (demo).');
-    });
-    $('swAviso').addEventListener('change', e => {
-      mostrarMensaje(e.target.checked ? 'Recordatorio por correo activado.' : 'Recordatorio desactivado (demo).');
-    });
-
-    /* Cerrar modales al hacer clic fuera */
-    document.querySelectorAll('.modal').forEach(m => {
-      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('activo'); });
-    });
-
-    function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-
-    /* Inicializar listas */
     renderDNS();
-    renderSubdominios();
-    renderRedirecciones();
+
+    /* ---------- Creador de páginas ---------- */
+    function renderSitio() {
+      const s = estado.sitio;
+      const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapar(s.titulo)}</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.container{max-width:700px;padding:40px;border-radius:24px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px)}h1{font-size:2.5rem;margin-bottom:12px;color:${s.color || '#38bdf8'}}h2{font-size:1.25rem;color:#cbd5e1;margin-bottom:18px;font-weight:400}p{color:#94a3b8;line-height:1.6;font-size:1rem;max-width:500px;margin:0 auto}.badge{display:inline-block;margin-top:24px;padding:8px 16px;border-radius:999px;border:1px solid rgba(56,189,248,0.4);color:#38bdf8;font-size:0.85rem;background:rgba(56,189,248,0.1)}</style></head><body><div class="container"><h1>${escapar(s.titulo)}</h1><h2>${escapar(s.subtitulo)}</h2><p>${escapar(s.descripcion)}</p><div class="badge">Hosted by Kloud.co · Demo</div></div></body></html>`;
+      const frame = $('frameSitio');
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open(); doc.write(html); doc.close();
+    }
+    function editarSitio(campo) {
+      const valores = { titulo: 'Título del sitio', subtitulo: 'Subtítulo', descripcion: 'Descripción', color: 'Color primario (hex)' };
+      const actual = estado.sitio[campo] || '';
+      const nuevo = prompt(`Editar ${valores[campo]}:`, actual);
+      if (nuevo === null) return;
+      if (campo === 'color' && nuevo && !/^#[0-9A-Fa-f]{6}$/.test(nuevo)) { mostrarMensaje('Usa un color hex válido (ej: #38bdf8).'); return; }
+      estado.sitio[campo] = nuevo || estado.sitio[campo];
+      guardarEstado(estado);
+      renderSitio();
+      mostrarMensaje(`${valores[campo]} actualizado (demo).`);
+    }
+    $('sitioTitulo').addEventListener('input', e => { estado.sitio.titulo = e.target.value; guardarEstado(estado); renderSitio(); });
+    $('sitioSubtitulo').addEventListener('input', e => { estado.sitio.subtitulo = e.target.value; guardarEstado(estado); renderSitio(); });
+    $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); renderSitio(); });
+    $('btnGuardarSitio').onclick = () => mostrarMensaje('Cambios guardados en tu sitio web (demo).');
+    $('btnPrevisualizarSitio').onclick = () => { renderSitio(); mostrarMensaje('Previsualizando cambios (demo).'); };
+    $('swSitioActivo').addEventListener('change', e => mostrarMensaje(e.target.checked ? 'Sitio publicado y visible en línea.' : 'Sitio oculto temporalmente (demo).'));
+    renderSitio();
+
+    /* ---------- Trasladar página ---------- */
+    const pasosTraslado = [
+      'Validando código EPP/Auth…',
+      'Contactando con registrador de origen…',
+      'Descargando zona DNS actual…',
+      'Creando registros DNS en Kloud.co…',
+      'Actualizando nameservers…',
+      'Esperando propagación global…',
+      'Traslado completado exitosamente.'
+    ];
+    let trasladoIdx = 0;
+    $('btnIniciarTraslado').onclick = () => {
+      const dom = $('trasladoDominio').value.trim();
+      const epp = $('trasladoEpp').value.trim();
+      if (!dom || !epp) { mostrarMensaje('Ingresa dominio y código EPP.'); return; }
+      const progreso = $('trasladoProgress');
+      const fill = $('trasladoFill');
+      const texto = $('trasladoTexto');
+      const log = $('trasladoLog');
+      progreso.style.display = 'block';
+      log.innerHTML = '';
+      fill.style.width = '0%';
+      texto.textContent = pasosTraslado[0];
+      trasladoIdx = 0;
+      const iv = setInterval(() => {
+        trasladoIdx++;
+        const p = Math.min(100, trasladoIdx * 14);
+        fill.style.width = p + '%';
+        texto.textContent = pasosTraslado[Math.min(trasladoIdx, pasosTraslado.length - 1)];
+        const entry = document.createElement('div');
+        entry.textContent = `[${new Date().toLocaleTimeString('es-CO')}] ${pasosTraslado[Math.min(trasladoIdx, pasosTraslado.length - 1)]}`;
+        log.appendChild(entry);
+        log.scrollTop = log.scrollHeight;
+        if (trasladoIdx >= pasosTraslado.length) {
+          clearInterval(iv);
+          setTimeout(() => {
+            estado.traslados.push({ dominio: dom, epp, fecha: new Date().toLocaleString('es-CO'), estado: 'completado' });
+            guardarEstado(estado);
+            mostrarMensaje(`Traslado de ${dom} completado (demo).`);
+          }, 500);
+        }
+      }, 700);
+    };
   </script>
 </body>
 </html>
