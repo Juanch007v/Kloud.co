@@ -786,36 +786,48 @@ body.layout-app {
 }
 
 .moneda-toggle {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .moneda-label {
-    font-size: 12.5px;
-    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 13px;
 }
 
 .moneda-btns {
     display: inline-flex;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9999px;
+    align-items: center;
     padding: 3px;
+    border-radius: 999px;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.25);
     gap: 2px;
 }
 
 .btn-moneda {
-    padding: 5px 13px;
+    padding: 5px 12px;
     border: none;
-    background: transparent;
-    color: var(--muted);
-    border-radius: 9999px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
+}
+
+.btn-moneda.activo {
+    background: #2563eb;
+    color: #ffffff;
 }
 
 /* Toggle idioma único */
@@ -2217,7 +2229,9 @@ body.layout-app {
       gap: 8px !important;
       width: 100% !important;
     }
-    .btn-moneda { padding: 6px 12px; font-size: 12px; }
+    .moneda-label { color: #94a3b8 !important; font-size: 13px !important; }
+    .moneda-btns { width: 100% !important; justify-content: flex-start !important; }
+    .btn-moneda { padding: 5px 12px; font-size: 12px !important; width: 100% !important; text-align: center !important; }
 
     /* Controles de orden en móvil - compactos y alineados */
     .controles-orden {
