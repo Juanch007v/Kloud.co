@@ -278,7 +278,7 @@
         </div>
 
         <div class="controles-orden" style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08);flex-wrap:wrap;">
-          <select id="ordenPrecio" aria-label="Ordenar por precio" style="font-family:inherit;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:#0a0a0a;color:#d1d5db;font-size:0.85rem;cursor:pointer;outline:none;max-width:220px;">
+          <select id="ordenPrecio" aria-label="Ordenar por precio" style="font-family:inherit;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:#0a0a0a;color:#d1d5db;font-size:0.85rem;cursor:pointer;outline:none;">
             <option value="default" data-i18n="catalogo.orden">Orden: Por defecto</option>
             <option value="asc" data-i18n="catalogo.ordenAsc">Menor a mayor precio</option>
             <option value="desc" data-i18n="catalogo.ordenDesc">Mayor a menor precio</option>
@@ -1125,6 +1125,12 @@
           el.innerHTML = `<div class="precio-principal">$${usd} USD <span>${periodo}</span></div><div class="precio-secundario">≈ ${cop} ${periodo}</div>`;
         }
       });
+
+      // Sincronizar carrito si está abierto
+      const footerEl = document.getElementById('carritoFooter');
+      if (footerEl && footerEl.style.display !== 'none') {
+        guardarYRenderizarPaquete();
+      }
     }
 
     document.querySelectorAll('.btn-moneda').forEach(btn => {

@@ -787,6 +787,9 @@ body.layout-app {
 
 .moneda-toggle {
     display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 8px;
     align-items: center;
     gap: 10px;
 }
@@ -2211,8 +2214,10 @@ body.layout-app {
     }
 
     .moneda-toggle { 
-        justify-content: space-between;
+        display: flex;
         width: 100%;
+        justify-content: flex-start;
+        margin-top: 8px;
     }
     .btn-moneda { padding: 6px 12px; font-size: 12px; }
 
@@ -2226,9 +2231,9 @@ body.layout-app {
         width: 100%;
     }
     .controles-orden select {
-        flex: 1;
-        min-width: 180px;
-        max-width: 190px;
+        flex: 1 1 210px;
+        min-width: 0;
+        max-width: 100%;
         padding: 8px 12px;
         font-size: 13px;
         border-radius: 8px;
@@ -2240,6 +2245,7 @@ body.layout-app {
         padding: 8px 14px;
         font-size: 13px;
         white-space: nowrap;
+        flex-shrink: 0;
     }
 
     /* Modal móvil */
