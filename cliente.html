@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-i18n-lang>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="cliente.titulo">Mi cuenta — Kloud.co</title>
+    <meta name="description" content="Consulta tus pedidos, estado de servicios y descarga tus facturas en Kloud.co." data-i18n="cliente.desc">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kloud.co">
+    <meta property="og:title" content="Mi cuenta — Kloud.co" data-i18n="cliente.titulo">
+    <meta property="og:description" content="Consulta tus pedidos, estado de servicios y descarga tus facturas en Kloud.co." data-i18n="cliente.desc">
+    <meta property="og:url" content="https://juanch007v.github.io/Kloud.co/cliente.html">
+    <meta property="og:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
+    <meta property="og:locale" content="es_CO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mi cuenta — Kloud.co" data-i18n="cliente.titulo">
+    <meta name="twitter:description" content="Consulta tus pedidos, estado de servicios y descarga tus facturas en Kloud.co." data-i18n="cliente.desc">
+    <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lading.css?v=7">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="js/i18n.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="pagina-cliente">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo-kloud-white-text.png" class="logo" alt="Kloud.co">
+      </a>
+    </div>
+    <div class="nav-right">
+      <ul class="menu" id="menuPrincipal">
+        <li><a href="index.html#Principal" data-i18n="nav.inicio">Inicio</a></li>
+        <li><a href="index.html#catalogo" data-i18n="nav.servicios">Servicios</a></li>
+        <li><a href="index.html#Nosotros" data-i18n="nav.nosotros">Nosotros</a></li>
+        <li><a href="index.html#contacto-directo" data-i18n="nav.contacto">Contacto</a></li>
+      </ul>
+      <div class="idioma-toggle" aria-label="Selector de idioma">
+        <button type="button" class="btn-idioma-toggle" id="btnIdiomaToggle" aria-label="Cambiar idioma">
+          <span class="idioma-label" id="idiomaLabel">ES</span>
+        </button>
+      </div>
+      <button type="button" class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PORTAL DE CLIENTE -->
+  <main class="cliente-contenedor">
+    <div class="cliente-header">
+      <div class="cliente-logo">
+        <img src="logo-kloud-white-text.png" alt="Kloud.co">
+        <span>Mi cuenta</span>
+      </div>
+    </div>
+
+    <div class="cliente-body">
+      <!-- PANEL DE ACCESO -->
+      <section class="cliente-panel" id="panelAcceso">
+        <h2 data-i18n="cliente.h1">Mi cuenta</h2>
+        <p class="cliente-sub" data-i18n="cliente.sub">Consulta tus pedidos, estado de servicios y descarga tus facturas.</p>
+
+        <div class="cliente-acceso">
+          <div class="cliente-form-group">
+            <label data-i18n="cliente.lblOrden">Número de orden o correo</label>
+            <input type="text" id="inputIdentificador" placeholder="Ej: KLD-AB12 o tu@correo.com" data-i18n-placeholder="cliente.phOrden">
+          </div>
+          <div class="cliente-form-group">
+            <label data-i18n="cliente.lblToken">O accede con tu token de cliente</label>
+            <input type="text" id="inputToken" placeholder="Token de acceso" data-i18n-placeholder="cliente.phToken">
+          </div>
+          <div class="cliente-acciones">
+            <button type="button" class="btn btn-primary" id="btnIngresarOrden" data-i18n="cliente.btnIngresar">Ingresar</button>
+            <button type="button" class="btn btn-outline" id="btnIngresarToken" data-i18n="cliente.btnToken">Ingresar con token</button>
+          </div>
+        </div>
+
+        <div class="cliente-aviso" id="avisoAcceso" style="display:none;"></div>
+      </section>
+
+      <!-- PANEL DE PEDIDOS -->
+      <section class="cliente-panel" id="panelPedidos" style="display:none;">
+        <div class="cliente-panel-head">
+          <div>
+            <h2 data-i18n="cliente.h1">Mi cuenta</h2>
+            <p class="cliente-sub" id="resumenPedidos" data-i18n="cliente.sinPedidos">Aún no tienes pedidos registrados.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="btnNuevaConsulta" data-i18n="cliente.btnVolverInicio">Volver al inicio</button>
+        </div>
+
+        <div class="cliente-lista-pedidos" id="listaPedidos">
+          <!-- Los pedidos se inyectan aquí por JS -->
+        </div>
+
+        <div class="cliente-servicios-activos" id="serviciosActivos" style="display:none;">
+          <h3 data-i18n="cliente.serviciosActivos">Tus servicios activos</h3>
+          <p class="cliente-sub" data-i18n="cliente.sinServiciosActivos">No tienes servicios activos aún.</p>
+          <div class="servicios-grid" id="gridServiciosActivos"></div>
+        </div>
+      </section>
+
+      <!-- PANEL DE FACTURA -->
+      <section class="cliente-panel" id="panelFactura" style="display:none;">
+        <div class="cliente-panel-head">
+          <button type="button" class="btn btn-outline" id="btnVolverPedidos" data-i18n="cliente.btnVolverInicio">Volver a mis pedidos</button>
+        </div>
+
+        <div class="factura" id="facturaContenido">
+          <div class="factura-header">
+            <div class="factura-emisor">
+              <img src="logo-kloud-white-text.png" alt="Kloud.co" class="factura-logo">
+              <div>
+                <strong>Kloud.co</strong>
+                <span>Servicios digitales · Colombia</span>
+              </div>
+            </div>
+            <div class="factura-datos">
+              <div class="factura-titulo" data-i18n="cliente.facturaTitulo">FACTURA</div>
+              <div class="factura-info">
+                <p><strong id="facturaNumeroLabel" data-i18n="cliente.facturaNumero">Número de factura:</strong> <span id="facturaNumero"></span></p>
+                <p><strong id="facturaFechaLabel" data-i18n="cliente.facturaFecha">Fecha:</strong> <span id="facturaFecha"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="factura-cliente">
+            <p><strong id="facturaClienteLabel" data-i18n="cliente.facturaCliente">Cliente:</strong> <span id="facturaCliente"></span></p>
+            <p><strong id="facturaContactoLabel" data-i18n="cliente.facturaContacto">Contacto:</strong> <span id="facturaContacto"></span></p>
+          </div>
+
+          <div class="factura-tabla">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="cliente.facturaServicios">Servicios:</th>
+                  <th style="text-align:right;">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="facturaTablaBody"></tbody>
+            </table>
+          </div>
+
+          <div class="factura-resumen">
+            <div class="factura-fila">
+              <span id="facturaSubtotalLabel" data-i18n="cliente.facturaSubtotal">Subtotal:</span>
+              <span id="facturaSubtotal"></span>
+            </div>
+            <div class="factura-fila descuento">
+              <span id="facturaDescuentoLabel" data-i18n="cliente.facturaDescuento">Descuento:</span>
+              <span id="facturaDescuento"></span>
+            </div>
+            <div class="factura-fila total">
+              <span id="facturaTotalLabel" data-i18n="cliente.facturaTotal">TOTAL:</span>
+              <span id="facturaTotal"></span>
+            </div>
+          </div>
+
+          <div class="factura-metodo">
+            <p><strong id="facturaMetodoLabel" data-i18n="cliente.facturaMetodo">Método de pago:</strong> <span id="facturaMetodo"></span></p>
+            <p><strong id="facturaNotasLabel" data-i18n="cliente.facturaNotas">Notas:</strong> <span id="facturaNotas"></span></p>
+          </div>
+
+          <div class="factura-footer">
+            <p data-i18n="cliente.facturaGracias">Gracias por confiar en Kloud.co.</p>
+          </div>
+        </div>
+
+        <div class="cliente-acciones-factura">
+          <button type="button" class="btn btn-primary" id="btnDescargarPdf" data-i18n="cliente.btnDescargarFactura">Descargar factura (PDF)</button>
+          <button type="button" class="btn btn-outline" id="btnImprimirFactura"><i class="fa-solid fa-print"></i> Imprimir</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>Kloud.co</strong>
+        <span>Servicios digitales · Colombia</span>
+      </div>
+      <p class="copyright">© 2026 Kloud.co</p>
+      <div class="footer-links">
+        <a href="index.html#catalogo">Servicios</a>
+        <a href="index.html#Nosotros">Nosotros</a>
+        <a href="index.html#contacto-directo">Contacto</a>
+        <a href="legal.html">Términos y privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/573001234567?text=Hola%2C%20necesito%20ayuda%20con%20mis%20servicios%20de%20Kloud.co"
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     title="Contáctanos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Escríbenos</span>
+  </a>
+
+  <script>
+    // Menú móvil hamburguesa
+    const btnMenuMovil = document.getElementById('btnMenuMovil');
+    const menuPrincipal = document.getElementById('menuPrincipal');
+
+    if (menuPrincipal) menuPrincipal.classList.remove('abierto');
+    if (btnMenuMovil) {
+      btnMenuMovil.setAttribute('aria-expanded', 'false');
+      btnMenuMovil.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+
+    if (btnMenuMovil && menuPrincipal) {
+      btnMenuMovil.addEventListener('click', () => {
+        const abierto = menuPrincipal.classList.toggle('abierto');
+        btnMenuMovil.setAttribute('aria-expanded', String(abierto));
+        btnMenuMovil.innerHTML = abierto
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+
+      menuPrincipal.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          menuPrincipal.classList.remove('abierto');
+          btnMenuMovil.setAttribute('aria-expanded', 'false');
+          btnMenuMovil.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+    }
+
+    // Selector de idioma
+    const btnIdiomaToggle = document.getElementById('btnIdiomaToggle');
+    if (btnIdiomaToggle) {
+      btnIdiomaToggle.addEventListener('click', () => {
+        const nuevoLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
+        KloudI18n.setLang(nuevoLang);
+        document.getElementById('idiomaLabel').textContent = nuevoLang === 'es' ? 'ES' : 'EN';
+      });
+    }
+
+    // Inicializar i18n
+    KloudI18n.initI18n();
+
+    const { jsPDF } = window.jspdf;
+    const API_BASE_URL = '';
+    const WHATSAPP_SOPORTE = '573001234567';
+
+    // Estado
+    let pedidosCliente = [];
+    let pedidoSeleccionado = null;
+
+    // Selectores DOM
+    const panelAcceso = document.getElementById('panelAcceso');
+    const panelPedidos = document.getElementById('panelPedidos');
+    const panelFactura = document.getElementById('panelFactura');
+    const inputIdentificador = document.getElementById('inputIdentificador');
+    const inputToken = document.getElementById('inputToken');
+    const btnIngresarOrden = document.getElementById('btnIngresarOrden');
+    const btnIngresarToken = document.getElementById('btnIngresarToken');
+    const avisoAcceso = document.getElementById('avisoAcceso');
+    const listaPedidos = document.getElementById('listaPedidos');
+    const resumenPedidos = document.getElementById('resumenPedidos');
+    const btnNuevaConsulta = document.getElementById('btnNuevaConsulta');
+    const btnVolverPedidos = document.getElementById('btnVolverPedidos');
+    const btnDescargarPdf = document.getElementById('btnDescargarPdf');
+    const btnImprimirFactura = document.getElementById('btnImprimirFactura');
+    const gridServiciosActivos = document.getElementById('gridServiciosActivos');
+    const serviciosActivosSection = document.getElementById('serviciosActivos');
+
+    function mostrarAviso(texto, esError) {
+      avisoAcceso.textContent = texto;
+      avisoAcceso.className = 'cliente-aviso' + (esError ? ' error' : '');
+      avisoAcceso.style.display = 'block';
+    }
+
+    function ocultarAviso() {
+      avisoAcceso.style.display = 'none';
+    }
+
+    function escapar(texto) {
+      return String(texto == null ? '' : texto).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function formatearFecha(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      return d.toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatearMoneda(cop, usd) {
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const copFmt = new Intl.NumberFormat(lang === 'es' ? 'es-CO' : 'en-US', { style: 'currency', currency: 'COP' }).format(cop);
+      const usdFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(usd);
+      return lang === 'es' ? copFmt + ' (≈ ' + usdFmt + ')' : usdFmt + ' (≈ ' + copFmt + ')';
+    }
+
+    function estadoTexto(estado) {
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const map = {
+        pendiente: lang === 'es' ? 'Pendiente' : 'Pending',
+        pagado: lang === 'es' ? 'Pagado' : 'Paid',
+        activo: lang === 'es' ? 'Activo' : 'Active',
+        suspendido: lang === 'es' ? 'Suspendido' : 'Suspended'
+      };
+      return map[estado] || estado;
+    }
+
+    function estadoClase(estado) {
+      return 'estado-' + estado;
+    }
+
+    function cargarPedidosLocalStorage() {
+      try {
+        const guardados = JSON.parse(localStorage.getItem('kloudPedidos') || '[]');
+        return Array.isArray(guardados) ? guardados : [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function cargarPedidosServidor() {
+      try {
+        const res = await fetch(API_BASE_URL + '/api/pedidos', {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(5000)
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return data.ok && Array.isArray(data.pedidos) ? data.pedidos : [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function buscarPedidos(identificador) {
+      ocultarAviso();
+      const idUpper = identificador.trim().toUpperCase();
+      const emailLower = identificador.trim().toLowerCase();
+
+      const pedidosLocal = cargarPedidosLocalStorage();
+      const pedidosServidor = await cargarPedidosServidor();
+      const todos = [...pedidosLocal, ...pedidosServidor];
+
+      const filtrados = todos.filter(p => {
+        const idMatch = p.id && p.id.toUpperCase() === idUpper;
+        const contactoMatch = p.contacto && p.contacto.toLowerCase() === emailLower;
+        const nombreMatch = p.nombre && p.nombre.toLowerCase() === emailLower;
+        return idMatch || contactoMatch || nombreMatch;
+      });
+
+      // Deduplicar por id
+      const unicos = [];
+      const idsVistos = new Set();
+      for (const p of filtrados) {
+        if (p.id && !idsVistos.has(p.id)) {
+          unicos.push(p);
+          idsVistos.add(p.id);
+        }
+      }
+
+      pedidosCliente = unicos;
+      renderizarPedidos();
+    }
+
+    function renderizarPedidos() {
+      listaPedidos.innerHTML = '';
+
+      if (pedidosCliente.length === 0) {
+        resumenPedidos.textContent = KloudI18n.t ? KloudI18n.t('cliente.sinPedidos') : 'Aún no tienes pedidos registrados.';
+        resumenPedidos.style.display = 'block';
+        serviciosActivosSection.style.display = 'none';
+        return;
+      }
+
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      resumenPedidos.textContent = pedidosCliente.length + ' ' + (lang === 'es' ? 'pedido(s) encontrado(s).' : 'order(s) found.');
+      resumenPedidos.style.display = 'block';
+
+      // Servicios activos (estado pagado o activo)
+      const activos = pedidosCliente.filter(p => p.estado === 'pagado' || p.estado === 'activo');
+      if (activos.length > 0) {
+        serviciosActivosSection.style.display = 'block';
+        gridServiciosActivos.innerHTML = '';
+        for (const a of activos) {
+          const tarjeta = document.createElement('div');
+          tarjeta.className = 'servicio-activo-card';
+          const serviciosHtml = (a.servicios || []).map(s => '<span class="badge-servicio">' + escapar(s) + '</span>').join(' ');
+          tarjeta.innerHTML =
+            '<div class="servicio-info">' +
+            '<strong>' + escapar(a.id) + '</strong>' +
+            '<span class="estado-servicio ' + estadoClase(a.estado || 'pendiente') + '">' + estadoTexto(a.estado) + '</span>' +
+            '</div>' +
+            '<div class="servicio-lista">' + serviciosHtml + '</div>' +
+            '<div class="servicio-total">' + formatearMoneda(a.total || 0, Math.round((a.total || 0) / 3500)) + '</div>' +
+            '<button type="button" class="btn btn-outline btn-ver-factura" data-id="' + escapar(a.id) + '" data-i18n="cliente.btnVerDetalles">Ver detalles</button>';
+          gridServiciosActivos.appendChild(tarjeta);
+        }
+
+        // Event listeners para ver factura
+        document.querySelectorAll('.btn-ver-factura').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const pedido = pedidosCliente.find(p => p.id === id);
+            if (pedido) mostrarFactura(pedido);
+          });
+        });
+      } else {
+        serviciosActivosSection.style.display = 'none';
+      }
+
+      // Lista de todos los pedidos
+      for (const p of pedidosCliente) {
+        const item = document.createElement('div');
+        item.className = 'pedido-item';
+        const serviciosHtml = (p.servicios || []).map(s => '<span class="badge-servicio">' + escapar(s) + '</span>').join(' ');
+        item.innerHTML =
+          '<div class="pedido-head">' +
+          '<div><strong>' + escapar(p.id) + '</strong></div>' +
+          '<span class="estado-servicio ' + estadoClase(p.estado || 'pendiente') + '">' + estadoTexto(p.estado) + '</span>' +
+          '</div>' +
+          '<div class="pedido-datos">' +
+          '<p><strong>Fecha:</strong> ' + formatearFecha(p.fecha) + '</p>' +
+          '<p><strong>Cliente:</strong> ' + escapar(p.nombre) + '</p>' +
+          '<p><strong>Contacto:</strong> ' + escapar(p.contacto) + '</p>' +
+          '<p><strong>Servicios:</strong> ' + serviciosHtml + '</p>' +
+          '<p><strong>Total:</strong> ' + formatearMoneda(p.total || 0, Math.round((p.total || 0) / 3500)) + '</p>' +
+          (p.notas ? '<p><strong>Notas:</strong> ' + escapar(p.notas) + '</p>' : '') +
+          '</div>' +
+          '<div class="pedido-acciones">' +
+          '<button type="button" class="btn btn-outline btn-ver-factura-lista" data-id="' + escapar(p.id) + '" data-i18n="cliente.btnDescargarFactura">Descargar factura</button>' +
+          '</div>';
+        listaPedidos.appendChild(item);
+      }
+
+      // Event listeners para descargar factura desde lista
+      document.querySelectorAll('.btn-ver-factura-lista').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const id = this.getAttribute('data-id');
+          const pedido = pedidosCliente.find(p => p.id === id);
+          if (pedido) mostrarFactura(pedido);
+        });
+      });
+    }
+
+    function mostrarFactura(pedido) {
+      pedidoSeleccionado = pedido;
+
+      document.getElementById('facturaNumero').textContent = pedido.id;
+      document.getElementById('facturaFecha').textContent = formatearFecha(pedido.fecha);
+      document.getElementById('facturaCliente').textContent = pedido.nombre || '-';
+      document.getElementById('facturaContacto').textContent = pedido.contacto || '-';
+      document.getElementById('facturaMetodo').textContent = (pedido.metodoPago || '-');
+      document.getElementById('facturaNotas').textContent = pedido.notas || '-';
+
+      const tbody = document.getElementById('facturaTablaBody');
+      tbody.innerHTML = '';
+      let subtotal = 0;
+      for (const s of (pedido.servicios || [])) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + escapar(s) + '</td><td style="text-align:right;">—</td>';
+        tbody.appendChild(tr);
+      }
+
+      const subtotalEl = document.getElementById('facturaSubtotal');
+      const descuentoEl = document.getElementById('facturaDescuento');
+      const totalEl = document.getElementById('facturaTotal');
+
+      const totalCop = pedido.total || 0;
+      const totalUsd = Math.round(totalCop / 3500);
+      let descuentoCop = 0;
+      const numServicios = (pedido.servicios || []).length;
+      if (numServicios >= 5) descuentoCop = Math.round(totalCop * 0.15);
+      else if (numServicios >= 3) descuentoCop = Math.round(totalCop * 0.10);
+      else if (numServicios >= 2) descuentoCop = Math.round(totalCop * 0.05);
+
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      subtotalEl.textContent = formatearMoneda(totalCop, totalUsd);
+      descuentoEl.textContent = (descuentoCop > 0 ? '-' + formatearMoneda(descuentoCop, Math.round(descuentoCop / 3500)) : '0');
+      totalEl.textContent = formatearMoneda(totalCop - descuentoCop, totalUsd - Math.round(descuentoCop / 3500));
+
+      panelAcceso.style.display = 'none';
+      panelPedidos.style.display = 'none';
+      panelFactura.style.display = 'block';
+    }
+
+    function generarPdf() {
+      if (!pedidoSeleccionado) return;
+      const p = pedidoSeleccionado;
+      const doc = new jsPDF();
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+
+      doc.setFontSize(20);
+      doc.setTextColor(13, 13, 16);
+      doc.text(lang === 'es' ? 'FACTURA' : 'INVOICE', 20, 20);
+      doc.setFontSize(11);
+      doc.setTextColor(90, 90, 100);
+      doc.text('Kloud.co — Servicios digitales · Colombia', 20, 32);
+
+      doc.setFontSize(10);
+      doc.text((lang === 'es' ? 'Número de factura:' : 'Invoice number:') + ' ' + p.id, 20, 50);
+      doc.text((lang === 'es' ? 'Fecha:' : 'Date:') + ' ' + formatearFecha(p.fecha), 20, 60);
+      doc.text((lang === 'es' ? 'Cliente:' : 'Client:') + ' ' + (p.nombre || '-'), 20, 72);
+      doc.text((lang === 'es' ? 'Contacto:' : 'Contact:') + ' ' + (p.contacto || '-'), 20, 84);
+
+      let y = 100;
+      doc.text((lang === 'es' ? 'Servicios:' : 'Services:'), 20, y);
+      y += 7;
+      for (const s of (p.servicios || [])) {
+        doc.text('- ' + s, 25, y);
+        y += 7;
+      }
+
+      const totalCop = p.total || 0;
+      const totalUsd = Math.round(totalCop / 3500);
+      y += 10;
+      doc.text((lang === 'es' ? 'TOTAL:' : 'TOTAL:') + ' $' + totalCop.toLocaleString() + ' COP (≈ $' + totalUsd + ' USD)', 20, y);
+
+      doc.save('factura-' + p.id + '.pdf');
+    }
+
+    // Event listeners
+    btnIngresarOrden.addEventListener('click', () => {
+      const val = inputIdentificador.value.trim();
+      if (!val) {
+        mostrarAviso(KloudI18n.t ? KloudI18n.t('cliente.avisoNoSesion') : 'Ingresa tu número de orden o correo.', true);
+        return;
+      }
+      buscarPedidos(val);
+    });
+
+    btnIngresarToken.addEventListener('click', () => {
+      const token = inputToken.value.trim();
+      if (!token) {
+        mostrarAviso('Ingresa tu token de acceso.', true);
+        return;
+      }
+      // Simular acceso con token (en futuro se validaría contra servidor)
+      localStorage.setItem('kloudClienteToken', token);
+      buscarPedidos(inputIdentificador.value.trim() || '');
+    });
+
+    inputIdentificador.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') btnIngresarOrden.click();
+    });
+
+    inputToken.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') btnIngresarToken.click();
+    });
+
+    btnNuevaConsulta.addEventListener('click', () => {
+      panelAcceso.style.display = 'block';
+      panelPedidos.style.display = 'none';
+      panelFactura.style.display = 'none';
+      inputIdentificador.value = '';
+      inputToken.value = '';
+      ocultarAviso();
+    });
+
+    btnVolverPedidos.addEventListener('click', () => {
+      panelAcceso.style.display = 'none';
+      panelPedidos.style.display = 'block';
+      panelFactura.style.display = 'none';
+    });
+
+    btnDescargarPdf.addEventListener('click', () => {
+      generarPdf();
+    });
+
+    btnImprimirFactura.addEventListener('click', () => {
+      window.print();
+    });
+
+    // Cerrar sesión
+    function cerrarSesion() {
+      localStorage.removeItem('kloudClienteToken');
+      panelAcceso.style.display = 'block';
+      panelPedidos.style.display = 'none';
+      panelFactura.style.display = 'none';
+      inputIdentificador.value = '';
+      inputToken.value = '';
+      ocultarAviso();
+    }
+
+    // Verificar si ya hay una sesión previa (token guardado)
+    const tokenGuardado = localStorage.getItem('kloudClienteToken');
+    if (tokenGuardado && inputIdentificador.value.trim()) {
+      buscarPedidos(inputIdentificador.value.trim());
+    }
+  </script>
+
+  <script>
+    const GA_MEASUREMENT_ID = '';
+    if (GA_MEASUREMENT_ID) {
+      const scriptGA = document.createElement('script');
+      scriptGA.async = true;
+      scriptGA.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+      document.head.appendChild(scriptGA);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID);
+    }
+  </script>
+  <script>
+    window.KLOUD_API_BASE = '';
+  </script>
+  <script src="kloud-chat.js"></script>
+</body>
+</html>
