@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Dominio — Panel Kloud.co (Demo)</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    code { font-family: ui-monospace, Consolas, monospace; background: rgba(56,189,248,0.1); color: #7dd3fc; padding: 1px 6px; border-radius: 6px; font-size: 0.85em; }
+    .topbar {
+      height: 60px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand i { color: #38bdf8; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #cbd5e1; }
+    .pill.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
+    .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
+    .layout { display: flex; flex: 1; }
+    .sidebar {
+      width: 240px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 6px; background: #0b1120;
+    }
+    .nav-item {
+      padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+    }
+    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); }
+    .ns-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.8rem; color: #94a3b8; line-height: 1.7; }
+    .main { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(56,189,248,0.1));
+      border: 1px solid rgba(34,197,94,0.35); border-radius: 16px; padding: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-card h2 { font-size: 1.3rem; margin-bottom: 6px; word-break: break-all; }
+    .hero-card p { font-size: 0.88rem; color: #cbd5e1; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn.primary { background: #2563eb; border-color: #2563eb; }
+    .btn:hover { filter: brightness(1.15); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .section-card {
+      background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 20px;
+    }
+    .section-card h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 9px; }
+    .section-card h3 i { color: #38bdf8; }
+    .datos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px 24px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
+    .datos-grid .label { color: #94a3b8; font-size: 0.78rem; display: block; }
+    .tabla-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; color: #cbd5e1; }
+    th { text-align: left; color: #94a3b8; font-size: 0.75rem; letter-spacing: 0.05em; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .prop-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #94a3b8; }
+    .prop-item.ok { color: #cbd5e1; }
+    .prop-item .estado { font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.07); color: #94a3b8; }
+    .prop-item.ok .estado { background: rgba(34,197,94,0.15); color: #22c55e; font-weight: 600; }
+    .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 10px 0; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: #38bdf8; transition: width 0.35s; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #cbd5e1; }
+    .switch-row small { display: block; color: #94a3b8; font-size: 0.78rem; }
+    .conmutador { position: relative; width: 46px; height: 24px; flex-shrink: 0; }
+    .conmutador input { opacity: 0; width: 0; height: 0; }
+    .conmutador .pista { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,0.15); cursor: pointer; transition: 0.2s; }
+    .conmutador .pista::after { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s; }
+    .conmutador input:checked + .pista { background: #22c55e; }
+    .conmutador input:checked + .pista::after { transform: translateX(22px); }
+    .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; }
+    .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; }
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .ns-box { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i class="fa-solid fa-globe"></i> Panel de Dominio Kloud.co</div>
+    <div class="topbar-right">
+      <span class="pill"><code id="topDominio"></code></span>
+      <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Registrado</span>
+      <span class="pill demo">DEMO · SIMULACIÓN</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="nav-item activo" href="#resumen"><i class="fa-solid fa-gauge"></i> Resumen</a>
+      <a class="nav-item" href="#dns"><i class="fa-solid fa-table-list"></i> Zona DNS</a>
+      <a class="nav-item" href="#propagacion"><i class="fa-solid fa-satellite-dish"></i> Propagación</a>
+      <a class="nav-item" href="#renovacion"><i class="fa-solid fa-rotate"></i> Renovación</a>
+      <a class="nav-item" href="panel-hosting.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-server"></i> Mi hosting</a>
+      <div class="ns-box">
+        <div style="color:#cbd5e1;font-weight:600;">Nameservers</div>
+        <code>ns1.kloud.co</code><br>
+        <code>ns2.kloud.co</code>
+      </div>
+    </aside>
+
+    <main class="main">
+      <a class="volver" href="index.html#catalogo"><i class="fa-solid fa-arrow-left"></i> Volver a los servicios</a>
+
+      <section class="hero-card" id="resumen">
+        <div>
+          <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> <span id="heroDominio"></span></h2>
+          <p id="heroDetalle"></p>
+          <p id="heroVencimiento"></p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn primary" id="btnComprobarHero"><i class="fa-solid fa-satellite-dish"></i> Comprobar propagación</button>
+          <button type="button" class="btn" id="btnConectarHosting"><i class="fa-solid fa-server"></i> Conectar a mi hosting</button>
+        </div>
+      </section>
+
+      <div class="demo-msg" id="demoMsg"></div>
+
+      <section class="section-card">
+        <h3><i class="fa-solid fa-id-card"></i> Datos del registro</h3>
+        <div class="datos-grid">
+          <div><span class="label">Dominio</span><code id="datoDominio"></code></div>
+          <div><span class="label">Plan</span><span id="datoPlan"></span></div>
+          <div><span class="label">Orden</span><code id="datoOrden"></code></div>
+          <div><span class="label">Precio</span><span id="datoPrecio"></span></div>
+          <div><span class="label">Titular</span><span>Cliente Kloud.co (demo)</span></div>
+          <div><span class="label">Registrado</span><span id="datoRegistro"></span></div>
+          <div><span class="label">Vence</span><span id="datoVencimiento"></span></div>
+          <div><span class="label">Privacidad WHOIS</span><span style="color:#22c55e;font-weight:600;"><i class="fa-solid fa-lock"></i> Activada</span> <span style="color:#94a3b8;">(tus datos no se publican)</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="dns">
+        <h3><i class="fa-solid fa-table-list"></i> Zona DNS de tu dominio</h3>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr><th>Tipo</th><th>Nombre</th><th>Valor</th><th>TTL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>@</td><td><code>190.85.12.40</code></td><td>3600</td></tr>
+              <tr><td><strong>CNAME</strong></td><td>www</td><td><code id="dnsWww"></code></td><td>3600</td></tr>
+              <tr><td><strong>MX</strong></td><td>@</td><td><code>mail.kloud.co</code> (prioridad 10)</td><td>3600</td></tr>
+              <tr><td><strong>TXT</strong></td><td>@</td><td><code>v=spf1 include:kloud.co ~all</code></td><td>3600</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">La gestión DNS está incluida sin costo. Estos registros ya apuntan tu dominio a tu hosting Kloud.co.</p>
+      </section>
+
+      <section class="section-card" id="propagacion">
+        <h3><i class="fa-solid fa-satellite-dish"></i> Propagación en el mundo</h3>
+        <p style="font-size:0.85rem;color:#94a3b8;">Cuando registras un dominio, este puede tardar unas horas en verse en todo el mundo. Compruébalo:</p>
+        <button type="button" class="btn primary" id="btnComprobar" style="margin-top:12px;"><i class="fa-solid fa-play"></i> Comprobar ahora (demo)</button>
+        <div class="bar"><div class="bar-fill" id="propBar"></div></div>
+        <div id="propLista"></div>
+      </section>
+
+      <section class="section-card" id="renovacion">
+        <h3><i class="fa-solid fa-rotate"></i> Renovación y privacidad</h3>
+        <div class="switch-row">
+          <div>Renovación automática<small>Renueva <span class="renuevaTexto"></span> antes de que venza, sin perder tu dominio.</small></div>
+          <label class="conmutador"><input type="checkbox" id="swRenovacion" checked><span class="pista"></span></label>
+        </div>
+        <div class="switch-row">
+          <div>Protección de privacidad WHOIS<small>Oculta tus datos personales en el registro público del dominio.</small></div>
+          <label class="conmutador"><input type="checkbox" id="swWhois" checked><span class="pista"></span></label>
+        </div>
+        <div class="switch-row">
+          <div>Recordatorio por correo<small>Aviso previo a la fecha de renovación.</small></div>
+          <label class="conmutador"><input type="checkbox" id="swAviso" checked><span class="pista"></span></label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const PLANES = {
+      'Dominio .com': { precio: '$45.500 COP / año · ≈ $12.99 USD', ext: '.com', nota: 'extensión comercial' },
+      'Dominio .co': { precio: '$66.500 COP / año · ≈ $18.99 USD', ext: '.co', nota: 'extensión colombiana' }
+    };
+    const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Dominio .com';
+    const plan = PLANES[planNombre];
+    const ordenId = params.get('orden') || 'KLD-DEMO';
+    const dominio = params.get('dominio') || `mi-proyecto${plan.ext}`;
+    const hoy = new Date();
+    const vencimiento = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const formatoFecha = f => f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const $ = id => document.getElementById(id);
+    $('topDominio').textContent = dominio;
+    $('heroDominio').textContent = dominio;
+    $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} (${plan.nota}) · Registrado`;
+    $('heroVencimiento').textContent = `Vence el ${formatoFecha(vencimiento)} · Precio ${plan.precio}`;
+    $('datoDominio').textContent = dominio;
+    $('datoPlan').textContent = planNombre;
+    $('datoOrden').textContent = ordenId;
+    $('datoPrecio').textContent = plan.precio;
+    $('datoRegistro').textContent = formatoFecha(hoy);
+    $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
+    $('dnsWww').textContent = dominio;
+    document.querySelectorAll('.renuevaTexto').forEach(el => { el.textContent = plan.precio; });
+
+    function mostrarMensaje(texto) {
+      $('demoMsg').textContent = `✓ ${texto}`;
+    }
+
+    const servidores = [
+      { nombre: 'Bogotá, Colombia', ip: '190.85.12.40' },
+      { nombre: 'Medellín, Colombia', ip: '190.85.12.40' },
+      { nombre: 'Miami, EE. UU.', ip: '190.85.12.40' },
+      { nombre: 'Ciudad de México', ip: '190.85.12.40' },
+      { nombre: 'Madrid, España', ip: '190.85.12.40' },
+      { nombre: 'Fráncfort, Alemania', ip: '190.85.12.40' }
+    ];
+    let propagando = false;
+
+    function comprobarPropagacion() {
+      if (propagando) return;
+      propagando = true;
+      $('btnComprobar').disabled = true;
+      $('btnComprobarHero').disabled = true;
+      $('propBar').style.width = '0%';
+      $('propLista').innerHTML = servidores
+        .map((s, i) => `<div class="prop-item" id="prop-${i}"><span><i class="fa-solid fa-location-dot" style="color:#38bdf8;"></i> ${s.nombre} · <code>${s.ip}</code></span><span class="estado">Comprobando…</span></div>`)
+        .join('');
+      mostrarMensaje(`Comprobando la propagación de ${dominio} en el mundo (demo)…`);
+      servidores.forEach((s, i) => {
+        setTimeout(() => {
+          const fila = $(`prop-${i}`);
+          fila.classList.add('ok');
+          fila.querySelector('.estado').textContent = '✓ Propagado';
+          $('propBar').style.width = Math.round((i + 1) / servidores.length * 100) + '%';
+          if (i === servidores.length - 1) {
+            propagando = false;
+            $('btnComprobar').disabled = false;
+            $('btnComprobarHero').disabled = false;
+            mostrarMensaje(`DNS propagado correctamente: ${dominio} ya resuelve a 190.85.12.40 en todo el mundo.`);
+          }
+        }, 450 * (i + 1));
+      });
+    }
+
+    $('btnComprobar').addEventListener('click', comprobarPropagacion);
+    $('btnComprobarHero').addEventListener('click', () => {
+      document.getElementById('propagacion').scrollIntoView({ behavior: 'smooth' });
+      comprobarPropagacion();
+    });
+    $('btnConectarHosting').addEventListener('click', () => {
+      mostrarMensaje(`${dominio} ya está conectado a tu hosting (registro A → 190.85.12.40). En producción aquí se abriría tu panel de hosting.`);
+    });
+    $('swRenovacion').addEventListener('change', e => {
+      mostrarMensaje(e.target.checked ? 'Renovación automática activada: tu dominio no caducará por olvido.' : 'Renovación automática desactivada: te avisaremos antes de que venza.');
+    });
+    $('swWhois').addEventListener('change', e => {
+      mostrarMensaje(e.target.checked ? 'Privacidad WHOIS activada: tus datos quedan ocultos.' : 'Privacidad WHOIS desactivada (demo).');
+    });
+    $('swAviso').addEventListener('change', e => {
+      mostrarMensaje(e.target.checked ? 'Recordatorio por correo activado.' : 'Recordatorio por correo desactivado (demo).');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Hosting — Panel Kloud.co (Demo)</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    code { font-family: ui-monospace, Consolas, monospace; background: rgba(56,189,248,0.1); color: #7dd3fc; padding: 1px 6px; border-radius: 6px; font-size: 0.85em; }
+    .topbar {
+      height: 60px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand i { color: #38bdf8; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #cbd5e1; }
+    .pill.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
+    .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
+    .layout { display: flex; flex: 1; }
+    .sidebar {
+      width: 240px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 6px; background: #0b1120;
+    }
+    .nav-item {
+      padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+    }
+    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); }
+    .storage-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.8rem; color: #94a3b8; }
+    .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 8px 0; overflow: hidden; }
+    .bar-fill { height: 100%; background: #38bdf8; transition: 0.3s; }
+    .main { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(56,189,248,0.1));
+      border: 1px solid rgba(34,197,94,0.35); border-radius: 16px; padding: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
+    .hero-card p { font-size: 0.88rem; color: #cbd5e1; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn.primary { background: #2563eb; border-color: #2563eb; }
+    .btn:hover { filter: brightness(1.15); }
+    .section-card {
+      background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 20px;
+    }
+    .section-card h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 9px; }
+    .section-card h3 i { color: #38bdf8; }
+    .datos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px 24px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
+    .datos-grid .label { color: #94a3b8; font-size: 0.78rem; display: block; }
+    .recursos { display: flex; flex-direction: column; gap: 14px; font-size: 0.85rem; color: #cbd5e1; }
+    .recurso-head { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .herramientas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .tool-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .tool-card i.icono { font-size: 1.4rem; color: #38bdf8; }
+    .tool-card strong { font-size: 0.92rem; }
+    .tool-card p { font-size: 0.8rem; color: #94a3b8; flex: 1; }
+    .btn-sm {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.4);
+      background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 600;
+    }
+    .btn-sm:hover { background: rgba(56,189,248,0.22); }
+    .correo-form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .correo-form input {
+      flex: 1; min-width: 180px; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.88rem; outline: none;
+    }
+    .correo-item { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #cbd5e1; }
+    .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; }
+    .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; }
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .storage-box { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i class="fa-solid fa-server"></i> Panel de Hosting Kloud.co</div>
+    <div class="topbar-right">
+      <span class="pill"><i class="fa-solid fa-globe"></i> <span id="topDominio">mi-proyecto.com</span></span>
+      <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Activo</span>
+      <span class="pill demo">DEMO · SIMULACIÓN</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="nav-item activo" href="#resumen"><i class="fa-solid fa-gauge"></i> Resumen</a>
+      <a class="nav-item" href="#datos"><i class="fa-solid fa-key"></i> Datos de acceso</a>
+      <a class="nav-item" href="#archivos"><i class="fa-solid fa-folder-open"></i> Archivos</a>
+      <a class="nav-item" href="#correos"><i class="fa-solid fa-envelope"></i> Correos corporativos</a>
+      <a class="nav-item" href="#ssl"><i class="fa-solid fa-lock"></i> SSL / HTTPS</a>
+      <a class="nav-item" href="index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cart-shopping"></i> Seguir comprando</a>
+      <div class="storage-box">
+        <div>Almacenamiento SSD NVMe</div>
+        <div class="bar"><div class="bar-fill" style="width:3%;"></div></div>
+        <div id="storageText">0 MB usados</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <a class="volver" href="index.html#catalogo"><i class="fa-solid fa-arrow-left"></i> Volver a los servicios</a>
+
+      <section class="hero-card" id="resumen">
+        <div>
+          <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> ¡Tu hosting está activo!</h2>
+          <p id="heroDetalle">Orden KLD-DEMO · Plan Hosting Básico</p>
+          <p id="heroRenovacion"></p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn primary" id="btnVerSitio"><i class="fa-solid fa-globe"></i> Ver mi sitio</button>
+          <button type="button" class="btn" id="btnVerificarSslHero"><i class="fa-solid fa-lock"></i> Verificar HTTPS</button>
+        </div>
+      </section>
+
+      <div class="demo-msg" id="demoMsg"></div>
+
+      <section class="section-card" id="datos">
+        <h3><i class="fa-solid fa-key"></i> Datos de tu hosting ya creado</h3>
+        <div class="datos-grid">
+          <div><span class="label">Plan contratado</span><strong id="datoPlan"></strong> · <span id="datoPrecio"></span></div>
+          <div><span class="label">Orden</span><code id="datoOrden"></code></div>
+          <div><span class="label">Panel de control</span><code id="datoPanel"></code></div>
+          <div><span class="label">Usuario</span><code id="datoUsuario"></code></div>
+          <div><span class="label">Contraseña</span><code>••••••••••</code> <span style="color:#94a3b8;">(enviada a tu correo)</span></div>
+          <div><span class="label">FTP / SSH</span><code>ftp.kloud.co:21</code></div>
+          <div><span class="label">Dominio principal</span><code id="datoDominio"></code></div>
+          <div><span class="label">Dominios incluidos</span><span id="datoDominios"></span></div>
+          <div><span class="label">Certificado SSL</span><code><i class="fa-solid fa-lock"></i> Activo · HTTPS</code></div>
+          <div><span class="label">Renovación</span><span id="datoRenovacion"></span></div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h3><i class="fa-solid fa-chart-pie"></i> Recursos de tu plan</h3>
+        <div class="recursos">
+          <div>
+            <div class="recurso-head"><span>Almacenamiento SSD NVMe</span><span id="recDiscoUso"></span></div>
+            <div class="bar"><div class="bar-fill" style="width:3%;"></div></div>
+          </div>
+          <div>
+            <div class="recurso-head"><span>Correos corporativos</span><span id="recCorreosUso"></span></div>
+            <div class="bar"><div class="bar-fill" id="recCorreosBar" style="width:5%;"></div></div>
+          </div>
+          <div>
+            <div class="recurso-head"><span>Dominios</span><span id="recDominiosUso"></span></div>
+            <div class="bar"><div class="bar-fill" style="width:20%;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="archivosYCorreos">
+        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Herramientas de tu hosting</h3>
+        <div class="herramientas">
+          <div class="tool-card" id="archivos">
+            <i class="fa-solid fa-folder-open icono"></i>
+            <strong>Administrador de archivos</strong>
+            <p>Sube y organiza los archivos de tu página web.</p>
+            <button type="button" class="btn-sm" data-demo="Archivos: aquí subirías index.html, imágenes y carpetas de tu sitio.">Abrir archivos</button>
+          </div>
+          <div class="tool-card">
+            <i class="fa-solid fa-database icono"></i>
+            <strong>Bases de datos</strong>
+            <p>Crea y administra las bases de datos de tu sitio o tienda.</p>
+            <button type="button" class="btn-sm" data-demo="Bases de datos: aquí crearías la base de datos de tu sitio (demo).">Crear base de datos</button>
+          </div>
+          <div class="tool-card">
+            <i class="fa-solid fa-globe icono"></i>
+            <strong>Dominios y DNS</strong>
+            <p>Dominios conectados y registros DNS de tu hosting.</p>
+            <button type="button" class="btn-sm" data-demo="Dominios y DNS: tu dominio ya apunta a este hosting (demo).">Ver dominios</button>
+          </div>
+          <div class="tool-card" id="ssl">
+            <i class="fa-solid fa-lock icono"></i>
+            <strong>Certificado SSL</strong>
+            <p>Candado HTTPS activo con renovación automática.</p>
+            <button type="button" class="btn-sm" data-demo="HTTPS activo: candado válido, renovación automática (demo).">Verificar HTTPS</button>
+          </div>
+          <div class="tool-card">
+            <i class="fa-solid fa-clock-rotate-left icono"></i>
+            <strong>Copias de seguridad</strong>
+            <p id="respaldoTexto"></p>
+            <button type="button" class="btn-sm" data-demo="Copias de seguridad: tu sitio queda respaldado según tu plan (demo).">Ver respaldos</button>
+          </div>
+          <div class="tool-card">
+            <i class="fa-solid fa-life-ring icono"></i>
+            <strong>Soporte Kloud.co</strong>
+            <p>Ayuda en español para subir tu primera web y configurar correos.</p>
+            <a class="btn-sm" style="text-align:center;text-decoration:none;" href="https://wa.me/573001234567?text=Hola%2C%20necesito%20soporte%20con%20mi%20hosting" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="correos">
+        <h3><i class="fa-solid fa-envelope"></i> Correos corporativos — <span id="correosTituloLimite"></span></h3>
+        <div class="correo-form">
+          <input type="text" id="correoNuevo" placeholder="ej: contacto, ventas, info...">
+          <button type="button" class="btn-sm" id="btnCrearCorreo">Crear correo (demo)</button>
+        </div>
+        <div id="listaCorreos"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const PLANES = {
+      'Hosting Básico': {
+        precio: '$31.500 COP / mes · ≈ $8.99 USD',
+        gb: '5 GB', dominiosTexto: '1 dominio incluido', dominiosUso: '1 / 1',
+        correosLimite: 'Hasta 5', correosMax: 5,
+        respaldo: 'Bajo solicitud'
+      },
+      'Hosting Pro': {
+        precio: '$70.000 COP / mes · ≈ $19.99 USD',
+        gb: '20 GB', dominiosTexto: 'Hasta 5 dominios', dominiosUso: '1 / 5',
+        correosLimite: 'Ilimitadas', correosMax: Infinity,
+        respaldo: 'Copias de seguridad automáticas diarias'
+      }
+    };
+    const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Hosting Básico';
+    const esPro = planNombre === 'Hosting Pro';
+    const plan = PLANES[planNombre];
+    const ordenId = params.get('orden') || 'KLD-DEMO';
+    const dominio = params.get('dominio') || 'mi-proyecto.com';
+    const usuarioHosting = 'cliente_' + ordenId.toLowerCase().replace(/[^a-z0-9_]/g, '');
+    const renovacion = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+      .toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const $ = id => document.getElementById(id);
+    $('topDominio').textContent = dominio;
+    $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre}`;
+    $('heroRenovacion').textContent = `Precio ${plan.precio} · Se renueva el ${renovacion}`;
+    $('datoPlan').textContent = planNombre;
+    $('datoPrecio').textContent = plan.precio;
+    $('datoOrden').textContent = ordenId;
+    $('datoPanel').textContent = `cpanel.kloud.co/${usuarioHosting}`;
+    $('datoUsuario').textContent = usuarioHosting;
+    $('datoDominio').textContent = dominio;
+    $('datoDominios').textContent = plan.dominiosTexto;
+    $('datoRenovacion').textContent = `${renovacion} (por mes)`;
+    $('storageText').textContent = `0 MB usados de ${plan.gb}`;
+    $('recDiscoUso').textContent = `0 MB / ${plan.gb} · 0% usado`;
+    $('recDominiosUso').textContent = plan.dominiosUso;
+    $('respaldoTexto').textContent = plan.respaldo;
+    $('correosTituloLimite').textContent = plan.correosLimite;
+
+    const correos = [`info@${dominio}`];
+    function renderCorreos() {
+      $('listaCorreos').innerHTML = correos
+        .map(c => `<div class="correo-item"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> <code>${c}</code></div>`)
+        .join('');
+      $('recCorreosUso').textContent = `${correos.length} / ${plan.correosLimite === 'Ilimitadas' ? '∞' : plan.correosMax} creadas`;
+      $('recCorreosBar').style.width = plan.correosMax === Infinity
+        ? '5%'
+        : Math.max(5, Math.round(correos.length / plan.correosMax * 100)) + '%';
+    }
+    renderCorreos();
+
+    function mostrarMensaje(texto) {
+      $('demoMsg').textContent = `✓ ${texto}`;
+    }
+
+    $('btnCrearCorreo').addEventListener('click', () => {
+      const nombreCorreo = $('correoNuevo').value.trim().toLowerCase();
+      if (!nombreCorreo || !/^[a-z0-9._-]+$/.test(nombreCorreo)) {
+        mostrarMensaje('Escribe solo el nombre del correo (ej: ventas).');
+        return;
+      }
+      if (correos.length >= plan.correosMax) {
+        mostrarMensaje(`Tu plan ${planNombre} permite ${plan.correosLimite} correos: ya llegaste al límite (demo).`);
+        return;
+      }
+      correos.push(`${nombreCorreo}@${dominio}`);
+      $('correoNuevo').value = '';
+      renderCorreos();
+      mostrarMensaje(`Correo ${nombreCorreo}@${dominio} creado (demo).`);
+    });
+
+    $('btnVerSitio').addEventListener('click', () => {
+      mostrarMensaje(`Tu sitio ${dominio} ya está en línea con este hosting (página de demostración).`);
+    });
+    $('btnVerificarSslHero').addEventListener('click', () => {
+      mostrarMensaje(`HTTPS activo: candado válido en ${dominio}, renovación automática.`);
+    });
+    document.querySelectorAll('[data-demo]').forEach(btn => {
+      btn.addEventListener('click', () => mostrarMensaje(btn.dataset.demo));
+    });
+  </script>
+</body>
+</html>

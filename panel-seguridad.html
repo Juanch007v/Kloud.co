@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Seguridad — Panel Kloud.co (Demo)</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    code { font-family: ui-monospace, Consolas, monospace; background: rgba(56,189,248,0.1); color: #7dd3fc; padding: 1px 6px; border-radius: 6px; font-size: 0.85em; }
+    .topbar {
+      height: 60px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand i { color: #38bdf8; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #cbd5e1; }
+    .pill.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
+    .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
+    .layout { display: flex; flex: 1; }
+    .sidebar {
+      width: 240px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 6px; background: #0b1120;
+    }
+    .nav-item {
+      padding: 9px 12px; border-radius: 8px; color: #cbd5e1; font-size: 0.88rem;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+    }
+    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); }
+    .estado-box { margin-top: auto; padding: 12px; border-radius: 10px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); font-size: 0.8rem; color: #cbd5e1; line-height: 1.7; }
+    .main { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(56,189,248,0.1));
+      border: 1px solid rgba(34,197,94,0.35); border-radius: 16px; padding: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
+    .hero-card p { font-size: 0.88rem; color: #cbd5e1; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn.primary { background: #2563eb; border-color: #2563eb; }
+    .btn:hover { filter: brightness(1.15); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .section-card {
+      background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 20px;
+    }
+    .section-card h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 9px; }
+    .section-card h3 i { color: #38bdf8; }
+    .datos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px 24px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.7; }
+    .datos-grid .label { color: #94a3b8; font-size: 0.78rem; display: block; }
+    .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 10px 0; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s; }
+    .escaneo-paso { font-size: 0.88rem; color: #cbd5e1; min-height: 1.4em; }
+    .resultado-scan { display: none; margin-top: 10px; padding: 12px; border-radius: 10px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); font-size: 0.88rem; color: #bbf7d0; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #cbd5e1; }
+    .switch-row small { display: block; color: #94a3b8; font-size: 0.78rem; }
+    .conmutador { position: relative; width: 46px; height: 24px; flex-shrink: 0; }
+    .conmutador input { opacity: 0; width: 0; height: 0; }
+    .conmutador .pista { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,0.15); cursor: pointer; transition: 0.2s; }
+    .conmutador .pista::after { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s; }
+    .conmutador input:checked + .pista { background: #22c55e; }
+    .conmutador input:checked + .pista::after { transform: translateX(22px); }
+    .dispositivo { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: #cbd5e1; }
+    .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; }
+    .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; }
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .estado-box { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i class="fa-solid fa-shield-halved"></i> Panel de Seguridad Kloud.co</div>
+    <div class="topbar-right">
+      <span class="pill" id="topPlan"></span>
+      <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Protegido</span>
+      <span class="pill demo">DEMO · SIMULACIÓN</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="nav-item activo" href="#resumen"><i class="fa-solid fa-gauge"></i> Resumen</a>
+      <a class="nav-item" href="#datos"><i class="fa-solid fa-key"></i> Licencia y datos</a>
+      <a class="nav-item solo-antivirus" href="#escaneo"><i class="fa-solid fa-magnifying-glass-chart"></i> Análisis</a>
+      <a class="nav-item solo-antivirus" href="#modulos"><i class="fa-solid fa-layer-group"></i> Módulos</a>
+      <a class="nav-item solo-ssl" href="#ssl"><i class="fa-solid fa-lock"></i> Certificado SSL</a>
+      <a class="nav-item" href="index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cart-shopping"></i> Seguir comprando</a>
+      <div class="estado-box">
+        <div style="font-weight:600;">Estado de protección</div>
+        <div id="estadoBoxTexto"><i class="fa-solid fa-shield-halved" style="color:#22c55e;"></i> Activa, sin amenazas</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <a class="volver" href="index.html#catalogo"><i class="fa-solid fa-arrow-left"></i> Volver a los servicios</a>
+
+      <section class="hero-card" id="resumen">
+        <div>
+          <h2><i class="fa-solid fa-shield-halved" style="color:#22c55e;"></i> <span id="heroTitulo"></span></h2>
+          <p id="heroDetalle"></p>
+          <p id="heroVencimiento"></p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn primary solo-antivirus" id="btnEscaneoHero"><i class="fa-solid fa-play"></i> Ejecutar análisis rápido</button>
+          <button type="button" class="btn primary solo-ssl" id="btnHttpsHero"><i class="fa-solid fa-lock"></i> Verificar HTTPS</button>
+          <button type="button" class="btn" id="btnRenovar"><i class="fa-solid fa-rotate"></i> Renovar</button>
+        </div>
+      </section>
+
+      <div class="demo-msg" id="demoMsg"></div>
+
+      <section class="section-card" id="datos">
+        <h3><i class="fa-solid fa-key"></i> Licencia y datos ya activados</h3>
+        <div class="datos-grid">
+          <div><span class="label">Servicio</span><strong id="datoPlan"></strong></div>
+          <div><span class="label">Licencia</span><code id="datoLicencia"></code></div>
+          <div><span class="label">Orden</span><code id="datoOrden"></code></div>
+          <div><span class="label">Precio</span><span id="datoPrecio"></span></div>
+          <div><span class="label">Activado</span><span id="datoActivacion"></span></div>
+          <div><span class="label">Vence</span><span id="datoVencimiento"></span></div>
+          <div class="solo-ssl"><span class="label">Sitio protegido</span><code id="datoSitio"></code></div>
+          <div class="solo-ssl"><span class="label">Cifrado</span><code>SSL/TLS 256-bit</code></div>
+          <div class="solo-antivirus"><span class="label">Dispositivos</span><span id="datoDispositivos"></span></div>
+          <div class="solo-antivirus"><span class="label">Última actualización</span><span id="datoActualizacion"></span></div>
+        </div>
+      </section>
+
+      <section class="section-card solo-antivirus" id="escaneo">
+        <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Análisis del equipo</h3>
+        <p style="font-size:0.85rem;color:#94a3b8;">Escanea archivos, procesos y conexiones en busca de virus, ransomware y malware.</p>
+        <button type="button" class="btn primary" id="btnEscaneo" style="margin-top:12px;"><i class="fa-solid fa-play"></i> Ejecutar análisis rápido</button>
+        <div class="bar"><div class="bar-fill" id="scanBar"></div></div>
+        <div class="escaneo-paso" id="scanPaso">Aún no hay análisis en esta sesión. El último escaneo terminó sin amenazas.</div>
+        <div class="resultado-scan" id="scanResultado"></div>
+      </section>
+
+      <section class="section-card solo-antivirus" id="modulos">
+        <h3><i class="fa-solid fa-layer-group"></i> Módulos de protección</h3>
+        <div id="listaModulos"></div>
+        <h3 style="margin-top:22px;"><i class="fa-solid fa-laptop"></i> Tus dispositivos <span style="color:#94a3b8;font-size:0.8rem;" id="dispositivosUso"></span></h3>
+        <div id="listaDispositivos"></div>
+      </section>
+
+      <section class="section-card solo-ssl" id="ssl">
+        <h3><i class="fa-solid fa-lock"></i> Certificado SSL de tu sitio</h3>
+        <div class="datos-grid">
+          <div><span class="label">Estado</span><span style="color:#22c55e;font-weight:600;"><i class="fa-solid fa-circle-check"></i> Instalado y válido</span></div>
+          <div><span class="label">Conexión</span><code>HTTPS · candado activo</code></div>
+          <div><span class="label">Emisor</span><span>Kloud SSL (Let's Encrypt)</span></div>
+          <div><span class="label">Renovación</span><span>Automática guiada antes de vencer</span></div>
+        </div>
+        <button type="button" class="btn primary" id="btnHttps" style="margin-top:14px;"><i class="fa-solid fa-lock"></i> Verificar HTTPS</button>
+        <p style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">Con el certificado instalado, tus visitantes ven el candado y no la alerta de «sitio no seguro».</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const PLANES = {
+      'Certificado SSL': {
+        precio: '$24.500 COP / año · ≈ $6.99 USD',
+        titulo: '¡Tu conexión está protegida!',
+        heroDetalleExtra: 'Candado HTTPS instalado y válido'
+      },
+      'Antivirus Premium': {
+        precio: '$105.000 COP / año · ≈ $29.99 USD',
+        titulo: '¡Tu equipo está protegido!',
+        heroDetalleExtra: 'Escudo en tiempo real activo'
+      }
+    };
+    const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Antivirus Premium';
+    const esSsl = planNombre === 'Certificado SSL';
+    const plan = PLANES[planNombre];
+    const ordenId = params.get('orden') || 'KLD-DEMO';
+    const sitio = params.get('dominio') || 'mi-proyecto.com';
+    const hoy = new Date();
+    const vencimiento = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const formatoFecha = f => f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const $ = id => document.getElementById(id);
+    const mostrar = u => { document.querySelectorAll(u ? '.solo-ssl' : '.solo-antivirus').forEach(el => { el.style.display = ''; }); document.querySelectorAll(u ? '.solo-antivirus' : '.solo-ssl').forEach(el => { el.style.display = 'none'; }); };
+    mostrar(esSsl);
+    $('topPlan').textContent = planNombre;
+    $('heroTitulo').textContent = plan.titulo;
+    $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} · ${plan.heroDetalleExtra}`;
+    $('heroVencimiento').textContent = `Vence el ${formatoFecha(vencimiento)} · Precio ${plan.precio}`;
+    $('datoPlan').textContent = planNombre;
+    $('datoLicencia').textContent = `SEC-${ordenId}`;
+    $('datoOrden').textContent = ordenId;
+    $('datoPrecio').textContent = plan.precio;
+    $('datoActivacion').textContent = formatoFecha(hoy);
+    $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
+    if (!esSsl) {
+      $('datoSitio').textContent = sitio;
+      $('datoDispositivos').textContent = '1 de 3 en uso';
+      $('datoActualizacion').textContent = formatoFecha(hoy);
+      $('estadoBoxTexto').innerHTML = '<i class="fa-solid fa-shield-halved" style="color:#22c55e;"></i> Activa · 0 amenazas';
+    }
+
+    function mostrarMensaje(texto) {
+      $('demoMsg').textContent = `✓ ${texto}`;
+    }
+
+    $('btnRenovar').addEventListener('click', () => {
+      mostrarMensaje(`Tu ${planNombre} vence el ${formatoFecha(vencimiento)}: te avisaremos antes de la renovación (demo).`);
+    });
+    $('btnHttps').addEventListener('click', verificarHttps);
+    $('btnHttpsHero').addEventListener('click', verificarHttps);
+    function verificarHttps() {
+      mostrarMensaje(`HTTPS activo: candado válido en ${sitio}, cifrado de 256 bits, renovación automática.`);
+    }
+
+    if (!esSsl) {
+      const modulos = [
+        { nombre: 'Escudo en tiempo real', detalle: 'Detecta virus y malware al abrir archivos o descargar.', activo: true },
+        { nombre: 'Protección anti-ransomware', detalle: 'Bloquea el cifrado malicioso de tus archivos.', activo: true },
+        { nombre: 'Protección anti-phishing', detalle: 'Bloquea enlaces falsos de banca, compras y robo de contraseñas.', activo: true },
+        { nombre: 'Actualizaciones automáticas', detalle: 'Nuevas definiciones de virus sin interrumpir tu trabajo.', activo: true }
+      ];
+      $('listaModulos').innerHTML = modulos.map((m, i) => `
+        <div class="switch-row">
+          <div>${m.nombre}<small>${m.detalle}</small></div>
+          <label class="conmutador"><input type="checkbox" data-modulo="${i}" ${m.activo ? 'checked' : ''}><span class="pista"></span></label>
+        </div>`).join('');
+      document.querySelectorAll('[data-modulo]').forEach(sw => {
+        sw.addEventListener('change', () => {
+          mostrarMensaje(`Módulo ${modulos[Number(sw.dataset.modulo)].nombre} ${sw.checked ? 'activado' : 'desactivado'} (demo).`);
+        });
+      });
+
+      const dispositivos = [
+        { nombre: 'PC-OFICINA-01', detalle: 'Windows · este equipo' },
+        { nombre: 'Portátil personal', detalle: 'Sin instalar (disponible)' }
+      ];
+      $('listaDispositivos').innerHTML = dispositivos
+        .map(d => `<div class="dispositivo"><i class="fa-solid fa-laptop" style="color:#38bdf8;"></i><span><strong>${d.nombre}</strong> <span style="color:#94a3b8;">— ${d.detalle}</span></span></div>`)
+        .join('') + '<div class="dispositivo" style="color:#94a3b8;"><i class="fa-solid fa-plus"></i> Te quedan 2 dispositivos disponibles de tu licencia</div>';
+      $('dispositivosUso').textContent = '(1 de 3 en uso)';
+
+      const pasosEscaneo = [
+        'Analizando archivos y programas…',
+        'Revisando procesos en memoria…',
+        'Comprobando conexiones y descargas…',
+        'Buscando ransomware y phishing…'
+      ];
+      let escaneando = false;
+      function ejecutarEscaneo() {
+        if (escaneando) return;
+        escaneando = true;
+        $('btnEscaneo').disabled = true;
+        $('btnEscaneoHero').disabled = true;
+        $('scanResultado').style.display = 'none';
+        $('scanBar').style.width = '0%';
+        mostrarMensaje('Análisis rápido en curso (demo)…');
+        pasosEscaneo.forEach((paso, i) => {
+          setTimeout(() => {
+            $('scanPaso').textContent = paso;
+            $('scanBar').style.width = Math.round((i + 1) / pasosEscaneo.length * 100) + '%';
+            if (i === pasosEscaneo.length - 1) {
+              setTimeout(() => {
+                escaneando = false;
+                $('btnEscaneo').disabled = false;
+                $('btnEscaneoHero').disabled = false;
+                $('scanPaso').textContent = 'Análisis completado.';
+                $('scanResultado').style.display = 'block';
+                $('scanResultado').innerHTML = '<i class="fa-solid fa-circle-check"></i> <strong>Sistema limpio · 0 amenazas encontradas.</strong> Archivos revisados y módulos activos. Esto es una simulación sin escaneo real.';
+                mostrarMensaje('Análisis rápido terminado: sistema limpio, 0 amenazas (demo).');
+              }, 450);
+            }
+          }, 550 * (i + 1));
+        });
+      }
+      $('btnEscaneo').addEventListener('click', ejecutarEscaneo);
+      $('btnEscaneoHero').addEventListener('click', () => {
+        document.getElementById('escaneo').scrollIntoView({ behavior: 'smooth' });
+        ejecutarEscaneo();
+      });
+    }
+  </script>
+</body>
+</html>
