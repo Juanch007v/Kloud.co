@@ -8,24 +8,29 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
-    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; z-index: 10; position: sticky; top: 0; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand i { color: #38bdf8; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pill { font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #cbd5e1; }
     .pill.activo { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); color: #22c55e; font-weight: 600; }
     .pill.demo { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; letter-spacing: 0.04em; }
-    .layout { display: flex; flex: 1; }
-    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; background: #0b1120; }
-    .nav-item { padding: 10px 14px; border-radius: 10px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: 0.15s; }
-    .nav-item.activo { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; box-shadow: 0 0 0 1px rgba(56,189,248,0.15); }
+    .btn-volver { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-volver:hover { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.15); }
+    .layout { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 250px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; background: #0b1120; overflow-y: auto; flex-shrink: 0; }
+    .nav-item { padding: 10px 14px; border-radius: 10px; color: #cbd5e1; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: 0.15s; border: none; background: transparent; text-align: left; width: 100%; font-family: inherit; }
+    .nav-item[aria-selected="true"] { background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 600; box-shadow: 0 0 0 1px rgba(56,189,248,0.15); }
     .nav-item:hover { background: rgba(255,255,255,0.06); }
-    .sidebar-footer { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; }
+    .sidebar-footer { margin-top: auto; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); font-size: 0.75rem; color: #94a3b8; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 14px; }
     .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); margin: 7px 0 3px 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
     .bar-fill { height: 100%; background: #38bdf8; transition: width 0.5s ease; }
-    .main { flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; }
-    .hero-card { background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08)); border: 1px solid rgba(34,197,94,0.25); border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .main { flex: 1; overflow-y: auto; padding: 28px; max-width: none; }
+    .tabpanel { display: none; animation: fadeIn 0.2s ease; }
+    .tabpanel.is-active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-card { background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08)); border: 1px solid rgba(34,197,94,0.25); border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
     .hero-card h2 { font-size: 1.35rem; margin-bottom: 4px; }
     .hero-card p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; }
     .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -34,7 +39,7 @@
     .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .section-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .section-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; margin-bottom: 20px; }
     .section-header { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .section-header h3 { font-size: 1rem; display: flex; align-items: center; gap: 9px; }
     .section-header h3 i { color: #38bdf8; }
@@ -59,8 +64,6 @@
     .form-group input:focus { border-color: #38bdf8; background: rgba(255,255,255,0.08); }
     .btn-sm { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 600; transition: 0.15s; }
     .btn-sm:hover { background: rgba(56,189,248,0.22); }
-    .btn-volver { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-volver:hover { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.15); }
     .btn-sm.rojo { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); color: #fca5a5; }
     .btn-sm.rojo:hover { background: rgba(239,68,68,0.22); }
     .btn-sm.verde { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); color: #86efac; }
@@ -84,6 +87,21 @@
     .alert.warn { background: rgba(234,179,8,0.1); border-color: rgba(234,179,8,0.3); color: #fde047; }
     .empty { text-align: center; padding: 40px 20px; color: #64748b; font-size: 0.88rem; }
     .empty i { font-size: 2rem; margin-bottom: 10px; color: #94a3b8; display: block; }
+    .logs-console { background: #0b0b0f; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; color: #cbd5e1; height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .logs-console .log-entry { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .logs-console .log-info { color: #38bdf8; }
+    .logs-console .log-ok { color: #22c55e; }
+    .logs-console .log-warn { color: #fbbf24; }
+    .logs-console .log-err { color: #ef4444; }
+    .terminal-wrap { background: #0b0b0f; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; height: 400px; display: flex; flex-direction: column; gap: 10px; }
+    .terminal-screen { flex: 1; overflow-y: auto; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; color: #cbd5e1; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .terminal-input-area { display: flex; gap: 8px; align-items: center; }
+    .terminal-input-area .prompt { color: #22c55e; font-weight: 700; white-space: nowrap; }
+    .terminal-input { flex: 1; background: transparent; border: none; color: #fff; font-family: inherit; font-size: 0.8rem; outline: none; }
+    .progress-wrap { margin-top: 12px; }
+    .progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: #38bdf8; transition: width 0.3s ease; }
+    .progress-text { font-size: 0.8rem; color: #94a3b8; }
     @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
   </style>
 </head>
@@ -95,21 +113,21 @@
       <span class="pill"><i class="fa-solid fa-globe"></i> <code id="topDominio"></code></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Activo</span>
       <span class="pill demo">DEMO · SIMULACIÓN</span>
-      <button type="button" class="btn-sm" id="btnVerLogs"><i class="fa-solid fa-file-lines"></i> Ver logs</button>
-      <button type="button" class="btn-sm" id="btnTerminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
+      <button type="button" class="btn-sm" id="btnVerLogs" data-tab="logs"><i class="fa-solid fa-file-lines"></i> Ver logs</button>
+      <button type="button" class="btn-sm" id="btnTerminal" data-tab="terminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar">
-      <a class="nav-item activo" href="#resumen"><i class="fa-solid fa-gauge"></i> Resumen</a>
-      <a class="nav-item" href="#archivos"><i class="fa-solid fa-folder-open"></i> Administrador de archivos</a>
-      <a class="nav-item" href="#bases"><i class="fa-solid fa-database"></i> Bases de datos MySQL</a>
-      <a class="nav-item" href="#correos"><i class="fa-solid fa-envelope"></i> Cuentas de correo</a>
-      <a class="nav-item" href="#instalar"><i class="fa-solid fa-rocket"></i> Instalador de apps</a>
-      <a class="nav-item" href="#backups"><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</a>
-      <a class="nav-item" href="#ftp"><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</a>
-      <a class="nav-item" href="#cron"><i class="fa-solid fa-clock"></i> Tareas programadas</a>
+      <button class="nav-item" data-tab="resumen" aria-selected="true"><i class="fa-solid fa-gauge"></i> Resumen</button>
+      <button class="nav-item" data-tab="archivos"><i class="fa-solid fa-folder-open"></i> Administrador de archivos</button>
+      <button class="nav-item" data-tab="bases"><i class="fa-solid fa-database"></i> Bases de datos MySQL</button>
+      <button class="nav-item" data-tab="correos"><i class="fa-solid fa-envelope"></i> Cuentas de correo</button>
+      <button class="nav-item" data-tab="apps"><i class="fa-solid fa-rocket"></i> Instalador de apps</button>
+      <button class="nav-item" data-tab="backups"><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</button>
+      <button class="nav-item" data-tab="ftp"><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</button>
+      <button class="nav-item" data-tab="cron"><i class="fa-solid fa-clock"></i> Tareas programadas</button>
       <div class="sidebar-footer">
         <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Recursos de tu plan</div>
         <div class="bar"><div class="bar-fill" id="barDisco"></div></div>
@@ -118,129 +136,187 @@
     </aside>
 
     <main class="main">
-      <a class="volver" href="index.html#catalogo"><i class="fa-solid fa-arrow-left"></i> Volver a los servicios</a>
-
-      <section class="hero-card" id="resumen">
-        <div>
-          <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> ¡Tu hosting está activo!</h2>
-          <p id="heroDetalle">Orden <code id="heroOrden"></code> · Plan <code id="heroPlan"></code></p>
-          <p id="heroRenovacion"></p>
-        </div>
-        <div class="hero-actions">
-          <button type="button" class="btn primary" id="btnVerSitio"><i class="fa-solid fa-globe"></i> Ver mi sitio web</button>
-          <button type="button" class="btn" id="btnFileManager"><i class="fa-solid fa-folder-open"></i> Subir archivos</button>
-        </div>
-      </section>
-
-      <div class="demo-msg" id="demoMsg"></div>
-
-      <!-- Resumen de cuenta -->
-      <section class="section-card">
-        <div class="section-header"><h3><i class="fa-solid fa-key"></i> Datos de tu cuenta de hosting</h3></div>
-        <div class="section-body">
-          <div class="datos-grid">
-            <div><span class="label">Plan contratado</span><span class="valor" id="datoPlan"></span></div>
-            <div><span class="label">Precio mensual</span><span class="valor" id="datoPrecio"></span></div>
-            <div><span class="label">Orden de compra</span><span class="valor" id="datoOrden"></span></div>
-            <div><span class="label">Panel de control</span><span class="valor" id="datoPanel">cpanel.kloud.co</span></div>
-            <div><span class="label">Usuario cPanel</span><span class="valor" id="datoUsuario"></span></div>
-            <div><span class="label">Contraseña</span><span class="valor">••••••••••</span> <span style="color:#94a3b8;">(enviada a tu correo)</span></div>
-            <div><span class="label">FTP / SSH</span><span class="valor">ftp.kloud.co · puerto 21</span></div>
-            <div><span class="label">Dominio principal</span><span class="valor" id="datoDominio"></span></div>
-            <div><span class="label">IP del servidor</span><span class="valor">190.85.12.40</span></div>
-            <div><span class="label">Certificado SSL</span><span class="valor"><i class="fa-solid fa-lock" style="color:#22c55e;"></i> Activo · HTTPS</span></div>
-            <div><span class="label">Renovación</span><span class="valor" id="datoRenovacion"></span></div>
+      <!-- Resumen -->
+      <section class="tabpanel is-active" role="tabpanel" data-tab="resumen" id="resumen">
+        <div class="hero-card">
+          <div>
+            <h2><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> ¡Tu hosting está activo!</h2>
+            <p id="heroDetalle">Orden <code id="heroOrden"></code> · Plan <code id="heroPlan"></code></p>
+            <p id="heroRenovacion"></p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-tab="archivos"><i class="fa-solid fa-globe"></i> Subir archivos</button>
+            <button type="button" class="btn" id="btnResumenSitio"><i class="fa-solid fa-desktop"></i> Ver mi sitio web</button>
           </div>
         </div>
-      </section>
-
-      <!-- ADMINISTRADOR DE ARCHIVOS -->
-      <section class="section-card" id="archivos">
-        <div class="section-header">
-          <h3><i class="fa-solid fa-folder-open"></i> Administrador de archivos</h3>
-          <button type="button" class="btn-sm verde" id="btnSubirArchivo"><i class="fa-solid fa-cloud-arrow-up"></i> Subir archivo</button>
-          <button type="button" class="btn-sm" id="btnNuevaCarpeta"><i class="fa-solid fa-folder-plus"></i> Nueva carpeta</button>
-        </div>
-        <div class="section-body">
-          <div class="form-row" style="margin-bottom:12px;">
-            <div class="form-group">
-              <label>Ruta actual</label>
-              <input type="text" id="rutaActual" value="/public_html" readonly style="cursor:default;">
+        <div class="demo-msg" id="demoMsg"></div>
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-key"></i> Datos de tu cuenta de hosting</h3></div>
+          <div class="section-body">
+            <div class="datos-grid">
+              <div><span class="label">Plan contratado</span><span class="valor" id="datoPlan"></span></div>
+              <div><span class="label">Precio mensual</span><span class="valor" id="datoPrecio"></span></div>
+              <div><span class="label">Orden de compra</span><span class="valor" id="datoOrden"></span></div>
+              <div><span class="label">Panel de control</span><span class="valor" id="datoPanel">cpanel.kloud.co</span></div>
+              <div><span class="label">Usuario cPanel</span><span class="valor" id="datoUsuario"></span></div>
+              <div><span class="label">Contraseña</span><span class="valor">••••••••••</span> <span style="color:#94a3b8;">(enviada a tu correo)</span></div>
+              <div><span class="label">FTP / SSH</span><span class="valor">ftp.kloud.co · puerto 21</span></div>
+              <div><span class="label">Dominio principal</span><span class="valor" id="datoDominio"></span></div>
+              <div><span class="label">IP del servidor</span><span class="valor">190.85.12.40</span></div>
+              <div><span class="label">Certificado SSL</span><span class="valor"><i class="fa-solid fa-lock" style="color:#22c55e;"></i> Activo · HTTPS</span></div>
+              <div><span class="label">Renovación</span><span class="valor" id="datoRenovacion"></span></div>
             </div>
           </div>
-          <div id="listaArchivos" style="min-height:260px;"></div>
-          <div class="empty" id="emptyArchivos" style="display:none;"><i class="fa-solid fa-folder"></i> La carpeta está vacía. Sube tus archivos (index.html, imágenes, CSS, etc.).</div>
-        </div>
+        </section>
       </section>
 
-      <!-- BASES DE DATOS -->
-      <section class="section-card" id="bases">
-        <div class="section-header">
-          <h3><i class="fa-solid fa-database"></i> Bases de datos MySQL</h3>
-          <button type="button" class="btn-sm verde" id="btnCrearBD"><i class="fa-solid fa-plus"></i> Crear base de datos</button>
-        </div>
-        <div class="section-body">
-          <div id="listaBases" style="min-height:150px;"></div>
-          <div class="empty" id="emptyBases" style="display:none;"><i class="fa-solid fa-database"></i> No hay bases de datos creadas aún.</div>
-          <div class="alert info" style="margin-top:14px;"><strong>phpMyAdmin:</strong> Accede a <code>tu-dominio.com/phpmyadmin</code> para administrar tus bases de datos visualmente (demo).</div>
-        </div>
-      </section>
-
-      <!-- CORREOS -->
-      <section class="section-card" id="correos">
-        <div class="section-header">
-          <h3><i class="fa-solid fa-envelope"></i> Cuentas de correo corporativo</h3>
-          <div class="form-row" style="gap:8px;">
-            <div class="form-group" style="min-width:200px;">
-              <label>Nuevo correo</label>
-              <input type="text" id="nuevoCorreo" placeholder="ej: contacto, ventas...">
+      <!-- Administrador de archivos -->
+      <section class="tabpanel" role="tabpanel" data-tab="archivos" id="archivos">
+        <section class="section-card">
+          <div class="section-header">
+            <h3><i class="fa-solid fa-folder-open"></i> Administrador de archivos</h3>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-sm verde" id="btnSubirArchivo"><i class="fa-solid fa-cloud-arrow-up"></i> Subir archivo</button>
+              <button type="button" class="btn-sm" id="btnNuevaCarpeta"><i class="fa-solid fa-folder-plus"></i> Nueva carpeta</button>
             </div>
-            <button type="button" class="btn-sm verde" id="btnCrearCorreo"><i class="fa-solid fa-plus"></i> Crear</button>
           </div>
-        </div>
-        <div class="section-body">
-          <div id="listaCorreos" style="min-height:150px;"></div>
-        </div>
-      </section>
-
-      <!-- INSTALADOR DE APPS -->
-      <section class="section-card" id="instalar">
-        <div class="section-header"><h3><i class="fa-solid fa-rocket"></i> Instalador de aplicaciones (1 clic)</h3></div>
-        <div class="section-body">
-          <div class="grid-cards" id="gridApps"></div>
-        </div>
-      </section>
-
-      <!-- BACKUPS -->
-      <section class="section-card" id="backups">
-        <div class="section-header"><h3><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</h3></div>
-        <div class="section-body">
-          <div class="form-row" style="gap:8px;">
-            <button type="button" class="btn-sm verde" id="btnCrearBackup"><i class="fa-solid fa-download"></i> Generar respaldo completo</button>
-            <button type="button" class="btn-sm" id="btnRestaurarBackup"><i class="fa-solid fa-upload"></i> Restaurar respaldo</button>
+          <div class="section-body">
+            <div class="form-row" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label>Ruta actual</label>
+                <input type="text" id="rutaActual" value="/public_html" readonly style="cursor:default;">
+              </div>
+            </div>
+            <div id="listaArchivos"></div>
+            <div class="empty" id="emptyArchivos"><i class="fa-solid fa-folder"></i> La carpeta está vacía. Sube tus archivos (index.html, imágenes, CSS, etc.).</div>
           </div>
-          <div id="listaBackups" style="margin-top:14px;min-height:120px;"></div>
-        </div>
+        </section>
       </section>
 
-      <!-- FTP -->
-      <section class="section-card" id="ftp">
-        <div class="section-header"><h3><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</h3></div>
-        <div class="section-body">
-          <div id="listaFTP" style="min-height:120px;"></div>
-          <div class="alert info"><strong>Datos FTP:</strong> Servidor: <code>ftp.kloud.co</code> · Usuario: <code id="ftpUsuario"></code> · Puerto: <code>21</code></div>
-        </div>
+      <!-- Bases de datos MySQL -->
+      <section class="tabpanel" role="tabpanel" data-tab="bases" id="bases">
+        <section class="section-card">
+          <div class="section-header">
+            <h3><i class="fa-solid fa-database"></i> Bases de datos MySQL</h3>
+            <button type="button" class="btn-sm verde" id="btnCrearBD"><i class="fa-solid fa-plus"></i> Crear base de datos</button>
+          </div>
+          <div class="section-body">
+            <div id="listaBases"></div>
+            <div class="empty" id="emptyBases"><i class="fa-solid fa-database"></i> No hay bases de datos creadas aún.</div>
+            <div class="alert info" style="margin-top:14px;"><strong>phpMyAdmin:</strong> Accede a <code>tu-dominio.com/phpmyadmin</code> para administrar tus bases de datos visualmente (demo).</div>
+          </div>
+        </section>
       </section>
 
-      <!-- CRON -->
-      <section class="section-card" id="cron">
-        <div class="section-header"><h3><i class="fa-solid fa-clock"></i> Tareas programadas (Cron jobs)</h3></div>
-        <div class="section-body">
-          <div id="listaCron" style="min-height:120px;"></div>
-          <div class="alert info">Programa scripts PHP, Python o comandos del servidor para que se ejecuten automáticamente (demo).</div>
-        </div>
+      <!-- Cuentas de correo -->
+      <section class="tabpanel" role="tabpanel" data-tab="correos" id="correos">
+        <section class="section-card">
+          <div class="section-header">
+            <h3><i class="fa-solid fa-envelope"></i> Cuentas de correo corporativo</h3>
+            <div class="form-row" style="gap:8px;">
+              <div class="form-group" style="min-width:200px;">
+                <label>Nuevo correo</label>
+                <input type="text" id="nuevoCorreo" placeholder="ej: contacto, ventas...">
+              </div>
+              <button type="button" class="btn-sm verde" id="btnCrearCorreo"><i class="fa-solid fa-plus"></i> Crear</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <div id="listaCorreos"></div>
+          </div>
+        </section>
       </section>
 
+      <!-- Instalador de apps -->
+      <section class="tabpanel" role="tabpanel" data-tab="apps" id="apps">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-rocket"></i> Instalador de aplicaciones (1 clic)</h3></div>
+          <div class="section-body">
+            <div class="grid-cards" id="gridApps"></div>
+            <div id="appProgress" style="margin-top:16px; display:none;">
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" id="appProgressFill"></div></div>
+                <div class="progress-text" id="appProgressText">Instalando...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Copias de seguridad -->
+      <section class="tabpanel" role="tabpanel" data-tab="backups" id="backups">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</h3></div>
+          <div class="section-body">
+            <div class="form-row" style="gap:8px;">
+              <button type="button" class="btn-sm verde" id="btnCrearBackup"><i class="fa-solid fa-download"></i> Generar respaldo completo</button>
+              <button type="button" class="btn-sm" id="btnRestaurarBackup"><i class="fa-solid fa-upload"></i> Restaurar respaldo</button>
+            </div>
+            <div id="listaBackups" style="margin-top:14px;"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Cuentas FTP -->
+      <section class="tabpanel" role="tabpanel" data-tab="ftp" id="ftp">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</h3></div>
+          <div class="section-body">
+            <div id="listaFTP"></div>
+            <div class="alert info"><strong>Datos FTP:</strong> Servidor: <code>ftp.kloud.co</code> · Usuario: <code id="ftpUsuario"></code> · Puerto: <code>21</code></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Tareas programadas -->
+      <section class="tabpanel" role="tabpanel" data-tab="cron" id="cron">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-clock"></i> Tareas programadas (Cron jobs)</h3></div>
+          <div class="section-body">
+            <div id="listaCron"></div>
+            <div class="alert info">Programa scripts PHP, Python o comandos del servidor para que se ejecuten automáticamente (demo).</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Ver logs -->
+      <section class="tabpanel" role="tabpanel" data-tab="logs" id="logs">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-file-lines"></i> Logs del servidor</h3></div>
+          <div class="section-body">
+            <div class="logs-console" id="logsConsole">
+              <div class="log-entry log-info"><span>[2026-12-18 14:00]</span> Inicio de sesión cPanel</div>
+              <div class="log-entry log-ok"><span>[2026-12-18 14:05]</span> Subida de archivo index.html</div>
+              <div class="log-entry log-ok"><span>[2026-12-18 14:10]</span> Backup completado</div>
+              <div class="log-entry log-warn"><span>[2026-12-18 14:15]</span> Intento fallido de login en FTP</div>
+              <div class="log-entry log-info"><span>[2026-12-18 14:20]</span> Reinicio de servicio Apache</div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <button type="button" class="btn-sm" id="btnLogsLimpiar"><i class="fa-solid fa-trash"></i> Limpiar logs</button>
+              <button type="button" class="btn-sm verde" id="btnLogsRefrescar"><i class="fa-solid fa-rotate-right"></i> Refrescar</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Terminal -->
+      <section class="tabpanel" role="tabpanel" data-tab="terminal" id="terminal">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-terminal"></i> Terminal SSH</h3></div>
+          <div class="section-body">
+            <div class="terminal-wrap">
+              <div class="terminal-screen" id="terminalScreen">
+                <div>kloud@cpanel:~$ <span class="prompt">Bienvenido al terminal simulado de Kloud.co</span></div>
+                <div>kloud@cpanel:~$ Escribe <span class="prompt">help</span> para ver comandos disponibles.</div>
+              </div>
+              <div class="terminal-input-area">
+                <span class="prompt">kloud@cpanel:~$</span>
+                <input type="text" id="terminalInput" class="terminal-input" placeholder="Escribe un comando..." autocomplete="off">
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
     </main>
   </div>
 
@@ -315,7 +391,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Ver sitio -->
+  <!-- MODAL: Vista sitio -->
   <div class="modal" id="modalSitio">
     <div class="modal-card">
       <h4><i class="fa-solid fa-globe"></i> Vista previa de tu sitio web</h4>
@@ -401,14 +477,79 @@
     if (!estado.backups) estado.backups = [];
     if (!estado.ftp) estado.ftp = [{ usuario: usuarioHosting, clave: '••••••••••' }];
     if (!estado.cron) estado.cron = [];
+    if (!estado.logs) estado.logs = [
+      { nivel: 'info', texto: 'Inicio de sesión cPanel', hora: new Date().toLocaleString('es-CO') },
+      { nivel: 'ok', texto: 'Subida de archivo index.html', hora: new Date().toLocaleString('es-CO') },
+      { nivel: 'ok', texto: 'Backup completado', hora: new Date().toLocaleString('es-CO') },
+      { nivel: 'warn', texto: 'Intento fallido de login en FTP', hora: new Date().toLocaleString('es-CO') },
+      { nivel: 'info', texto: 'Reinicio de servicio Apache', hora: new Date().toLocaleString('es-CO') }
+    ];
     guardarEstado(estado);
+
+    /* ---------- Sistema de pestañas (SPA) ---------- */
+    const TABS = ['resumen','archivos','bases','correos','apps','backups','ftp','cron','logs','terminal'];
+    const navItems = document.querySelectorAll('.nav-item[data-tab]');
+    const topbarButtons = document.querySelectorAll('.btn-sm[data-tab]');
+    const panels = document.querySelectorAll('.tabpanel');
+
+    function setHashNoScroll(hash) {
+      if (history.pushState) {
+        history.pushState(null, null, hash);
+      } else {
+        location.hash = hash;
+      }
+    }
+
+    function activarTabla(tab) {
+      if (!TABS.includes(tab)) return;
+      // Sidebar
+      navItems.forEach(item => {
+        const active = item.dataset.tab === tab;
+        item.setAttribute('aria-active', active ? 'true' : 'false');
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      // Panels
+      panels.forEach(panel => {
+        const active = panel.dataset.tab === tab;
+        panel.classList.toggle('is-active', active);
+      });
+      // Topbar buttons (logs/terminal visual state)
+      topbarButtons.forEach(btn => {
+        btn.style.opacity = (btn.dataset.tab === tab) ? '1' : '0.7';
+      });
+      // Hash sin scroll
+      setHashNoScroll('#' + tab);
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => activarTabla(item.dataset.tab));
+    });
+    topbarButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        activarTabla(btn.dataset.tab);
+      });
+    });
+
+    // Activar pestaña por hash al cargar
+    const hashInicial = location.hash.replace('#', '');
+    if (hashInicial && TABS.includes(hashInicial)) {
+      activarTabla(hashInicial);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const h = location.hash.replace('#', '');
+      if (h && TABS.includes(h)) activarTabla(h);
+    });
+
+    function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
     /* ---------- Administrador de archivos ---------- */
     function renderArchivos() {
       const cont = $('listaArchivos');
       const empty = $('emptyArchivos');
       cont.innerHTML = '';
-      if (estado.archivos.length === 0) { empty.style.display = 'block'; cont.style.display = 'none'; return; }
+      if (estado.archivos.length === 0) { cont.style.display = 'none'; empty.style.display = 'block'; return; }
       empty.style.display = 'none'; cont.style.display = 'block';
       estado.archivos.forEach((f, i) => {
         const esCarpeta = f.tipo === 'carpeta';
@@ -424,7 +565,7 @@
           </div>
           <div style="display:flex;gap:6px;">
             ${!esCarpeta ? `<button class="btn-sm" onclick="eliminarArchivo(${i})" title="Eliminar"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>` : ''}
-            <button class="btn-sm" onclick="abrirCarpeta(${i})" title="${esCarpeta ? 'Abrir carpeta' : 'Abrir archivo'}"><i class="fa-solid ${esCarpeta ? 'fa-right-long' : 'fa-eye'}"></i></button>
+            <button class="btn-sm" onclick="abrirArchivo(${i})" title="${esCarpeta ? 'Abrir carpeta' : 'Vista previa'}"><i class="fa-solid ${esCarpeta ? 'fa-right-long' : 'fa-eye'}"></i></button>
           </div>
         `;
         cont.appendChild(item);
@@ -437,11 +578,12 @@
       renderArchivos();
       mostrarMensaje('Archivo eliminado (demo).');
     };
-    window.abrirCarpeta = function(i) {
-      if (estado.archivos[i].tipo === 'carpeta') {
-        mostrarMensaje('Abriendo carpeta ' + estado.archivos[i].nombre + ' (demo).');
+    window.abrirArchivo = function(i) {
+      const f = estado.archivos[i];
+      if (f.tipo === 'carpeta') {
+        mostrarMensaje('Abriendo carpeta ' + f.nombre + ' (demo).');
       } else {
-        mostrarMensaje('Vista previa de ' + estado.archivos[i].nombre + ' (demo).');
+        mostrarMensaje('Vista previa de ' + f.nombre + ' (demo).');
       }
     };
     $('btnSubirArchivo').onclick = () => { $('modalSubir').classList.add('activo'); $('inputSubirArchivo').value = ''; };
@@ -474,7 +616,7 @@
       const cont = $('listaBases');
       const empty = $('emptyBases');
       cont.innerHTML = '';
-      if (estado.bases.length === 0) { empty.style.display = 'block'; cont.style.display = 'none'; return; }
+      if (estado.bases.length === 0) { cont.style.display = 'none'; empty.style.display = 'block'; return; }
       empty.style.display = 'none'; cont.style.display = 'block';
       estado.bases.forEach((b, i) => {
         const item = document.createElement('div');
@@ -573,10 +715,24 @@
       `).join('');
     }
     window.instalarApp = function(nombre) {
-      mostrarMensaje('Instalando ' + nombre + ' en tu hosting... (demo)');
-      setTimeout(() => {
-        mostrarMensaje(nombre + ' instalado correctamente en ' + dominio + ' (demo).');
-      }, 1500);
+      const progress = $('appProgress');
+      const fill = $('appProgressFill');
+      const text = $('appProgressText');
+      progress.style.display = 'block';
+      fill.style.width = '0%';
+      text.textContent = 'Instalando ' + nombre + '...';
+      let p = 0;
+      const iv = setInterval(() => {
+        p += 5;
+        fill.style.width = p + '%';
+        if (p >= 100) {
+          clearInterval(iv);
+          setTimeout(() => {
+            progress.style.display = 'none';
+            mostrarMensaje(nombre + ' instalado correctamente en ' + dominio + ' (demo).');
+          }, 400);
+        }
+      }, 80);
     };
 
     /* ---------- Backups ---------- */
@@ -675,22 +831,84 @@
       mostrarMensaje('Tarea programada eliminada (demo).');
     };
 
+    /* ---------- Logs ---------- */
+    function renderLogs() {
+      const cont = $('logsConsole');
+      cont.innerHTML = '';
+      estado.logs.forEach(l => {
+        const div = document.createElement('div');
+        div.className = 'log-entry log-' + l.nivel;
+        div.textContent = '[' + l.hora + '] ' + l.texto;
+        cont.appendChild(div);
+      });
+      cont.scrollTop = cont.scrollHeight;
+    }
+    $('btnLogsLimpiar').onclick = () => {
+      estado.logs = [];
+      guardarEstado(estado);
+      renderLogs();
+      mostrarMensaje('Logs limpiados (demo).');
+    };
+    $('btnLogsRefrescar').onclick = () => {
+      const ahora = new Date().toLocaleString('es-CO');
+      estado.logs.push({ nivel: 'info', texto: 'Refresco de logs solicitado', hora: ahora });
+      guardarEstado(estado);
+      renderLogs();
+      mostrarMensaje('Logs actualizados (demo).');
+    };
+
+    /* ---------- Terminal ---------- */
+    const terminalScreen = $('terminalScreen');
+    const terminalInput = $('terminalInput');
+    function terminalEscribir(texto, clase = '') {
+      const div = document.createElement('div');
+      div.className = 'log-entry ' + clase;
+      div.textContent = texto;
+      terminalScreen.appendChild(div);
+      terminalScreen.scrollTop = terminalScreen.scrollHeight;
+    }
+    function terminalProcesar(cmd) {
+      const c = cmd.trim().toLowerCase();
+      if (!c) return;
+      const ahora = new Date().toLocaleTimeString('es-CO', { hour12: false });
+      if (c === 'help') {
+        terminalEscribir('kloud@cpanel:~$ help');
+        terminalEscribir('  help    - Ver comandos disponibles');
+        terminalEscribir('  ls      - Listar archivos del servidor');
+        terminalEscribir('  status  - Estado del servidor');
+        terminalEscribir('  clear   - Limpiar terminal');
+      } else if (c === 'ls') {
+        terminalEscribir('kloud@cpanel:~$ ls');
+        estado.archivos.forEach(f => terminalEscribir('  ' + f.nombre + (f.tipo === 'carpeta' ? '/' : '')));
+      } else if (c === 'status') {
+        terminalEscribir('kloud@cpanel:~$ status');
+        terminalEscribir('  CPU: ' + Math.floor(Math.random()*40 + 10) + '%  ·  RAM: ' + Math.floor(Math.random()*60 + 20) + '%  ·  Disco: 3%');
+        terminalEscribir('  Uptime: 12d 4h 12m  ·  Estado: Activo');
+      } else if (c === 'clear') {
+        terminalScreen.innerHTML = '';
+        terminalEscribir('Terminal limpiado.');
+      } else {
+        terminalEscribir('kloud@cpanel:~$ ' + cmd);
+        terminalEscribir('  Comando no reconocido: "' + cmd + '". Escribe "help" para ver opciones.', 'log-warn');
+      }
+    }
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = terminalInput.value;
+        terminalEscribir('kloud@cpanel:~$ ' + cmd);
+        terminalProcesar(cmd);
+        terminalInput.value = '';
+      }
+    });
+
     /* ---------- Acciones principales ---------- */
-    $('btnVerSitio').onclick = () => { $('modalSitio').classList.add('activo'); };
+    $('btnResumenSitio').onclick = () => { $('modalSitio').classList.add('activo'); };
     $('cerrarSitio').onclick = () => { $('modalSitio').classList.remove('activo'); };
-    $('btnFileManager').onclick = () => { document.getElementById('archivos').scrollIntoView({ behavior: 'smooth' }); };
-    $('btnVerLogs').onclick = () => {
-      mostrarMensaje('Mostrando logs del servidor (demo)…');
-      setTimeout(() => {
-        mostrarMensaje('Logs: [2026-12-18 14:00] Inicio de sesión cPanel · [2026-12-18 14:05] Subida de archivo index.html · [2026-12-18 14:10] Backup completado.');
-      }, 800);
-    };
-    $('btnTerminal').onclick = () => {
-      mostrarMensaje('Abriendo terminal SSH (demo)…');
-      setTimeout(() => {
-        mostrarMensaje('Terminal: ssh cliente_' + ordenId + '@cpanel.kloud.co · Puerto 22 · Sesión simulada activa.');
-      }, 800);
-    };
+
+    /* Cerrar modales al hacer clic fuera */
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('activo'); });
+    });
 
     /* Inicializar */
     renderArchivos();
@@ -700,13 +918,7 @@
     renderBackups();
     renderFTP();
     renderCron();
-
-    /* Cerrar modales al hacer clic fuera */
-    document.querySelectorAll('.modal').forEach(m => {
-      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('activo'); });
-    });
-
-    function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    renderLogs();
   </script>
 </body>
 </html>
