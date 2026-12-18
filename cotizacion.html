@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-i18n-lang>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="cotizacion.titulo">Pedir y pagar tu servicio — Kloud.co</title>
+    <meta name="description" content="Pide tu servicio Kloud.co en minutos: hosting, VPN, dominios, cloud y seguridad. Pagos por Nequi o Bancolombia." data-i18n="cotizacion.desc">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kloud.co">
+    <meta property="og:title" content="Pedir y pagar tu servicio — Kloud.co" data-i18n="cotizacion.titulo">
+    <meta property="og:description" content="Pide tu servicio Kloud.co en minutos: hosting, VPN, dominios, cloud y seguridad. Pagos por Nequi o Bancolombia." data-i18n="cotizacion.desc">
+    <meta property="og:url" content="https://juanch007v.github.io/Kloud.co/cotizacion.html">
+    <meta property="og:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
+    <meta property="og:locale" content="es_CO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pedir y pagar tu servicio — Kloud.co" data-i18n="cotizacion.titulo">
+    <meta name="twitter:description" content="Pide tu servicio Kloud.co en minutos: hosting, VPN, dominios, cloud y seguridad. Pagos por Nequi o Bancolombia." data-i18n="cotizacion.desc">
+    <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lading.css?v=7">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/i18n.js"></script>
+</head>
+<body class="pagina-cotizacion">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo-kloud-white-text.png" class="logo" alt="Kloud.co">
+      </a>
+    </div>
+    <div class="nav-right">
+      <ul class="menu" id="menuPrincipal">
+        <li><a href="index.html#Principal" data-i18n="nav.inicio">Inicio</a></li>
+        <li><a href="index.html#catalogo" data-i18n="nav.servicios">Servicios</a></li>
+        <li><a href="index.html#Nosotros" data-i18n="nav.nosotros">Nosotros</a></li>
+        <li><a href="index.html#contacto-directo" data-i18n="nav.contacto">Contacto</a></li>
+      </ul>
+      <div class="idioma-toggle" aria-label="Selector de idioma">
+        <button type="button" class="btn-idioma-toggle" id="btnIdiomaToggle" aria-label="Cambiar idioma">
+          <span class="idioma-label" id="idiomaLabel">ES</span>
+        </button>
+      </div>
+      <button type="button" class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO COTIZACIÓN -->
+  <main class="contacto-standalone pagina-cotizacion">
+    <div class="container-form">
+      <a href="index.html" class="btn-volver" data-i18n="cotizacion.btnVolver">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+      </a>
+      <div class="form-header">
+        <h2 data-i18n="cotizador.titulo">Cotizador interactivo</h2>
+        <p data-i18n="cotizador.subtitulo">Selecciona los servicios que necesitas y calcula tu paquete al instante.</p>
+      </div>
+
+      <div class="cotizador-grid">
+        <!-- PANEL DE SELECCIÓN DE SERVICIOS -->
+        <section class="cotizador-servicios">
+          <button type="button" class="cotizador-accordion" id="accordionServicios" aria-expanded="true" aria-controls="listaServiciosCotizador">
+            <span class="accordion-title" data-i18n="cotizador.lblServicios">Selecciona tus servicios</span>
+            <span class="accordion-count" id="accordionCount">(0)</span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel" id="listaServiciosCotizador" role="region" aria-label="Lista de servicios">
+            <div class="accordion-search">
+              <label for="buscarServicios" class="visually-hidden" data-i18n="cotizador.buscarPlaceholder">Buscar servicios</label>
+              <input type="search" id="buscarServicios" placeholder="Buscar por nombre o categoría..." data-i18n-placeholder="cotizador.buscarPlaceholder">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+            <div class="accordion-filters" id="accordionFilters" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="filter-chip active" data-filter="todos" data-i18n="catalogo.filtroTodos">Todos</button>
+              <button type="button" class="filter-chip" data-filter="hosting" data-i18n="catalogo.filtroHosting">Hosting</button>
+              <button type="button" class="filter-chip" data-filter="vpn" data-i18n="catalogo.filtroVpn">VPN</button>
+              <button type="button" class="filter-chip" data-filter="cloud" data-i18n="catalogo.filtroCloud">Cloud</button>
+              <button type="button" class="filter-chip" data-filter="dominios" data-i18n="catalogo.filtroDominios">Dominios</button>
+              <button type="button" class="filter-chip" data-filter="seguridad" data-i18n="catalogo.filtroSeguridad">Seguridad</button>
+            </div>
+            <div class="accordion-orden" role="group" aria-label="Ordenar y filtrar por periodicidad">
+              <label for="ordenServicios" class="visually-hidden" data-i18n="cotizador.ordenLabel">Ordenar por</label>
+              <select id="ordenServicios" data-i18n="cotizador.ordenAria">
+                <option value="defecto" data-i18n="cotizador.ordenDefecto">Por defecto</option>
+                <option value="precioAsc" data-i18n="cotizador.ordenAsc">Menor precio</option>
+                <option value="precioDesc" data-i18n="cotizador.ordenDesc">Mayor precio</option>
+              </select>
+              <label for="periodoServicios" class="visually-hidden" data-i18n="cotizador.periodoLabel">Periodicidad</label>
+              <select id="periodoServicios" data-i18n="cotizador.periodoAria">
+                <option value="todos" data-i18n="cotizador.periodoTodos">Todo</option>
+                <option value="mes" data-i18n="cotizador.periodoMes">Mensual</option>
+                <option value="anio" data-i18n="cotizador.periodoAnio">Anual</option>
+              </select>
+              <button type="button" class="btn-limpiar" id="btnLimpiarFiltros" style="display:none;" data-i18n="cotizador.btnLimpiar">Limpiar filtros</button>
+            </div>
+            <div class="alert-vacío" id="alertVacioServicios" style="display:none;" data-i18n="cotizador.alertVacio">No hay servicios que coincidan con tu filtro.</div>
+            <!-- Se inyectan los servicios por JS desde i18n.catalogoServicios -->
+          </div>
+          <div class="alert-seleccion" id="alertSeleccionCotizador" data-i18n="cotizador.alertSeleccion">Selecciona al menos un servicio para continuar.</div>
+        </section>
+
+        <!-- RESUMEN Y TOTAL -->
+        <section class="cotizador-resumen">
+          <h3 data-i18n="cotizador.resumenPaquete">Resumen de tu paquete</h3>
+          <div class="resumen-fila">
+            <span data-i18n="cotizador.subtotal">Subtotal:</span>
+            <span id="resumenSubtotal">$0 COP</span>
+          </div>
+          <div class="resumen-fila descuento">
+            <span data-i18n="cotizador.descuento">Descuento por paquete:</span>
+            <span id="resumenDescuento">$0</span>
+          </div>
+          <div id="badgeDescuento" class="descuento-badge" style="display:none;"></div>
+          <div class="resumen-fila total">
+            <span data-i18n="cotizador.total">TOTAL ESTIMADO:</span>
+            <span id="resumenTotal">$0 COP</span>
+          </div>
+          <div class="cotizador-contacto">
+            <div class="form-row">
+              <label for="cotNombre" data-i18n="cotizador.lblNombre">Tu nombre</label>
+              <input type="text" id="cotNombre" placeholder="Ej. Juan Pérez" data-i18n-placeholder="cotizador.phNombre" required>
+            </div>
+            <div class="form-row">
+              <label for="cotContacto" data-i18n="cotizador.lblContacto">WhatsApp o correo de contacto</label>
+              <input type="text" id="cotContacto" placeholder="Ej. 3001234567 o juan@email.com" data-i18n-placeholder="cotizador.phContacto" required>
+              <div class="alert-campo" id="alertContactoInvalido" style="display:none;color:#f87171;font-size:12px;margin-top:4px;"></div>
+            </div>
+            <div class="alert-seleccion" id="alertContactoCotizador" data-i18n="cotizador.alertContacto" style="display:none;">Completa tu nombre y un contacto (WhatsApp o correo) para enviar la cotización.</div>
+          </div>
+          <div class="cotizador-acciones">
+            <button type="button" class="btn btn-primary" id="btnCotizarPaquete" data-i18n="cotizador.btnCotizar">Solicitar cotización de este paquete</button>
+            <button type="button" class="btn btn-outline" id="btnDescargarPdfCotizador" data-i18n="cotizador.btnPdf">Descargar cotización (PDF)</button>
+            <button type="button" class="btn btn-outline" id="btnWhatsAppCotizador" data-i18n="cotizador.btnWhatsApp">Enviar por WhatsApp</button>
+            <button type="button" class="btn btn-outline" id="btnCorreoCotizador" data-i18n="cotizador.btnCorreo">Enviar por correo</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>Kloud.co</strong>
+        <span>Servicios digitales · Colombia</span>
+      </div>
+      <p class="copyright">© 2026 Kloud.co</p>
+      <div class="footer-links">
+        <a href="index.html#catalogo">Servicios</a>
+        <a href="index.html#Nosotros">Nosotros</a>
+        <a href="index.html#contacto-directo">Contacto</a>
+        <a href="legal.html">Términos y privacidad</a>
+        <a href="admin.html" class="footer-admin">Panel de administración (interno)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20más%20sobre%20los%20servicios%20de%20Kloud.co"
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     title="Contáctanos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Escríbenos</span>
+  </a>
+
+  <script>
+    // Menú móvil hamburguesa
+    const btnMenuMovil = document.getElementById('btnMenuMovil');
+    const menuPrincipal = document.getElementById('menuPrincipal');
+
+    if (menuPrincipal) menuPrincipal.classList.remove('abierto');
+    if (btnMenuMovil) {
+      btnMenuMovil.setAttribute('aria-expanded', 'false');
+      btnMenuMovil.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+
+    if (btnMenuMovil && menuPrincipal) {
+      btnMenuMovil.addEventListener('click', () => {
+        const abierto = menuPrincipal.classList.toggle('abierto');
+        btnMenuMovil.setAttribute('aria-expanded', String(abierto));
+        btnMenuMovil.innerHTML = abierto
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+
+      menuPrincipal.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          menuPrincipal.classList.remove('abierto');
+          btnMenuMovil.setAttribute('aria-expanded', 'false');
+          btnMenuMovil.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+    }
+
+    // Selector de idioma
+    const btnIdiomaToggle = document.getElementById('btnIdiomaToggle');
+    if (btnIdiomaToggle) {
+      btnIdiomaToggle.addEventListener('click', () => {
+        const nuevoLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
+        KloudI18n.setLang(nuevoLang);
+        document.getElementById('idiomaLabel').textContent = nuevoLang === 'es' ? 'ES' : 'EN';
+        renderizarCotizador();
+      });
+    }
+
+    // Inicializar i18n
+    KloudI18n.initI18n();
+
+    const { jsPDF } = window.jspdf;
+    const API_BASE_URL = '';
+    const WHATSAPP_PEDIDOS = '573001234567';
+    const EMAIL_PEDIDOS = 'juanjose.correa.villany@gmail.com';
+
+    const SERVICIOS = (KloudI18n.dict.es && KloudI18n.dict.es.catalogoServicios) || (KloudI18n.dict.en && KloudI18n.dict.en.catalogoServicios) || {};
+    const PRECIOS = {
+      'Hosting Básico': { cop: 31500, usd: 8.99, periodo: 'mes' },
+      'Hosting Pro': { cop: 70000, usd: 19.99, periodo: 'mes' },
+      'VPN Personal': { cop: 17500, usd: 4.99, periodo: 'mes' },
+      'VPN Familiar': { cop: 35000, usd: 9.99, periodo: 'mes' },
+      'Cloud Storage 100 GB': { cop: 14000, usd: 3.99, periodo: 'mes' },
+      'Cloud Storage 1 TB': { cop: 45500, usd: 12.99, periodo: 'mes' },
+      'Dominio .com': { cop: 45500, usd: 12.99, periodo: 'año' },
+      'Dominio .co': { cop: 66500, usd: 18.99, periodo: 'año' },
+      'Certificado SSL': { cop: 24500, usd: 6.99, periodo: 'año' },
+      'Antivirus Premium': { cop: 105000, usd: 29.99, periodo: 'año' }
+    };
+
+    let serviciosSeleccionados = new Set();
+
+    function calcularDescuentoPorcentaje(cant) {
+      if (cant >= 5) return 15;
+      if (cant >= 3) return 10;
+      if (cant >= 2) return 5;
+      return 0;
+    }
+
+    function formatearMoneda(cop, usd) {
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const copFmt = new Intl.NumberFormat(lang === 'es' ? 'es-CO' : 'en-US', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(cop);
+      const usdFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(usd);
+      return lang === 'es' ? copFmt + ' (≈ ' + usdFmt + ')' : usdFmt + ' (≈ ' + copFmt + ')';
+    }
+
+    function renderizarCotizador() {
+      const contenedor = document.getElementById('listaServiciosCotizador');
+      contenedor.innerHTML = '';
+
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const keys = Object.keys(SERVICIOS);
+
+      // Guardar referencias para filtrado
+      window._serviciosElements = {};
+
+      // Determinar qué servicios mostrar
+      const keysAMostrar = (modoPreseleccionado && !mostrarTodos)
+        ? keys.filter(k => serviciosSeleccionados.has(k))
+        : keys;
+
+      for (const key of keysAMostrar) {
+        const svc = SERVICIOS[key];
+        const precio = PRECIOS[key];
+        if (!precio) continue;
+
+        const estaSeleccionado = serviciosSeleccionados.has(key);
+        const div = document.createElement('div');
+        div.className = 'servicio-check' + (estaSeleccionado ? ' seleccionado' : '');
+        div.dataset.servicioNombre = key.toLowerCase();
+        div.dataset.servicioCategoria = (svc.badge || '').toLowerCase();
+        div.dataset.servicioPeriodo = (precio.periodo || '').toLowerCase();
+        div.innerHTML =
+          '<input type="checkbox" id="chk-' + key.replace(/[^a-zA-Z0-9]/g, '_') + '" ' + (estaSeleccionado ? 'checked' : '') + ' data-servicio="' + escapar(key) + '">' +
+          '<div class="servicio-info">' +
+          '<div class="servicio-nombre">' + escapar(key) + '</div>' +
+          '<div class="servicio-precio">' + formatearMoneda(precio.cop, precio.usd) + ' ' + (lang === 'es' ? precio.periodo : (precio.periodo === 'mes' ? '/ month' : '/ year')) + '</div>' +
+          '<div class="servicio-categoria">' + (svc.badge || '') + '</div>' +
+          '</div>';
+        contenedor.appendChild(div);
+
+        window._serviciosElements[key] = div;
+
+        div.querySelector('input').addEventListener('change', function() {
+          const nombre = this.getAttribute('data-servicio');
+          if (this.checked) serviciosSeleccionados.add(nombre);
+          else serviciosSeleccionados.delete(nombre);
+          actualizarResumen();
+        });
+      }
+
+      // Si estamos en modo preseleccionado y no se muestran todos, agregar botón "Ver todos los servicios"
+      if (modoPreseleccionado && !mostrarTodos && keysAMostrar.length > 0) {
+        const btnVerTodos = document.createElement('button');
+        btnVerTodos.type = 'button';
+        btnVerTodos.className = 'btn-ver-todos';
+        btnVerTodos.setAttribute('data-i18n', 'cotizador.btnVerTodos');
+        btnVerTodos.textContent = lang === 'es' ? 'Ver todos los servicios' : 'View all services';
+        btnVerTodos.style.cssText = 'width:100%;margin-top:12px;padding:10px 14px;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--accent);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s';
+        btnVerTodos.onmouseover = () => btnVerTodos.style.background = 'rgba(56,189,248,0.08)';
+        btnVerTodos.onmouseout = () => btnVerTodos.style.background = 'transparent';
+        btnVerTodos.onclick = () => {
+          mostrarTodos = true;
+          btnVerTodos.remove();
+          // Re-renderizar con todos los servicios
+          renderizarCotizador();
+        };
+        contenedor.appendChild(btnVerTodos);
+      }
+
+      actualizarResumen();
+      setupAccordion();
+      setupSearch();
+    }
+
+    function actualizarResumen() {
+      const cant = serviciosSeleccionados.size;
+      const alerta = document.getElementById('alertSeleccionCotizador');
+      const btnCotizar = document.getElementById('btnCotizarPaquete');
+      const btnPdf = document.getElementById('btnDescargarPdfCotizador');
+      const btnWa = document.getElementById('btnWhatsAppCotizador');
+      const btnCorreo = document.getElementById('btnCorreoCotizador');
+
+      if (cant === 0) {
+        alerta.style.display = 'block';
+        btnCotizar.disabled = true;
+        btnPdf.disabled = true;
+        btnWa.disabled = true;
+        btnCorreo.disabled = true;
+      } else {
+        alerta.style.display = 'none';
+        btnCotizar.disabled = false;
+        btnPdf.disabled = false;
+        btnWa.disabled = false;
+        btnCorreo.disabled = false;
+      }
+
+      let subtotal = 0;
+      for (const key of serviciosSeleccionados) {
+        const p = PRECIOS[key];
+        if (p) subtotal += p.cop;
+      }
+
+      const descPct = calcularDescuentoPorcentaje(cant);
+      const descuento = Math.round(subtotal * descPct / 100);
+      const total = subtotal - descuento;
+
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      document.getElementById('resumenSubtotal').textContent = formatearMoneda(subtotal, Math.round(subtotal / 3500));
+      document.getElementById('resumenDescuento').textContent = (descuento > 0 ? '-' + formatearMoneda(descuento, Math.round(descuento / 3500)) : '$0');
+
+      const badge = document.getElementById('badgeDescuento');
+      if (descPct > 0) {
+        badge.textContent = descPct === 5 ? (lang === 'es' ? '2 servicios: 5% de descuento' : '2 services: 5% discount')
+          : descPct === 10 ? (lang === 'es' ? '3 o más servicios: 10% de descuento' : '3 or more services: 10% discount')
+          : (lang === 'es' ? '5 o más servicios: 15% de descuento' : '5 or more services: 15% discount');
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      document.getElementById('resumenTotal').textContent = formatearMoneda(total, Math.round(total / 3500));
+
+      // Actualizar contador en acordeón
+      const countEl = document.getElementById('accordionCount');
+      if (countEl) countEl.textContent = '(' + cant + ')';
+    }
+
+    let accordionInicializado = false;
+
+    function setupAccordion() {
+      const accordionBtn = document.getElementById('accordionServicios');
+      const panel = document.getElementById('listaServiciosCotizador');
+      if (!accordionBtn || !panel) return;
+
+      // Inicialmente abierto
+      panel.style.display = 'block';
+      accordionBtn.setAttribute('aria-expanded', 'true');
+      accordionBtn.querySelector('.accordion-icon').style.transform = 'rotate(180deg)';
+
+      // Evitar duplicar event listeners
+      if (accordionInicializado) return;
+      accordionInicializado = true;
+
+      accordionBtn.addEventListener('click', () => {
+        const isOpen = accordionBtn.getAttribute('aria-expanded') === 'true';
+        accordionBtn.setAttribute('aria-expanded', String(!isOpen));
+        panel.style.display = isOpen ? 'none' : 'block';
+        accordionBtn.querySelector('.accordion-icon').style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    }
+
+    function setupSearch() {
+      const searchInput = document.getElementById('buscarServicios');
+      const filterChips = document.querySelectorAll('#accordionFilters .filter-chip');
+      const ordenSelect = document.getElementById('ordenServicios');
+      const periodoSelect = document.getElementById('periodoServicios');
+      const btnLimpiar = document.getElementById('btnLimpiarFiltros');
+      const alertVacio = document.getElementById('alertVacioServicios');
+      if (!searchInput) return;
+
+      let currentCategory = 'todos';
+      let currentOrden = 'defecto';
+      let currentPeriodo = 'todos';
+
+      function applyFilters() {
+        const query = searchInput.value.toLowerCase().trim();
+        const elements = window._serviciosElements || {};
+
+        let visibles = 0;
+        Object.keys(elements).forEach(key => {
+          const el = elements[key];
+          const nombre = el.dataset.servicioNombre || '';
+          const categoria = el.dataset.servicioCategoria || '';
+          const periodo = el.dataset.servicioPeriodo || '';
+
+          const matchesText = query === '' || nombre.includes(query) || categoria.includes(query);
+          const matchesCategory = currentCategory === 'todos' || categoria === currentCategory;
+          const matchesPeriodo = currentPeriodo === 'todos' || periodo === currentPeriodo;
+
+          const show = matchesText && matchesCategory && matchesPeriodo;
+          el.style.display = show ? 'flex' : 'none';
+          if (show) visibles++;
+        });
+
+        // Mostrar/ocultar mensaje vacío
+        if (visibles === 0) {
+          alertVacio.style.display = 'block';
+        } else {
+          alertVacio.style.display = 'none';
+        }
+
+        // Mostrar/ocultar botón limpiar
+        const hayFiltros = query !== '' || currentCategory !== 'todos' || currentOrden !== 'defecto' || currentPeriodo !== 'todos';
+        btnLimpiar.style.display = hayFiltros ? 'inline-flex' : 'none';
+      }
+
+      function reordenar() {
+        const contenedor = document.getElementById('listaServiciosCotizador');
+        const elements = window._serviciosElements || {};
+        const keys = Object.keys(elements);
+
+        if (currentOrden === 'defecto') {
+          // Mantener orden original (el de SERVICIOS)
+          keys.forEach(key => contenedor.appendChild(elements[key]));
+        } else if (currentOrden === 'precioAsc') {
+          keys.sort((a, b) => {
+            const pa = PRECIOS[a]?.cop || 0;
+            const pb = PRECIOS[b]?.cop || 0;
+            return pa - pb;
+          });
+          keys.forEach(key => contenedor.appendChild(elements[key]));
+        } else if (currentOrden === 'precioDesc') {
+          keys.sort((a, b) => {
+            const pa = PRECIOS[a]?.cop || 0;
+            const pb = PRECIOS[b]?.cop || 0;
+            return pb - pa;
+          });
+          keys.forEach(key => contenedor.appendChild(elements[key]));
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          currentCategory = chip.dataset.filter;
+          filterChips.forEach(c => c.classList.toggle('active', c === chip));
+          applyFilters();
+        });
+      });
+
+      ordenSelect.addEventListener('change', () => {
+        currentOrden = ordenSelect.value;
+        applyFilters();
+        reordenar();
+      });
+
+      periodoSelect.addEventListener('change', () => {
+        currentPeriodo = periodoSelect.value;
+        applyFilters();
+      });
+
+      btnLimpiar.addEventListener('click', () => {
+        currentCategory = 'todos';
+        currentOrden = 'defecto';
+        currentPeriodo = 'todos';
+        searchInput.value = '';
+        filterChips.forEach(c => c.classList.toggle('active', c.dataset.filter === 'todos'));
+        ordenSelect.value = 'defecto';
+        periodoSelect.value = 'todos';
+        applyFilters();
+        reordenar();
+      });
+    }
+
+    function escapar(texto) {
+      return String(texto == null ? '' : texto).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // Validación de teléfono (WhatsApp colombiano) o correo
+    function validarContacto(valor) {
+      const v = valor.trim();
+      if (!v) return { valido: false, mensaje: 'Ingresa tu WhatsApp o correo de contacto.' };
+      // Teléfono: 10 dígitos, puede empezar con 3 (celular Colombia) o código país 57
+      const telefonoRegex = /^(?:\+?57|57)?3\d{9}$/;
+      // Correo básico
+      const correoRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (telefonoRegex.test(v.replace(/\s|-/g, ''))) return { valido: true };
+      if (correoRegex.test(v)) return { valido: true };
+      return { valido: false, mensaje: 'Ingresa un WhatsApp válido (ej. 3001234567) o un correo válido (ej. juan@email.com).' };
+    }
+
+    // Detectar modo preseleccionado por URL
+    const params = new URLSearchParams(window.location.search);
+    const serviciosUrl = params.getAll('servicio');
+    const modoPreseleccionado = serviciosUrl.length > 0;
+    let mostrarTodos = false; // Se vuelve true al clickear "Ver todos los servicios"
+
+    if (modoPreseleccionado) {
+      for (const s of serviciosUrl) serviciosSeleccionados.add(s);
+    }
+
+    const COTIZACIONES_STORAGE_KEY = 'kloud_cotizaciones_v1';
+
+    function leerCotizaciones() {
+      try {
+        const raw = localStorage.getItem(COTIZACIONES_STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarCotizaciones(arr) {
+      localStorage.setItem(COTIZACIONES_STORAGE_KEY, JSON.stringify(arr));
+    }
+
+    function agregarCotizacion(cotizacion) {
+      const arr = leerCotizaciones();
+      arr.push(cotizacion);
+      guardarCotizaciones(arr);
+      return cotizacion;
+    }
+
+    async function enviarCotizacionApi(cotizacion) {
+      if (!API_BASE_URL) return false;
+      try {
+        const base = API_BASE_URL.replace(/\/$/, '');
+        const res = await fetch(base + '/api/pedidos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre: cotizacion.nombre,
+            contacto: cotizacion.contacto,
+            servicios: cotizacion.servicios.map(s => s.nombre),
+            moneda: cotizacion.moneda || 'COP',
+            total: cotizacion.total,
+            notas: 'Cotizacion ' + cotizacion.id + ' generada desde la web publica.'
+          })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function textoResumenPaquete() {
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const nombre = document.getElementById('cotNombre').value.trim();
+      const contacto = document.getElementById('cotContacto').value.trim();
+      let texto = (lang === 'es' ? 'Hola Kloud.co, quiero solicitar una cotización para el siguiente paquete de servicios:\n\n' : 'Hi Kloud.co, I would like to request a quote for the following package of services:\n\n');
+      if (nombre) texto += (lang === 'es' ? 'Cliente: ' : 'Client: ') + nombre + '\n';
+      if (contacto) texto += (lang === 'es' ? 'Contacto: ' : 'Contact: ') + contacto + '\n';
+      if (nombre || contacto) texto += '\n';
+      let subtotal = 0;
+      for (const key of serviciosSeleccionados) {
+        const p = PRECIOS[key];
+        if (p) {
+          texto += '• ' + key + ' — ' + formatearMoneda(p.cop, p.usd) + ' ' + (lang === 'es' ? p.periodo : (p.periodo === 'mes' ? '/ month' : '/ year')) + '\n';
+          subtotal += p.cop;
+        }
+      }
+      const descPct = calcularDescuentoPorcentaje(serviciosSeleccionados.size);
+      const descuento = Math.round(subtotal * descPct / 100);
+      const total = subtotal - descuento;
+      texto += '\n' + (lang === 'es' ? 'Subtotal: ' : 'Subtotal: ') + formatearMoneda(subtotal, Math.round(subtotal / 3500)) + '\n';
+      if (descuento > 0) texto += (lang === 'es' ? 'Descuento por paquete: -' : 'Package discount: -') + formatearMoneda(descuento, Math.round(descuento / 3500)) + '\n';
+      texto += (lang === 'es' ? 'TOTAL ESTIMADO: ' : 'ESTIMATED TOTAL: ') + formatearMoneda(total, Math.round(total / 3500)) + '\n';
+      texto += '\n' + (lang === 'es' ? 'Quedo atento a su respuesta.' : 'Looking forward to your reply.');
+      return texto;
+    }
+
+    // Event listeners del cotizador
+    document.getElementById('btnCotizarPaquete').addEventListener('click', async () => {
+      if (serviciosSeleccionados.size === 0) {
+        mostrarToast('⚠️ Selecciona al menos un servicio', false);
+        return;
+      }
+      const nombre = document.getElementById('cotNombre').value.trim();
+      const contactoInput = document.getElementById('cotContacto');
+      const contacto = contactoInput.value.trim();
+      const alertaContacto = document.getElementById('alertContactoCotizador');
+      const alertaInvalido = document.getElementById('alertContactoInvalido');
+
+      // Validar nombre
+      if (!nombre) {
+        if (alertaContacto) alertaContacto.style.display = 'block';
+        mostrarToast('⚠️ Completa tu nombre', false);
+        return;
+      }
+      if (alertaContacto) alertaContacto.style.display = 'none';
+
+      // Validar contacto (teléfono o correo)
+      const validacion = validarContacto(contacto);
+      if (!validacion.valido) {
+        if (alertaInvalido) {
+          alertaInvalido.textContent = validacion.mensaje;
+          alertaInvalido.style.display = 'block';
+        }
+        contactoInput.focus();
+        mostrarToast('⚠️ ' + validacion.mensaje, false);
+        return;
+      }
+      if (alertaInvalido) alertaInvalido.style.display = 'none';
+
+      const ordenId = 'KLD-' + Date.now().toString(36).toUpperCase();
+      const ahora = new Date();
+      const servicios = [];
+      let subtotal = 0;
+      for (const key of serviciosSeleccionados) {
+        const p = PRECIOS[key];
+        if (p) {
+          servicios.push({ nombre: key, cop: p.cop, usd: p.usd, periodo: p.periodo });
+          subtotal += p.cop;
+        }
+      }
+
+      const descPct = calcularDescuentoPorcentaje(serviciosSeleccionados.size);
+      const descuento = Math.round(subtotal * descPct / 100);
+      const total = subtotal - descuento;
+
+      const cotizacion = {
+        id: ordenId,
+        fecha: ahora.toISOString(),
+        fechaDisplay: ahora.toLocaleString('es-CO', { weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        nombre, contacto, servicios, subtotal, descuento, total, moneda: 'COP', estado: 'pendiente'
+      };
+
+      try {
+        agregarCotizacion(cotizacion);
+        console.log('[cotizacion] Guardada en localStorage:', cotizacion.id, cotizacion);
+        window.dispatchEvent(new StorageEvent('storage', { key: 'kloud_cotizaciones_v1', newValue: localStorage.getItem('kloud_cotizaciones_v1') }));
+      } catch (e) {
+        console.error('No se pudo guardar en localStorage', e);
+        mostrarToast('❌ Error al guardar: ' + e.message, false);
+        return;
+      }
+
+      let enviadaApi = false;
+      if (API_BASE_URL) {
+        try { enviadaApi = await enviarCotizacionApi(cotizacion); } catch {}
+      }
+
+      // Mostrar modal de confirmación bonito
+      mostrarModalExito(cotizacion, enviadaApi);
+      console.log('[cotizacion] Modal éxito mostrado para', ordenId);
+    });
+
+    // Modal de éxito cotización
+    function mostrarModalExito(cotizacion, enviadaApi) {
+      const modal = document.getElementById('modalExitoCotizacion');
+      const detalle = document.getElementById('modalExitoDetalle');
+      if (!modal || !detalle) return;
+
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      let html = '';
+      html += '<strong>Código:</strong> ' + escapar(cotizacion.id) + '<br>';
+      html += '<strong>Fecha:</strong> ' + escapar(cotizacion.fechaDisplay) + '<br>';
+      html += '<strong>Total estimado:</strong> ' + formatearMoneda(cotizacion.total, Math.round(cotizacion.total / 3500));
+      if (cotizacion.descuento > 0) {
+        html += ' <span style="color:#4ade80;">(incluye descuento ' + formatearMoneda(cotizacion.descuento, Math.round(cotizacion.descuento / 3500)) + ')</span>';
+      }
+      if (enviadaApi) {
+        html += '<br><span style="color:#38bdf8;">✓ También enviada al servidor</span>';
+      } else if (API_BASE_URL) {
+        html += '<br><span style="color:#fbbf24;">⚠ Servidor no respondió; guardada localmente</span>';
+      }
+
+      detalle.innerHTML = html;
+      modal.style.display = 'flex';
+
+      const cerrar = () => {
+        modal.style.display = 'none';
+      };
+      document.getElementById('btnCerrarModalExito').onclick = cerrar;
+      modal.querySelector('.modal-exito-backdrop').onclick = cerrar;
+      // Cerrar con Escape
+      const onEsc = (e) => { if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', onEsc); } };
+      document.addEventListener('keydown', onEsc);
+    }
+
+    document.getElementById('btnDescargarPdfCotizador').addEventListener('click', () => {
+      if (serviciosSeleccionados.size === 0) return;
+      const doc = new jsPDF();
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const nombre = document.getElementById('cotNombre').value.trim();
+      const contacto = document.getElementById('cotContacto').value.trim();
+
+      doc.setFontSize(20);
+      doc.setTextColor(13, 13, 16);
+      doc.text(lang === 'es' ? 'COTIZACIÓN' : 'QUOTE', 20, 20);
+      doc.setFontSize(11);
+      doc.setTextColor(90, 90, 100);
+      doc.text('Kloud.co — Servicios digitales · Colombia', 20, 32);
+      doc.setFontSize(10);
+      doc.text((lang === 'es' ? 'Fecha:' : 'Date:') + ' ' + new Date().toLocaleDateString(lang === 'es' ? 'es-CO' : 'en-US'), 20, 48);
+
+      let y = 64;
+      if (nombre) {
+        doc.text((lang === 'es' ? 'Cliente: ' : 'Client: ') + nombre, 20, y);
+        y += 7;
+      }
+      if (contacto) {
+        doc.text((lang === 'es' ? 'Contacto: ' : 'Contact: ') + contacto, 20, y);
+        y += 7;
+      }
+      if (nombre || contacto) y += 4;
+
+      doc.text((lang === 'es' ? 'Servicios seleccionados:' : 'Selected services:'), 20, y);
+      y += 8;
+      let subtotal = 0;
+      for (const key of serviciosSeleccionados) {
+        const p = PRECIOS[key];
+        if (p) {
+          doc.text('- ' + key + ' — ' + formatearMoneda(p.cop, p.usd), 25, y);
+          subtotal += p.cop;
+          y += 7;
+        }
+      }
+
+      const descPct = calcularDescuentoPorcentaje(serviciosSeleccionados.size);
+      const descuento = Math.round(subtotal * descPct / 100);
+      const total = subtotal - descuento;
+      y += 8;
+      doc.text((lang === 'es' ? 'Subtotal:' : 'Subtotal:') + ' ' + formatearMoneda(subtotal, Math.round(subtotal / 3500)), 20, y);
+      y += 7;
+      if (descuento > 0) {
+        doc.text((lang === 'es' ? 'Descuento por paquete:' : 'Package discount:') + ' -' + formatearMoneda(descuento, Math.round(descuento / 3500)), 20, y);
+        y += 7;
+      }
+      doc.text((lang === 'es' ? 'TOTAL ESTIMADO:' : 'ESTIMATED TOTAL:') + ' ' + formatearMoneda(total, Math.round(total / 3500)), 20, y);
+
+      doc.save('cotizacion-kloud.pdf');
+    });
+
+    document.getElementById('btnWhatsAppCotizador').addEventListener('click', () => {
+      if (serviciosSeleccionados.size === 0) return;
+      const nombre = document.getElementById('cotNombre').value.trim();
+      const contactoInput = document.getElementById('cotContacto');
+      const contacto = contactoInput.value.trim();
+      const alertaContacto = document.getElementById('alertContactoCotizador');
+      const alertaInvalido = document.getElementById('alertContactoInvalido');
+
+      if (!nombre) {
+        if (alertaContacto) alertaContacto.style.display = 'block';
+        return;
+      }
+      if (alertaContacto) alertaContacto.style.display = 'none';
+
+      const validacion = validarContacto(contacto);
+      if (!validacion.valido) {
+        if (alertaInvalido) {
+          alertaInvalido.textContent = validacion.mensaje;
+          alertaInvalido.style.display = 'block';
+        }
+        contactoInput.focus();
+        return;
+      }
+      if (alertaInvalido) alertaInvalido.style.display = 'none';
+
+      window.open('https://wa.me/' + WHATSAPP_PEDIDOS + '?text=' + encodeURIComponent(textoResumenPaquete()), '_blank');
+    });
+
+    document.getElementById('btnCorreoCotizador').addEventListener('click', () => {
+      if (serviciosSeleccionados.size === 0) return;
+      const nombre = document.getElementById('cotNombre').value.trim();
+      const contactoInput = document.getElementById('cotContacto');
+      const contacto = contactoInput.value.trim();
+      const alertaContacto = document.getElementById('alertContactoCotizador');
+      const alertaInvalido = document.getElementById('alertContactoInvalido');
+
+      if (!nombre) {
+        if (alertaContacto) alertaContacto.style.display = 'block';
+        return;
+      }
+      if (alertaContacto) alertaContacto.style.display = 'none';
+
+      const validacion = validarContacto(contacto);
+      if (!validacion.valido) {
+        if (alertaInvalido) {
+          alertaInvalido.textContent = validacion.mensaje;
+          alertaInvalido.style.display = 'block';
+        }
+        contactoInput.focus();
+        return;
+      }
+      if (alertaInvalido) alertaInvalido.style.display = 'none';
+
+      const lang = KloudI18n.getLang ? KloudI18n.getLang() : 'es';
+      const asunto = encodeURIComponent(lang === 'es' ? 'Cotización de paquete — Kloud.co' : 'Package quote — Kloud.co');
+      const cuerpo = encodeURIComponent(textoResumenPaquete());
+      window.location.href = 'mailto:' + EMAIL_PEDIDOS + '?subject=' + asunto + '&body=' + cuerpo;
+    });
+
+    renderizarCotizador();
+  </script>
+
+  <!-- Modal confirmación cotización enviada -->
+  <div id="modalExitoCotizacion" class="modal-exito" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modalExitoTitulo">
+    <div class="modal-exito-backdrop"></div>
+    <div class="modal-exito-card">
+      <div class="modal-exito-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h3 id="modalExitoTitulo" class="modal-exito-title">Su cotización ha sido enviada</h3>
+      <p class="modal-exito-text">Nos pondremos en contacto contigo pronto por el medio que indicaste.</p>
+      <div class="modal-exito-detalle" id="modalExitoDetalle"></div>
+      <button type="button" class="btn btn-primary modal-exito-close" id="btnCerrarModalExito">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    const GA_MEASUREMENT_ID = '';
+    if (GA_MEASUREMENT_ID) {
+      const scriptGA = document.createElement('script');
+      scriptGA.async = true;
+      scriptGA.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
+      document.head.appendChild(scriptGA);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID);
+    }
+  </script>
+  <script>
+    window.KLOUD_API_BASE = '';
+  </script>
+  <script src="kloud-chat.js"></script>
+</body>
+</html>
+
