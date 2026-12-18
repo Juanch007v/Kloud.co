@@ -1438,9 +1438,7 @@
     modalSimulacion.addEventListener('click', (e) => { if (e.target === modalSimulacion) modalSimulacion.style.display = 'none'; });
 
     const btnSimularPago = document.getElementById('btnSimularPago');
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      btnSimularPago.style.display = 'flex';
-    }
+    btnSimularPago.style.display = 'flex';
     btnSimularPago.addEventListener('click', () => {
       if (paquete.length === 0) return;
       modalPago.style.display = 'none';
