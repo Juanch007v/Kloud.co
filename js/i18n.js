@@ -1580,6 +1580,17 @@ const dict = {
 let currentLang = IDIOMA_DEFECTO;
 
 function t(path, params) {
+  // Resolución directa para claves tipo catalogoServicios['Nombre'].campo
+  if (typeof path === 'string' && path.startsWith("catalogoServicios['")) {
+    const resolved = resolveCatalogoKey(path);
+    if (resolved !== null) {
+      let texto = resolved;
+      if (params && typeof params === 'object') {
+        texto = texto.replace(/\{(\w+)\}/g, (m, clave) => (clave in params ? String(params[clave]) : m));
+      }
+      return texto;
+    }
+  }
   // Normaliza: catalogoServicios['Hosting Básico'].specs[0] → catalogoServicios.Hosting Básico.specs.0
   let normalized = String(path)
     // Primero: cierra bracket+comilla seguido de . o [ o fin → inserta . si hay continuación
@@ -1654,11 +1665,12 @@ function resolveCatalogoKey(key) {
 
   const service = langDict.catalogoServicios[serviceName];
   if (field === 'desc') return service.desc;
+  if (field === 'badge') return service.badge;
   if (field.startsWith('specs[') && field.endsWith(']')) {
     const idx = parseInt(field.substring(6, field.length - 1), 10);
     return service.specs?.[idx] ?? null;
   }
-  return null;
+  return service[field] || null;
 }
 
 function render() {
