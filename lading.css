@@ -988,6 +988,7 @@ body.layout-app {
     flex-direction: column;
     gap: 8px;
     margin-top: 4px;
+    position: relative;
 }
 
 .btn-agregar-paquete {
@@ -1081,17 +1082,30 @@ body.layout-app {
 }
 
 .solicitar-opciones {
-    display: flex;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: none;
     flex-direction: column;
     gap: 4px;
     padding: 6px;
     border: 1px solid #26262e;
     border-radius: 14px;
     background: #050507;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s ease;
 }
 
-.solicitar-opciones[hidden] {
-    display: none;
+.solicitar-opciones.is-open {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 .solicitar-opcion {
