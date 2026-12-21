@@ -9,7 +9,6 @@
     'Cómo pago',
     'VPN dispositivos',
     'Dominios .co vs .com',
-    'SSL gratis',
     'Horario atención'
   ];
   const SUGERENCIAS_EN = [
@@ -17,7 +16,6 @@
     'How to pay',
     'VPN devices',
     '.co vs .com domains',
-    'Free SSL',
     'Business hours'
   ];
 
@@ -86,6 +84,12 @@
       return lang === 'en'
         ? 'Support hours: Monday to Friday, 7am-12pm and 2pm-5pm (Colombia time). Write us on WhatsApp or email.'
         : 'Atendemos lunes a viernes de 7am a 12pm y de 2pm a 5pm (hora Colombia). Escríbenos por WhatsApp o correo y te ayudamos.';
+    }
+    if (temasSSL.some(t => m.includes(t))) {
+      if (lang === 'en') {
+        return 'SSL availability depends on the plan contracted or it may be an additional security service. Check our catalog for details.';
+      }
+      return 'La disponibilidad de SSL depende del plan contratado o es un servicio de seguridad adicional. Consulta nuestro catálogo para más detalles.';
     }
     const svc = buscarServicio(mensaje);
     if (svc && cat[svc]) {
