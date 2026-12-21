@@ -64,7 +64,12 @@ const dict = {
       subtitulo: 'Paga en pesos colombianos (COP) o dólares (USD) sin vueltas.',
       nequi: 'Nequi',
       bancolombia: 'Bancolombia',
-      tarjeta: 'Tarjeta'
+      tarjeta: 'Tarjeta',
+      internacionales: 'Métodos de pago internacionales',
+      internacionalesDesc: 'También aceptamos pagos internacionales procesados en USD.',
+      paypal: 'PayPal',
+      tarjetaInternacional: 'Visa / Mastercard (tarjeta internacional)',
+      transferenciaUsd: 'Transferencia USD (Wise o Payoneer)'
     },
 
     // ---------- FAQ ----------
@@ -571,14 +576,32 @@ const dict = {
       seccionTerminos: '1. Términos del servicio',
       seccionPrivacidad: '2. Política de privacidad',
       seccionReembolsos: '3. Reembolsos',
+      terminos: {
+        titulo: '1. Términos del servicio',
+        precios: { strong: 'Precios y periodos.', desc: 'Los precios se muestran en pesos colombianos (COP) y su equivalente en dólares (USD) como referencia (~$3.500 COP por USD). Cada servicio indica su periodo: por mes o por año.' },
+        pagos: { strong: 'Pagos.', desc: 'Aceptamos pagos por Nequi y Bancolombia (COP), además de métodos internacionales como PayPal, tarjeta Visa/Mastercard y transferencia en USD (Wise o Payoneer), procesados en USD a través de plataformas externas seguras. La web no almacena números de tarjeta ni credenciales de pago. Tu servicio se activa una vez confirmamos el pago; nuestra meta es activarlo el mismo día, en menos de 2 horas en horario de atención.' },
+        entrega: { strong: 'Entrega.', desc: 'Todos los servicios son digitales: te enviamos accesos, datos de configuración y, cuando aplica, el enlace a tu panel por WhatsApp o correo. En servicios con acompañamiento (instalación y configuración inicial) te ayudamos paso a paso hasta dejarlo funcionando.' },
+        renovaciones: { strong: 'Renovaciones.', desc: 'Cada servicio cubre el periodo pagado. Te avisaremos antes del vencimiento para que renueves; si no renuevas, el servicio se suspende al vencer el periodo, sin cobros automáticos sorpresa.' },
+        usoaceptable: { strong: 'Uso aceptable.', desc: 'No prestamos servicios para actividades ilegales, spam, fraude o contenido que infrinja derechos de terceros. Si detectamos un uso así podemos suspender el servicio sin reembolso.' },
+        dominios: { strong: 'Dominios.', desc: 'El registro de dominios depende del registrador y de la disponibilidad del nombre. La gestión DNS básica y la configuración asistida están incluidas según el plan contratado.' },
+        soporte: { strong: 'Soporte.', desc: 'Atendemos por WhatsApp y correo, en español, en el horario publicado en la web.' }
+      },
+      privacidad: {
+        titulo: '2. Política de privacidad',
+        datos: { strong: 'Datos que recogemos.', desc: 'Solo los necesarios para atender tu pedido: nombre, WhatsApp o correo de contacto, servicio solicitado, método de pago elegido y notas que nos envíes en el formulario. La web no almacena números de tarjeta ni credenciales de pago; los pagos se procesan mediante plataformas externas seguras.' },
+        usos: { strong: 'Cómo los usamos.', desc: 'Para gestionar tu pedido, confirmar pagos, activar y dar soporte a tus servicios, y enviarte avisos de renovación. No vendemos ni cedemos tus datos a terceros con fines publicitarios.' },
+        canales: { strong: 'Canales.', desc: 'Los pedidos llegan por WhatsApp o correo según la opción que elijas en el formulario. Los comprobantes de pago los compartes tú directamente en la conversación.' },
+        medicion: { strong: 'Medición web.', desc: 'Podemos usar Google Analytics para entender visitas y mejorar la web, con datos seudonimizados (sin nombres ni contactos).' },
+        derechos: { strong: 'Tus derechos.', desc: 'De acuerdo con la Ley 1581 de 2012 (habeas data en Colombia), puedes conocer, actualizar o eliminar tus datos personales escribiéndonos a {email}.' }
+      },
       pPrecios: 'Precios y periodos. Los precios se muestran en pesos colombianos (COP) y su equivalente en dólares (USD) como referencia (~$3.500 COP por USD). Cada servicio indica su periodo: por mes o por año.',
-      pPagos: 'Pagos. Aceptamos pagos por Nequi y Bancolombia. Otros métodos (tarjeta, PSE u otros) se anunciarán en la web cuando estén disponibles. Tu servicio se activa una vez confirmemos el pago; nuestra meta es activarlo el mismo día, en menos de 2 horas en horario de atención.',
+      pPagos: 'Pagos. Aceptamos pagos por Nequi y Bancolombia (COP), además de métodos internacionales como PayPal, tarjeta Visa/Mastercard y transferencia en USD (Wise o Payoneer), procesados en USD a través de plataformas externas seguras. La web no almacena números de tarjeta ni credenciales de pago. Tu servicio se activa una vez confirmamos el pago; nuestra meta es activarlo el mismo día, en menos de 2 horas en horario de atención.',
       pEntrega: 'Entrega. Todos los servicios son digitales: te enviamos accesos, datos de configuración y, cuando aplica, el enlace a tu panel por WhatsApp o correo. En servicios con acompañamiento (instalación y configuración inicial) te ayudamos paso a paso hasta dejarlo funcionando.',
       pRenovaciones: 'Renovaciones. Cada servicio cubre el periodo pagado. Te avisaremos antes del vencimiento para que renueves; si no renuevas, el servicio se suspende al vencer el periodo, sin cobros automáticos sorpresa.',
       pUso: 'Uso aceptable. No prestamos servicios para actividades ilegales, spam, fraude o contenido que infrinja derechos de terceros. Si detectamos un uso así podemos suspender el servicio sin reembolso.',
       pDominios: 'Dominios. El registro de dominios depende del registrador y de la disponibilidad del nombre. La gestión DNS básica y la configuración asistida están incluidas según el plan contratado.',
       pSoporte: 'Soporte. Atendemos por WhatsApp y correo, en español, en el horario publicado en la web.',
-      pDatos: 'Datos que recogemos. Solo los necesarios para atender tu pedido: nombre, WhatsApp o correo de contacto, servicio solicitado, método de pago elegido y notas que nos envíes en el formulario. La web no almacena números de tarjeta ni contraseñas de tus servicios.',
+      pDatos: 'Datos que recogemos. Solo los necesarios para atender tu pedido: nombre, WhatsApp o correo de contacto, servicio solicitado, método de pago elegido y notas que nos envíes en el formulario. La web no almacena números de tarjeta ni credenciales de pago; los pagos se procesan mediante plataformas externas seguras.',
       pUsoDatos: 'Cómo los usamos. Para gestionar tu pedido, confirmar pagos, activar y dar soporte a tus servicios, y enviarte avisos de renovación. No vendemos ni cedemos tus datos a terceros con fines publicitarios.',
       pCanales: 'Canales. Los pedidos llegan por WhatsApp o correo según la opción que elijas en el formulario. Los comprobantes de pago los compartes tú directamente en la conversación.',
       pMedicion: 'Medición web. Podemos usar Google Analytics para entender visitas y mejorar la web, con datos seudonimizados (sin nombres ni contactos).',
@@ -850,7 +873,12 @@ const dict = {
       subtitulo: 'Pay in Colombian pesos (COP) or US dollars (USD) without hassle.',
       nequi: 'Nequi',
       bancolombia: 'Bancolombia',
-      tarjeta: 'Card'
+      tarjeta: 'Card',
+      internacionales: 'International payment methods',
+      internacionalesDesc: 'We also accept international payments processed in USD.',
+      paypal: 'PayPal',
+      tarjetaInternacional: 'Visa / Mastercard (international card)',
+      transferenciaUsd: 'USD transfer (Wise or Payoneer)'
     },
 
     // ---------- FAQ ----------
@@ -1359,13 +1387,13 @@ const dict = {
       seccionPrivacidad: '2. Privacy policy',
       seccionReembolsos: '3. Refunds',
       pPrecios: 'Prices and periods. Prices are shown in Colombian pesos (COP) and their equivalent in US dollars (USD) as reference (~$3,500 COP per USD). Each service indicates its period: per month or per year.',
-      pPagos: 'Payments. We accept payments by Nequi and Bancolombia. Other methods (card, PSE or others) will be announced on the website when available. Your service is activated once we confirm payment; our goal is to activate it the same day, in less than 2 hours during service hours.',
+      pPagos: 'Payments. We accept payments by Nequi and Bancolombia (COP), as well as international methods such as PayPal, Visa/Mastercard international card and USD transfer (Wise or Payoneer), processed in USD through secure external platforms. The website does not store credit card numbers or payment credentials. Your service is activated once we confirm payment; our goal is to activate it the same day, in less than 2 hours during service hours.',
       pEntrega: 'Delivery. All services are digital: we send you accesses, configuration data and, when applicable, the link to your panel by WhatsApp or email. For services with support (installation and initial setup) we guide you step by step until it is working.',
       pRenovaciones: 'Renewals. Each service covers the paid period. We will notify you before expiration so you can renew; if you do not renew, the service is suspended when the period expires, with no surprise automatic charges.',
       pUso: 'Acceptable use. We do not provide services for illegal activities, spam, fraud or content that infringes third-party rights. If we detect such use we may suspend the service without refund.',
       pDominios: 'Domains. Domain registration depends on the registrar and name availability. Basic DNS management and assisted setup are included according to the contracted plan.',
       pSoporte: 'Support. We serve by WhatsApp and email, in Spanish, during the hours published on the website.',
-      pDatos: 'Data we collect. Only what is necessary to handle your order: name, WhatsApp or contact email, service requested, payment method chosen and notes you send us in the form. The website does not store credit card numbers or passwords for your services.',
+      pDatos: 'Data we collect. Only what is necessary to handle your order: name, WhatsApp or contact email, service requested, payment method chosen and notes you send us in the form. The website does not store credit card numbers or payment credentials; payments are processed through secure external platforms.',
       pUsoDatos: 'How we use it. To manage your order, confirm payments, activate and support your services, and send you renewal notices. We do not sell or transfer your data to third parties for advertising purposes.',
       pCanales: 'Channels. Orders arrive by WhatsApp or email according to the option you choose in the form. Payment receipts are shared by you directly in the conversation.',
       pMedicion: 'Web measurement. We may use Google Analytics to understand visits and improve the website, with pseudonymized data (no names or contacts).',
@@ -1550,7 +1578,7 @@ const dict = {
       terminos: {
         titulo: '1. Terms of service',
         precios: { strong: 'Prices and periods.', desc: 'Prices are shown in Colombian pesos (COP) and their equivalent in US dollars (USD) as reference (~$3,500 COP per USD). Each service indicates its period: per month or per year.' },
-        pagos: { strong: 'Payments.', desc: 'We accept payments via Nequi and Bancolombia. Other methods (card, PSE, others) will be announced on the website when available. Your service activates once we confirm payment; our goal is to activate it the same day, in less than 2 hours during business hours.' },
+        pagos: { strong: 'Payments.', desc: 'We accept payments by Nequi and Bancolombia (COP), as well as international methods such as PayPal, Visa/Mastercard international card and USD transfer (Wise or Payoneer), processed in USD through secure external platforms. The website does not store credit card numbers or payment credentials. Your service activates once we confirm payment; our goal is to activate it the same day, in less than 2 hours during business hours.' },
         entrega: { strong: 'Delivery.', desc: 'All services are digital: we send accesses, configuration data and, when applicable, the link to your panel via WhatsApp or email. For services with support (installation and initial setup) we guide you step by step until it works.' },
         renovaciones: { strong: 'Renewals.', desc: 'Each service covers the paid period. We will notify you before expiration so you can renew; if you do not renew, the service is suspended when the period expires, without surprise automatic charges.' },
         usoaceptable: { strong: 'Acceptable use.', desc: 'We do not provide services for illegal activities, spam, fraud or content that infringes third-party rights. If we detect such use we may suspend the service without refund.' },
@@ -1559,7 +1587,7 @@ const dict = {
       },
       privacidad: {
         titulo: '2. Privacy policy',
-        datos: { strong: 'Data we collect.', desc: 'Only what is necessary to process your order: name, WhatsApp or contact email, service requested, payment method chosen and notes you send in the form. The website does not store credit card numbers or passwords for your services.' },
+        datos: { strong: 'Data we collect.', desc: 'Only what is necessary to process your order: name, WhatsApp or contact email, service requested, payment method chosen and notes you send in the form. The website does not store credit card numbers or payment credentials; payments are processed through secure external platforms.' },
         usos: { strong: 'How we use it.', desc: 'To process your order, confirm payments, activate and support your services, and send renewal notices. We do not sell or transfer your data to third parties for advertising purposes.' },
         canales: { strong: 'Channels.', desc: 'Orders arrive via WhatsApp or email according to the option you choose in the form. You share payment receipts directly in the conversation.' },
         medicion: { strong: 'Web analytics.', desc: 'We may use Google Analytics to understand visits and improve the website, with pseudonymous data (no names or contacts).' },
