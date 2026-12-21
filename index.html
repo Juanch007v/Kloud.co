@@ -1660,17 +1660,6 @@
               window.location.href = 'panel-dominio.html';
             }, 400);
           });
-                      <span style="color:#22c55e;">●</span> ${t('simulacion.dominios.autoRenovacion')}<br>
-                      <button onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
-                    </div>
-                  `;
-                }, 800);
-              });
-
-              msg.querySelector('.btn-whois').addEventListener('click', () => {
-                const m = card.querySelector('.dominio-msg');
-                m.innerHTML = `
-                  <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
         } else if (info.categoria === 'seguridad') {
           const esSsl = nombre === 'Certificado SSL';
           const licencia = `SEC-${ordenId}`;
