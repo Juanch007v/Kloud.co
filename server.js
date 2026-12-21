@@ -20,6 +20,10 @@ cargarEnvLocal();
 
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+const WIREGUARD_ENDPOINT = process.env.WIREGUARD_ENDPOINT || process.env.VPN_SERVER_ENDPOINT || '';
+const LICENCIA_DIAS_VALIDEZ = parseInt(process.env.LICENCIA_DIAS_VALIDEZ || '30', 10) || 30;
+const DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PEDIDOS_FILE = path.join(DATA_DIR, 'pedidos.json');
 const MONGODB_URI = process.env.MONGODB_URI || '';
@@ -96,6 +100,62 @@ function guardarPedidoJson(pedido) {
   fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidos, null, 2), 'utf8');
 }
 
+function generarClaveVpn() {
+  const parte = Array.from({ length: 6 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[Math.floor(Math.random() * 36)]).join('');
+  return 'KLD-VPN-' + parte;
+}
+
+function fechaVencimientoPedido() {
+  return new Date(Date.now() + LICENCIA_DIAS_VALIDEZ * 24 * 60 * 60 * 1000).toISOString();
+}
+
+function esServicioVpn(nombre) {
+  return String(nombre || '').toLowerCase().includes('vpn');
+}
+
+function licenciasParaServicios(servicios) {
+  return (servicios || [])
+    .filter(esServicioVpn)
+    .map(nombre => ({
+      clave: generarClaveVpn(),
+      plan: nombre,
+      fechaVencimiento: fechaVencimientoPedido(),
+      estado: 'pendiente'
+    }));
+}
+
+async function leerTodosPedidos() {
+  const col = await coleccionPedidos();
+  if (col) {
+    const docs = await col.find({}).toArray();
+    return docs.map(doc => ({ ...doc, _id: doc._id.toString() }));
+  }
+  return leerPedidosJson();
+}
+
+async function buscarPedidoPorId(id) {
+  const col = await coleccionPedidos();
+  if (col) {
+    const doc = await col.findOne({ id });
+    return doc ? { ...doc, _id: doc._id.toString() } : null;
+  }
+  return (leerPedidosJson() || []).find(p => p.id === id) || null;
+}
+
+async function actualizarPedidoPorId(id, patch) {
+  const col = await coleccionPedidos();
+  if (col) {
+    await col.updateOne({ id }, { $set: patch });
+    return buscarPedidoPorId(id);
+  }
+  const pedidos = leerPedidosJson();
+  const idx = pedidos.findIndex(p => p.id === id);
+  if (idx === -1) return null;
+  pedidos[idx] = { ...pedidos[idx], ...patch };
+  fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidos, null, 2), 'utf8');
+  return pedidos[idx];
+}
+
 async function readPedidos() {
   const col = await coleccionPedidos();
   if (col) {
@@ -153,7 +213,7 @@ const server = http.createServer(async (req, res) => {
 
   if (urlPath === '/api/health' && req.method === 'GET') {
     const col = await coleccionPedidos();
-    return sendJson(res, 200, { ok: true, service: 'Kloud.co Backend', storage: col ? 'mongodb' : 'json', mongoUriConfigurada: Boolean(MONGODB_URI), ultimoErrorMongo: ultimoErrorMongo || null });
+    return sendJson(res, 200, { ok: true, service: 'Kloud.co Backend', storage: col ? 'mongodb' : 'json', mongoUriConfigurada: Boolean(MONGODB_URI), ultimoErrorMongo: ultimoErrorMongo || null, vpnServidorConfigurada: Boolean(WIREGUARD_ENDPOINT) });
   }
 
   if (urlPath === '/api/pedidos' && req.method === 'GET') {
@@ -188,7 +248,10 @@ const server = http.createServer(async (req, res) => {
         total: data.total || 0,
         servicios,
         notas: (data.notas || '').trim(),
-        estado: 'pendiente'
+        estado: 'pendiente',
+        metodoPago: data.metodoPago || null,
+        fechaPago: null,
+        licencias: licenciasParaServicios(servicios)
       };
 
       await savePedido(pedido);
@@ -196,6 +259,95 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
+  }
+
+  // Confirmar pago (Nequi/Bancolombia/etc.) desde el panel de administración o webhook propio.
+  // Nunca valida el pago solo en localStorage del cliente: el servidor es la fuente de verdad.
+  if (urlPath.match(/^\/api\/pedidos\/([^\/]+)\/pagar$/) && req.method === 'POST') {
+    try {
+      const id = urlPath.split('/')[3];
+      const data = await parseBody(req);
+      const pedido = await buscarPedidoPorId(id);
+      if (!pedido) {
+        return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado.' });
+      }
+
+      const patch = {
+        estado: 'pagado',
+        fechaPago: new Date().toISOString(),
+        metodoPago: (data.metodo || data.metodoPago || 'Nequi').toString()
+      };
+
+      // Generar licencias VPN si el pedido las tiene y aún no existen.
+      const tieneVpn = (pedido.servicios || []).some(esServicioVpn);
+      const yaTieneLicencias = Array.isArray(pedido.licencias) && pedido.licencias.length > 0;
+      if (tieneVpn && !yaTieneLicencias) {
+        patch.licencias = licenciasParaServicios(pedido.servicios);
+      }
+
+      const actualizado = await actualizarPedidoPorId(id, patch);
+      if (!actualizado) {
+        return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado al actualizar.' });
+      }
+      return sendJson(res, 200, { ok: true, pedido: actualizado });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Validar una clave de licencia VPN contra el servidor (público, sin token).
+  if (urlPath === '/api/licencia/validar' && req.method === 'GET') {
+    const qs = (req.url || '').split('?')[1] || '';
+    const params = new URLSearchParams(qs);
+    const clave = (params.get('clave') || '').trim();
+    if (!clave) {
+      return sendJson(res, 400, { ok: false, error: 'Clave de licencia requerida.' });
+    }
+
+    const pedidos = await leerTodosPedidos();
+    let encontrada = null;
+    let pedidoDueño = null;
+    for (const p of pedidos) {
+      const lic = (p.licencias || []).find(l => l.clave === clave);
+      if (lic) { encontrada = lic; pedidoDueño = p; break; }
+    }
+
+    if (!encontrada) {
+      return sendJson(res, 200, { ok: true, valido: false, error: 'Clave de licencia no registrada.' });
+    }
+
+    const ahora = new Date();
+    const vence = new Date(encontrada.fechaVencimiento);
+    const expirado = vence <= ahora;
+    const valido = Boolean(pedidoDueño.estado === 'pagado' && encontrada.estado === 'pendiente' && !expirado);
+
+    return sendJson(res, 200, {
+      ok: true,
+      valido,
+      licencia: clave,
+      plan: encontrada.plan,
+      estado: encontrada.estado,
+      pedidoEstado: pedidoDueño.estado,
+      fechaVencimiento: encontrada.fechaVencimiento,
+      expirado,
+      venceEnDias: expirado ? 0 : Math.max(0, Math.ceil((vence - ahora) / (1000 * 60 * 60 * 24))),
+      cliente: pedidoDueño.nombre,
+      contacto: pedidoDueño.contacto
+    });
+  }
+
+  // Estado del servidor VPN (WireGuard) en este entorno.
+  if (urlPath === '/api/vpn/estado-servidor' && req.method === 'GET') {
+    const configurada = Boolean(WIREGUARD_ENDPOINT);
+    return sendJson(res, 200, {
+      ok: true,
+      configurada,
+      endpoint: WIREGUARD_ENDPOINT || null,
+      protocolo: 'WireGuard',
+      aviso: configurada
+        ? null
+        : 'Servidor VPN (WireGuard) no configurado en este entorno. Define WIREGUARD_ENDPOINT (ej. https://vpn.kloud.co:51820) y reinicia el backend.'
+    });
   }
 
   // Servir archivos estáticos

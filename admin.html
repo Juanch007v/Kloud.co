@@ -70,6 +70,8 @@
         .seccion:first-child { margin-top: 0; border-top: none; padding-top: 0; }
         .chip-estado { padding: 4px 10px; border-radius: 8px; border: 1px solid #26303a; background: #0a0a0c; color: #e5e7eb; font-size: 12px; cursor: pointer; }
         .chip-estado:hover { border-color: #38bdf8; }
+        .chip-licencia { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); color: #38bdf8; font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; }
+        .chip-licencia code { font-size: 12px; color: #38bdf8; }
         .texto-peq { font-size: 12px; color: #9ca3af; }
         .api-info { font-size: 12px; color: #9ca3af; margin-bottom: 10px; }
     </style>
@@ -169,10 +171,12 @@
           <tr><td class="clave">Descuento por paquete</td><td class="val" id="detDescuento">—</td></tr>
           <tr><td class="clave">TOTAL ESTIMADO</td><td class="val" id="detTotal" style="color:#fbbf24;font-weight:700;">—</td></tr>
           <tr><td class="clave">Estado</td><td class="val"><span id="detEstado" class="badge estado-pendiente">pendiente</span></td></tr>
+          <tr><td class="clave">Licencia VPN</td><td class="val" id="detLicencia">—</td></tr>
         </table>
-        <div style="margin-top:10px;display:flex;gap:8px;">
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-small chip-estado" id="btnEstadoPendiente">Marcar pendiente</button>
           <button type="button" class="btn btn-small chip-estado" id="btnEstadoContactado">Marcar contactado</button>
+          <button type="button" class="btn btn-small confirmar" id="btnConfirmarPago" style="display:none;">Confirmar pago (Nequi) y generar licencia</button>
           <button type="button" class="btn danger btn-small" id="btnBorrarDetalle">Borrar esta cotización</button>
         </div>
       </div>
@@ -189,6 +193,7 @@
     // Endpoint opcional (déjalo '' para solo localStorage).
     // Ejemplos: 'https://kloud-backend.onrender.com'  o  'https://tuservidor.com/api'
     const API_BASE_URL = '';
+    const apiBase = API_BASE_URL ? API_BASE_URL.replace(/\/$/, '') : '';
 
     // ==================== ESTADO ====================
     let cotizaciones = [];
@@ -423,6 +428,16 @@
       detEstado.textContent = c.estado === 'contactado' ? 'Contactado' : 'Pendiente';
       detEstado.className = 'badge ' + (c.estado === 'contactado' ? 'estado-contactado' : 'estado-pendiente');
 
+      const detLicencia = $('#detLicencia');
+      const tieneVpn = (c.servicios || []).some(s => String(s.nombre || '').toLowerCase().includes('vpn'));
+      const lic = Array.isArray(c.licencias) && c.licencias.length ? c.licencias[0] : null;
+      if (lic) {
+        const venceStr = lic.fechaVencimiento ? new Date(lic.fechaVencimiento).toLocaleDateString('es-CO', { year: 'numeric', month: '2-digit', day: '2-digit' }) : '—';
+        detLicencia.innerHTML = '<span class="chip-licencia"><code>' + escapar(lic.clave) + '</code> <span style="font-size:0.65rem;opacity:0.8;">vence ' + escapar(venceStr) + ' · ' + escapar(lic.estado) + '</span></span>';
+      } else {
+        detLicencia.textContent = tieneVpn ? 'Sin licencia generada' : '—';
+      }
+
       const tablaServicios = $('#detServicios');
       tablaServicios.innerHTML = '';
       for (const s of (c.servicios || [])) {
@@ -439,6 +454,9 @@
       $('#btnEstadoPendiente').style.display = c.estado === 'pendiente' ? 'none' : 'inline-block';
       $('#btnEstadoContactado').style.display = c.estado === 'contactado' ? 'none' : 'inline-block';
 
+      const btnConfirmar = $('#btnConfirmarPago');
+      btnConfirmar.style.display = (c.estado === 'pendiente' && tieneVpn && apiBase) ? 'inline-block' : 'none';
+
       $('#modal').className = 'modal modal-activo';
     }
 
@@ -447,6 +465,28 @@
 
     $('#btnEstadoPendiente').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'pendiente'); $('#modal').className = 'modal'; });
     $('#btnEstadoContactado').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'contactado'); $('#modal').className = 'modal'; });
+
+    $('#btnConfirmarPago').addEventListener('click', async () => {
+      if (!filaSeleccionada) return;
+      if (!apiBase) { mostrarAviso('Configura API_BASE_URL para confirmar pagos desde el servidor.', true); return; }
+      if (!confirm('¿Confirmar pago por Nequi para esta orden? Se marcará el pedido como pagado y se generará la licencia KLD-VPN.')) return;
+      try {
+        const res = await fetch(apiBase + '/api/pedidos/' + filaSeleccionada.id + '/pagar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Token': CLAVE_ADMIN },
+          body: JSON.stringify({ metodo: 'Nequi' })
+        });
+        if (!res.ok) throw new Error('Respuesta ' + res.status + ' del servidor.');
+        const data = await res.json();
+        const lic = data.pedido && data.pedido.licencias && data.pedido.licencias[0] ? data.pedido.licencias[0].clave : '';
+        mostrarAviso('Pago confirmado. ' + (lic ? 'Licencia VPN: ' + lic : 'Licencia generada.'), false);
+        cargar();
+        $('#modal').className = 'modal';
+        filaSeleccionada = null;
+      } catch (err) {
+        mostrarAviso('No se pudo confirmar el pago: ' + err.message, true);
+      }
+    });
 
     $('#btnBorrarDetalle').addEventListener('click', () => {
       if (!filaSeleccionada) return;

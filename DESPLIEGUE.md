@@ -68,6 +68,33 @@ actualizo `API_BASE_URL` en `cotizacion.html` con ese valor. Desde ahí:
   WhatsApp/correo, así que nunca perderás un pedido por estar en GitHub
   Pages.
 
+## 6. Activación de planes VPN (pago Nequi → licencia KLD-VPN)
+
+El pedido de un plan VPN (VPN Personal / VPN Familiar) sigue este flujo real:
+
+1. El cliente paga por Nequi/Bancolombia y envía el comprobante.
+2. El dueño abre `https://kloud-backend.onrender.com/admin.html`, busca el pedido (`KLD-...`) y pulsa **Confirmar pago (Nequi) y generar licencia** (o tu webhook propio llama a `POST /api/pedidos/:id/pagar` con `X-Admin-Token`).
+3. El servidor marca el pedido como `pagado`, registra `fechaPago` y genera la licencia `KLD-VPN-XXXXXX` con fecha de vencimiento (por defecto 30 días; controla con `LICENCIA_DIAS_VALIDEZ`). Todo queda en MongoDB o `data/pedidos.json` — **nunca solo en localStorage del cliente**.
+4. El cliente instala la extensión `extension-vpn`, ingresa su clave `KLD-VPN-XXXXXX` y pulsa **Validar**. La extensión consulta `GET /api/licencia/validar?clave=...` y muestra el estado real de la suscripción (activo / vencido / pendiente de pago) y la fecha de vencimiento.
+5. La extensión consulta `GET /api/vpn/estado-servidor`. Si el backend no tiene `WIREGUARD_ENDPOINT` definido, muestra un aviso de **configuración pendiente** y no marca "Conectado" (el navegador no establece ningún túnel).
+
+### Componentes necesarios para el enrutamiento real (VPN)
+
+- **Backend API (`server.js`)**: expone creación de pedidos, confirmación de pago, validación de licencias y estado del servidor VPN. Desplígalo en Render (ver `render.yaml`) con `MONGODB_URI`, `ADMIN_TOKEN` y opcionalmente `WIREGUARD_ENDPOINT`.
+- **Servidor VPN / VPS (WireGuard)**: máquina con IP pública donde corre WireGuard (`wg-quick` o `wg-easy`). Define `WIREGUARD_ENDPOINT` (ej. `https://vpn.kloud.co:51820`) en el backend. El servidor WireGuard es quien hace el enrutamiento real, el cifrado del túnel y asigna la IP virtual al cliente.
+- **Configuración del cliente**: el archivo `.conf` (WireGuard) se genera en el servidor VPS con la clave pública del cliente, endpoint del servidor y `AllowedIPs`; la extensión solo lo descarga/importa en la app WireGuard del dispositivo. El navegador/extensión de Kloud.co no cifra tráfico ni crea túneles por sí sola.
+
+Variables de entorno recomendadas en Render para el backend:
+
+```
+MONGODB_URI=mongodb+srv://...
+ADMIN_TOKEN=clave-larga-secreta
+WIREGUARD_ENDPOINT=https://vpn.kloud.co:51820
+LICENCIA_DIAS_VALIDEZ=30
+```
+
+Nota: `ADMIN_TOKEN` del backend debe coincidir con `CLAVE_ADMIN` (`kloud-admin-2026` por defecto) en `admin.html` para que el panel pueda confirmar pagos.
+
 ## Seguridad (no saltar)
 
 - Nunca subas tu `MONGODB_URI` ni tu `ADMIN_TOKEN` al repositorio: van solo

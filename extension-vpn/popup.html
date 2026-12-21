@@ -51,7 +51,7 @@
       <span class="dot" id="statusDot"></span>
       <div>
         <div class="title">Kloud.co VPN</div>
-        <div class="sub" id="statusText">Desconectado</div>
+        <div class="sub" id="statusText">Sin configurar</div>
       </div>
     </div>
     <label class="switch">
@@ -72,8 +72,13 @@
 
     <div>
       <span class="label">Clave de licencia</span>
-      <input type="text" id="licenciaInput" placeholder="Ej: KLD-VPN-GSZ62C">
     </div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="licenciaInput" placeholder="Ej: KLD-VPN-GSZ62C" style="flex:1;">
+      <button type="button" id="btnValidarLicencia" style="padding:8px 12px;border-radius:8px;border:1px solid #38bdf8;background:rgba(56,189,248,0.15);color:#38bdf8;font-weight:700;font-size:0.82rem;cursor:pointer;">Validar</button>
+    </div>
+    <div id="apiAviso" style="font-size:0.72rem;color:#fca5a5;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:8px;padding:8px 10px;display:none;"></div>
+    <div id="infoSuscripcion" style="font-size:0.72rem;color:#cbd5e1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:8px 10px;display:none;"></div>
 
     <div class="row">
       <span>Kill Switch automático</span>
@@ -92,7 +97,7 @@
     </div>
   </div>
 
-  <div class="footer" id="ipInfo">IP protegida: 10.8.0.2 · WireGuard</div>
+  <div class="footer" id="ipInfo">Sin túnel activo</div>
   <script src="popup.js"></script>
 </body>
 </html>

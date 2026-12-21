@@ -217,7 +217,7 @@ const dict = {
       estado: 'Estado: Activo',
       entrega: 'Simulación de entrega automática de tus servicios:',
       vpn: {
-        conectado: 'Conectado',
+        conectado: 'Licencia generada',
         servidor: 'Servidor:',
         protocolo: 'Protocolo:',
         licencia: 'Licencia:',
@@ -228,7 +228,7 @@ const dict = {
         probarConexion: 'Probar conexión',
         qrConfig: 'Escanea con WireGuard App',
         probando: 'Probando conexión...',
-        conexionOk: 'Conexión exitosa',
+        conexionOk: 'Prueba simulada (demo)',
         sinFugas: 'Sin fugas DNS/WebRTC'
       },
       cloud: {
@@ -1028,7 +1028,7 @@ const dict = {
       estado: 'Status: Active',
       entrega: 'Automatic delivery simulation of your services:',
       vpn: {
-        conectado: 'Connected',
+        conectado: 'License generated',
         servidor: 'Server:',
         protocolo: 'Protocol:',
         licencia: 'License:',
@@ -1039,7 +1039,7 @@ const dict = {
         probarConexion: 'Test connection',
         qrConfig: 'Scan with WireGuard App',
         probando: 'Testing connection...',
-        conexionOk: 'Connection successful',
+        conexionOk: 'Simulated test (demo)',
         sinFugas: 'No DNS/WebRTC leaks'
       },
       cloud: {
