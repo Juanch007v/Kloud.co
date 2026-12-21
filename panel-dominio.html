@@ -229,22 +229,22 @@
             <button type="button" class="btn-sm" id="btnPrevisualizarSitio"><i class="fa-solid fa-eye"></i> Previsualizar</button>
           </div>
           <div class="section-body">
-            <div class="form-row" style="margin-bottom:14px; gap: 16px;">
-              <div class="form-group" style="min-width:220px;">
+            <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Título del sitio</label>
-                <input type="text" id="sitioTitulo">
+                <input type="text" id="sitioTitulo" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-              <div class="form-group" style="min-width:260px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Subtítulo</label>
-                <input type="text" id="sitioSubtitulo">
+                <input type="text" id="sitioSubtitulo" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-              <div class="form-group" style="min-width:300px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Descripción</label>
-                <input type="text" id="sitioDescripcion">
+                <input type="text" id="sitioDescripcion" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-              <div class="form-group" style="min-width:160px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Color primario</label>
-                <input type="color" id="sitioColor" value="#38bdf8" class="color-picker">
+                <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
             </div>
             <div class="builder-preview" id="builderPreview">
@@ -279,24 +279,24 @@
           <div class="section-header"><h3><i class="fa-solid fa-share-nodes"></i> Trasladar página existente</h3></div>
           <div class="section-body">
             <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:14px;">Migra tu sitio web de otro proveedor a Kloud.co. Ingresa los datos de tu dominio actual y simulamos el traslado paso a paso.</p>
-            <div class="form-row" style="margin-bottom:14px; gap: 18px;">
-              <div class="form-group" style="min-width:240px;">
+            <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Dominio origen</label>
-                <input type="text" id="trasladoDominio" placeholder="ej: mi-sitio.com">
+                <input type="text" id="trasladoDominio" placeholder="ej: mi-sitio.com" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-              <div class="form-group" style="min-width:200px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Código EPP / Auth</label>
-                <input type="text" id="trasladoEpp" placeholder="Código de autorización">
+                <input type="text" id="trasladoEpp" placeholder="Código de autorización" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
             </div>
-            <div class="form-row" style="margin-bottom:14px;">
-              <div class="form-group" style="min-width:200px;">
+            <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>Registro A (IP)</label>
-                <input type="text" id="trasladoIP" value="181.XX.XX.XX">
+                <input type="text" id="trasladoIP" value="181.XX.XX.XX" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-              <div class="form-group" style="min-width:200px;">
+              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
                 <label>CNAME www</label>
-                <input type="text" id="trasladoCNAME" value="@dominio">
+                <input type="text" id="trasladoCNAME" value="@dominio" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
             </div>
             <button type="button" class="btn primary" id="btnIniciarTraslado"><i class="fa-solid fa-truck"></i> Iniciar traslado simulado</button>
