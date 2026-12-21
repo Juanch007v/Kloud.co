@@ -74,7 +74,8 @@ El pedido de un plan VPN (VPN Personal / VPN Familiar) sigue este flujo real:
 
 1. El cliente paga por Nequi/Bancolombia y envía el comprobante.
 2. El dueño abre `https://kloud-backend.onrender.com/admin.html`, busca el pedido (`KLD-...`) y pulsa **Confirmar pago (Nequi) y generar licencia** (o tu webhook propio llama a `POST /api/pedidos/:id/pagar` con `X-Admin-Token`).
-3. El servidor marca el pedido como `pagado`, registra `fechaPago` y genera la licencia `KLD-VPN-XXXXXX` con fecha de vencimiento (por defecto 30 días; controla con `LICENCIA_DIAS_VALIDEZ`). Todo queda en MongoDB o `data/pedidos.json` — **nunca solo en localStorage del cliente**.
+3. El servidor marca el pedido como `pagado`, registra `fechaPago` y genera la licencia `KLD-VPN-XXXXXX` con fecha de vencimiento (por defecto 30 días; controla con `LICENCIA_DIAS_VALIDEZ`). También asigna una IP del pool `VPN_IP_BASE` (por ejemplo `10.8.0.2`) y la guarda en la licencia (`ipVpn`) y en el pedido; el panel admin la muestra en el detalle como evidencia (útil para reclamos). Si `VPN_IP_BASE` está vacía, no se asigna IP automática.
+   Todo queda en MongoDB o `data/pedidos.json` — **nunca solo en localStorage del cliente**.
 4. El cliente instala la extensión `extension-vpn`, ingresa su clave `KLD-VPN-XXXXXX` y pulsa **Validar**. La extensión consulta `GET /api/licencia/validar?clave=...` y muestra el estado real de la suscripción (activo / vencido / pendiente de pago) y la fecha de vencimiento.
 5. La extensión consulta `GET /api/vpn/estado-servidor`. Si el backend no tiene `WIREGUARD_ENDPOINT` definido, muestra un aviso de **configuración pendiente** y no marca "Conectado" (el navegador no establece ningún túnel).
 

@@ -164,6 +164,19 @@
             <p><strong id="facturaNotasLabel" data-i18n="cliente.facturaNotas">Notas:</strong> <span id="facturaNotas"></span></p>
           </div>
 
+          <div class="factura-estado">
+            <p><strong id="facturaEstadoLabel" data-i18n="cliente.facturaEstado">Estado:</strong> <span id="facturaEstado"></span></p>
+          </div>
+
+          <div class="factura-licencias" style="display:none;">
+            <strong id="facturaLicenciasLabel" data-i18n="cliente.facturaLicencias">Licencias VPN:</strong>
+            <div id="facturaLicenciasContenido"></div>
+          </div>
+
+          <div class="factura-comprobante" style="display:none;">
+            <p class="factura-aviso" id="facturaComprobanteNota"></p>
+          </div>
+
           <div class="factura-footer">
             <p data-i18n="cliente.facturaGracias">Gracias por confiar en Kloud.co.</p>
           </div>
@@ -460,6 +473,37 @@
       document.getElementById('facturaMetodo').textContent = (pedido.metodoPago || '-');
       document.getElementById('facturaNotas').textContent = pedido.notas || '-';
 
+      document.getElementById('facturaEstado').textContent = estadoTexto(pedido.estado || 'pendiente');
+
+      const esVpn = function(nombre) { return String(nombre || '').toLowerCase().includes('vpn'); };
+      const licVpn = (pedido.licencias || []).filter(l => esVpn(l.plan || l.nombre));
+      const licSec = document.getElementById('facturaLicencias');
+      const licCont = document.getElementById('facturaLicenciasContenido');
+      if ((pedido.estado === 'pagado' || pedido.estado === 'realizado' || pedido.estado === 'activo') && licVpn.length > 0) {
+        licSec.style.display = 'block';
+        licCont.innerHTML = licVpn.map(l => {
+          const vence = l.fechaVencimiento ? formatearFecha(l.fechaVencimiento) : '—';
+          return '<div style="margin-bottom:4px;">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;border:1px solid rgba(56, 189, 248, 0.35);background:rgba(56, 189, 248, 0.1);color:#38bdf8;font-size:12px;">' +
+            '<code style="font-size:12px;color:#38bdf8;">' + escapar(l.clave || '—') + '</code>' +
+            (l.ipVpn ? ' <span style="font-size:11px;color:#9ca3af;">IP ' + escapar(l.ipVpn) + '</span>' : '') +
+            '</span>' +
+            '<div style="font-size:11px;color:#9ca3af;margin-top:2px;">vence ' + escapar(vence) + ' · estado ' + escapar(l.estado) + '</div>' +
+            '</div>';
+        }).join('');
+      } else {
+        licSec.style.display = 'none';
+      }
+
+      const notaSec = document.getElementById('facturaComprobante');
+      const nota = document.getElementById('facturaComprobanteNota');
+      if ((pedido.estado === 'pagado' || pedido.estado === 'realizado') && !pedido.comprobante) {
+        notaSec.style.display = 'block';
+        nota.textContent = 'Comprobante de pago: pendiente — transacción a verificar antes de considerar la entrega final.';
+      } else {
+        notaSec.style.display = 'none';
+      }
+
       const tbody = document.getElementById('facturaTablaBody');
       tbody.innerHTML = '';
       let subtotal = 0;
@@ -510,6 +554,9 @@
       doc.text((lang === 'es' ? 'Cliente:' : 'Client:') + ' ' + (p.nombre || '-'), 20, 72);
       doc.text((lang === 'es' ? 'Contacto:' : 'Contact:') + ' ' + (p.contacto || '-'), 20, 84);
 
+      const estadoTxt = (lang === 'es' ? 'Estado:' : 'Status:') + ' ' + estadoTexto(p.estado || 'pendiente');
+      doc.text(estadoTxt, 20, 94);
+
       let y = 100;
       doc.text((lang === 'es' ? 'Servicios:' : 'Services:'), 20, y);
       y += 7;
@@ -520,6 +567,26 @@
 
       const totalCop = p.total || 0;
       const totalUsd = Math.round(totalCop / 3500);
+
+      const esVpnPdf = function(nombre) { return String(nombre || '').toLowerCase().includes('vpn'); };
+      const licVpnPdf = (p.licencias || []).filter(l => esVpnPdf(l.plan || l.nombre));
+      if ((p.estado === 'pagado' || p.estado === 'realizado' || p.estado === 'activo') && licVpnPdf.length > 0) {
+        y += 8;
+        doc.text((lang === 'es' ? 'Licencias VPN:' : 'VPN Licenses:'), 20, y);
+        y += 7;
+        for (const l of licVpnPdf) {
+          const vence = l.fechaVencimiento ? formatearFecha(l.fechaVencimiento) : '—';
+          doc.text('- ' + escapar(l.clave || '—') + (l.ipVpn ? ' (IP ' + escapar(l.ipVpn) + ')' : '') + ' · vence ' + escapar(vence) + ' · ' + escapar(l.estado), 25, y);
+          y += 7;
+        }
+      }
+
+      if ((p.estado === 'pagado' || p.estado === 'realizado') && !p.comprobante) {
+        y += 8;
+        doc.text((lang === 'es' ? 'Aviso: comprobante de pago pendiente — transacción a verificar antes de considerar la entrega final.' : 'Notice: payment receipt pending — transaction to be verified before final delivery.'), 20, y);
+        y += 7;
+      }
+
       y += 10;
       doc.text((lang === 'es' ? 'TOTAL:' : 'TOTAL:') + ' $' + totalCop.toLocaleString() + ' COP (≈ $' + totalUsd + ' USD)', 20, y);
 

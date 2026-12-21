@@ -72,8 +72,9 @@
         .chip-estado:hover { border-color: #38bdf8; }
         .chip-licencia { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.1); color: #38bdf8; font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; }
         .chip-licencia code { font-size: 12px; color: #38bdf8; }
-        .texto-peq { font-size: 12px; color: #9ca3af; }
-        .api-info { font-size: 12px; color: #9ca3af; margin-bottom: 10px; }
+.texto-peq { font-size: 12px; color: #9ca3af; }
+    .licencias { min-width: 170px; vertical-align: top; }
+    .api-info { font-size: 12px; color: #9ca3af; margin-bottom: 10px; }
     </style>
 </head>
 <body>
@@ -138,6 +139,7 @@
               <th style="width:9%">Subtotal</th>
               <th style="width:8%">Descuento</th>
               <th style="width:9%">Total</th>
+              <th style="width:16%">Licencia VPN</th>
               <th style="width:11%">Estado</th>
               <th style="width:13%">Acciones</th>
             </tr>
@@ -174,6 +176,7 @@
           <tr><td class="clave">TOTAL ESTIMADO</td><td class="val" id="detTotal" style="color:#fbbf24;font-weight:700;">—</td></tr>
           <tr><td class="clave">Estado</td><td class="val"><span id="detEstado" class="badge estado-pendiente">pendiente</span></td></tr>
           <tr><td class="clave">Licencia VPN</td><td class="val" id="detLicencia">—</td></tr>
+          <tr><td class="clave">IP VPN</td><td class="val" id="detIpVpn">—</td></tr>
           <tr><td class="clave">Comprobante de pago</td><td class="val" id="detComprobante">—</td></tr>
         </table>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -197,6 +200,7 @@
     // Endpoint opcional (déjalo '' para solo localStorage).
     // Ejemplos: 'https://kloud-backend.onrender.com'  o  'https://tuservidor.com/api'
     const API_BASE_URL = '';
+    const VPN_IP_BASE_LOCAL = '10.8.0.2';
     const apiBase = API_BASE_URL ? API_BASE_URL.replace(/\/$/, '') : '';
 
     // ==================== ESTADO ====================
@@ -336,6 +340,14 @@
       });
     }
 
+    function esServicioVpn(nombre) {
+      return String(nombre || '').toLowerCase().includes('vpn');
+    }
+
+    function licenciasVpn(c) {
+      return (c.licencias || []).filter(l => esServicioVpn(l.plan || l.nombre));
+    }
+
     function render() {
       const lista = filtrados();
       const cuerpo = $('#cuerpo');
@@ -363,6 +375,22 @@
         const tr = document.createElement('tr');
         const serviciosTxt = (c.servicios || []).map(s => s.nombre).join(', ') || '—';
         const serviciosShort = serviciosTxt.length > 30 ? serviciosTxt.slice(0, 27) + '…' : serviciosTxt;
+        const licVpn = licenciasVpn(c);
+        let licHtml = '—';
+        if (licVpn.length) {
+          licHtml = licVpn.map(l => {
+            const vence = l.fechaVencimiento
+              ? new Date(l.fechaVencimiento).toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: '2-digit' })
+              : '';
+            return '<div style="margin-bottom:4px;">' +
+              '<span class="chip-licencia"><code>' + escapar(l.clave || '—') + '</code></span>' +
+              (l.ipVpn ? ' <span class="texto-peq">IP ' + escapar(l.ipVpn) + '</span>' : '') +
+              (vence ? '<div class="texto-peq">vence ' + escapar(vence) + '</div>' : '') +
+              '</div>';
+          }).join('');
+        } else if ((c.servicios || []).some(s => esServicioVpn(s.nombre))) {
+          licHtml = '<span class="texto-peq">Sin licencia</span>';
+        }
         tr.innerHTML =
           '<td><span class="codigo" title="' + escapar(c.id) + '">' + escapar(c.id) + '</span></td>' +
           '<td><span class="fecha" title="' + escapar(c.fecha) + '">' + escapar(c.fechaDisplay || c.fecha) + '</span></td>' +
@@ -372,6 +400,7 @@
           '<td>' + moneda(c.subtotal || 0) + '</td>' +
           '<td>' + (c.descuento > 0 ? '-' + moneda(c.descuento) : '$0') + '</td>' +
           '<td class="total">' + moneda(c.total || 0) + '</td>' +
+          '<td class="licencias">' + licHtml + '</td>' +
           '<td><span class="badge ' + (c.estado === 'contactado' || c.estado === 'realizado' ? 'estado-contactado' : 'estado-pendiente') + '">' + (c.estado === 'realizado' ? 'Realizado' : (c.estado === 'contactado' ? 'Contactado' : 'Pendiente')) + '</span></td>' +
           '<td>' +
             '<button type="button" class="btn btn-small btn-ver" data-id="' + escapar(c.id) + '">Ver</button>' +
@@ -387,12 +416,104 @@
     }
 
     // ==================== ACCIONES ====================
-    function cambiarEstado(id, nuevoEstado) {
+    function esServicioVpnLocal(nombre) {
+      return String(nombre || '').toLowerCase().includes('vpn');
+    }
+
+    function fechaVencimientoLocal() {
+      return new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    }
+
+    function ipsVpnEnUsoLocal() {
+      const usados = new Set();
+      for (const c of (cotizaciones || [])) {
+        for (const l of (c.licencias || [])) {
+          if (l && l.ipVpn) usados.add(String(l.ipVpn));
+        }
+      }
+      return usados;
+    }
+
+    function partesIpBaseLocal() {
+      const base = VPN_IP_BASE_LOCAL || '';
+      if (!base) return null;
+      const partes = base.split('.').map(Number);
+      if (partes.length !== 4 || partes.some(n => !Number.isInteger(n) || n < 0 || n > 255)) return null;
+      const inicio = Math.max(2, partes[3] < 2 ? 2 : partes[3]);
+      if (inicio > 254) return null;
+      return { red: partes.slice(0, 3), inicio };
+    }
+
+    function asignarIpVpnLocal(c) {
+      const base = partesIpBaseLocal();
+      if (!base) return c;
+      const licencias = Array.isArray(c.licencias) ? c.licencias : [];
+      const tieneVpn = (c.servicios || []).some(s => esServicioVpnLocal(s.nombre));
+      if (!tieneVpn || !licencias.some(l => esServicioVpnLocal(l.plan || l.nombre))) return c;
+      const usados = ipsVpnEnUsoLocal();
+      let cambios = false;
+      for (const l of licencias) {
+        if (!esServicioVpnLocal(l.plan || l.nombre) || l.ipVpn) continue;
+        let ip = '';
+        for (let o = base.inicio; o <= 254; o++) {
+          const cand = base.red.concat([o]).join('.');
+          if (!usados.has(cand)) { ip = cand; break; }
+        }
+        if (!ip) continue;
+        usados.add(ip);
+        l.ipVpn = ip;
+        cambios = true;
+      }
+      if (cambios) c.licencias = licencias;
+      return c;
+    }
+
+    function emitirLicenciasVpnLocal(c) {
+      if (!c || !(c.servicios || []).some(s => esServicioVpnLocal(s.nombre))) return;
+      const licencias = Array.isArray(c.licencias) ? c.licencias : [];
+      let cambios = false;
+      for (const s of (c.servicios || [])) {
+        if (!esServicioVpnLocal(s.nombre)) continue;
+        const ya = licencias.find(l => esServicioVpnLocal(l.plan || l.nombre) && String(l.plan || l.nombre) === String(s.nombre));
+        if (!ya) {
+          licencias.push({
+            clave: 'KLD-VPN-' + Math.random().toString(36).slice(2, 10).toUpperCase(),
+            plan: s.nombre,
+            fechaVencimiento: fechaVencimientoLocal(),
+            estado: 'activo',
+            fechaActivacion: new Date().toISOString()
+          });
+          cambios = true;
+        }
+      }
+      licencias.forEach(l => {
+        if (!esServicioVpnLocal(l.plan || l.nombre)) return;
+        if (l.estado !== 'activo') { l.estado = 'activo'; l.fechaActivacion = new Date().toISOString(); cambios = true; }
+      });
+      if (cambios) c.licencias = licencias;
+      asignarIpVpnLocal(c);
+    }
+
+    async function cambiarEstado(id, nuevoEstado) {
       const idx = cotizaciones.findIndex(c => c.id === id);
       if (idx === -1) return;
       cotizaciones[idx].estado = nuevoEstado;
+      const estadoPagado = nuevoEstado === 'pagado' || nuevoEstado === 'realizado' || nuevoEstado === 'activo';
+      if (!API_BASE_URL && estadoPagado) {
+        emitirLicenciasVpnLocal(cotizaciones[idx]);
+      }
+      if (API_BASE_URL) {
+        try {
+          const pedido = await sincronizarRemoto(cotizaciones[idx]);
+          if (pedido) {
+            cotizaciones[idx].estado = pedido.estado || cotizaciones[idx].estado;
+            cotizaciones[idx].licencias = pedido.licencias || cotizaciones[idx].licencias;
+            cotizaciones[idx].comprobante = pedido.comprobante || null;
+            cotizaciones[idx].fechaPago = pedido.fechaPago || null;
+          }
+        } catch {}
+      }
       guardarLocal(cotizaciones);
-      if (API_BASE_URL) sincronizarRemoto(cotizaciones[idx]); // mejor esfuerzo, no bloqueante
       render();
       mostrarAviso('Estado actualizado a ' + (nuevoEstado === 'contactado' ? 'contactado' : nuevoEstado === 'realizado' ? 'realizado' : 'pendiente'), false);
     }
@@ -455,6 +576,16 @@
         detLicencia.innerHTML = '<span class="chip-licencia"><code>' + escapar(lic.clave) + '</code> <span style="font-size:0.65rem;opacity:0.8;">vence ' + escapar(venceStr) + ' · ' + escapar(lic.estado) + '</span></span>';
       } else {
         detLicencia.textContent = tieneVpn ? 'Sin licencia generada' : '—';
+      }
+
+      const detIpVpn = $('#detIpVpn');
+      const ipVpn = lic && lic.ipVpn ? lic.ipVpn : '';
+      if (ipVpn) {
+        detIpVpn.textContent = ipVpn;
+      } else if (tieneVpn) {
+        detIpVpn.textContent = 'Sin IP asignada (se asigna al confirmar el pago o marcar realizado)';
+      } else {
+        detIpVpn.textContent = '—';
       }
 
       const tablaServicios = $('#detServicios');
@@ -552,15 +683,20 @@
 
     // Sincronización de estado hacia servidor (mejor esfuerzo, no crítico en estático)
     async function sincronizarRemoto(cotizacion) {
-      if (!API_BASE_URL) return;
+      if (!API_BASE_URL) return null;
       try {
         const base = API_BASE_URL.replace(/\/$/, '');
-        await fetch(base + '/api/pedidos/' + cotizacion.id, {
+        const res = await fetch(base + '/api/pedidos/' + cotizacion.id, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json', 'X-Admin-Token': CLAVE_ADMIN },
           body: JSON.stringify({ estado: cotizacion.estado })
         });
-      } catch {}
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data.pedido || null;
+      } catch {
+        return null;
+      }
     }
 
     // Auto-recargar cuando otra pestaña/ventana guarde en localStorage
