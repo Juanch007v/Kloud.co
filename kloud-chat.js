@@ -21,6 +21,97 @@
     'Business hours'
   ];
 
+  const CATALOGO_LOCAL = {
+    es: {
+      'Hosting Básico': { cop: 31500, usd: 8.99, periodo: 'mes', desc: 'Pensado para portafolios, landing pages y proyectos personales que necesitan estabilidad, velocidad SSD y configuración sencilla.', specs: ['5 GB de almacenamiento SSD NVMe de alta velocidad', '1 dominio incluido o conectado sin costo adicional', 'Certificado SSL HTTPS gratuito con renovación automática', 'Hasta 5 cuentas de correo corporativo personalizadas', 'Soporte en español para subir tu primera web'] },
+      'Hosting Pro': { cop: 70000, usd: 19.99, periodo: 'mes', desc: 'Para tiendas, emprendimientos o múltiples proyectos web con alto tráfico y necesidad de respaldo constante.', specs: ['20 GB de almacenamiento SSD NVMe', 'Hasta 5 dominios alojados en la misma cuenta', 'Certificados SSL ilimitados y copias de seguridad diarias', 'Cuentas de correo corporativo ilimitadas', 'Soporte prioritario por WhatsApp y correo'] },
+      'VPN Personal': { cop: 17500, usd: 4.99, periodo: 'mes', desc: 'Navega cifrado en redes Wi-Fi públicas, protege tu IP al jugar o estudiar y accede sin bloqueos geográficos.', specs: ['Licencia activa para 1 dispositivo (PC, Mac, Android o iOS)', 'Acceso a +50 servidores globales optimizados', 'Ancho de banda ilimitado y baja latencia', 'Política estricta de cero registros de navegación', 'Activación rápida con guía paso a paso'] },
+      'VPN Familiar': { cop: 35000, usd: 9.99, periodo: 'mes', desc: 'Ideal para trabajo remoto, grupos de estudio o proteger todos tus dispositivos del hogar al mismo tiempo.', specs: ['Hasta 5 dispositivos conectados en simultáneo', 'Kill Switch automático para evitar fugas de conexión', 'Servidores de alta velocidad en América, Europa y Asia', 'Bloqueador integrado de rastreadores y sitios maliciosos', 'Soporte prioritario para configuración en routers o PC'] },
+      'Cloud Storage 100 GB': { cop: 14000, usd: 3.99, periodo: 'mes', desc: 'Mantén tus trabajos universitarios, fotos y documentos respaldados en la nube con acceso desde cualquier lugar.', specs: ['100 GB de espacio privado en la nube', 'Respaldo automático desde celular y computador', 'Compartición de archivos mediante enlaces seguros', 'Acceso web y app multiplataforma', 'Recuperación de archivos borrados hasta por 30 días'] },
+      'Cloud Storage 1 TB': { cop: 45500, usd: 12.99, periodo: 'mes', desc: 'Capacidad amplia para editores, desarrolladores y equipos remotos que manejan archivos pesados.', specs: ['1 TB (1.000 GB) de almacenamiento en la nube', 'Sincronización en tiempo real entre múltiples equipos', 'Cifrado AES-256 en reposo y tránsito', 'Historial de versiones para recuperar cambios anteriores', 'Soporte dedicado para migración inicial de carpetas'] },
+      'Dominio .com': { cop: 45500, usd: 12.99, periodo: 'año', desc: 'La extensión comercial más reconocida del mundo para darle identidad profesional a tu proyecto o negocio.', specs: ['Registro por 1 año a tu nombre', 'Gestión de registros DNS incluida sin costo', 'Protección de privacidad WHOIS para ocultar tus datos', 'Configuración asistida hacia tu hosting o Cloudflare Pages', 'Recordatorio previo antes de la fecha de renovación'] },
+      'Dominio .co': { cop: 66500, usd: 18.99, periodo: 'año', desc: 'Posiciona tu marca en Colombia o a nivel startup con una extensión corta, moderna y confiable.', specs: ['Registro inmediato por 1 año', 'Ideal para empresas colombianas y proyectos tech', 'Panel DNS completo y redirección web gratuita', 'Soporte local en español para conexión de dominio', 'Opción de renovación automática anual'] },
+      'Certificado SSL': { cop: 24500, usd: 6.99, periodo: 'año', desc: 'Activa el candado HTTPS en tu sitio web, protege formularios y evita alertas de «sitio no seguro» en Chrome.', specs: ['Cifrado SSL/TLS de 256 bits', 'Instalación asistida en tu servidor o hosting', 'Compatible con navegadores de escritorio y móviles', 'Mejora la confianza de tus clientes y el SEO en Google', 'Renovación y validación guiada cada año'] },
+      'Antivirus Premium': { cop: 105000, usd: 29.99, periodo: 'año', desc: 'Defensa completa para tus equipos contra virus, ransomware, enlaces falsos y robo de contraseñas.', specs: ['Licencia oficial válida para 3 dispositivos por 1 año', 'Escudo en tiempo real contra ransomware y malware', 'Protección anti-phishing para banca en línea y compras', 'Actualizaciones automáticas silenciosas de bajo consumo', 'Asistencia remota para instalación y primer escaneo'] }
+    },
+    en: {}
+  };
+
+  function formatoPrecio(cop, usd, periodo, lang) {
+    if (lang === 'en') return `≈ $${usd} USD/${periodo}`;
+    return `$${cop.toLocaleString('es-CO')} COP/${periodo} (≈ $${usd} USD)`;
+  }
+
+  function buscarServicio(mensaje) {
+    const m = mensaje.toLowerCase();
+    const claves = [
+      ['hosting básico', 'Hosting Básico'],
+      ['hosting pro', 'Hosting Pro'],
+      ['vpn personal', 'VPN Personal'],
+      ['vpn familiar', 'VPN Familiar'],
+      ['cloud 100', 'Cloud Storage 100 GB'],
+      ['cloud 1 tb', 'Cloud Storage 1 TB'],
+      ['cloud storage', 'Cloud Storage 1 TB'],
+      ['dominio .com', 'Dominio .com'],
+      ['dominio .co', 'Dominio .co'],
+      ['ssl', 'Certificado SSL'],
+      ['certificado ssl', 'Certificado SSL'],
+      ['antivirus', 'Antivirus Premium'],
+      ['antivírus', 'Antivirus Premium']
+    ];
+    for (const [clave, nombre] of claves) {
+      if (m.includes(clave)) return nombre;
+    }
+    return null;
+  }
+
+  function respuestaLocal(mensaje, lang) {
+    const m = mensaje.toLowerCase();
+    const cat = CATALOGO_LOCAL.es;
+
+    const temasPago = ['pago', 'pagar', 'cómo pago', 'como pago', 'metodo de pago', 'método de pago', 'nequi', 'bancolombia', 'tarjeta', 'transferencia'];
+    const temasHorario = ['horario', 'atención', 'atencion', 'soporte', 'ayuda', 'contacto', 'whatsapp', 'correo'];
+    const temasDominio = ['dominio', '.co', '.com', 'dominios', 'registro de dominio'];
+    const temasVpn = ['vpn', 'privada', 'ip', 'cifrado', 'wifi'];
+    const temasCloud = ['cloud', 'almacenamiento', 'nube', 'respaldos', 'backup', 'gb', 'tb'];
+    const temasSSL = ['ssl', 'https', 'candado', 'seguridad', 'certificado'];
+    const temasPrecio = ['precio', 'precios', 'plan', 'planes', 'cuesta', 'vale', 'costo', 'cotiza', 'cotización'];
+
+    if (temasPago.some(t => m.includes(t))) {
+      return lang === 'en'
+        ? 'We accept payments via Nequi, Bancolombia and card. Your service is activated once we confirm the payment.'
+        : 'Aceptamos pagos por Nequi, Bancolombia y tarjeta. Tu servicio se activa una vez confirmamos el pago, normalmente el mismo día en menos de 2 horas en horario de atención.';
+    }
+    if (temasHorario.some(t => m.includes(t))) {
+      return lang === 'en'
+        ? 'Support hours: Monday to Friday, 7am-12pm and 2pm-5pm (Colombia time). Write us on WhatsApp or email.'
+        : 'Atendemos lunes a viernes de 7am a 12pm y de 2pm a 5pm (hora Colombia). Escríbenos por WhatsApp o correo y te ayudamos.';
+    }
+    const svc = buscarServicio(mensaje);
+    if (svc && cat[svc]) {
+      const s = cat[svc];
+      const precio = formatoPrecio(s.cop, s.usd, s.periodo, lang);
+      const specs = lang === 'en' ? s.specs : s.specs;
+      const lista = specs.map(x => `• ${x}`).join('\n');
+      if (lang === 'en') {
+        return `${svc} — ${s.desc}\nPrice: ${precio}.\nIncludes:\n${lista}`;
+      }
+      return `${svc} — ${s.desc}\nPrecio: ${precio}.\nIncluye:\n${lista}`;
+    }
+
+    if (temasPrecio.some(t => m.includes(t)) || m.includes('hosting') || m.includes('vpn') || m.includes('cloud') || m.includes('ssl')) {
+      const items = Object.entries(cat).map(([nombre, s]) => `• ${nombre}: ${formatoPrecio(s.cop, s.usd, s.periodo, lang)}`).join('\n');
+      if (lang === 'en') {
+        return `Kloud.co service prices (reference):\n${items}\n\nPayments: Nequi, Bancolombia and card. Support: Mon–Fri 7am-12pm & 2pm-5pm (Colombia time).`;
+      }
+      return `Precios de referencia de Kloud.co:\n${items}\n\nPagos: Nequi, Bancolombia y tarjeta. Soporte: lun–vie 7am-12pm y 2pm-5pm (hora Colombia).`;
+    }
+
+    return lang === 'en'
+      ? "I don't have that information. Write us on WhatsApp to confirm."
+      : 'No tengo ese dato. Escríbenos por WhatsApp para confirmarlo.';
+  }
+
   const CSS = `
 /* ===== Kloud Chat Widget ===== */
 #kc-root{--kc-primary:#38bdf8;--kc-bg:#0b0b0f;--kc-surface:#121218;--kc-text:#eaeef3;--kc-muted:#7a8290;--kc-border:#2a2f3a;--kc-radius:14px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:fixed;bottom:24px;right:24px;z-index:9999;pointer-events:none}
@@ -47,6 +138,7 @@
 .kc-msg.user .kc-avatar{background:var(--kc-border);color:var(--kc-text)}
 .kc-bubble{padding:10px 14px;border-radius:12px;line-height:1.5;font-size:13.5px;white-space:pre-wrap;word-wrap:break-word}
 .kc-msg.bot .kc-bubble{background:var(--kc-surface);border:1px solid var(--kc-border);border-bottom-left-radius:4px}
+.kc-streaming-fallback{opacity:.95;font-size:13px}
 .kc-msg.user .kc-bubble{background:var(--kc-primary);color:#000;border-bottom-right-radius:4px}
 .kc-bubble code{background:rgba(0,0,0,0.2);padding:2px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:0.9em}
 .kc-bubble pre{background:rgba(0,0,0,0.3);padding:10px;border-radius:8px;overflow-x:auto;margin:8px 0;font-size:12px}
@@ -247,9 +339,9 @@
         root.querySelector('#kc-msgs').scrollTop = root.querySelector('#kc-msgs').scrollHeight;
       }
     } catch (err) {
-      bubble.innerHTML = lang === 'en'
-        ? 'The assistant is unavailable right now. Please try again later.'
-        : 'El asistente no está disponible en este momento. Intenta de nuevo más tarde.';
+      const fallback = respuestaLocal(text, lang);
+      bubble.innerHTML = markdown(fallback);
+      bubble.classList.add('kc-streaming-fallback');
     } finally {
       hideTyping(root);
       input.disabled = false;
