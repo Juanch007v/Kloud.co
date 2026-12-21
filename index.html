@@ -382,7 +382,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-personal">
                 <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para VPN Personal')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Personal')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -411,7 +411,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-familiar">
                 <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para VPN Familiar')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Familiar')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -559,7 +559,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-certificado-ssl">
                 <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para Certificado SSL')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('Certificado SSL')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -588,7 +588,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-antivirus-premium">
                 <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="alert('Demo pronto disponible para Antivirus Premium')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('Antivirus Premium')">Probar demo</button>
               </div>
             </div>
           </article>
@@ -1210,6 +1210,9 @@
       paquete = [];
     }
 
+    // Modo prueba / demo: datos simulados, sin backend ni credenciales reales
+    const MODO_PRUEBA = true;
+
     const carritoDrawer = document.getElementById('carritoDrawer');
     const carritoOverlay = document.getElementById('carritoOverlay');
     const chatRoot = document.getElementById('kc-root');
@@ -1226,7 +1229,232 @@
       if (chatRoot) chatRoot.style.display = '';
     }
 
-    document.getElementById('btnAbrirCarrito').addEventListener('click', abrirCarrito);
+    // ---------- MODO PRUEBA / DEMO ----------
+    function abrirDemoServicio(nombre) {
+      if (!MODO_PRUEBA) return;
+      const lang = KloudI18n.getLang();
+      const t = KloudI18n.t;
+      const esVpn = nombre.toLowerCase().includes('vpn');
+      const esSsl = nombre === 'Certificado SSL';
+      const esAntivirus = nombre === 'Antivirus Premium';
+      const clave = esVpn ? 'KLD-VPN-' + Math.random().toString(36).substring(2, 10).toUpperCase()
+                         : esSsl ? 'SEC-SSL-' + Math.random().toString(36).substring(2, 10).toUpperCase()
+                         : 'SEC-AV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+      const ordenId = 'KLD-DEMO-' + Date.now().toString(36).toUpperCase();
+      const modal = document.getElementById('modalDemoServicio');
+      const body = document.getElementById('demoServicioBody');
+      const title = document.getElementById('demoServicioTitulo');
+      const badge = document.getElementById('demoServicioBadge');
+
+      title.textContent = nombre;
+      badge.textContent = t('simulacion.demo');
+      badge.style.background = 'rgba(56,189,248,0.15)';
+      badge.style.color = '#38bdf8';
+
+      if (esVpn) {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>${nombre}</strong>
+            <span style="font-size:0.75rem;padding:2px 8px;border-radius:999px;background:rgba(34,197,94,0.15);color:#22c55e;">${t('simulacion.vpn.conectado')}</span>
+          </div>
+          <div style="font-size:0.82rem;color:#cbd5e1;line-height:1.6;">
+            <div>${t('simulacion.vpn.servidor')}: <code>us-mia-01.kloud.co</code></div>
+            <div>${t('simulacion.vpn.protocolo')}: <code>WireGuard / OpenVPN</code></div>
+            <div>${t('simulacion.vpn.licencia')}: <code>${clave}</code></div>
+            <div>${t('simulacion.vpn.ip')}: <code>10.8.0.2/24</code></div>
+            <div>${t('simulacion.vpn.dns')}: <code>1.1.1.1, 1.0.0.1</code></div>
+            <div style="font-size:0.7rem;color:#9ca3af;margin-top:6px;">${t('simulacion.vpn.sinFugas', { fallback: 'Sin fugas DNS/WebRTC (demo)' })}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn-demo-vpn-descargar" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-download"></i> ${t('simulacion.vpn.descargarConfig')}
+            </button>
+            <button type="button" class="btn-demo-vpn-qr" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-qrcode"></i> ${t('simulacion.vpn.mostrarQR')}
+            </button>
+            <button type="button" class="btn-demo-vpn-test" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(34,197,94,0.4);background:rgba(34,197,94,0.12);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-globe"></i> ${t('simulacion.vpn.probarConexion')}
+            </button>
+          </div>
+          <div class="demo-msg" style="font-size:0.78rem;margin-top:8px;"></div>
+        `;
+
+        body.querySelector('.btn-demo-vpn-descargar').onclick = () => {
+          const conf = `[Interface]\nPrivateKey = SIMULADA_${clave}\nAddress = 10.8.0.2/24\nDNS = 1.1.1.1\n\n[Peer]\nPublicKey = KLOUD_SERVER_PUBKEY_DEMO\nEndpoint = us-mia-01.kloud.co:51820\nAllowedIPs = 0.0.0.0/0\n`;
+          const blob = new Blob([conf], { type: 'text/plain' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'kloud-vpn-' + clave + '.conf';
+          a.click();
+        };
+
+        body.querySelector('.btn-demo-vpn-qr').onclick = () => {
+          const msg = body.querySelector('.demo-msg');
+          msg.innerHTML = `
+            <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;text-align:center;">
+              <strong>${t('simulacion.vpn.qrConfig')}</strong><br>
+              <canvas id="demoVPNQR" width="150" height="150" style="margin:8px auto;display:block;"></canvas>
+              <div style="font-size:0.65rem;color:#9ca3af;margin-top:6px;">WireGuard: ${clave}</div>
+              <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
+            </div>
+          `;
+          setTimeout(() => {
+            const canvas = document.getElementById('demoVPNQR');
+            if (canvas) {
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#fff';
+              ctx.fillRect(0, 0, 150, 150);
+              ctx.fillStyle = '#000';
+              for (let x = 0; x < 15; x++) {
+                for (let y = 0; y < 15; y++) {
+                  if (Math.random() > 0.5) ctx.fillRect(x * 10, y * 10, 10, 10);
+                }
+              }
+              ctx.fillRect(0, 0, 70, 70);
+              ctx.clearRect(10, 10, 50, 50);
+              ctx.fillRect(80, 0, 70, 70);
+              ctx.clearRect(90, 10, 50, 50);
+              ctx.fillRect(0, 80, 70, 70);
+              ctx.clearRect(10, 90, 50, 50);
+            }
+          }, 50);
+        };
+
+        body.querySelector('.btn-demo-vpn-test').onclick = () => {
+          const msg = body.querySelector('.demo-msg');
+          msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.vpn.probando')}`;
+          setTimeout(() => {
+            msg.innerHTML = `
+              <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
+                <span style="color:#fbbf24;">●</span> ${t('simulacion.vpn.conexionOk')}<br>
+                <span style="color:#9ca3af;">Prueba de referencia (demo): el túnel real lo establece el servidor WireGuard al validar la licencia; el navegador no crea túneles.</span><br>
+                <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
+              </div>
+            `;
+          }, 1200);
+        };
+      } else if (esSsl) {
+        const venceSsl = new Date(Date.now() + 90 * 86400000).toLocaleDateString(lang === 'es' ? 'es-CO' : 'en-US');
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>${nombre}</strong>
+            <span style="font-size:0.75rem;padding:2px 8px;border-radius:999px;background:rgba(34,197,94,0.15);color:#22c55e;">${t('simulacion.seguridad.protegido')}</span>
+          </div>
+          <div style="font-size:0.82rem;color:#cbd5e1;line-height:1.6;">
+            <div>${t('simulacion.seguridad.licencia')}: <code>${clave}</code></div>
+            <div>${t('simulacion.seguridad.sitio', { sitio: 'mi-proyecto.com' })}</div>
+            <div>Emisor: <code>Let's Encrypt (demo)</code></div>
+            <div>Vence: <code>${venceSsl}</code> (90 días)</div>
+            <div>Tipo: <code>DV / Single Domain</code></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn-demo-ssl-verificar" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(34,197,94,0.4);background:rgba(34,197,94,0.12);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-lock"></i> ${t('simulacion.seguridad.verificarSsl')}
+            </button>
+            <button type="button" class="btn-demo-ssl-descargar" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(251,191,36,0.4);background:rgba(251,191,36,0.1);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-download"></i> ${t('simulacion.seguridad.descargarCert')}
+            </button>
+          </div>
+          <div class="demo-msg" style="font-size:0.78rem;margin-top:8px;"></div>
+        `;
+
+        body.querySelector('.btn-demo-ssl-verificar').onclick = () => {
+          const msg = body.querySelector('.demo-msg');
+          msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.seguridad.verificando')}`;
+          setTimeout(() => {
+            msg.innerHTML = `
+              <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
+                <span style="color:#22c55e;">●</span> ${t('simulacion.seguridad.sslValido')}<br>
+                <span style="color:#22c55e;">●</span> Emisor: <code>Let's Encrypt</code><br>
+                <span style="color:#22c55e;">●</span> Vence: <code>${venceSsl}</code> (90 días)<br>
+                <span style="color:#22c55e;">●</span> ${t('simulacion.seguridad.hstsActivo')}<br>
+                <span style="color:#22c55e;">●</span> ${t('simulacion.seguridad.cadenaCompleta')}<br>
+                <span style="color:#22c55e;">●</span> ${t('simulacion.seguridad.ocspOk')}<br>
+                <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
+              </div>
+            `;
+          }, 800);
+        };
+
+        body.querySelector('.btn-demo-ssl-descargar').onclick = () => {
+          const cert = `-----BEGIN CERTIFICATE-----\nMIIF... (certificado simulado para mi-proyecto.com - modo prueba)\n-----END CERTIFICATE-----\n-----BEGIN PRIVATE KEY-----\nMIIE... (clave privada simulada - modo prueba)\n-----END PRIVATE KEY-----`;
+          const blob = new Blob([cert], { type: 'application/x-pem-file' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'mi-proyecto.com-demo.pem';
+          a.click();
+        };
+      } else if (esAntivirus) {
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>${nombre}</strong>
+            <span style="font-size:0.75rem;padding:2px 8px;border-radius:999px;background:rgba(34,197,94,0.15);color:#22c55e;">${t('simulacion.seguridad.protegido')}</span>
+          </div>
+          <div style="font-size:0.82rem;color:#cbd5e1;line-height:1.6;">
+            <div>${t('simulacion.seguridad.licencia')}: <code>${clave}</code></div>
+            <div>${t('simulacion.seguridad.dispositivos', { n: '1 de 3' })}</div>
+            <div>Último escaneo: <code>${new Date().toLocaleString(lang === 'es' ? 'es-CO' : 'en-US')}</code></div>
+            <div>Amenazas: <span style="color:#22c55e;">0</span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn-demo-av-escanear" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(34,197,94,0.4);background:rgba(34,197,94,0.12);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-magnifying-glass"></i> ${t('simulacion.seguridad.escanearAhora')}
+            </button>
+            <button type="button" class="btn-demo-av-dispositivos" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(251,191,36,0.4);background:rgba(251,191,36,0.1);color:#fff;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <i class="fa-solid fa-mobile-screen"></i> ${t('simulacion.seguridad.gestionarDispositivos')}
+            </button>
+          </div>
+          <div class="demo-msg" style="font-size:0.78rem;margin-top:8px;"></div>
+        `;
+
+        body.querySelector('.btn-demo-av-escanear').onclick = () => {
+          const msg = body.querySelector('.demo-msg');
+          msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.seguridad.escanando')}`;
+          setTimeout(() => {
+            msg.innerHTML = `
+              <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
+                <span style="color:#22c55e;">●</span> ${t('simulacion.seguridad.escaneoCompleto')}<br>
+                <span style="color:#22c55e;">●</span> Archivos: <code>12,453</code> | Amenazas: <code>0</code><br>
+                <span style="color:#22c55e;">●</span> Tiempo: <code>2m 14s</code><br>
+                <span style="color:#22c55e;">●</span> ${t('simulacion.seguridad.proteccionTiempoReal')}<br>
+                <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
+              </div>
+            `;
+          }, 2000);
+        };
+
+        body.querySelector('.btn-demo-av-dispositivos').onclick = () => {
+          const msg = body.querySelector('.demo-msg');
+          msg.innerHTML = `
+            <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:8px;padding:10px;font-size:0.75rem;color:#cbd5e1;">
+              <strong>${t('simulacion.seguridad.dispositivosGestionados')}</strong>
+              <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
+                  <span><i class="fa-solid fa-laptop" style="color:#7dd3fc;"></i> Laptop-Juan</span> <span style="color:#22c55e;">${t('simulacion.seguridad.protegido')}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;">
+                  <span><i class="fa-solid fa-mobile" style="color:#c4b5fd;"></i> iPhone-Maria</span> <span style="color:#22c55e;">${t('simulacion.seguridad.protegido')}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 8px;background:rgba(255,255,255,0.04);border-radius:6px;color:#9ca3af;">
+                  <span><i class="fa-solid fa-desktop" style="color:#fda4af;"></i> PC-Oficina</span> <span>${t('simulacion.seguridad.pendiente')}</span>
+                </div>
+              </div>
+              <button type="button" onclick="this.parentElement.remove()" style="margin-top:8px;padding:4px 10px;background:#38bdf8;border:none;border-radius:6px;color:#000;font-size:0.7rem;cursor:pointer;">${t('simulacion.cerrar')}</button>
+            </div>
+          `;
+        };
+      } else {
+        body.innerHTML = `
+          <div style="padding:20px;text-align:center;color:#9ca3af;">
+            <i class="fa-solid fa-info-circle" style="font-size:2rem;opacity:0.5;"></i>
+            <div style="margin-top:12px;">Modo prueba no disponible para ${nombre}</div>
+          </div>
+        `;
+      }
+
+      modal.style.display = 'flex';
+    }
+
     document.getElementById('btnCerrarCarrito').addEventListener('click', cerrarCarrito);
     carritoOverlay.addEventListener('click', cerrarCarrito);
 
@@ -1397,6 +1625,23 @@
     </div>
   </div>
 
+  <!-- MODAL MODO PRUEBA / DEMO (servicios individuales) -->
+  <div id="modalDemoServicio" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#0f172a;border:1px solid rgba(255,255,255,0.14);border-radius:16px;max-width:520px;width:90%;padding:24px;color:#fff;position:relative;max-height:88vh;overflow-y:auto;">
+      <button type="button" id="btnCerrarDemoServicio" aria-label="Cerrar" style="position:absolute;top:14px;right:14px;background:transparent;border:none;color:#9ca3af;font-size:1.25rem;cursor:pointer;">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="width:34px;height:34px;border-radius:50%;background:rgba(56,189,248,0.18);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-size:1rem;"><i class="fa-solid fa-flask"></i></span>
+        <div>
+          <h3 id="demoServicioTitulo" style="margin:0;font-size:1.15rem;">Servicio</h3>
+          <span id="demoServicioBadge" style="display:inline-block;font-size:0.7rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.15);color:#38bdf8;margin-left:8px;">DEMO · SIMULACIÓN</span>
+        </div>
+      </div>
+      <div id="demoServicioBody"></div>
+    </div>
+  </div>
+
   <script>
     // Modal de pago directo
     const modalPago = document.getElementById('modalPago');
@@ -1449,6 +1694,11 @@
     const modalSimulacion = document.getElementById('modalSimulacion');
     document.getElementById('btnCerrarSimulacion').addEventListener('click', () => modalSimulacion.style.display = 'none');
     modalSimulacion.addEventListener('click', (e) => { if (e.target === modalSimulacion) modalSimulacion.style.display = 'none'; });
+
+    const btnCerrarDemoServicio = document.getElementById('btnCerrarDemoServicio');
+    const modalDemoServicio = document.getElementById('modalDemoServicio');
+    btnCerrarDemoServicio.addEventListener('click', () => { modalDemoServicio.style.display = 'none'; });
+    modalDemoServicio.addEventListener('click', (e) => { if (e.target === modalDemoServicio) modalDemoServicio.style.display = 'none'; });
 
     const btnSimularPago = document.getElementById('btnSimularPago');
     btnSimularPago.style.display = 'flex';
