@@ -1095,12 +1095,14 @@ body.layout-app {
     z-index: 1000;
     display: none;
     flex-direction: column;
-    gap: 4px;
+    gap: 0;
     padding: 6px;
-    border: 1px solid #26262e;
-    border-radius: 14px;
-    background: #050507;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: rgba(5, 5, 7, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-4px);
@@ -1132,17 +1134,25 @@ body.layout-app {
     transition: background 0.15s;
 }
 
+.solicitar-opcion:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+}
+
 .solicitar-opcion:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.07);
 }
 
 .solicitar-opcion.btn-probar-demo-menu {
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #38bdf8;
+    border: none;
+    color: inherit;
+    background: transparent;
 }
+
 .solicitar-opcion.btn-probar-demo-menu:hover {
-    background: rgba(56, 189, 248, 0.12);
-    border-color: #38bdf8;
+    background: rgba(255, 255, 255, 0.07);
+    border: none;
 }
 
 /* =====================
@@ -2216,18 +2226,18 @@ body.layout-app {
     }
     .btn-moneda { padding: 6px 12px; font-size: 12px; }
 
-    /* Controles de orden en móvil - compactos y alineados */
+    /* Controles de orden en móvil - en fila con el selector de moneda */
     .controles-orden {
       display: flex !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      gap: 10px !important;
-      width: 100% !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 8px !important;
+      width: auto !important;
     }
     .controles-orden select,
     .controles-orden button {
-      width: 100% !important;
-      max-width: 100% !important;
+      width: auto !important;
+      max-width: none !important;
       box-sizing: border-box !important;
     }
 
