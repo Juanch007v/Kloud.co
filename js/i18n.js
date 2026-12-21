@@ -162,6 +162,7 @@ const dict = {
       nosotros: 'Nosotros',
       contacto: 'Contacto',
       terminos: 'Términos y privacidad',
+      admin: 'Panel de administración (interno)',
       subtitulo: 'Servicios digitales · Colombia',
       copyright: '© 2026 Kloud.co'
     },
@@ -972,6 +973,7 @@ const dict = {
       nosotros: 'About',
       contacto: 'Contact',
       terminos: 'Terms and privacy',
+      admin: 'Admin panel (internal)',
       subtitulo: 'Digital services · Colombia',
       copyright: '© 2026 Kloud.co'
     },
