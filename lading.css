@@ -1972,12 +1972,21 @@ body.layout-app {
     color: var(--muted);
     font-weight: 500;
     white-space: nowrap;
-    transition: opacity 0.2s, color 0.2s;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: opacity 0.2s, color 0.2s, border-color 0.2s;
 }
 .footer-admin a:hover {
     opacity: 1;
     color: #ffffff;
     text-decoration: underline;
+    border-color: var(--border);
+}
+.footer-admin a:focus,
+.footer-admin a:focus-visible {
+    outline: none;
+    border-color: var(--border);
+    color: var(--muted);
 }
 
 /* =====================
