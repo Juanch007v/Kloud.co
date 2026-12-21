@@ -11,10 +11,9 @@ const apiAviso = document.getElementById('apiAviso');
 const infoSuscripcion = document.getElementById('infoSuscripcion');
 
 // Endpoint del backend propio de Kloud.co (configúralo al desplegar la extensión).
-// Quedar vacío desactiva la validación remota (solo clave guardada localmente).
 const API_BASE_URL = '';
 
-let licenciaValidada = false;   // validada contra el servidor
+let licenciaValidada = false;
 let licenciaVencida = false;
 let fechaVencimiento = null;
 let servidorConfigurado = false;
@@ -48,16 +47,25 @@ function formatearFecha(iso) {
   } catch { return iso; }
 }
 
+// Devuelve true si el toggle de conexión puede permanecer activado.
+function puedoActivarConexion() {
+  return servidorConfigurado && licenciaValidada && !licenciaVencida;
+}
+
 function actualizarUI() {
   const toggleActivo = toggleVpn.checked;
+  const habilitado = puedoActivarConexion();
+
+  // Nunca afirmar túnel real ni IP/servidor fijo. El navegador no conecta a nada.
+  toggleVpn.disabled = !habilitado;
 
   if (!servidorConfigurado) {
     statusDot.classList.remove('activo');
     statusText.textContent = 'Servidor VPN no configurado';
     statusText.style.color = '#94a3b8';
-    ipInfo.textContent = 'Sin túnel activo · Pendiente de configuración en el servidor';
-    toggleVpn.disabled = true;
-    mostrarAvisoApi('Configuración pendiente: no hay un servidor VPN (WireGuard) configurado en este entorno. Define WIREGUARD_ENDPOINT en el backend y reinícialo. La extensión no establece túneles por sí sola.', true);
+    ipInfo.textContent = 'Sin túnel activo';
+    mostrarAvisoApi('Servidor VPN pendiente de configuración en el backend: define WIREGUARD_ENDPOINT y reinicia el servidor. La extensión no establece túneles por sí sola.', true);
+    ocultarSuscripcion();
     return;
   }
 
@@ -68,7 +76,8 @@ function actualizarUI() {
     statusText.textContent = 'Licencia no validada';
     statusText.style.color = '#94a3b8';
     ipInfo.textContent = 'Sin túnel activo';
-    toggleVpn.disabled = false;
+    mostrarAvisoApi('Ingresa una clave de licencia válida (formato KLD-VPN-XXXXXX) y pulsa Validar.', true);
+    ocultarSuscripcion();
     return;
   }
 
@@ -76,25 +85,22 @@ function actualizarUI() {
     statusDot.classList.remove('activo');
     statusText.textContent = 'Licencia vencida';
     statusText.style.color = '#fca5a5';
-    ipInfo.textContent = 'Sin túnel activo · Renueva la licencia';
-    toggleVpn.disabled = false;
+    ipInfo.textContent = 'Sin túnel activo';
+    mostrarAvisoApi('Tu licencia de VPN ha vencido. Renueva para poder activar la conexión.', true);
     return;
   }
 
-  // Licencia válida y servidor configurado: el toggle es una preferencia local.
-  // La app de extensión NO crea túneles; el enrutamiento real lo hace el servidor WireGuard.
+  // Licencia válida y servidor configurado: solo entonces se permite el switch.
+  // El switch es una preferencia local; el túnel real lo establece el servidor WireGuard, nunca este navegador.
   statusDot.classList.toggle('activo', toggleActivo);
-  statusText.textContent = toggleActivo ? 'Licencia válida · switch activado' : 'Licencia válida · desconectado';
+  statusText.textContent = toggleActivo ? 'Licencia válida · switch activado (local)' : 'Licencia válida · sin conexión';
   statusText.style.color = toggleActivo ? '#22c55e' : '#94a3b8';
-  ipInfo.textContent = toggleActivo
-    ? 'Servidor seleccionado: ' + servidorSelect.value + ' (no hay túnel real en el navegador)'
-    : 'Sin túnel activo';
-  toggleVpn.disabled = false;
+  ipInfo.textContent = 'Sin túnel activo';
+  ocultarSuscripcion();
 }
 
 async function consultarEstadoServidor() {
   if (!API_BASE_URL) {
-    // Sin backend configurado: no se puede validar licencias ni saber el estado del servidor.
     servidorConfigurado = false;
     actualizarUI();
     return;
@@ -116,7 +122,7 @@ async function consultarEstadoServidor() {
 
 async function validarLicenciaRemota(clave) {
   if (!API_BASE_URL) {
-    mostrarAvisoApi('Configura API_BASE_URL en popup.js para validar la licencia contra el servidor.', true);
+    mostrarAvisoApi('Configura API_BASE_URL en popup.js para validar la licencia contra el backend.', true);
     ocultarSuscripcion();
     licenciaValidada = false;
     actualizarUI();
@@ -190,6 +196,23 @@ function cargarEstado() {
   }
 }
 
+// Si el usuario intenta activar el switch sin cumplir requisitos, se revierte y se avisa.
+toggleVpn.addEventListener('change', () => {
+  if (!puedoActivarConexion()) {
+    toggleVpn.checked = false;
+    guardarEstado();
+    if (!servidorConfigurado) {
+      mostrarAvisoApi('Servidor VPN pendiente de configuración en el backend.', true);
+    } else if (!licenciaValidada) {
+      mostrarAvisoApi('Ingresa una clave de licencia válida antes de activar.', true);
+    } else if (licenciaVencida) {
+      mostrarAvisoApi('Licencia vencida. Renueva para poder activar.', true);
+    }
+    return;
+  }
+  guardarEstado();
+});
+
 btnValidarLicencia.addEventListener('click', () => {
   const clave = licenciaInput.value.trim();
   if (!clave) {
@@ -200,15 +223,15 @@ btnValidarLicencia.addEventListener('click', () => {
 });
 
 licenciaInput.addEventListener('input', () => {
-  // Al cambiar la clave manualmente se invalida hasta confirmar contra el servidor.
   licenciaValidada = false;
   licenciaVencida = false;
+  fechaVencimiento = null;
   ocultarSuscripcion();
   actualizarUI();
   guardarEstado();
 });
 
-[toggleVpn, servidorSelect, toggleKillSwitch, toggleTracker].forEach(el => {
+[servidorSelect, toggleKillSwitch, toggleTracker].forEach(el => {
   el.addEventListener('change', guardarEstado);
 });
 
