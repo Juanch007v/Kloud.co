@@ -559,6 +559,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            id: cotizacion.id,
             nombre: cotizacion.nombre,
             contacto: cotizacion.contacto,
             servicios: cotizacion.servicios.map(s => s.nombre),
@@ -698,6 +699,113 @@
       detalle.innerHTML = html;
       modal.style.display = 'flex';
 
+      // Sección de comprobante de pago (opcional, para marcar el pedido como realizado)
+      const pagoSection = document.getElementById('modalExitoPago');
+      const inputComprobante = document.getElementById('inputComprobante');
+      const btnSubirComprobante = document.getElementById('btnSubirComprobante');
+      const comprobantePreview = document.getElementById('comprobantePreview');
+      const comprobanteImg = document.getElementById('comprobanteImg');
+      const comprobanteEstado = document.getElementById('comprobanteEstado');
+      let comprobanteDataUrl = null;
+
+      if (pagoSection && inputComprobante && btnSubirComprobante) {
+        // Mostrar la sección siempre: el cliente puede adjuntar comprobante.
+        pagoSection.style.display = 'block';
+
+        const subirComprobante = async () => {
+          if (!comprobanteDataUrl) {
+            comprobanteEstado.textContent = '⚠️ Selecciona una imagen del comprobante primero.';
+            comprobanteEstado.style.color = '#fbbf24';
+            return;
+          }
+          btnSubirComprobante.disabled = true;
+          comprobanteEstado.style.color = '#9ca3af';
+          comprobanteEstado.textContent = 'Subiendo comprobante...';
+          try {
+            let enviado = false;
+            if (API_BASE_URL) {
+              const base = API_BASE_URL.replace(/\/$/, '');
+              const res = await fetch(base + '/api/pedidos/' + encodeURIComponent(cotizacion.id) + '/comprobante', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ comprobante: { nombre: inputComprobante.files[0] ? inputComprobante.files[0].name : 'comprobante', dataUrl: comprobanteDataUrl } })
+              });
+              enviado = res.ok;
+              if (enviado) {
+                const arr = leerCotizaciones();
+                const idx = arr.findIndex(c => c.id === cotizacion.id);
+                if (idx !== -1) {
+                  arr[idx] = { ...arr[idx], estado: 'realizado', comprobante: { nombre: inputComprobante.files[0] ? inputComprobante.files[0].name : 'comprobante', dataUrl: comprobanteDataUrl, fecha: new Date().toISOString() } };
+                  guardarCotizaciones(arr);
+                  window.dispatchEvent(new StorageEvent('storage', { key: COTIZACIONES_STORAGE_KEY, newValue: localStorage.getItem(COTIZACIONES_STORAGE_KEY) }));
+                }
+              }
+            } else {
+              // Sin API: se guarda localmente en la cotización (el admin verifica).
+              const arr = leerCotizaciones();
+              const idx = arr.findIndex(c => c.id === cotizacion.id);
+              if (idx !== -1) {
+                arr[idx] = { ...arr[idx], estado: 'realizado', comprobante: { nombre: inputComprobante.files[0] ? inputComprobante.files[0].name : 'comprobante', dataUrl: comprobanteDataUrl, fecha: new Date().toISOString() } };
+                guardarCotizaciones(arr);
+                window.dispatchEvent(new StorageEvent('storage', { key: COTIZACIONES_STORAGE_KEY, newValue: localStorage.getItem(COTIZACIONES_STORAGE_KEY) }));
+              }
+              enviado = true;
+            }
+            comprobanteEstado.style.color = enviado ? '#4ade80' : '#fbbf24';
+            comprobanteEstado.textContent = enviado
+              ? '✓ Comprobante registrado. Pedido marcado como realizado.'
+              : '⚠ No se pudo enviar al servidor; el comprobante queda en este dispositivo.';
+          } catch (err) {
+            comprobanteEstado.style.color = '#fca5a5';
+            comprobanteEstado.textContent = '⚠ Error al subir el comprobante: ' + err.message;
+          } finally {
+            btnSubirComprobante.disabled = false;
+          }
+        };
+
+        btnSubirComprobante.addEventListener('click', async () => {
+          const file = inputComprobante.files && inputComprobante.files[0];
+          if (!file) {
+            comprobanteEstado.style.color = '#fbbf24';
+            comprobanteEstado.textContent = '⚠️ Selecciona una imagen del comprobante.';
+            return;
+          }
+          if (file.size > 2 * 1024 * 1024) {
+            comprobanteEstado.style.color = '#fca5a5';
+            comprobanteEstado.textContent = '⚠️ La imagen debe ser menor a 2 MB.';
+            return;
+          }
+          if (!file.type.startsWith('image/')) {
+            comprobanteEstado.style.color = '#fca5a5';
+            comprobanteEstado.textContent = '⚠️ Solo se permiten imágenes (JPG, PNG...).';
+            return;
+          }
+          comprobanteDataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+          comprobanteImg.src = comprobanteDataUrl;
+          comprobantePreview.style.display = 'block';
+          await subirComprobante();
+        });
+
+        inputComprobante.addEventListener('change', () => {
+          const file = inputComprobante.files && inputComprobante.files[0];
+          if (!file) return;
+          if (file.size > 2 * 1024 * 1024) {
+            comprobanteEstado.style.color = '#fca5a5';
+            comprobanteEstado.textContent = '⚠️ La imagen debe ser menor a 2 MB.';
+            return;
+          }
+          comprobanteDataUrl = null;
+          comprobantePreview.style.display = 'none';
+          comprobanteEstado.style.color = '#9ca3af';
+          comprobanteEstado.textContent = '✅ Imagen seleccionada. Al cargar se subirá automáticamente.';
+        });
+      }
+
       const cerrar = () => {
         modal.style.display = 'none';
       };
@@ -834,6 +942,19 @@
       <h3 id="modalExitoTitulo" class="modal-exito-title">Su cotización ha sido enviada</h3>
       <p class="modal-exito-text">Nos pondremos en contacto contigo pronto por el medio que indicaste.</p>
       <div class="modal-exito-detalle" id="modalExitoDetalle"></div>
+      <div id="modalExitoPago" style="display:none;margin-top:16px;text-align:left;">
+        <p style="font-size:13px;color:#9ca3af;margin:0 0 10px;">
+          ¿Ya realizaste la transferencia por Nequi o Bancolombia? Adjunta una foto o captura del comprobante para marcar tu pedido como <strong>realizado</strong>.
+        </p>
+        <input type="file" id="inputComprobante" accept="image/*" style="display:none;">
+        <button type="button" id="btnSubirComprobante" class="btn btn-primary" style="width:100%;padding:12px;border-radius:10px;border:none;background:#38bdf8;color:#000;font-weight:700;font-size:14px;cursor:pointer;">
+          <i class="fa-solid fa-image"></i> Subir comprobante de pago
+        </button>
+        <div id="comprobantePreview" style="margin-top:12px;display:none;">
+          <img id="comprobanteImg" alt="Comprobante" style="max-width:100%;max-height:220px;border-radius:10px;border:1px solid #26303a;">
+        </div>
+        <div id="comprobanteEstado" style="font-size:12.5px;color:#9ca3af;margin-top:10px;min-height:18px;"></div>
+      </div>
       <button type="button" class="btn btn-primary modal-exito-close" id="btnCerrarModalExito">Entendido</button>
     </div>
   </div>

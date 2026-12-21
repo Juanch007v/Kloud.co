@@ -108,6 +108,7 @@
         <div class="stat"><div class="valor" id="statTotal">0</div><div class="label">Cotizaciones</div><div class="sub" id="statMonto">Total estimado: $0 COP</div></div>
         <div class="stat"><div class="valor" id="statPendiente">0</div><div class="label">Pendientes</div></div>
         <div class="stat"><div class="valor" id="statContactado">0</div><div class="label">Contactados</div></div>
+        <div class="stat"><div class="valor" id="statRealizado">0</div><div class="label">Realizados</div></div>
         <div class="stat"><div class="valor" id="statPromedio">0</div><div class="label">Promedio</div></div>
       </div>
 
@@ -117,6 +118,7 @@
           <option value="todos">Todos los estados</option>
           <option value="pendiente">Pendiente</option>
           <option value="contactado">Contactado</option>
+          <option value="realizado">Realizado</option>
         </select>
         <button type="button" class="btn primary" id="btnExportarCsv">Exportar CSV</button>
         <button type="button" class="btn" id="btnExportarJson">Exportar JSON</button>
@@ -172,10 +174,12 @@
           <tr><td class="clave">TOTAL ESTIMADO</td><td class="val" id="detTotal" style="color:#fbbf24;font-weight:700;">—</td></tr>
           <tr><td class="clave">Estado</td><td class="val"><span id="detEstado" class="badge estado-pendiente">pendiente</span></td></tr>
           <tr><td class="clave">Licencia VPN</td><td class="val" id="detLicencia">—</td></tr>
+          <tr><td class="clave">Comprobante de pago</td><td class="val" id="detComprobante">—</td></tr>
         </table>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-small chip-estado" id="btnEstadoPendiente">Marcar pendiente</button>
           <button type="button" class="btn btn-small chip-estado" id="btnEstadoContactado">Marcar contactado</button>
+          <button type="button" class="btn btn-small confirmar" id="btnEstadoRealizado" style="display:none;">Marcar realizado</button>
           <button type="button" class="btn btn-small confirmar" id="btnConfirmarPago" style="display:none;">Confirmar pago (Nequi) y generar licencia</button>
           <button type="button" class="btn danger btn-small" id="btnBorrarDetalle">Borrar esta cotización</button>
         </div>
@@ -315,7 +319,9 @@
         descuento: 0,
         total: p.total || 0,
         moneda: p.moneda || 'COP',
-        estado: p.estado || 'pendiente'
+        estado: p.estado || 'pendiente',
+        licencias: p.licencias || [],
+        comprobante: p.comprobante || null
       };
     }
 
@@ -341,10 +347,12 @@
       const monto = cotizaciones.reduce((s, c) => s + (c.total || 0), 0);
       const pendiente = cotizaciones.filter(c => c.estado === 'pendiente').length;
       const contactado = cotizaciones.filter(c => c.estado === 'contactado').length;
+      const realizado = cotizaciones.filter(c => c.estado === 'realizado').length;
       $('#statTotal').textContent = total;
       $('#statMonto').textContent = 'Total estimado: ' + moneda(monto);
       $('#statPendiente').textContent = pendiente;
       $('#statContactado').textContent = contactado;
+      $('#statRealizado').textContent = realizado;
       $('#statPromedio').textContent = total ? moneda(Math.round(monto / total)) : '$0';
 
       const btnApi = $('#btnApiEstado');
@@ -364,10 +372,10 @@
           '<td>' + moneda(c.subtotal || 0) + '</td>' +
           '<td>' + (c.descuento > 0 ? '-' + moneda(c.descuento) : '$0') + '</td>' +
           '<td class="total">' + moneda(c.total || 0) + '</td>' +
-          '<td><span class="badge ' + (c.estado === 'contactado' ? 'estado-contactado' : 'estado-pendiente') + '">' + (c.estado === 'contactado' ? 'Contactado' : 'Pendiente') + '</span></td>' +
+          '<td><span class="badge ' + (c.estado === 'contactado' || c.estado === 'realizado' ? 'estado-contactado' : 'estado-pendiente') + '">' + (c.estado === 'realizado' ? 'Realizado' : (c.estado === 'contactado' ? 'Contactado' : 'Pendiente')) + '</span></td>' +
           '<td>' +
             '<button type="button" class="btn btn-small btn-ver" data-id="' + escapar(c.id) + '">Ver</button>' +
-            '<button type="button" class="btn btn-small btn-estado" data-id="' + escapar(c.id) + '" data-estado="' + (c.estado === 'pendiente' ? 'contactado' : 'pendiente') + '">' + (c.estado === 'pendiente' ? 'Contactado' : 'Pendiente') + '</button>' +
+            '<button type="button" class="btn btn-small btn-estado" data-id="' + escapar(c.id) + '" data-estado="' + (c.estado === 'realizado' ? 'pendiente' : 'realizado') + '">' + (c.estado === 'realizado' ? 'Pendiente' : 'Marcar realizado') + '</button>' +
             '<button type="button" class="btn btn-small btn-borrar danger" data-id="' + escapar(c.id) + '">Borrar</button>' +
           '</td>';
         cuerpo.appendChild(tr);
@@ -386,7 +394,7 @@
       guardarLocal(cotizaciones);
       if (API_BASE_URL) sincronizarRemoto(cotizaciones[idx]); // mejor esfuerzo, no bloqueante
       render();
-      mostrarAviso('Estado actualizado a ' + (nuevoEstado === 'contactado' ? 'contactado' : 'pendiente'), false);
+      mostrarAviso('Estado actualizado a ' + (nuevoEstado === 'contactado' ? 'contactado' : nuevoEstado === 'realizado' ? 'realizado' : 'pendiente'), false);
     }
 
     async function borrarUno(id) {
@@ -425,8 +433,19 @@
       $('#detNombre').textContent = c.nombre || '—';
       $('#detContacto').textContent = c.contacto || '—';
       const detEstado = $('#detEstado');
-      detEstado.textContent = c.estado === 'contactado' ? 'Contactado' : 'Pendiente';
-      detEstado.className = 'badge ' + (c.estado === 'contactado' ? 'estado-contactado' : 'estado-pendiente');
+      const estadoTxt = c.estado === 'realizado' ? 'Realizado' : (c.estado === 'contactado' ? 'Contactado' : 'Pendiente');
+      detEstado.textContent = estadoTxt;
+      detEstado.className = 'badge ' + (c.estado === 'contactado' || c.estado === 'realizado' ? 'estado-contactado' : 'estado-pendiente');
+
+      const detComprobante = $('#detComprobante');
+      const comp = c.comprobante;
+      if (comp && comp.dataUrl) {
+        detComprobante.innerHTML = '<a href="' + comp.dataUrl + '" target="_blank" rel="noopener" style="color:#38bdf8;">Ver comprobante</a> <span style="font-size:0.7rem;color:#9ca3af;">(' + escapar(comp.nombre || 'imagen') + ')</span>';
+      } else if (c.estado === 'realizado') {
+        detComprobante.textContent = 'Realizado (sin comprobante adjunto)';
+      } else {
+        detComprobante.textContent = '—';
+      }
 
       const detLicencia = $('#detLicencia');
       const tieneVpn = (c.servicios || []).some(s => String(s.nombre || '').toLowerCase().includes('vpn'));
@@ -453,6 +472,7 @@
 
       $('#btnEstadoPendiente').style.display = c.estado === 'pendiente' ? 'none' : 'inline-block';
       $('#btnEstadoContactado').style.display = c.estado === 'contactado' ? 'none' : 'inline-block';
+      $('#btnEstadoRealizado').style.display = c.estado === 'realizado' ? 'none' : 'inline-block';
 
       const btnConfirmar = $('#btnConfirmarPago');
       btnConfirmar.style.display = (c.estado === 'pendiente' && tieneVpn && apiBase) ? 'inline-block' : 'none';
@@ -465,6 +485,7 @@
 
     $('#btnEstadoPendiente').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'pendiente'); $('#modal').className = 'modal'; });
     $('#btnEstadoContactado').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'contactado'); $('#modal').className = 'modal'; });
+    $('#btnEstadoRealizado').addEventListener('click', () => { if (filaSeleccionada) cambiarEstado(filaSeleccionada.id, 'realizado'); $('#modal').className = 'modal'; });
 
     $('#btnConfirmarPago').addEventListener('click', async () => {
       if (!filaSeleccionada) return;

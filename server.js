@@ -238,7 +238,14 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
-      const id = 'KLD-' + Date.now().toString(36).toUpperCase();
+      // Si el cliente envía un id propio (formato KLD-...), se usa para vincular
+      // el pedido con su comprobante. Si ya existe, se genera uno nuevo.
+      let id = 'KLD-' + Date.now().toString(36).toUpperCase();
+      if (data.id && typeof data.id === 'string' && /^[A-Za-z0-9-]{1,64}$/.test(data.id)) {
+        const existe = (await leerTodosPedidos()).some(p => p.id === data.id);
+        if (!existe) id = data.id;
+      }
+
       const pedido = {
         id,
         fecha: new Date().toISOString(),
@@ -295,6 +302,67 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // Subir comprobante (foto/captura de la transferencia) y marcar el pedido como realizado.
+  // Público pero limitado: el cliente adjunta el comprobante y el servidor lo registra.
+  // El administrador puede verificar y cambiar el estado final desde admin.html.
+  if (urlPath.match(/^\/api\/pedidos\/([^\/]+)\/comprobante$/) && req.method === 'POST') {
+    try {
+      const id = urlPath.split('/')[3];
+      const data = await parseBody(req);
+      const pedido = await buscarPedidoPorId(id);
+      if (!pedido) {
+        return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado.' });
+      }
+
+      const comprobante = data.comprobante || {};
+      const dataUrl = (comprobante.dataUrl || '').trim();
+      const nombreArchivo = (comprobante.nombre || 'comprobante').toString().slice(0, 120);
+
+      if (!dataUrl || !dataUrl.startsWith('data:image/')) {
+        return sendJson(res, 400, { ok: false, error: 'Se requiere una imagen en formato data URL.' });
+      }
+      if (dataUrl.length > 3_000_000) {
+        return sendJson(res, 413, { ok: false, error: 'Comprobante demasiado grande (máx ~2 MB).' });
+      }
+
+      const patch = {
+        estado: 'realizado',
+        fechaComprobante: new Date().toISOString(),
+        comprobante: { nombre: nombreArchivo, dataUrl, fecha: new Date().toISOString() }
+      };
+
+      const actualizado = await actualizarPedidoPorId(id, patch);
+      if (!actualizado) {
+        return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado al actualizar.' });
+      }
+      return sendJson(res, 200, { ok: true, pedido: actualizado });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Sincronizar estado desde el panel admin (PATCH /api/pedidos/:id).
+  if (urlPath.match(/^\/api\/pedidos\/([^\/]+)$/) && req.method === 'PATCH') {
+    try {
+      const id = urlPath.split('/')[3];
+      const data = await parseBody(req);
+      const patch = {};
+      if (data.estado) patch.estado = data.estado;
+      if (data.comprobante) patch.comprobante = data.comprobante;
+      if (data.fechaComprobante) patch.fechaComprobante = data.fechaComprobante;
+      if (Object.keys(patch).length === 0) {
+        return sendJson(res, 400, { ok: false, error: 'No hay campos para actualizar.' });
+      }
+      const actualizado = await actualizarPedidoPorId(id, patch);
+      if (!actualizado) {
+        return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado.' });
+      }
+      return sendJson(res, 200, { ok: true, pedido: actualizado });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
   // Validar una clave de licencia VPN contra el servidor (público, sin token).
   if (urlPath === '/api/licencia/validar' && req.method === 'GET') {
     const qs = (req.url || '').split('?')[1] || '';
@@ -319,7 +387,7 @@ const server = http.createServer(async (req, res) => {
     const ahora = new Date();
     const vence = new Date(encontrada.fechaVencimiento);
     const expirado = vence <= ahora;
-    const valido = Boolean(pedidoDueño.estado === 'pagado' && encontrada.estado === 'pendiente' && !expirado);
+    const valido = Boolean((pedidoDueño.estado === 'pagado' || pedidoDueño.estado === 'realizado') && !expirado);
 
     return sendJson(res, 200, {
       ok: true,
