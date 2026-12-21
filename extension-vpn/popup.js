@@ -84,9 +84,11 @@ function actualizarUI() {
   // Licencia válida y servidor configurado: el toggle es una preferencia local.
   // La app de extensión NO crea túneles; el enrutamiento real lo hace el servidor WireGuard.
   statusDot.classList.toggle('activo', toggleActivo);
-  statusText.textContent = toggleActivo ? 'Sesión activa (licencia válida)' : 'Licencia válida · desconectado';
+  statusText.textContent = toggleActivo ? 'Licencia válida · switch activado' : 'Licencia válida · desconectado';
   statusText.style.color = toggleActivo ? '#22c55e' : '#94a3b8';
-  ipInfo.textContent = toggleActivo ? 'Servidor: ' + servidorSelect.value : 'Sin túnel activo';
+  ipInfo.textContent = toggleActivo
+    ? 'Servidor seleccionado: ' + servidorSelect.value + ' (no hay túnel real en el navegador)'
+    : 'Sin túnel activo';
   toggleVpn.disabled = false;
 }
 
