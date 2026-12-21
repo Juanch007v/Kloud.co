@@ -1963,6 +1963,7 @@
         const estabaAbierto = panel.classList.contains('is-open');
         document.querySelectorAll('.solicitar-opciones').forEach(p => {
           p.classList.remove('is-open');
+          p.closest('.servicio-card')?.classList.remove('menu-open');
         });
         document.querySelectorAll('.btn-solicitar-toggle').forEach(b => {
           b.setAttribute('aria-expanded', 'false');
@@ -1972,9 +1973,11 @@
           panel.classList.add('is-open');
           toggle.setAttribute('aria-expanded', 'true');
           toggle.classList.add('abierto');
+          toggle.closest('.servicio-card')?.classList.add('menu-open');
         } else {
           toggle.setAttribute('aria-expanded', 'false');
           toggle.classList.remove('abierto');
+          toggle.closest('.servicio-card')?.classList.remove('menu-open');
         }
       });
     });
