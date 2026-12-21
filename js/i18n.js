@@ -55,6 +55,7 @@ const dict = {
     destacados: {
       titulo: 'Servicios destacados.',
       subtitulo: 'Soluciones listas para activar hoy en pesos colombianos o dólares.',
+      promo: 'Disponible ahora · garantía Kloud',
       verDetalles: 'Ver detalles'
     },
 
@@ -865,6 +866,7 @@ const dict = {
     destacados: {
       titulo: 'Featured services.',
       subtitulo: 'Solutions ready to activate today in Colombian pesos or dollars.',
+      promo: 'Available now · Kloud guarantee',
       verDetalles: 'View details'
     },
 
