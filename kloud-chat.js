@@ -4,18 +4,32 @@
   const API_BASE = (window.KLOUD_API_BASE || '').replace(/\/+$/, '');
   const CHAT_ENDPOINT = API_BASE + '/api/chat';
 
+  function sanitizarHtml(html) {
+    return String(html || '')
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+      .replace(/<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/gi, '')
+      .replace(/<embed\b[^>]*>/gi, '')
+      .replace(/\bon\w+\s*=\s*("[^"]*"|'[^']*'|[^>\s]+)/gi, '')
+      .replace(/javascript\s*:/gi, '');
+  }
+
   const SUGERENCIAS_ES = [
     'Precios hosting',
     'Cómo pago',
     'VPN dispositivos',
-    'Dominios .co vs .com',
+    'Pruebas demo',
+    'Qué es certificado SSL',
+    'Ver página Kloud.co',
     'Horario atención'
   ];
   const SUGERENCIAS_EN = [
     'Hosting prices',
     'How to pay',
     'VPN devices',
-    '.co vs .com domains',
+    'Demo tests',
+    'What is SSL certificate',
+    'View Kloud.co page',
     'Business hours'
   ];
 
@@ -23,7 +37,7 @@
     es: {
       'Hosting Básico': { cop: 31500, usd: 8.99, periodo: 'mes', desc: 'Pensado para portafolios, landing pages y proyectos personales que necesitan estabilidad, velocidad SSD y configuración sencilla.', specs: ['5 GB de almacenamiento SSD NVMe de alta velocidad', '1 dominio incluido o conectado sin costo adicional', 'Certificado SSL HTTPS gratuito con renovación automática', 'Hasta 5 cuentas de correo corporativo personalizadas', 'Soporte en español para subir tu primera web'] },
       'Hosting Pro': { cop: 70000, usd: 19.99, periodo: 'mes', desc: 'Para tiendas, emprendimientos o múltiples proyectos web con alto tráfico y necesidad de respaldo constante.', specs: ['20 GB de almacenamiento SSD NVMe', 'Hasta 5 dominios alojados en la misma cuenta', 'Certificados SSL ilimitados y copias de seguridad diarias', 'Cuentas de correo corporativo ilimitadas', 'Soporte prioritario por WhatsApp y correo'] },
-      'VPN Personal': { cop: 17500, usd: 4.99, periodo: 'mes', desc: 'Navega cifrado en redes Wi-Fi públicas, protege tu IP al jugar o estudiar y accede sin bloqueos geográficos.', specs: ['Licencia activa para 1 dispositivo (PC, Mac, Android o iOS)', 'Acceso a +50 servidores globales optimizados', 'Ancho de banda ilimitado y baja latencia', 'Política estricta de cero registros de navegación', 'Activación rápida con guía paso a paso'] },
+      'VPN Personal': { cop: 17500, usd: 4.99, periodo: 'mes', desc: 'Navega cifrado en redes Wi-Fi públicas, protege tu IP al jugar o estudiar y accede sin bloqueos geográficos.', specs: ['Licencia activa para 1 dispositivo (PC, Mac, Android o iOS)', 'Servidores WireGuard propios (lista en la extensión)', 'Sin límite de velocidad impuesto por la app', 'Cero registros de navegación en el túnel VPN', 'Activación rápida con guía paso a paso'] },
       'VPN Familiar': { cop: 35000, usd: 9.99, periodo: 'mes', desc: 'Ideal para trabajo remoto, grupos de estudio o proteger todos tus dispositivos del hogar al mismo tiempo.', specs: ['Hasta 5 dispositivos conectados en simultáneo', 'Kill Switch automático para evitar fugas de conexión', 'Servidores de alta velocidad en América, Europa y Asia', 'Bloqueador integrado de rastreadores y sitios maliciosos', 'Soporte prioritario para configuración en routers o PC'] },
       'Cloud Storage 100 GB': { cop: 14000, usd: 3.99, periodo: 'mes', desc: 'Mantén tus trabajos universitarios, fotos y documentos respaldados en la nube con acceso desde cualquier lugar.', specs: ['100 GB de espacio privado en la nube', 'Respaldo automático desde celular y computador', 'Compartición de archivos mediante enlaces seguros', 'Acceso web y app multiplataforma', 'Recuperación de archivos borrados hasta por 30 días'] },
       'Cloud Storage 1 TB': { cop: 45500, usd: 12.99, periodo: 'mes', desc: 'Capacidad amplia para editores, desarrolladores y equipos remotos que manejan archivos pesados.', specs: ['1 TB (1.000 GB) de almacenamiento en la nube', 'Sincronización en tiempo real entre múltiples equipos', 'Cifrado AES-256 en reposo y tránsito', 'Historial de versiones para recuperar cambios anteriores', 'Soporte dedicado para migración inicial de carpetas'] },
@@ -74,8 +88,43 @@
     const temasCloud = ['cloud', 'almacenamiento', 'nube', 'respaldos', 'backup', 'gb', 'tb'];
     const temasSSL = ['ssl', 'https', 'candado', 'seguridad', 'certificado'];
     const temasPrecio = ['precio', 'precios', 'plan', 'planes', 'cuesta', 'vale', 'costo', 'cotiza', 'cotización'];
+    const temasDemo = ['demo', 'prueba', 'pruebas', 'demostración', 'demostracion', 'simulación', 'simulacion', 'probar demo', 'modo demo'];
+    const temasCertificado = ['certificado', 'ssl', 'https', 'candado', 'que es ssl', 'qué es ssl', 'certificado ssl', 'certificado digital', 'seguridad web'];
+    const temasVerPagina = ['ver pagina', 'ver página', 'ver la página', 'ver la pagina', 'sitio web', 'web', 'página principal', 'pagina principal', 'kloud.co', 'home', 'inicio'];
+    const temasQueSon = ['qué son', 'que son', 'es una', 'es un', 'qué es', 'que es', 'significa', 'explicame', 'explícame', 'guía', 'guia'];
+    const temasGeneral = ['kloud', 'empresa', 'servicios', 'qué ofrecen', 'que ofrecen', 'qué hacen', 'que hacen', 'nosotros', 'quienes', 'quiénes'];
 
-    if (temasPago.some(t => m.includes(t))) {
+    if (temasDemo.some(t => m.includes(t))) {
+      if (lang === 'en') {
+        return `Las pruebas demo son simulaciones gratuitas de nuestros servicios para que veas cómo funcionan antes de comprar.\n\n• Demo VPN: descarga el archivo .conf, ve el código QR y prueba la conexión.\n• Demo Antivirus: gestiona hasta 3 dispositivos, escanea, pausa/retoma protección y renombra equipos.\n• Demo Dominio/Hosting: crea y previsualiza tu página en el "Creador de páginas".\n\nSon solo simulaciones de referencia. Para usar el servicio real, adquiere el plan en el catálogo y completa el pago.`;
+      }
+      return `Las pruebas demo son simulaciones gratuitas de nuestros servicios para que veas cómo funcionan antes de comprar.\n\n• Demo VPN: descarga el archivo .conf, ve el código QR WireGuard y prueba la conexión.\n• Demo Antivirus: gestiona hasta 3 dispositivos, escanea, pausa/retoma protección y renombra equipos.\n• Demo Dominio/Hosting: crea y previsualiza tu página en el "Creador de páginas".\n\nSon solo simulaciones de referencia. Para usar el servicio real, adquiere el plan en el catálogo y completa el pago.`;
+    }
+    if (temasCertificado.some(t => m.includes(t)) && !m.includes('precio') && !m.includes('cuesta') && !m.includes('vale')) {
+      if (lang === 'en') {
+        return `Un certificado SSL (Secure Sockets Layer) es un archivo de seguridad que activa el candado HTTPS en tu sitio web.\n\n¿Para qué sirve?\n• Cifra la información entre tu web y los visitantes (256 bits).\n• Evita alertas de «sitio no seguro» en Chrome y otros navegadores.\n• Protege formularios de contacto, datos de login y pagos.\n• Mejora el SEO en Google y genera confianza en tus clientes.\n\nKloud.co incluye la instalación asistida y renovación anual guiada.`;
+      }
+      return `Un certificado SSL (Secure Sockets Layer) es un archivo de seguridad que activa el candado HTTPS en tu sitio web.\n\n¿Para qué sirve?\n• Cifra la información entre tu web y los visitantes (256 bits).\n• Evita alertas de «sitio no seguro» en Chrome y otros navegadores.\n• Protege formularios de contacto, datos de login y pagos.\n• Mejora el SEO en Google y genera confianza en tus clientes.\n\nKloud.co incluye la instalación asistida y renovación anual guiada.`;
+    }
+    if (temasVerPagina.some(t => m.includes(t)) || m.includes('dónde ver') || m.includes('donde ver') || m.includes('cómo ver') || m.includes('como ver')) {
+      if (lang === 'en') {
+        return `Puedes ver la página de Kloud.co en: https://juanch007v.github.io/Kloud.co/\n\nDesde allí puedes:\n• Explorar el catálogo de servicios (hosting, VPN, cloud, dominios, SSL, antivirus).\n• Armar tu paquete y solicitar cotización.\n• Probar las demos de cada servicio.\n• Contactarnos por WhatsApp o Instagram.\n\nEl panel de administración está en admin.html (solo para el administrador).`;
+      }
+      return `Puedes ver la página de Kloud.co en: https://juanch007v.github.io/Kloud.co/\n\nDesde allí puedes:\n• Explorar el catálogo de servicios (hosting, VPN, cloud, dominios, SSL, antivirus).\n• Armar tu paquete y solicitar cotización.\n• Probar las demos de cada servicio.\n• Contactarnos por WhatsApp o Instagram.\n\nEl panel de administración está en admin.html (solo para el administrador).`;
+    }
+    if (temasQueSon.some(t => m.includes(t)) && (m.includes('kloud') || m.includes('servicio') || m.includes('demo') || m.includes('certificado') || m.includes('vpn') || m.includes('hosting') || m.includes('dominio') || m.includes('cloud') || m.includes('antivirus') || m.includes('ssl'))) {
+      if (lang === 'en') {
+        return `Kloud.co es una plataforma de servicios digitales en Colombia que ofrece:\n\n• Hosting (web con SSD NVMe y SSL gratis)\n• VPN Personal y Familiar (WireGuard, sin registros)\n• Cloud Storage 100 GB y 1 TB (respaldo en la nube)\n• Dominios .co y .com (registro y DNS)\n• Certificado SSL (candado HTTPS)\n• Antivirus Premium (protección para hasta 3 dispositivos)\n\nCada servicio tiene una prueba demo gratuita para que lo conozcas antes de comprar.`;
+      }
+      return `Kloud.co es una plataforma de servicios digitales en Colombia que ofrece:\n\n• Hosting (web con SSD NVMe y SSL gratis)\n• VPN Personal y Familiar (WireGuard, sin registros)\n• Cloud Storage 100 GB y 1 TB (respaldo en la nube)\n• Dominios .co y .com (registro y DNS)\n• Certificado SSL (candado HTTPS)\n• Antivirus Premium (protección para hasta 3 dispositivos)\n\nCada servicio tiene una prueba demo gratuita para que lo conozcas antes de comprar.`;
+    }
+    if (temasGeneral.some(t => m.includes(t)) || m.includes('hola') || m.includes('buenas') || m.includes('hey') || m.includes('buen día') || m.includes('buen dia')) {
+      if (lang === 'en') {
+        return `¡Hola! Soy el asistente de Kloud.co. Puedo ayudarte con:\n\n• Precios y planes de hosting, VPN, cloud, dominios, SSL y antivirus.\n• Cómo pagar (Nequi, Bancolombia, tarjeta).\n• Pruebas demo gratuitas de nuestros servicios.\n• Qué es un certificado SSL y para qué sirve.\n• Cómo ver y navegar la página web.\n• Horario de soporte (lun–vie 7am-12pm y 2pm-5pm, hora Colombia).\n\nEscríbeme lo que necesites saber.`;
+      }
+      return `¡Hola! Soy el asistente de Kloud.co. Puedo ayudarte con:\n\n• Precios y planes de hosting, VPN, cloud, dominios, SSL y antivirus.\n• Cómo pagar (Nequi, Bancolombia, tarjeta).\n• Pruebas demo gratuitas de nuestros servicios.\n• Qué es un certificado SSL y para qué sirve.\n• Cómo ver y navegar la página web.\n• Horario de soporte (lun–vie 7am-12pm y 2pm-5pm, hora Colombia).\n\nEscríbeme lo que necesites saber.`;
+    }
+    const svc = buscarServicio(mensaje);
       return lang === 'en'
         ? 'We accept payments via Nequi, Bancolombia and card. Your service is activated once we confirm the payment.'
         : 'Aceptamos pagos por Nequi, Bancolombia y tarjeta. Tu servicio se activa una vez confirmamos el pago, normalmente el mismo día en menos de 2 horas en horario de atención.';
@@ -339,12 +388,12 @@
         const { done, value } = await reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
-        bubble.innerHTML = markdown(buffer);
+        bubble.innerHTML = sanitizarHtml(markdown(buffer));
         root.querySelector('#kc-msgs').scrollTop = root.querySelector('#kc-msgs').scrollHeight;
       }
     } catch (err) {
       const fallback = respuestaLocal(text, lang);
-      bubble.innerHTML = markdown(fallback);
+      bubble.innerHTML = sanitizarHtml(markdown(fallback));
       bubble.classList.add('kc-streaming-fallback');
     } finally {
       hideTyping(root);
