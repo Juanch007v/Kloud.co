@@ -227,6 +227,7 @@
             <h3><i class="fa-solid fa-paintbrush"></i> Creador de páginas web</h3>
             <button type="button" class="btn-sm verde" id="btnGuardarSitio"><i class="fa-solid fa-floppy-disk"></i> Guardar cambios</button>
             <button type="button" class="btn-sm" id="btnPrevisualizarSitio"><i class="fa-solid fa-eye"></i> Previsualizar</button>
+            <button type="button" class="btn-sm" id="btnAbrirCode"><i class="fa-solid fa-code"></i> Código / Terminal</button>
           </div>
           <div class="section-body">
             <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
@@ -242,10 +243,18 @@
                 <label>Descripción</label>
                 <input type="text" id="sitioDescripcion" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-              <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                <label>Color primario</label>
-                <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-              </div>
+               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                 <label>Color primario</label>
+                 <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
+               </div>
+               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                 <label>Color del subtítulo</label>
+                 <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
+               </div>
+               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                 <label>Color de la descripción</label>
+                 <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
+               </div>
             </div>
             <div class="builder-preview" id="builderPreview">
               <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
@@ -345,7 +354,68 @@
     </div>
   </div>
 
-  <script>
+  
+
+<!-- ===== MODAL: PREVISUALIZAR (PANTALLA COMPLETA) ===== -->
+<div class="modal" id="modalPreview">
+  <div style="position:fixed;inset:0;z-index:51;background:rgba(0,0,0,0.85);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;">
+    <div style="position:absolute;top:14px;right:24px;z-index:55;">
+      <button type="button" id="btnCerrarPreview" style="background:transparent;border:none;color:#9ca3af;font-size:1.5rem;cursor:pointer;padding:6px;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;z-index:55;">
+      <span style="font-size:0.78rem;color:#94a3b8;">Vista:</span>
+      <button type="button" class="pill pv-device active" data-device="desktop" style="border-color:rgba(34,197,94,0.4);background:rgba(34,197,94,0.12);color:#22c55e;"><i class="fa-solid fa-desktop"></i> Escritorio</button>
+      <button type="button" class="pill pv-device" data-device="tablet" style="border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#38bdf8;"><i class="fa-solid fa-tablet"></i> Tablet</button>
+      <button type="button" class="pill pv-device" data-device="mobile" style="border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.12);color:#c4b5fd;"><i class="fa-solid fa-mobile-screen"></i> Móvil</button>
+    </div>
+    <div id="previewContainer" style="width:100%;height:82vh;max-width:1200px;background:#0b1120;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;">
+      <iframe id="framePreview" style="width:100%;height:100%;border:none;background:#fff;"></iframe>
+    </div>
+    <div style="margin-top:12px;z-index:55;">
+      <button type="button" class="btn" id="btnPreviewExport" style="padding:8px 16px;border-radius:8px;border:1px solid rgba(139,92,246,0.4);background:rgba(139,92,246,0.12);color:#c4b5fd;font-weight:600;"><i class="fa-solid fa-download"></i> Exportar HTML</button>
+      <button type="button" class="btn" id="btnPreviewApply" style="padding:8px 16px;margin-left:8px;border-radius:8px;border:none;background:#8b5cf6;color:#fff;font-weight:600;"><i class="fa-solid fa-code"></i> Abrir en Código</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL: CÓDIGO / TERMINAL (dentro del creador) ===== -->
+<div class="modal" id="modalCode">
+  <div class="modal-card" style="width:95vw;max-width:1300px;max-height:95vh;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h4 style="margin:0;color:#f8fafc;"><i class="fa-solid fa-code"></i> Código / Terminal</h4>
+      <button type="button" id="btnCerrarCode" style="background:transparent;border:none;color:#9ca3af;font-size:1.25rem;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-sm" id="btnCodeSync" title="Sincronizar vista previa con el código"><i class="fa-solid fa-refresh"></i> Sincronizar</button>
+        <button type="button" class="btn-sm" id="btnCodePreview" title="Abrir vista previa"><i class="fa-solid fa-eye"></i> Previsualizar</button>
+        <button type="button" class="btn-sm verde" id="btnCodeExport" title="Exportar archivo HTML"><i class="fa-solid fa-download"></i> Exportar HTML</button>
+        <button type="button" class="btn-sm rojo" id="btnCodeReset" title="Restablecer código por defecto"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      </div>
+      <div style="flex:1;display:flex;gap:10px;overflow:hidden;background:#0b1120;border:1px solid rgba(255,255,255,0.08);border-radius:10px;">
+        <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.72rem;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;">
+            <span>index.html (generado)</span>
+            <span style="font-size:0.68rem;color:#64748b;">Ctrl+Enter para aplicar</span>
+          </div>
+          <textarea id="codeEditor" style="flex:1;width:100%;background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:0.8rem;border:none;outline:none;padding:12px;resize:none;min-height:0;line-height:1.5;"></textarea>
+        </div>
+        <div style="width:420px;min-width:300px;display:flex;flex-direction-column;border-left:1px solid rgba(255,255,255,0.06);background:#0a0a0a;min-width:0;">
+          <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.72rem;color:#94a3b8;letter-spacing:0.05em;text-transform:uppercase;">Terminal (simulado)</div>
+          <div id="termOutput" style="flex:1;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:0.75rem;color:#cbd5e1;overflow-y:auto;background:#050507;line-height:1.6;"></div>
+          <div style="padding:8px 12px;border-top:1px solid rgba(255,255,255,0.06);">
+            <input type="text" id="termInput" placeholder="Escribe un comando (help para ver la lista)" style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#fff;font-family:ui-monospace,Consolas,monospace;font-size:0.78rem;outline:none;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+    /* ========================================================================
+       CONFIGURACIÓN INICIAL Y DATOS DEL DOMINIO
+       ======================================================================== */
     const params = new URLSearchParams(location.search);
     const PLANES = {
       'Dominio .com': { precio: '$45.500 COP / año · ≈ $12.99 USD', ext: '.com', nota: 'extensión comercial' },
@@ -373,10 +443,13 @@
 
     function mostrarMensaje(texto) {
       $('demoMsg').textContent = '✓ ' + texto;
-      setTimeout(() => { $('demoMsg').textContent = ''; }, 5000);
+      $('demoMsg').style.color = '#22c55e';
+      setTimeout(() => { $('demoMsg').textContent = ''; }, 4000);
     }
 
-    /* ---------- Sistema de pestañas (SPA) ---------- */
+    /* ========================================================================
+       SISTEMA DE PESTAÑAS (SPA)
+       ======================================================================== */
     const TABS = ['resumen','dns','creador','traslado'];
     const navItems = document.querySelectorAll('.nav-item[data-tab]');
     const panels = document.querySelectorAll('.tabpanel');
@@ -404,11 +477,16 @@
 
     function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-    /* ---------- Estado persistente ---------- */
+    /* ========================================================================
+       ESTADO PERSISTENTE (localStorage asociado al dominio)
+       ======================================================================== */
     const STORAGE_KEY = 'kloudDominio_' + ordenId;
-    function cargarEstado() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } }
+    function cargarEstado() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
     function guardarEstado(e) { localStorage.setItem(STORAGE_KEY, JSON.stringify(e)); }
     let estado = cargarEstado();
+
     if (!estado.dns) estado.dns = [
       { tipo: 'A', nombre: '@', valor: '190.85.12.40', ttl: '3600' },
       { tipo: 'CNAME', nombre: 'www', valor: dominio, ttl: '3600' },
@@ -416,16 +494,52 @@
       { tipo: 'TXT', nombre: '@', valor: 'v=spf1 include:kloud.co ~all', ttl: '3600' }
     ];
     if (!estado.traslados) estado.traslados = [];
-    if (!estado.sitio) estado.sitio = { titulo: 'Mi Sitio Web — ' + dominio, subtitulo: 'Bienvenidos a mi página en Kloud.co', descripcion: 'Este es un sitio web creado con Kloud.co Hosting.', color: '#38bdf8' };
+
+    // Estado del sitio (builder)
+    const DEFAULT_SITIO = {
+      publicado: true,
+      titulo: 'Mi Sitio Web — ' + dominio,
+      subtitulo: 'Bienvenidos a mi página en Kloud.co',
+      descripcion: 'Este es un sitio web creado con Kloud.co Hosting.',
+       color: '#38bdf8',
+       subColor: '#94a3b8',
+       descColor: '#cbd5e1',
+       colorSecundario: '#8b5cf6',
+      fuente: "'Segoe UI', system-ui, -apple-system, sans-serif",
+      alineacion: 'center',
+      fondoHero: null,
+      fondoOpacidad: 0.5,
+      logoUrl: null,
+      btnTexto: 'Contratar ahora',
+      btnColor: '#22c55e',
+      btnUrl: 'https://kloud.co',
+      bloques: [],
+      estilos: {}
+    };
+    if (!estado.sitio) estado.sitio = { ...DEFAULT_SITIO };
+    // Migración: asegurar campos nuevos en sitios guardados anteriormente
+    for (const k of Object.keys(DEFAULT_SITIO)) {
+      if (estado.sitio[k] === undefined) estado.sitio[k] = DEFAULT_SITIO[k];
+    }
     guardarEstado(estado);
 
-    /* ---------- Resumen ---------- */
+    /* ========================================================================
+       RESUMEN
+       ======================================================================== */
     $('btnComprobarDNS').onclick = () => {
       mostrarMensaje(`Comprobando propagación de ${dominio} en el mundo (demo)…`);
       setTimeout(() => mostrarMensaje(`DNS propagado: ${dominio} resuelve correctamente.`), 1500);
     };
 
-    /* ---------- DNS ---------- */
+    // Navegación: "Crear página web" en Resumen → activa pestaña Creador
+    $('heroActionsCreador') && null;
+    document.querySelectorAll('[data-tab="creador"]').forEach(btn => {
+      btn.addEventListener('click', () => activarTabla('creador'));
+    });
+
+    /* ========================================================================
+       DNS (intacto)
+       ======================================================================== */
     function renderDNS() {
       const cont = $('listaDNS');
       cont.innerHTML = '';
@@ -468,184 +582,541 @@
     };
     renderDNS();
 
-    /* ---------- Creador de páginas (edición inline en iframe) ---------- */
-    const iframeSitio = $('frameSitio');
-    const floatToolbar = $('floatToolbar');
-    const tbColor = $('tbColor');
-    const tbSize = $('tbSize');
-    const tbBold = $('tbBold');
-    let sitioUndo = [], sitioRedo = [];
-    let sitioElActivo = null;
-    const sitioStyles = {};
+    /* ========================================================================
+       CREADOR DE PÁGINAS — EDITOR INTERACTIVO COMPLETO
+       ======================================================================== */
 
-    function sitioDoc() { return iframeSitio.contentDocument || iframeSitio.contentWindow.document; }
+    const BLOCK_TYPES = [
+      { id: 'hero', label: 'Hero / Portada', icon: 'fa-layer-group' },
+      { id: 'features', label: 'Características / Tarjetas', icon: 'fa-table-columns' },
+      { id: 'gallery', label: 'Galería de imágenes', icon: 'fa-images' },
+      { id: 'cta', label: 'Botón / CTA', icon: 'fa-mouse-pointer' },
+      { id: 'contact', label: 'Formulario de contacto', icon: 'fa-envelope' },
+      { id: 'footer', label: 'Pie de página', icon: 'fa-football' }
+    ];
 
-    function syncSitioInputs() {
-      $('sitioTitulo').value = estado.sitio.titulo;
-      $('sitioSubtitulo').value = estado.sitio.subtitulo;
-      $('sitioDescripcion').value = estado.sitio.descripcion;
-      $('sitioColor').value = estado.sitio.color;
-      tbColor.value = estado.sitio.color;
-      tbBold.classList.toggle('tb-bold', (sitioStyles.titulo && sitioStyles.titulo.fontWeight === '700') || false);
-    }
+    let undoStack = [], redoStack = [];
+    let editorCodigoInicializado = false;
 
+    // --- Helpers de persistencia y snapshots ---
     function sitioSnapshot() {
-      sitioUndo.push(JSON.stringify({ sitio: estado.sitio, styles: sitioStyles }));
-      if (sitioUndo.length > 50) sitioUndo.shift();
-      sitioRedo.length = 0;
+      undoStack.push(JSON.stringify({ sitio: estado.sitio }));
+      if (undoStack.length > 80) undoStack.shift();
+      redoStack.length = 0;
     }
 
-    function renderSitio() {
+    function toast(texto, tipo = 'success') {
+      const el = $('demoMsg');
+      el.textContent = texto;
+      el.style.color = tipo === 'success' ? '#22c55e' : (tipo === 'warn' ? '#fde047' : '#ef4444');
+      el.style.display = 'block';
+      setTimeout(() => { el.textContent = ''; el.style.display = 'block'; }, 4000);
+    }
+
+    // --- Generador de HTML del sitio ---
+    function generarHTMLSitio() {
       const s = estado.sitio;
-      const color = s.color || '#38bdf8';
-      const st = sitioStyles.titulo || {};
-      const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapar(s.titulo)}</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.container{max-width:700px;padding:40px;border-radius:24px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px)}h1{font-size:2.5rem;margin-bottom:12px;color:${color};font-weight:${st.fontWeight || 'normal'};text-align:${st.textAlign || 'center'}}h2{font-size:1.25rem;color:#cbd5e1;margin-bottom:18px;font-weight:400;text-align:center}p{color:#94a3b8;line-height:1.6;font-size:1rem;max-width:500px;margin:0 auto;text-align:center}.badge{display:inline-block;margin-top:24px;padding:8px 16px;border-radius:999px;border:1px solid rgba(56,189,248,0.4);color:#38bdf8;font-size:0.85rem;background:rgba(56,189,248,0.1)}</style></head><body><div class="container"><h1 contenteditable data-field="titulo">${escapar(s.titulo)}</h1><h2 contenteditable data-field="subtitulo">${escapar(s.subtitulo)}</h2><p contenteditable data-field="descripcion">${escapar(s.descripcion)}</p><div class="badge">Hosted by Kloud.co · Demo</div></div></body></html>`;
+      const bloquesHtml = estado.sitio.bloques.map(b => renderBlock(b)).join('');
+      const btnStyle = `background:${s.btnColor};color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;margin-top:16px;`;
+      const fondoStyle = s.fondoHero ? `background-image:url('${s.fondoHero}');background-size:cover;background-position:center;` : '';
+      const overlayStyle = s.fondoHero ? `background:rgba(0,0,0,${s.fondoOpacidad || 0.5});` : '';
+
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapar(s.titulo)}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:${s.fuente || "'Segoe UI', system-ui, sans-serif"}}
+  body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+  .container{max-width:1000px;margin:0 auto;padding:40px 20px}
+  .hero{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:24px;overflow:hidden;position:relative}
+  .hero::before{content:'';position:absolute;inset:0;${fondoStyle}${overlayStyle}z-index:0}
+  .hero > *{position:relative;z-index:1}
+  .hero h1{font-size:2.8rem;margin-bottom:12px;color:${s.color || '#38bdf8'};font-weight:700;text-align:${s.alineacion || 'center'}}
+   .hero h2{font-size:1.4rem;color:${s.subColor || s.colorSecundario || '#8b5cf6'};margin-bottom:18px;font-weight:400;text-align:center}
+   .hero p{color:${s.descColor || '#cbd5e1'};line-height:1.7;font-size:1.1rem;max-width:600px;margin:0 auto;text-align:center}
+  .section{margin:50px 0}
+  .section h3{font-size:1.5rem;margin-bottom:20px;color:#fff;text-align:center}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .feature{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;text-align:center}
+  .feature i{font-size:2rem;color:${s.color || '#38bdf8'};margin-bottom:12px}
+  .feature h4{margin-bottom:10px;color:#fff}
+  .feature p{color:#94a3b8;font-size:0.9rem;line-height:1.5}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .gallery img{width:100%;height:200px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.08)}
+  .cta{text-align:center;margin:40px 0}
+  .cta .btn-big{${btnStyle}}
+  .contact{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:30px}
+  .contact h3{text-align:center;margin-bottom:20px}
+  .contact form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .contact input,.contact textarea,.contact button{padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:#fff;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box}
+  .contact input:focus,.contact textarea:focus{border-color:${s.color || '#38bdf8'}}
+  .contact button{grid-column:span 2;background:${s.color || '#38bdf8'};border:none;cursor:pointer;font-weight:600}
+  footer{margin-top:60px;padding:30px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;color:#94a3b8;font-size:0.85rem}
+</style>
+</head>
+<body>
+${bloquesHtml}
+<footer>${escapar(s.titulo)} · Hecho con Kloud.co (demo) · ${dominio}</footer>
+</body>
+</html>`;
+    }
+
+    function renderBlock(b) {
+      const s = estado.sitio;
+      const esc = escapar;
+      switch (b.tipo) {
+        case 'hero':
+          return `<section class="hero" id="blk-${b.id}">
+            <h1 contenteditable data-blk="${b.id}" data-field="titulo">${esc(b.contenido.titulo || s.titulo)}</h1>
+            <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${esc(b.contenido.subtitulo || s.subtitulo)}</h2>
+            <p contenteditable data-blk="${b.id}" data-field="descripcion">${esc(b.contenido.descripcion || s.descripcion)}</p>
+            ${b.contenido.btnTexto ? `<a href="${esc(b.contenido.btnUrl || '#')}" class="btn-big" style="${esc(b.contenido.btnStyle || '')}">${esc(b.contenido.btnTexto)}</a>` : ''}
+          </section>`;
+        case 'features':
+          const cards = (b.contenido.items || []).map((it, idx) => `
+            <div class="feature">
+              <i class="${it.icono || 'fa-solid fa-cube'}" style="color:${it.color || s.color || '#38bdf8'}"></i>
+              <h4 contenteditable data-blk="${b.id}" data-field="feature${idx}t">${esc(it.titulo || 'Característica')}</h4>
+              <p contenteditable data-blk="${b.id}" data-field="feature${idx}d">${esc(it.desc || 'Descripción de la característica.')}</p>
+            </div>`).join('');
+          return `<section class="section"><h3>${esc(b.contenido.titulo || 'Características')}</h3><div class="feature"><h3>${esc(b.contenido.titulo || 'Características')}</h3></div><div class="features">${cards}</div></section>`;
+        case 'gallery':
+          const imgs = (b.contenido.images || []).map(img => `<img src="${esc(img)}" alt="${esc(b.contenido.titulo || 'Imagen')}">`).join('');
+          return `<section class="section"><h3>${esc(b.contenido.titulo || 'Galería')}</h3><div class="gallery">${imgs}</div></section>`;
+        case 'cta':
+          return `<section class="cta"><h3>${esc(b.contenido.titulo || '¿Listo para empezar?')}</h3><p style="color:#94a3b8;margin-bottom:20px">${esc(b.contenido.desc || 'Contacta hoy mismo.')}</p><a href="${esc(b.contenido.url || '#')}" class="btn-big" style="background:${b.contenido.color || s.btnColor || '#22c55e'}">${esc(b.contenido.texto || s.btnTexto || 'Contratar ahora')}</a></section>`;
+        case 'contact':
+          return `<section class="contact"><h3>${esc(b.contenido.titulo || 'Contacto')}</h3><form><input type="text" placeholder="Nombre"><input type="email" placeholder="Correo"><textarea placeholder="Mensaje"></textarea><button type="button">Enviar mensaje</button></form></section>`;
+        case 'footer':
+          return `<footer style="margin-top:40px;padding:30px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;color:#94a3b8;font-size:0.85rem">${esc(b.contenido.texto || '© ' + new Date().getFullYear() + ' ' + dominio)}</footer>`;
+        default:
+          return '';
+      }
+    }
+
+    // --- Render en iframe de preview (builder) ---
+    const iframeSitio = $('frameSitio');
+    function sitioDoc() { return iframeSitio.contentDocument || iframeSitio.contentWindow.document; }
+    function renderSitioIframe() {
+      const html = generarHTMLSitio();
       const doc = sitioDoc();
       doc.open(); doc.write(html); doc.close();
-      initSitioInline();
-      syncSitioInputs();
+      initSitioInline(doc);
     }
-
-    function initSitioInline() {
-      const doc = sitioDoc();
+    function initSitioInline(doc) {
       doc.querySelectorAll('[contenteditable]').forEach(el => {
-        el.addEventListener('mousedown', e => {
-          e.stopPropagation();
-          sitioElActivo = el;
-          el.focus();
-          mostrarFloatToolbar(el);
-        });
         el.addEventListener('input', () => {
-          sitioElActivo = el;
+          const blkId = el.dataset.blk;
           const field = el.dataset.field;
-          estado.sitio[field] = el.textContent;
-          syncSitioInputs();
+          if (blkId) {
+            const b = estado.sitio.bloques.find(x => x.id === blkId);
+            if (b) {
+              if (!b.contenido) b.contenido = {};
+              if (field.startsWith('feature')) {
+                const m = field.match(/feature(\d+)([td])/);
+                if (m) {
+                  const idx = parseInt(m[1]), part = m[2];
+                  if (!b.contenido.items) b.contenido.items = [];
+                  if (!b.contenido.items[idx]) b.contenido.items[idx] = {};
+                  b.contenido.items[idx][part === 't' ? 'titulo' : 'desc'] = el.textContent;
+                }
+              } else {
+                b.contenido[field] = el.textContent;
+              }
+            }
+          } else {
+            estado.sitio[field] = el.textContent;
+          }
           guardarEstado(estado);
           sitioSnapshot();
-          mostrarMensaje(`${field} editado (demo).`);
         });
-        el.addEventListener('focus', () => {
-          sitioElActivo = el;
-          mostrarFloatToolbar(el);
-        });
-      });
-      doc.addEventListener('keydown', e => {
-        if (e.ctrlKey && e.key === 'z') { e.preventDefault(); sitioDeshacer(); }
-        if (e.ctrlKey && (e.key === 'y' || e.key === 'Z')) { e.preventDefault(); sitioRehacer(); }
-        if (e.ctrlKey && e.key === 'b') { e.preventDefault(); toggleBold(); }
       });
     }
 
-    function mostrarFloatToolbar(el) {
-      const rect = el.getBoundingClientRect();
-      const iframeRect = iframeSitio.getBoundingClientRect();
-      floatToolbar.style.left = (iframeRect.left + rect.left + rect.width / 2 - 120) + 'px';
-      floatToolbar.style.top = (iframeRect.top + rect.top - 56) + 'px';
-      floatToolbar.classList.add('visible');
-      tbColor.value = estado.sitio.color;
-      tbBold.classList.toggle('tb-bold', (sitioStyles.titulo && sitioStyles.titulo.fontWeight === '700') || false);
+    // --- Inputs del builder ---
+    function syncSitioInputs() {
+      const s = estado.sitio;
+       $('sitioTitulo').value = s.titulo;
+       $('sitioSubtitulo').value = s.subtitulo;
+       $('sitioDescripcion').value = s.descripcion;
+       $('sitioColor').value = s.color;
+       $('subColor').value = s.subColor || '#94a3b8';
+       $('descColor').value = s.descColor || '#cbd5e1';
+       $('swSitioActivo').checked = s.publicado !== false;
     }
 
-    function toggleBold() {
-      if (!sitioElActivo) return;
-      const field = sitioElActivo.dataset.field;
-      if (!sitioStyles[field]) sitioStyles[field] = {};
-      const next = sitioStyles[field].fontWeight === '700' ? 'normal' : '700';
-      sitioStyles[field].fontWeight = next;
-      sitioElActivo.style.fontWeight = next;
-      syncSitioInputs();
+    $('sitioTitulo').addEventListener('input', e => { estado.sitio.titulo = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioSubtitulo').addEventListener('input', e => { estado.sitio.subtitulo = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioDescripcion').addEventListener('input', e => { estado.sitio.descripcion = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('swSitioActivo').addEventListener('change', e => { estado.sitio.publicado = e.target.checked; guardarEstado(estado); sitioSnapshot(); toast(e.target.checked ? 'Sitio publicado y visible.' : 'Sitio oculto.'); });
+
+    // --- Gestión de bloques ---
+    function renderBlocksList() {
+      // Se renderizan dinámicamente en el preview; aquí solo mantenemos referencia
+    }
+
+    function addBlock(type) {
+      const id = 'blk_' + Date.now().toString(36);
+      let contenido = {};
+      switch(type) {
+        case 'hero': contenido = { titulo: 'Nuevo Hero', subtitulo: 'Descripción del hero', descripcion: 'Texto de bienvenida', btnTexto: 'Contratar ahora', btnUrl: '#', btnStyle: 'background:#22c55e;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none' }; break;
+        case 'features': contenido = { titulo: 'Nuestras Características', items: [{ titulo: 'Rápido', desc: 'Carga veloz', icono: 'fa-solid fa-bolt', color: '#22c55e' }, { titulo: 'Seguro', desc: 'Protección avanzada', icono: 'fa-solid fa-shield-halved', color: '#38bdf8' }, { titulo: 'Soporte', desc: '24/7 disponible', icono: 'fa-solid fa-headset', color: '#8b5cf6' }] }; break;
+        case 'gallery': contenido = { titulo: 'Galería', images: [] }; break;
+        case 'cta': contenido = { titulo: '¿Listo para empezar?', desc: 'Contacta hoy mismo.', texto: 'Contratar ahora', url: '#', color: '#22c55e' }; break;
+        case 'contact': contenido = { titulo: 'Contáctanos' }; break;
+        case 'footer': contenido = { texto: '© ' + new Date().getFullYear() + ' ' + dominio }; break;
+      }
+      estado.sitio.bloques.push({ id, tipo: type, contenido });
       guardarEstado(estado);
       sitioSnapshot();
-      mostrarFloatToolbar(sitioElActivo);
+      renderSitioIframe();
+      toast('Bloque agregado: ' + type);
     }
 
+    function removeBlock(id) {
+      estado.sitio.bloques = estado.sitio.bloques.filter(b => b.id !== id);
+      guardarEstado(estado);
+      sitioSnapshot();
+      renderSitioIframe();
+      toast('Bloque eliminado.');
+    }
+
+    // Botones de agregar bloque (se inyectan después del preview)
+    function injectBlockControls() {
+      const existing = $('blockControls');
+      if (existing) existing.remove();
+      const div = document.createElement('div');
+      div.id = 'blockControls';
+      div.style.cssText = 'margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;';
+      div.innerHTML = '<span style="font-size:0.72rem;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Agregar sección:</span>';
+      BLOCK_TYPES.forEach(bt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-sm';
+        btn.innerHTML = `<i class="fa-solid ${bt.icon}"></i> ${bt.label}`;
+        btn.onclick = () => addBlock(bt.id);
+        div.appendChild(btn);
+      });
+      const previewWrap = $('builderPreview');
+      previewWrap.parentNode.insertBefore(div, previewWrap.nextSibling);
+    }
+
+    // --- Undo / Redo ---
     function sitioDeshacer() {
-      if (sitioUndo.length === 0) return;
-      sitioRedo.push(JSON.stringify({ sitio: estado.sitio, styles: sitioStyles }));
-      const prev = JSON.parse(sitioUndo.pop());
-      estado.sitio = prev.sitio;
-      Object.assign(sitioStyles, prev.styles || {});
+      if (undoStack.length === 0) return;
+      redoStack.push(JSON.stringify(estado.sitio));
+      const prev = JSON.parse(undoStack.pop());
+      estado.sitio = prev;
+      guardarEstado(estado);
       syncSitioInputs();
-      renderSitio();
-      mostrarMensaje('Deshecho (demo).');
+      renderSitioIframe();
+      injectBlockControls();
+      toast('Deshecho.');
     }
-
     function sitioRehacer() {
-      if (sitioRedo.length === 0) return;
-      sitioUndo.push(JSON.stringify({ sitio: estado.sitio, styles: sitioStyles }));
-      const nxt = JSON.parse(sitioRedo.pop());
-      estado.sitio = nxt.sitio;
-      Object.assign(sitioStyles, nxt.styles || {});
+      if (redoStack.length === 0) return;
+      undoStack.push(JSON.stringify(estado.sitio));
+      const nxt = JSON.parse(redoStack.pop());
+      estado.sitio = nxt;
+      guardarEstado(estado);
       syncSitioInputs();
-      renderSitio();
-      mostrarMensaje('Rehecho (demo).');
+      renderSitioIframe();
+      injectBlockControls();
+      toast('Rehecho.');
     }
-
-    tbColor.addEventListener('input', e => {
-      const color = e.target.value;
-      estado.sitio.color = color;
-      $('sitioColor').value = color;
-      const d = sitioDoc();
-      const h = d.querySelector('h1');
-      if (h) h.style.color = color;
-      guardarEstado(estado);
-      sitioSnapshot();
-    });
-
-    tbSize.addEventListener('change', e => {
-      if (!sitioElActivo) return;
-      sitioElActivo.style.fontSize = e.target.value;
-      if (!sitioStyles[sitioElActivo.dataset.field]) sitioStyles[sitioElActivo.dataset.field] = {};
-      sitioStyles[sitioElActivo.dataset.field].fontSize = e.target.value;
-      guardarEstado(estado);
-      sitioSnapshot();
-    });
-
-    floatToolbar.querySelectorAll('[data-align]').forEach(btn => {
-      btn.addEventListener('mousedown', e => {
-        e.preventDefault();
-        if (!sitioElActivo) return;
-        sitioElActivo.style.textAlign = btn.dataset.align;
-        if (!sitioStyles[sitioElActivo.dataset.field]) sitioStyles[sitioElActivo.dataset.field] = {};
-        sitioStyles[sitioElActivo.dataset.field].textAlign = btn.dataset.align;
-        guardarEstado(estado);
-        sitioSnapshot();
-      });
-    });
-
-    tbBold.addEventListener('mousedown', e => {
-      e.preventDefault();
-      toggleBold();
-    });
 
     $('tbUndo').addEventListener('mousedown', e => { e.preventDefault(); sitioDeshacer(); });
     $('tbRedo').addEventListener('mousedown', e => { e.preventDefault(); sitioRehacer(); });
 
-    $('sitioTitulo').addEventListener('input', e => { estado.sitio.titulo = e.target.value; setSitioIframe('titulo', e.target.value); guardarEstado(estado); sitioSnapshot(); });
-    $('sitioSubtitulo').addEventListener('input', e => { estado.sitio.subtitulo = e.target.value; setSitioIframe('subtitulo', e.target.value); guardarEstado(estado); sitioSnapshot(); });
-    $('sitioDescripcion').addEventListener('input', e => { estado.sitio.descripcion = e.target.value; setSitioIframe('descripcion', e.target.value); guardarEstado(estado); sitioSnapshot(); });
-    $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; tbColor.value = e.target.value; const d=sitioDoc(); const h=d.querySelector('h1'); if(h) h.style.color=e.target.value; guardarEstado(estado); sitioSnapshot(); });
+    // --- Guardar cambios (persistencia completa) ---
+    $('btnGuardarSitio').onclick = () => {
+      guardarEstado(estado);
+      sitioSnapshot();
+      toast('Cambios guardados en ' + dominio + '.');
+    };
 
-    function setSitioIframe(field, val) {
-      const d = sitioDoc();
-      const el = d.querySelector('[data-field="' + field + '"]');
-      if (el) el.textContent = val;
-      if (field === 'titulo') d.title = val;
+    // --- Previsualizar (pantalla completa, dispositivo selector, Blob URL) ---
+    const modalPreview = $('modalPreview');
+    const framePreview = $('framePreview');
+    const btnCerrarPreview = $('btnCerrarPreview');
+    const pvDevices = document.querySelectorAll('.pv-device');
+    let pvDevice = 'desktop';
+
+    function aplicarVistaPreview(device) {
+      pvDevices.forEach(b => {
+        b.classList.remove('active');
+        b.style.borderColor = 'rgba(255,255,255,0.14)';
+        b.style.background = 'rgba(255,255,255,0.05)';
+        b.style.color = '#cbd5e1';
+      });
+      const active = document.querySelector('.pv-device[data-device="' + device + '"]');
+      if (active) {
+        active.classList.add('active');
+        active.style.borderColor = device === 'desktop' ? 'rgba(34,197,94,0.4)' : (device === 'tablet' ? 'rgba(56,189,248,0.4)' : 'rgba(139,92,246,0.4)');
+        active.style.background = device === 'desktop' ? 'rgba(34,197,94,0.12)' : (device === 'tablet' ? 'rgba(56,189,248,0.12)' : 'rgba(139,92,246,0.12)');
+        active.style.color = device === 'desktop' ? '#22c55e' : (device === 'tablet' ? '#38bdf8' : '#c4b5fd');
+      }
+      const container = $('previewContainer');
+      if (device === 'desktop') { container.style.width = '100%'; container.style.maxWidth = '1200px'; framePreview.style.width = '100%'; framePreview.style.height = '100%'; }
+      else if (device === 'tablet') { container.style.width = '768px'; container.style.maxWidth = '95vw'; framePreview.style.width = '768px'; framePreview.style.height = '100%'; }
+      else { container.style.width = '390px'; container.style.maxWidth = '95vw'; framePreview.style.width = '390px'; framePreview.style.height = '100%'; }
     }
 
-    document.addEventListener('mousedown', e => {
-      const inToolbar = floatToolbar.contains(e.target);
-      if (!inToolbar) floatToolbar.classList.remove('visible');
+    pvDevices.forEach(b => b.addEventListener('click', () => { pvDevice = b.dataset.device; aplicarVistaPreview(pvDevice); }));
+
+    $('btnPrevisualizarSitio').onclick = () => {
+      const html = generarHTMLSitio();
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      framePreview.src = url;
+      aplicarVistaPreview(pvDevice);
+      modalPreview.classList.add('activo');
+      toast('Vista previa abierta.');
+    };
+
+    btnCerrarPreview.addEventListener('click', () => {
+      modalPreview.classList.remove('activo');
+      framePreview.src = 'about:blank';
+      URL.revokeObjectURL(framePreview.src || '');
+    });
+    modalPreview.addEventListener('click', e => { if (e.target === modalPreview) { modalPreview.classList.remove('activo'); framePreview.src = 'about:blank'; } });
+
+    $('btnPreviewExport').onclick = () => {
+      const html = generarHTMLSitio();
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = dominio.replace(/[^a-z0-9]/gi, '_') + '-sitio.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('HTML exportado.');
+    };
+
+    $('btnPreviewApply').onclick = () => {
+      modalCode.classList.add('activo');
+      if (!editorCodigoInicializado) {
+        initCodeEditor();
+        editorCodigoInicializado = true;
+      }
+      syncCodeEditor();
+      modalPreview.classList.remove('activo');
+      framePreview.src = 'about:blank';
+    };
+
+    // --- Código / Terminal ---
+    const modalCode = $('modalCode');
+    const btnCerrarCode = $('btnCerrarCode');
+    const codeEditor = $('codeEditor');
+    const termOutput = $('termOutput');
+    const termInput = $('termInput');
+
+    function initCodeEditor() {
+      $('btnCodeSync').onclick = () => {
+        syncCodeEditor();
+        toast('Código sincronizado.');
+      };
+      $('btnCodePreview').onclick = () => {
+        modalCode.classList.remove('activo');
+        $('btnPrevisualizarSitio').click();
+      };
+      $('btnCodeExport').onclick = () => {
+        const html = codeEditor.value;
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = dominio.replace(/[^a-z0-9]/gi, '_') + '-editado.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('HTML exportado.');
+      };
+      $('btnCodeReset').onclick = () => {
+        if (confirm('¿Restablecer el código al sitio por defecto? Se perderán los cambios no guardados.')) {
+          estado.sitio = { ...DEFAULT_SITIO };
+          guardarEstado(estado);
+          sitioSnapshot();
+          syncSitioInputs();
+          renderSitioIframe();
+          injectBlockControls();
+          syncCodeEditor();
+          toast('Código restablecido.');
+        }
+      };
+      codeEditor.addEventListener('keydown', e => {
+        if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); aplicarCodigoEditor(); }
+      });
+    }
+
+    function syncCodeEditor() {
+      codeEditor.value = generarHTMLSitio();
+    }
+
+    function aplicarCodigoEditor() {
+      const html = codeEditor.value;
+      // Extraer contenido del body para reconstruir estado básico
+      try {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const h1 = doc.querySelector('h1');
+        const h2 = doc.querySelector('h2');
+        const p = doc.querySelector('p');
+        if (h1) estado.sitio.titulo = h1.textContent;
+        if (h2) estado.sitio.subtitulo = h2.textContent;
+        if (p) estado.sitio.descripcion = p.textContent;
+        const btn = doc.querySelector('.btn-big');
+        if (btn) { estado.sitio.btnTexto = btn.textContent; estado.sitio.btnUrl = btn.getAttribute('href') || '#'; }
+        guardarEstado(estado);
+        sitioSnapshot();
+        syncSitioInputs();
+        renderSitioIframe();
+        injectBlockControls();
+        toast('Código aplicado al sitio.');
+      } catch (err) {
+        toast('Error aplicando código: ' + err.message, 'warn');
+      }
+    }
+
+    // Terminal simulado
+    function termLog(texto, clase = '') {
+      const div = document.createElement('div');
+      div.className = clase;
+      div.textContent = texto;
+      termOutput.appendChild(div);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+    function termClear() { termOutput.innerHTML = ''; termLog('> Terminal listo. Escribe help para ver comandos.'); }
+    function termExec(cmd) {
+      termLog('> ' + cmd, 'cmd');
+      const parts = cmd.trim().split(/\s+/);
+      const c = parts[0].toLowerCase();
+      const args = parts.slice(1);
+      switch (c) {
+        case 'help':
+          termLog('Comandos disponibles:');
+          termLog('  help                          - Lista de comandos');
+          termLog('  set title "texto"             - Cambiar título del sitio');
+          termLog('  set subtitle-color #hex       - Cambiar color del subtítulo');
+          termLog('  set color #hex                - Cambiar color primario');
+          termLog('  add-section cards             - Agregar sección de características');
+          termLog('  add-section hero              - Agregar sección Hero');
+          termLog('  add-section gallery           - Agregar galería');
+          termLog('  add-section cta               - Agregar botón CTA');
+          termLog('  add-section contact           - Agregar formulario contacto');
+          termLog('  add-section footer            - Agregar pie de página');
+          termLog('  add-image <url>               - Agregar imagen a la galería');
+          termLog('  save                          - Guardar cambios en localStorage');
+          termLog('  preview                       - Abrir vista previa');
+          termLog('  publish                       - Publicar/ocultar sitio');
+          termLog('  reset                         - Restablecer sitio por defecto');
+          termLog('  clear                         - Limpiar terminal');
+          break;
+        case 'set':
+          if (args[0] === 'title') {
+            const t = cmd.replace(/^set\s+title\s+/i, '').replace(/"/g, '');
+            estado.sitio.titulo = t || 'Mi Sitio Web';
+          } else if (args[0] === 'subtitle-color') {
+            estado.sitio.colorSecundario = args[1] || '#8b5cf6';
+          } else if (args[0] === 'color') {
+            estado.sitio.color = args[1] || '#38bdf8';
+          }
+          guardarEstado(estado);
+          sitioSnapshot();
+          syncSitioInputs();
+          renderSitioIframe();
+          termLog('✓ Configuración actualizada.');
+          break;
+        case 'add-section':
+          addSection(args[0]);
+          break;
+        case 'add-image':
+          if (args[0]) {
+            const b = estado.sitio.bloques.find(x => x.tipo === 'gallery');
+            if (!b) { addBlock('gallery'); const nb = estado.sitio.bloques[estado.sitio.bloques.length-1]; b = nb; }
+            if (!b.contenido.images) b.contenido.images = [];
+            b.contenido.images.push(args[0]);
+            guardarEstado(estado);
+            sitioSnapshot();
+            renderSitioIframe();
+            termLog('✓ Imagen agregada: ' + args[0]);
+          } else {
+            termLog('✗ Uso: add-image <url>');
+          }
+          break;
+        case 'save':
+          guardarEstado(estado);
+          sitioSnapshot();
+          termLog('✓ Cambios guardados en localStorage.');
+          toast('Cambios guardados.');
+          break;
+        case 'preview':
+          $('btnPrevisualizarSitio').click();
+          termLog('✓ Vista previa abierta.');
+          break;
+        case 'publish':
+          estado.sitio.publicado = !estado.sitio.publicado;
+          $('swSitioActivo').checked = estado.sitio.publicado;
+          guardarEstado(estado);
+          sitioSnapshot();
+          termLog('✓ Sitio ' + (estado.sitio.publicado ? 'publicado' : 'oculto') + '.');
+          toast('Sitio ' + (estado.sitio.publicado ? 'publicado' : 'oculto') + '.');
+          break;
+        case 'reset':
+          if (confirm('¿Restablecer sitio por defecto?')) {
+            estado.sitio = { ...DEFAULT_SITIO };
+            guardarEstado(estado);
+            sitioSnapshot();
+            syncSitioInputs();
+            renderSitioIframe();
+            injectBlockControls();
+            syncCodeEditor();
+            termLog('✓ Sitio restablecido.');
+          }
+          break;
+        case 'clear':
+          termClear();
+          break;
+        default:
+          termLog('✗ Comando no reconocido: ' + c + '. Escribe help.');
+      }
+    }
+
+    function addSection(type) {
+      if (type === 'cards') type = 'features';
+      addBlock(type);
+      termLog('✓ Sección agregada: ' + type);
+    }
+
+    termInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const cmd = termInput.value.trim();
+        termInput.value = '';
+        if (cmd) termExec(cmd);
+      }
     });
 
-    $('btnGuardarSitio').onclick = () => mostrarMensaje('Cambios guardados en tu sitio web (demo).');
-    $('btnPrevisualizarSitio').onclick = () => { renderSitio(); mostrarMensaje('Previsualizando cambios (demo).'); };
-    $('swSitioActivo').addEventListener('change', e => mostrarMensaje(e.target.checked ? 'Sitio publicado y visible en línea.' : 'Sitio oculto temporalmente (demo).'));
+    btnCerrarCode.addEventListener('click', () => { modalCode.classList.remove('activo'); });
+    modalCode.addEventListener('click', e => { if (e.target === modalCode) modalCode.classList.remove('activo'); });
 
+    $('btnAbrirCode').onclick = () => {
+      modalCode.classList.add('activo');
+      if (!editorCodigoInicializado) { initCodeEditor(); editorCodigoInicializado = true; }
+      syncCodeEditor();
+    };
+
+    // --- Inicialización del builder ---
     syncSitioInputs();
-    renderSitio();
+    renderSitioIframe();
+    injectBlockControls();
 
-    /* ---------- Trasladar página ---------- */
+    /* ========================================================================
+       TRASLADO (intacto)
+       ======================================================================== */
     const pasosTraslado = [
       'Validando código EPP/Auth…',
       'Contactando con registrador de origen…',
