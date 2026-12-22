@@ -457,49 +457,64 @@
   }
 
   function init() {
-    injectStyles();
-    const root = createRoot();
-    const panel = root.querySelector('#kc-panel');
-    const btn = root.querySelector('#kc-btn');
-    const close = root.querySelector('#kc-close');
-    const form = root.querySelector('#kc-form');
-    const input = root.querySelector('#kc-input');
-    const sugerencias = root.querySelector('#kc-sugerencias');
+    try {
+      injectStyles();
+      console.log('[Kloud Chat] styles inyectados');
+      const root = createRoot();
+      console.log('[Kloud Chat] root montado en body');
+      const panel = root.querySelector('#kc-panel');
+      const btn = root.querySelector('#kc-btn');
+      const close = root.querySelector('#kc-close');
+      const form = root.querySelector('#kc-form');
+      const input = root.querySelector('#kc-input');
+      const sugerencias = root.querySelector('#kc-sugerencias');
 
-    // Asegurar que el botón sea visible: forzar estilo inline como respaldo
-    btn.style.cssText = 'display:flex!important;align-items:center!important;justify-content:center!important;width:56px!important;height:56px!important;padding:0!important;background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#000!important;border:0!important;border-radius:50%!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(56,189,248,0.35)!important;position:fixed!important;bottom:24px!important;right:24px!important;z-index:2147483647!important;pointer-events:auto!important;';
-
-    let currentLang = (window.KloudI18n?.getLang?.() || 'es');
-    renderSugerencias(sugerencias, currentLang, text => sendMessage(root, text, currentLang));
-
-    btn.onclick = () => {
-      panel.classList.toggle('open');
-      if (panel.classList.contains('open')) {
-        input.focus();
+      if (!btn) {
+        console.error('[Kloud Chat] #kc-btn no encontrado en el root');
+        return;
       }
-    };
+      console.log('[Kloud Chat] #kc-btn encontrado');
 
-    close.onclick = () => panel.classList.remove('open');
+      // Asegurar que el botón sea visible: forzar estilo inline como respaldo
+      btn.style.cssText = 'display:flex!important;align-items:center!important;justify-content:center!important;width:56px!important;height:56px!important;padding:0!important;background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#000!important;border:0!important;border-radius:50%!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(56,189,248,0.35)!important;position:fixed!important;bottom:24px!important;right:24px!important;z-index:2147483647!important;pointer-events:auto!important;';
 
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      sendMessage(root, text, currentLang);
-    };
+      let currentLang = (window.KloudI18n?.getLang?.() || 'es');
+      renderSugerencias(sugerencias, currentLang, text => sendMessage(root, text, currentLang));
 
-    const observer = new MutationObserver(() => {
-      const newLang = window.KloudI18n?.getLang?.();
-      if (newLang && newLang !== currentLang) {
-        currentLang = newLang;
-        renderSugerencias(sugerencias, currentLang, text => sendMessage(root, text, currentLang));
-        const title = root.querySelector('#kc-title');
-        if (title) title.textContent = currentLang === 'en' ? 'Kloud Assistant' : 'Asistente Kloud';
-        input.placeholder = currentLang === 'en' ? 'Type your question...' : 'Escribe tu pregunta...';
-      }
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      btn.onclick = () => {
+        panel.classList.toggle('open');
+        if (panel.classList.contains('open')) {
+          input.focus();
+        }
+      };
+
+      close.onclick = () => panel.classList.remove('open');
+
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        sendMessage(root, text, currentLang);
+      };
+
+      const observer = new MutationObserver(() => {
+        const newLang = window.KloudI18n?.getLang?.();
+        if (newLang && newLang !== currentLang) {
+          currentLang = newLang;
+          renderSugerencias(sugerencias, currentLang, text => sendMessage(root, text, currentLang));
+          const title = root.querySelector('#kc-title');
+          if (title) title.textContent = currentLang === 'en' ? 'Kloud Assistant' : 'Asistente Kloud';
+          input.placeholder = currentLang === 'en' ? 'Type your question...' : 'Escribe tu pregunta...';
+        }
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (err) {
+      console.error('[Kloud Chat] Error al inicializar:', err);
+      // Botón de emergencia si todo falla
+      const fb = document.getElementById('kc-btn-emergency');
+      if (fb) fb.style.display = 'flex';
+    }
   }
 
   if (document.readyState === 'loading') {
