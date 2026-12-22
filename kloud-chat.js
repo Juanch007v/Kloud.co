@@ -258,11 +258,11 @@
 #kc-sugerencias{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;border-top:1px solid var(--kc-border);background:var(--kc-surface)}
 .kc-chip{padding:6px 12px;background:var(--kc-bg);border:1px solid var(--kc-border);border-radius:999px;font-size:12px;color:var(--kc-text);cursor:pointer;transition:all .15s;white-space:nowrap}
 .kc-chip:hover{border-color:var(--kc-primary);color:var(--kc-primary)}
-#kc-form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--kc-border);background:var(--kc-surface)}
-#kc-input{flex:1;padding:12px 14px;border:1px solid var(--kc-border);background:var(--kc-bg);color:var(--kc-text);border-radius:10px;font-size:13.5px;outline:none;transition:border-color .15s}
+#kc-form{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--kc-border);background:var(--kc-surface)}
+#kc-input{flex:1;flex-shrink:1;min-width:0;padding:12px 14px;border:1px solid var(--kc-border);background:var(--kc-bg);color:var(--kc-text);border-radius:10px;font-size:13.5px;outline:none;transition:border-color .15s}
 #kc-input:focus{border-color:var(--kc-primary)}
 #kc-input::placeholder{color:var(--kc-muted)}
-#kc-send{width:44px;height:44px;border:0;background:var(--kc-primary);color:#000;border-radius:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+#kc-send{width:44px;height:44px;flex-shrink:0;border:0;background:var(--kc-primary);color:#000;border-radius:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
 #kc-send:hover{transform:scale(1.05)}
 #kc-send:disabled{opacity:.5;cursor:not-allowed}
 #kc-send svg{width:20px;height:20px}
@@ -482,14 +482,18 @@
       let currentLang = (window.KloudI18n?.getLang?.() || 'es');
       renderSugerencias(sugerencias, currentLang, text => sendMessage(root, text, currentLang));
 
-      btn.onclick = () => {
-        panel.classList.toggle('open');
-        if (panel.classList.contains('open')) {
-          input.focus();
-        }
-      };
+    btn.onclick = () => {
+      const abierto = panel.classList.toggle('open');
+      btn.style.display = abierto ? 'none' : 'flex';
+      if (abierto) {
+        input.focus();
+      }
+    };
 
-      close.onclick = () => panel.classList.remove('open');
+    close.onclick = () => {
+      panel.classList.remove('open');
+      btn.style.display = 'flex';
+    };
 
       form.onsubmit = (e) => {
         e.preventDefault();
