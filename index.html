@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="lading.css?v=20261222b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script src="js/i18n.js"></script>
+    <script src="js/i18n.js?v=20261222c"></script>
 </head>
 <body class="layout-app">
 
@@ -1631,20 +1631,20 @@
                     </div>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    <button type="button" class="gd-btn-escanear" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.1);color:#22c55e;font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-magnifying-glass"></i> ${'Escanear'}
+                    <button type="button" class="gd-btn-escanear" data-id="${d.id}" style="flex:1 1 0;min-width:0;padding:6px;border-radius:6px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.1);color:#22c55e;font-size:0.72rem;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                      <i class="fa-solid fa-magnifying-glass"></i> Escanear
                     </button>
-                    <button type="button" class="gd-btn-detalles" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid ${VIOLET_BORDER};background:${VIOLET_BG};color:${VIOLET};font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-eye"></i> ${'Ver detalles'}
+                    <button type="button" class="gd-btn-detalles" data-id="${d.id}" style="flex:1 1 0;min-width:0;padding:6px;border-radius:6px;border:1px solid ${VIOLET_BORDER};background:${VIOLET_BG};color:${VIOLET};font-size:0.72rem;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                      <i class="fa-solid fa-eye"></i> Ver detalles
                     </button>
-                    <button type="button" class="gd-btn-renombrar" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid rgba(100,116,139,0.3);background:rgba(100,116,139,0.1);color:#94a3b8;font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-pen"></i> ${'Renombrar'}
+                    <button type="button" class="gd-btn-renombrar" data-id="${d.id}" style="flex:1 1 0;min-width:0;padding:6px;border-radius:6px;border:1px solid rgba(100,116,139,0.3);background:rgba(100,116,139,0.1);color:#94a3b8;font-size:0.72rem;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                      <i class="fa-solid fa-pen"></i> Renombrar
                     </button>
-                    <button type="button" class="gd-btn-proteccion" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid ${d.proteccionActiva ? 'rgba(239,68,68,0.3)' : 'rgba(34,197,94,0.3)'};background:${d.proteccionActiva ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)'};color:${d.proteccionActiva ? '#fca5a5' : '#22c55e'};font-size:0.72rem;font-weight:600;cursor:pointer;">
+                    <button type="button" class="gd-btn-proteccion" data-id="${d.id}" style="flex:1 1 0;min-width:0;padding:6px;border-radius:6px;border:1px solid ${d.proteccionActiva ? 'rgba(239,68,68,0.3)' : 'rgba(34,197,94,0.3)'};background:${d.proteccionActiva ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)'};color:${d.proteccionActiva ? '#fca5a5' : '#22c55e'};font-size:0.72rem;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                       <i class="fa-solid ${d.proteccionActiva ? 'fa-pause' : 'fa-play'}"></i> ${d.proteccionActiva ? 'Pausar protección' : 'Reanudar protección'}
                     </button>
-                    <button type="button" class="gd-btn-quitar" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);color:#fca5a5;font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-trash"></i> ${'Desvincular'}
+                    <button type="button" class="gd-btn-quitar" data-id="${d.id}" style="flex:1 1 0;min-width:0;padding:6px;border-radius:6px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);color:#fca5a5;font-size:0.72rem;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                      <i class="fa-solid fa-trash"></i> Desvincular
                     </button>
                   </div>
                 </div>
