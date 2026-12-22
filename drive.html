@@ -69,7 +69,7 @@
     .preview-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; width: 560px; max-width: 90vw; max-height: 80vh; padding: 24px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
     .preview-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: #cbd5e1; font-size: 1.5rem; cursor: pointer; }
     .preview-content { max-height: 60vh; overflow-y: auto; color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
-    .preview-img { max-width: 100%; max-height: 60vh; border-radius: 8px; display: block; margin: 0 auto; }
+    .preview-img { max-width: 100%; max-height: 60vh; border-radius: 8px; display: block; margin: 0 auto; object-fit: contain; }
     .s3-card { background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
     .s3-card h3 { font-size: 1rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
     .s3-card h3 i { color: #38bdf8; }
@@ -267,20 +267,26 @@
       if (rutaActual.length > 0) { rutaActual.pop(); render(); }
     }
     $('breadcrumb').addEventListener('click', subirPadre);
-    window.previsualizar = function(idx) {
-      const a = archivos[idx];
-      if (a.tipo === 'carpeta') return;
-      $('previewNombre').textContent = a.nombre;
-      const ext = a.nombre.split('.').pop().toLowerCase();
-      const cont = $('previewContenido');
-      const imgExts = ['jpg','jpeg','png','gif','webp'];
-      if (imgExts.includes(ext)) {
-        cont.innerHTML = `<img src="data:${a.mime || 'application/octet-stream'};base64,${a.contenido || ''}" class="preview-img" alt="${a.nombre}">`;
-      } else {
-        cont.textContent = a.contenido || '(No hay contenido para previsualizar en esta demostración.)';
-      }
-      $('modalPreview').classList.add('activo');
-    };
+     window.previsualizar = function(idx) {
+       const a = archivos[idx];
+       if (a.tipo === 'carpeta') return;
+       $('previewNombre').textContent = a.nombre;
+       const cont = $('previewContenido');
+       const mime = a.mime || '';
+       const ext = a.nombre.split('.').pop().toLowerCase();
+       const isImg = mime.startsWith('image/') || ['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext);
+       const isVideo = mime.startsWith('video/') || ['mp4','webm','ogg','mov','avi'].includes(ext);
+       if (!a.contenido) {
+         cont.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#94a3b8;"><i class="fa-solid fa-triangle-exclamation" style="font-size:2rem;margin-bottom:12px;display:block;color:#f59e0b;"></i><p>Este archivo antiguo no tiene contenido binario guardado.<br>Sube el archivo de nuevo para ver la vista previa.</p></div>';
+       } else if (isImg) {
+         cont.innerHTML = `<img src="${a.contenido}" class="preview-img" style="object-fit:contain;max-width:100%;max-height:60vh;" alt="${a.nombre}">`;
+       } else if (isVideo) {
+         cont.innerHTML = `<video controls autoplay playsinline style="max-width:100%;max-height:60vh;border-radius:8px;display:block;margin:0 auto;"><source src="${a.contenido}" type="${mime || 'video/mp4'}"></video>`;
+       } else {
+         cont.textContent = a.contenido || '(No hay contenido para previsualizar en esta demostración.)';
+       }
+       $('modalPreview').classList.add('activo');
+     };
     window.renombrar = function(idx) {
       renombrarIdx = idx;
       $('inputNuevoNombre').value = archivos[idx].nombre;
@@ -304,14 +310,18 @@
       render();
     }
 
-    $('inputSubir').addEventListener('change', (e) => {
-      Array.from(e.target.files).forEach(file => {
-        archivos.unshift({ nombre: file.name, tipo: 'archivo', size: file.size, fecha: new Date().toISOString(), ruta: [...rutaActual], mime: file.type, contenido: '' });
-      });
-      e.target.value = '';
-      guardar();
-      mostrarMensaje('Archivo(s) subido(s) a Kloud Drive (demo).');
-    });
+     $('inputSubir').addEventListener('change', (e) => {
+       Array.from(e.target.files).forEach(file => {
+         const reader = new FileReader();
+         reader.onload = () => {
+           archivos.unshift({ nombre: file.name, tipo: 'archivo', size: file.size, fecha: new Date().toISOString(), ruta: [...rutaActual], mime: file.type, contenido: reader.result });
+           guardar();
+         };
+         reader.readAsDataURL(file);
+       });
+       e.target.value = '';
+       mostrarMensaje('Archivo(s) subido(s) a Kloud Drive (demo).');
+     });
     $('btnSubirArchivo').onclick = () => { $('inputSubir').value = ''; $('inputSubir').click(); };
     $('btnNuevaCarpeta').onclick = () => { $('modalCarpeta').classList.add('activo'); $('inputNuevaCarpeta').value = ''; };
     $('cerrarCarpeta').onclick = () => { $('modalCarpeta').classList.remove('activo'); };

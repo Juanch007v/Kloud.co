@@ -81,6 +81,7 @@ body.layout-app {
     height: 44px;
     width: auto;
     object-fit: contain;
+    display: block;
     background: none;
     box-shadow: none;
     border: none;
@@ -508,6 +509,7 @@ body.layout-app {
 .destacado-tag.tag-cloud     { color: #67e8f9; }
 .destacado-tag.tag-dominios  { color: #6ee7b7; }
 .destacado-tag.tag-seguridad { color: #fda4af; }
+.destacado-tag.tag-antivirus { color: #c4b5fd; }
 
 .destacado-card h4 {
     font-size: 18px;
