@@ -1082,8 +1082,12 @@
     const btnPrev = document.getElementById('btnPrevDestacados');
     const btnNext = document.getElementById('btnNextDestacados');
     if (track && btnPrev && btnNext) {
-      btnPrev.addEventListener('click', () => track.scrollBy({ left: -310, behavior: 'smooth' }));
-      btnNext.addEventListener('click', () => track.scrollBy({ left: 310, behavior: 'smooth' }));
+      const paso = () => {
+        const card = track.querySelector('.destacado-card');
+        return card ? card.offsetWidth + 18 : 310;
+      };
+      btnPrev.addEventListener('click', () => track.scrollBy({ left: -paso(), behavior: 'smooth' }));
+      btnNext.addEventListener('click', () => track.scrollBy({ left: paso(), behavior: 'smooth' }));
     }
 
     // Acordeón FAQ
