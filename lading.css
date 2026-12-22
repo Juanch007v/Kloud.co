@@ -84,8 +84,8 @@ body.layout-app {
     background: none;
     box-shadow: none;
     border: none;
-    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
-    mix-blend-mode: lighten;
+    filter: none;
+    mix-blend-mode: normal;
 }
 
 .nav-right {
