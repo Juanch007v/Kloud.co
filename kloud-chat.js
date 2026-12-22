@@ -1,5 +1,6 @@
 ﻿(function () {
   'use strict';
+  console.log('[Kloud Chat] script cargado, iniciando...');
 
   const API_BASE = (window.KLOUD_API_BASE || '').replace(/\/+$/, '');
   const CHAT_ENDPOINT = API_BASE + '/api/chat';
