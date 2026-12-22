@@ -1476,14 +1476,14 @@
 
     function estadoBadge(estado) {
       return estado === 'activo'
-        ? '<span style="color:#22c55e;">● ' + t('gestionDispositivos.estado.activo') + '</span>'
-        : '<span style="color:#fbbf24;">● ' + t('gestionDispositivos.estado.pendiente') + '</span>';
+        ? '<span style="color:#22c55e;">● ' + 'Activo' + '</span>'
+        : '<span style="color:#fbbf24;">● ' + 'Pendiente' + '</span>';
     }
 
     function proteccionBadge(activa) {
       return activa
-        ? '<span style="color:#22c55e;">● ' + t('gestionDispositivos.proteccion.activa') + '</span>'
-        : '<span style="color:#fbbf24;">● ' + t('gestionDispositivos.proteccion.pausada') + '</span>';
+        ? '<span style="color:#22c55e;">● ' + 'Protección activa' + '</span>'
+        : '<span style="color:#fbbf24;">● ' + 'Protección pausada' + '</span>';
     }
 
     function cargarDispositivos(claveLicencia) {
@@ -1538,7 +1538,7 @@
         const cupoDisponible = enUso < AV_MAX_DISPOSITIVOS;
         const protegidos = dispositivos.filter(d => d.proteccionActiva).length;
 
-        title.textContent = t('gestionDispositivos.titulo');
+        title.textContent = 'Administración de dispositivos';
 
         body.innerHTML = `
           <style>
@@ -1560,15 +1560,15 @@
           <!-- Header -->
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);">
             <div style="display:flex;flex-direction:column;gap:2px;">
-              <strong style="font-size:1.15rem;color:#f8fafc;">${t('gestionDispositivos.titulo')}</div>
+              <strong style="font-size:1.15rem;color:#f8fafc;">${'Administración de dispositivos'}</div>
               <div style="font-size:0.78rem;color:#94a3b8;">${nombrePlan} · <code style="color:#c4b5fd;">${claveLicencia}</code></div>
             </div>
             <div style="display:flex;gap:8px;">
               <button type="button" id="btn-gd-volver" class="gd-btn-ghost" style="padding:7px 14px;font-size:0.8rem;display:inline-flex;align-items:center;gap:6px;">
-                <i class="fa-solid fa-arrow-left"></i> ${t('gestionDispositivos.volver')}
+                <i class="fa-solid fa-arrow-left"></i> ${'Volver al resumen'}
               </button>
               <button type="button" id="btn-gd-cerrar" style="padding:7px 14px;border-radius:8px;border:none;background:#ef4444;color:#fff;font-weight:700;font-size:0.8rem;">
-                <i class="fa-solid fa-xmark"></i> ${t('gestionDispositivos.cerrar')}
+                <i class="fa-solid fa-xmark"></i> ${'Cerrar'}
               </button>
             </div>
           </div>
@@ -1576,7 +1576,7 @@
           <!-- Summary cards -->
           <div style="display:flex;gap:10px;margin-bottom:16px;">
             <div class="gd-card" style="flex:1;padding:14px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">${t('gestionDispositivos.dispositivosUso', { n: enUso })} / ${AV_MAX_DISPOSITIVOS}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">${'Dispositivos: ' + enUso + ' de 3 en uso'} / ${AV_MAX_DISPOSITIVOS}</div>
               <div class="gd-progress"><div class="gd-progress-fill" style="width:${(enUso / AV_MAX_DISPOSITIVOS) * 100}%;"></div></div>
             </div>
             <div class="gd-card" style="flex:1;padding:14px;">
@@ -1593,17 +1593,17 @@
           <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
             ${cupoDisponible
               ? `<button type="button" id="btn-gd-agregar" class="gd-btn-primary" style="padding:8px 14px;font-size:0.8rem;display:inline-flex;align-items:center;gap:6px;">
-                   <i class="fa-solid fa-plus"></i> ${t('gestionDispositivos.agregarDispositivo')}
+                   <i class="fa-solid fa-plus"></i> ${'+ Agregar dispositivo'}
                  </button>`
               : `<span style="color:#fca5a5;font-size:0.75rem;padding:8px 14px;border-radius:8px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);display:inline-flex;align-items:center;gap:6px;">
-                   <i class="fa-solid fa-triangle-exclamation"></i> ${t('gestionDispositivos.cupoCompleto')}
+                   <i class="fa-solid fa-triangle-exclamation"></i> ${'Cupo completo: desvincula un dispositivo antes de agregar otro.'}
                  </span>`
             }
             <button type="button" id="btn-gd-escanear-todos" style="padding:8px 14px;border-radius:8px;border:1px solid ${VIOLET_BORDER};background:${VIOLET_BG};color:${VIOLET};font-weight:700;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-              <i class="fa-solid fa-magnifying-glass"></i> ${t('gestionDispositivos.escanearTodos')}
+              <i class="fa-solid fa-magnifying-glass"></i> ${'Escanear todos los dispositivos'}
             </button>
             <button type="button" id="btn-gd-restablecer" class="gd-btn-ghost" style="padding:8px 14px;font-size:0.8rem;">
-              <i class="fa-solid fa-rotate-left"></i> ${t('gestionDispositivos.restablecerDemo')}
+              <i class="fa-solid fa-rotate-left"></i> ${'Restablecer demo'}
             </button>
           </div>
 
@@ -1623,25 +1623,25 @@
                     </div>
                     <div style="text-align:right;">
                       <div class="gd-pill ${d.proteccionActiva ? 'gd-pill-activo' : d.estado === 'pendiente' ? 'gd-pill-pendiente' : 'gd-pill-pausado'}">
-                        ${d.proteccionActiva ? t('gestionDispositivos.proteccion.activa') : d.estado === 'pendiente' ? t('gestionDispositivos.estado.pendiente') : t('gestionDispositivos.proteccion.pausada')}
+                        ${d.proteccionActiva ? 'Protección activa' : d.estado === 'pendiente' ? 'Pendiente' : 'Protección pausada'}
                       </div>
                     </div>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;">
                     <button type="button" class="gd-btn-escanear" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.1);color:#22c55e;font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-magnifying-glass"></i> ${t('gestionDispositivos.accion.escanear')}
+                      <i class="fa-solid fa-magnifying-glass"></i> ${'Escanear'}
                     </button>
                     <button type="button" class="gd-btn-detalles" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid ${VIOLET_BORDER};background:${VIOLET_BG};color:${VIOLET};font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-eye"></i> ${t('gestionDispositivos.accion.detalles')}
+                      <i class="fa-solid fa-eye"></i> ${'Ver detalles'}
                     </button>
                     <button type="button" class="gd-btn-renombrar" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid rgba(100,116,139,0.3);background:rgba(100,116,139,0.1);color:#94a3b8;font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-pen"></i> ${t('gestionDispositivos.accion.renombrar')}
+                      <i class="fa-solid fa-pen"></i> ${'Renombrar'}
                     </button>
                     <button type="button" class="gd-btn-proteccion" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid ${d.proteccionActiva ? 'rgba(239,68,68,0.3)' : 'rgba(34,197,94,0.3)'};background:${d.proteccionActiva ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)'};color:${d.proteccionActiva ? '#fca5a5' : '#22c55e'};font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid ${d.proteccionActiva ? 'fa-pause' : 'fa-play'}"></i> ${d.proteccionActiva ? t('gestionDispositivos.accion.pausar') : t('gestionDispositivos.accion.reanudar')}
+                      <i class="fa-solid ${d.proteccionActiva ? 'fa-pause' : 'fa-play'}"></i> ${d.proteccionActiva ? 'Pausar protección' : 'Reanudar protección'}
                     </button>
                     <button type="button" class="gd-btn-quitar" data-id="${d.id}" style="flex:1;padding:6px;border-radius:6px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);color:#fca5a5;font-size:0.72rem;font-weight:600;cursor:pointer;">
-                      <i class="fa-solid fa-trash"></i> ${t('gestionDispositivos.accion.desvincular')}
+                      <i class="fa-solid fa-trash"></i> ${'Desvincular'}
                     </button>
                   </div>
                 </div>
@@ -1652,16 +1652,16 @@
           <!-- Activity history -->
           <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer;" id="gd-historial-toggle" class="gd-accordion">
-              <div style="font-size:0.8rem;color:#cbd5e1;font-weight:600;">${t('gestionDispositivos.historial')}</div>
+              <div style="font-size:0.8rem;color:#cbd5e1;font-weight:600;">${'Actividad reciente'}</div>
               <i class="fa-solid fa-chevron-down" style="color:#94a3b8;font-size:0.7rem;"></i>
             </div>
             <div class="gd-accordion-content" style="font-size:0.75rem;color:#94a3b8;line-height:1.6;">
               ${historial.length > 0
                 ? historial.map(h => `<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;">
-                    <span style="color:#cbd5e1;"><i class="fa-solid fa-clock-rotate-left" style="color:#64748b;"></i> ${h.accion === 'alta' ? t('gestionDispositivos.mensaje.dispositivoAgregado') : h.accion === 'desvincular' ? t('gestionDispositivos.mensaje.dispositivoDesvinculado') : h.accion} <strong style="color:#f8fafc;">${h.nombre}</strong></span>
+                    <span style="color:#cbd5e1;"><i class="fa-solid fa-clock-rotate-left" style="color:#64748b;"></i> ${h.accion === 'alta' ? 'Dispositivo agregado' : h.accion === 'desvincular' ? 'Dispositivo desvinculado' : h.accion} <strong style="color:#f8fafc;">${h.nombre}</strong></span>
                     <span style="color:#475569;">${h.fecha}</span>
                   </div>`).join('')
-                : `<div style="color:#94a3b8;">${t('gestionDispositivos.sinHistorial')}</div>`}
+                : `<div style="color:#94a3b8;">${'Sin actividad registrada.'}</div>`}
             </div>
           </div>
         `;
@@ -1694,10 +1694,10 @@
             });
             guardarDispositivos(claveLicencia, dispositivos);
             agregarHistorial(claveLicencia, 'escaneo', 'todos los dispositivos');
-            btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> ${t('gestionDispositivos.escanearTodos')}`;
+            btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> ${'Escanear todos los dispositivos'}`;
             btn.disabled = false;
             render();
-            mostrarToast(t('gestionDispositivos.mensaje.escaneoCompletado', { nombre: 'todos los dispositivos' }));
+            mostrarToast('Escaneo completado: todos los dispositivos');
           }, 1200);
         };
 
@@ -1707,7 +1707,7 @@
           guardarDispositivos(claveLicencia, dispositivos);
           guardarHistorial(claveLicencia, historial);
           render();
-          mostrarToast(t('gestionDispositivos.mensaje.demoRestablecida'));
+          mostrarToast('Demo restablecida');
         };
 
         body.querySelectorAll('.gd-btn-detalles').forEach(btn => {
@@ -1726,10 +1726,10 @@
               d.proteccionActiva = true;
               guardarDispositivos(claveLicencia, dispositivos);
               agregarHistorial(claveLicencia, 'escaneo', d.nombre);
-              btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> ${t('gestionDispositivos.accion.escanear')}`;
+              btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> ${'Escanear'}`;
               btn.disabled = false;
               render();
-              mostrarToast(t('gestionDispositivos.mensaje.escaneoCompletado', { nombre: d.nombre }));
+              mostrarToast('Escaneo completado: ' + d.nombre);
             }, 1200);
           };
         });
@@ -1748,7 +1748,7 @@
               guardarDispositivos(claveLicencia, dispositivos);
               agregarHistorial(claveLicencia, 'desvincular', nombre);
               render();
-              mostrarToast(t('gestionDispositivos.mensaje.dispositivoDesvinculado'));
+              mostrarToast('Dispositivo desvinculado');
             }
           };
         });
@@ -1761,7 +1761,7 @@
             guardarDispositivos(claveLicencia, dispositivos);
             agregarHistorial(claveLicencia, d.proteccionActiva ? 'proteccionReanudada' : 'proteccionPausada', d.nombre);
             render();
-            mostrarToast(d.proteccionActiva ? t('gestionDispositivos.mensaje.proteccionReanudada') : t('gestionDispositivos.mensaje.proteccionPausada'));
+            mostrarToast(d.proteccionActiva ? 'Protección reanudada' : 'Protección pausada');
           };
         });
       }
@@ -1792,7 +1792,7 @@
         </div>
         <div style="font-size:0.82rem;color:#cbd5e1;line-height:1.6;">
           <div>${t('simulacion.seguridad.licencia')} <code>${claveLicencia}</code></div>
-          <div>${t('gestionDispositivos.dispositivosUso', { n: enUso })}</div>
+          <div>${'Dispositivos: ' + enUso + ' de 3 en uso'}</div>
           <div>Último escaneo: <code>${new Date().toLocaleString(lang === 'es' ? 'es-CO' : 'en-US')}</code></div>
           <div>Amenazas: <span style="color:#22c55e;">0</span></div>
         </div>
@@ -1834,50 +1834,50 @@
       const dispositivos = cargarDispositivos(claveLicencia);
       const enUso = dispositivos.length;
 
-      title.textContent = t('gestionDispositivos.agregarDispositivo');
+      title.textContent = '+ Agregar dispositivo';
 
       body.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
           <div>
-            <strong style="font-size:1.1rem;">${t('gestionDispositivos.agregarDispositivo')}</div>
-            <div style="font-size:0.78rem;color:#94a3b8;">${t('gestionDispositivos.dispositivosUso', { n: enUso })} de ${AV_MAX_DISPOSITIVOS}</div>
+            <strong style="font-size:1.1rem;">${'+ Agregar dispositivo'}</div>
+            <div style="font-size:0.78rem;color:#94a3b8;">${'Dispositivos: ' + enUso + ' de 3 en uso'} de ${AV_MAX_DISPOSITIVOS}</div>
           </div>
           <button type="button" id="btn-gd-volver-lista" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:0.8rem;cursor:pointer;">
-            <i class="fa-solid fa-arrow-left"></i> ${t('gestionDispositivos.volver')}
+            <i class="fa-solid fa-arrow-left"></i> ${'Volver al resumen'}
           </button>
         </div>
 
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px;">
-          <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;font-weight:600;">${t('gestionDispositivos.nuevo.nombre')}</div>
+          <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;font-weight:600;">${'Nombre del dispositivo'}</div>
           <input type="text" id="gd-nuevo-nombre" placeholder="Ej. Laptop-Ana" style="width:100%;padding:10px;border-radius:8px;background:#0f172a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-size:0.85rem;margin-bottom:12px;">
 
-          <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;font-weight:600;">${t('gestionDispositivos.nuevo.tipo')}</div>
+          <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;font-weight:600;">${'Tipo de dispositivo'}</div>
           <div style="display:flex;gap:8px;">
             <label style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:1;">
               <input type="radio" name="gd-tipo" value="PC" checked style="accent-color:#38bdf8;">
-              <div style="font-size:0.7rem;color:#94a3b8;">${t('gestionDispositivos.nuevo.pc')}</div>
+              <div style="font-size:0.7rem;color:#94a3b8;">${'PC'}</div>
             </label>
             <label style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:1;">
               <input type="radio" name="gd-tipo" value="Mac" style="accent-color:#c4b5fd;">
-              <div style="font-size:0.7rem;color:#94a3b8;">${t('gestionDispositivos.nuevo.mac')}</div>
+              <div style="font-size:0.7rem;color:#94a3b8;">${'Mac'}</div>
             </label>
             <label style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:1;">
               <input type="radio" name="gd-tipo" value="Android" style="accent-color:#22c55e;">
-              <div style="font-size:0.7rem;color:#94a3b8;">${t('gestionDispositivos.nuevo.android')}</div>
+              <div style="font-size:0.7rem;color:#94a3b8;">${'Android'}</div>
             </label>
             <label style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:1;">
               <input type="radio" name="gd-tipo" value="iOS" style="accent-color:#f472b6;">
-              <div style="font-size:0.7rem;color:#94a3b8;">${t('gestionDispositivos.nuevo.ios')}</div>
+              <div style="font-size:0.7rem;color:#94a3b8;">${'iOS'}</div>
             </label>
           </div>
         </div>
 
         <div style="display:flex;gap:8px;margin-top:16px;">
           <button type="button" id="btn-gd-cancelar-agregar" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(100,116,139,0.3);background:rgba(100,116,139,0.1);color:#94a3b8;font-size:0.8rem;cursor:pointer;">
-            ${t('gestionDispositivos.accion.cancelar')}
+            ${'Cancelar'}
           </button>
           <button type="button" id="btn-gd-guardar-agregar" style="flex:1;padding:10px;border-radius:8px;border:none;background:#8b5cf6;color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;">
-            ${t('gestionDispositivos.accion.guardar')}
+            ${'Guardar'}
           </button>
         </div>
       `;
@@ -1912,7 +1912,7 @@
         guardarDispositivos(claveLicencia, dispositivos);
         agregarHistorial(claveLicencia, 'alta', nombre);
         abrirGestionDispositivosAV(body, modal, title, claveLicencia, nombrePlan);
-        mostrarToastAgregar(t('gestionDispositivos.mensaje.dispositivoAgregado'));
+        mostrarToastAgregar('Dispositivo agregado');
       };
     }
 
@@ -1931,30 +1931,30 @@
       const d = dispositivos.find(x => x.id === id);
       if (!d) return;
 
-      title.textContent = t('gestionDispositivos.accion.renombrar');
+      title.textContent = 'Renombrar';
 
       body.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
           <div>
-            <strong style="font-size:1.1rem;">${t('gestionDispositivos.accion.renombrar')}</div>
+            <strong style="font-size:1.1rem;">${'Renombrar'}</div>
             <div style="font-size:0.78rem;color:#94a3b8;">${d.nombre}</div>
           </div>
           <button type="button" id="btn-gd-volver-lista-r" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:0.8rem;cursor:pointer;">
-            <i class="fa-solid fa-arrow-left"></i> ${t('gestionDispositivos.volver')}
+            <i class="fa-solid fa-arrow-left"></i> ${'Volver al resumen'}
           </button>
         </div>
 
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px;">
-          <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;font-weight:600;">${t('gestionDispositivos.nuevo.nombre')}</div>
+          <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;font-weight:600;">${'Nombre del dispositivo'}</div>
           <input type="text" id="gd-renombrar-nombre" value="${d.nombre}" style="width:100%;padding:10px;border-radius:8px;background:#0f172a;border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;font-size:0.85rem;margin-bottom:12px;">
         </div>
 
         <div style="display:flex;gap:8px;margin-top:16px;">
           <button type="button" id="btn-gd-cancelar-renombrar" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(100,116,139,0.3);background:rgba(100,116,139,0.1);color:#94a3b8;font-size:0.8rem;cursor:pointer;">
-            ${t('gestionDispositivos.accion.cancelar')}
+            ${'Cancelar'}
           </button>
           <button type="button" id="btn-gd-guardar-renombrar" style="flex:1;padding:10px;border-radius:8px;border:none;background:#38bdf8;color:#000;font-weight:700;font-size:0.8rem;cursor:pointer;">
-            ${t('gestionDispositivos.accion.guardar')}
+            ${'Guardar'}
           </button>
         </div>
       `;
@@ -1974,7 +1974,7 @@
           guardarDispositivos(claveLicencia, dispositivos);
           agregarHistorial(claveLicencia, 'renombra', nombre);
           abrirGestionDispositivosAV(body, modal, title, claveLicencia, nombrePlan);
-          mostrarToastAgregar(t('gestionDispositivos.mensaje.dispositivoRenombrado'));
+          mostrarToastAgregar('Dispositivo renombrado');
         }
       };
     }
@@ -1986,7 +1986,7 @@
       const d = dispositivos.find(x => x.id === id);
       if (!d) return;
 
-      title.textContent = t('gestionDispositivos.detalle.titulo');
+      title.textContent = 'Detalles del dispositivo';
 
       body.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
@@ -1995,36 +1995,36 @@
             <div style="font-size:0.78rem;color:#94a3b8;">${tipoIcono(d.tipo)} ${d.tipo}</div>
           </div>
           <button type="button" id="btn-gd-volver-detalles" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:0.8rem;cursor:pointer;">
-            <i class="fa-solid fa-arrow-left"></i> ${t('gestionDispositivos.volver')}
+            <i class="fa-solid fa-arrow-left"></i> ${'Volver al resumen'}
           </button>
         </div>
 
         <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:16px;">
           <div style="display:flex;flex-wrap:wrap;gap:16px;">
             <div style="flex:1;min-width:140px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${t('gestionDispositivos.detalle.so')}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${'Sistema operativo'}</div>
               <div style="color:#e2e8f0;font-size:0.85rem;">${d.so}</div>
             </div>
             <div style="flex:1;min-width:140px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${t('gestionDispositivos.detalle.ip')}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${'IP local'}</div>
               <div style="color:#e2e8f0;font-size:0.85rem;">${d.ip}</div>
             </div>
             <div style="flex:1;min-width:140px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${t('gestionDispositivos.detalle.agente')}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${'Versión del agente'}</div>
               <div style="color:#e2e8f0;font-size:0.85rem;">v${d.agente}</div>
             </div>
             <div style="flex:1;min-width:140px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${t('gestionDispositivos.detalle.ultimoEscaneo')}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${'Último escaneo'}</div>
               <div style="color:#e2e8f0;font-size:0.85rem;">${d.ultimoEscaneo}</div>
             </div>
             <div style="flex:1;min-width:140px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${t('gestionDispositivos.detalle.amenazas')}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${'Amenazas detectadas'}</div>
               <div style="color:${d.amenazas > 0 ? '#fca5a5' : '#22c55e'};font-size:0.85rem;font-weight:600;">${d.amenazas}</div>
             </div>
             <div style="flex:1;min-width:140px;">
-              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${t('gestionDispositivos.detalle.proteccion')}</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;">${'Protección en tiempo real'}</div>
               <div style="color:${d.proteccionActiva ? '#22c55e' : '#fbbf24'};font-size:0.85rem;font-weight:600;">
-                ${d.proteccionActiva ? t('gestionDispositivos.proteccion.activa') : t('gestionDispositivos.proteccion.pausada')}
+                ${d.proteccionActiva ? 'Protección activa' : 'Protección pausada'}
               </div>
             </div>
           </div>
@@ -2032,7 +2032,7 @@
 
         <div style="display:flex;gap:8px;margin-top:16px;">
           <button type="button" id="btn-gd-volver-detalles2" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(100,116,139,0.3);background:rgba(100,116,139,0.1);color:#94a3b8;font-size:0.8rem;cursor:pointer;">
-            ${t('gestionDispositivos.accion.cancelar')}
+            ${'Cancelar'}
           </button>
         </div>
       `;
