@@ -81,8 +81,6 @@
   let ultimoTema = null;
 
   function detectarIdioma(texto) {
-
-  function detectarIdioma(texto) {
     const es = texto.toLowerCase();
     const palabrasEs = ['cómo', 'qué', 'cuál', 'cuáles', 'dónde', 'cuando', 'por qué', 'para qué', 'precio', 'pagar', 'servicio', 'demo', 'certificado', 'ssl', 'vpn', 'hosting', 'dominio', 'cloud', 'antivirus', 'horario', 'nequi', 'bancolombia', 'ayuda', 'hola', 'gracias', 'buenos', 'buenas'];
     const palabrasEn = ['how', 'what', 'which', 'where', 'when', 'why', 'price', 'pay', 'service', 'demo', 'certificate', 'ssl', 'vpn', 'hosting', 'domain', 'cloud', 'antivirus', 'hours', 'help', 'hello', 'hi', 'thanks', 'good'];
@@ -505,24 +503,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      try { init(); } catch (err) {
-        console.error('[Kloud Chat] Error al inicializar:', err);
-        const fb = document.getElementById('kc-btn-fallback');
-        if (fb) {
-          fb.style.display = 'flex';
-          fb.onclick = () => { window.location.href = 'https://wa.me/573001234567?text=Hola, me interesa saber más sobre los servicios de Kloud.co'; };
-        }
-      }
-    });
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    try { init(); } catch (err) {
-      console.error('[Kloud Chat] Error al inicializar:', err);
-      const fb = document.getElementById('kc-btn-fallback');
-      if (fb) {
-        fb.style.display = 'flex';
-        fb.onclick = () => { window.location.href = 'https://wa.me/573001234567?text=Hola, me interesa saber más sobre los servicios de Kloud.co'; };
-      }
-    }
+    init();
   }
 })();
