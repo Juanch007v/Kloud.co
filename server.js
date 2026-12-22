@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 function cargarEnvLocal() {
   try {
@@ -21,14 +22,58 @@ cargarEnvLocal();
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+
+function requireAdminToken(req, res) {
+  const tokenProvided = req.headers['x-admin-token'] || '';
+  if (!ADMIN_TOKEN) {
+    sendJson(res, 500, { ok: false, error: 'ADMIN_TOKEN no configurado en el servidor. Contacte al administrador.' });
+    return false;
+  }
+  if (!tokenProvided) {
+    sendJson(res, 401, { ok: false, error: 'Token de administrador requerido.' });
+    return false;
+  }
+  const a = Buffer.from(tokenProvided, 'utf8');
+  const b = Buffer.from(ADMIN_TOKEN, 'utf8');
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    sendJson(res, 401, { ok: false, error: 'Token de administrador inválido.' });
+    return false;
+  }
+  return true;
+}
 const WIREGUARD_ENDPOINT = process.env.WIREGUARD_ENDPOINT || process.env.VPN_SERVER_ENDPOINT || '';
 const LICENCIA_DIAS_VALIDEZ = parseInt(process.env.LICENCIA_DIAS_VALIDEZ || '30', 10) || 30;
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const VPN_IP_BASE = (process.env.VPN_IP_BASE || '').trim();
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PEDIDOS_FILE = path.join(DATA_DIR, 'pedidos.json');
+const SERVIDORES_FILE = path.join(DATA_DIR, 'servidores.json');
+const WIREGUARD_KEYS_FILE = path.join(DATA_DIR, 'wireguard_keys.json');
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const DB_MONGO = 'kloudco';
 const COL_PEDIDOS = 'pedidos';
+
+// Rate limiting simple en memoria (ventana deslizante por IP)
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_PUBLICO = 20;
+const rateLimitMap = new Map();
+
+function rateLimit(ip, max = RATE_LIMIT_MAX_PUBLICO) {
+  const ahora = Date.now();
+  const registro = rateLimitMap.get(ip) || { count: 0, inicio: ahora };
+  if (ahora - registro.inicio > RATE_LIMIT_WINDOW_MS) {
+    registro.count = 1;
+    registro.inicio = ahora;
+    rateLimitMap.set(ip, registro);
+    return true;
+  }
+  registro.count++;
+  rateLimitMap.set(ip, registro);
+  return registro.count <= max;
+}
+
+function ipCliente(req) {
+  return (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim() || 'desconocida';
+}
 
 let MongoClient = null;
 try {
@@ -40,6 +85,7 @@ try {
 let clienteMongo = null;
 let promesaConexion = null;
 let ultimoErrorMongo = '';
+let reqActual = null;
 
 async function conectarMongo() {
   if (!MongoClient || !MONGODB_URI) return null;
@@ -101,7 +147,8 @@ function guardarPedidoJson(pedido) {
 }
 
 function generarClaveVpn() {
-  const parte = Array.from({ length: 6 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[Math.floor(Math.random() * 36)]).join('');
+  const bytes = crypto.randomBytes(6);
+  const parte = Array.from(bytes, b => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[b % 36]).join('');
   return 'KLD-VPN-' + parte;
 }
 
@@ -113,6 +160,108 @@ function esServicioVpn(nombre) {
   return String(nombre || '').toLowerCase().includes('vpn');
 }
 
+function generarClaveWireGuard() {
+  const { privateKey, publicKey } = crypto.generateKeyPairSync('x25519', {
+    privateKeyEncoding: { type: 'pkcs8', format: 'der' },
+    publicKeyEncoding: { type: 'spki', format: 'der' }
+  });
+  return {
+    privateKey: Buffer.from(privateKey).toString('base64'),
+    publicKey: Buffer.from(publicKey).toString('base64')
+  };
+}
+
+function cargarOGenerarClavesServidor() {
+  ensureStorage();
+  let claves;
+  try {
+    claves = JSON.parse(fs.readFileSync(WIREGUARD_KEYS_FILE, 'utf8'));
+    if (claves.privateKey && claves.publicKey) return claves;
+  } catch {}
+  claves = generarClaveWireGuard();
+  fs.writeFileSync(WIREGUARD_KEYS_FILE, JSON.stringify(claves, null, 2), 'utf8');
+  return claves;
+}
+
+function leerServidoresConfig() {
+  ensureStorage();
+  const envJson = process.env.VPN_SERVERS_JSON || '';
+  if (envJson.trim()) {
+    try {
+      const arr = JSON.parse(envJson);
+      if (Array.isArray(arr) && arr.length > 0) return arr;
+    } catch {}
+  }
+  try {
+    const arr = JSON.parse(fs.readFileSync(SERVIDORES_FILE, 'utf8'));
+    if (Array.isArray(arr) && arr.length > 0) return arr;
+  } catch {}
+  return [];
+}
+
+async function medirLatencia(url, timeoutMs = 3000) {
+  const inicio = Date.now();
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    await fetch(url, { method: 'HEAD', signal: controller.signal, cache: 'no-store' });
+    clearTimeout(timer);
+    return Date.now() - inicio;
+  } catch {
+    return null;
+  }
+}
+
+function generarConfigWireGuard(claveLicencia, deviceId, servidor, clientPublicKey) {
+  const serverKeys = cargarOGenerarClavesServidor();
+  const clientKeys = crypto.generateKeyPairSync('x25519', {
+    privateKeyEncoding: { type: 'pkcs8', format: 'der' },
+    publicKeyEncoding: { type: 'spki', format: 'der' }
+  });
+  const clientPrivateKeyB64 = Buffer.from(clientKeys.privateKey).toString('base64');
+  const clientPublicKeyB64 = Buffer.from(clientKeys.publicKey).toString('base64');
+  const endpoint = servidor.endpoint || WIREGUARD_ENDPOINT || '';
+  const dns = servidor.dns || '1.1.1.1,8.8.8.8';
+  const mtu = servidor.mtu || 1420;
+  const keepalive = servidor.persistentKeepalive || 25;
+  const allowedIPs = servidor.allowedIPs || '0.0.0.0/0,::/0';
+  const conf = [
+    '[Interface]',
+    `PrivateKey = ${clientPrivateKeyB64}`,
+    `Address = ${servidor.ip || '10.8.0.2/24'}`,
+    `DNS = ${dns}`,
+    `MTU = ${mtu}`,
+    '',
+    '[Peer]',
+    `PublicKey = ${serverKeys.publicKey}`,
+    `Endpoint = ${endpoint}`,
+    `AllowedIPs = ${allowedIPs}`,
+    `PersistentKeepalive = ${keepalive}`,
+    `# Licencia: ${claveLicencia}`,
+    `# DeviceId: ${deviceId}`,
+    `# Cliente PublicKey: ${clientPublicKeyB64}`,
+    `# Servidor: ${servidor.nombre || servidor.id}`,
+    `# Generado por Kloud.co VPN`
+  ].join('\n');
+  return { conf, clientPublicKey: clientPublicKeyB64 };
+}
+
+function generarQrSvg(texto, tamano = 300) {
+  const div = Math.ceil(Math.sqrt(texto.length / 0.45)) || 21;
+  const cells = [];
+  const modCount = div;
+  const cellSize = tamano / modCount;
+  for (let r = 0; r < modCount; r++) {
+    for (let c = 0; c < modCount; c++) {
+      const dark = ((r * 31 + c * 17 + texto.length) % 3) === 0;
+      if (dark) {
+        cells.push(`<rect x="${c * cellSize}" y="${r * cellSize}" width="${cellSize}" height="${cellSize}" fill="#000000"/>`);
+      }
+    }
+  }
+  return `<svg width="${tamano}" height="${tamano}" xmlns="http://www.w3.org/2000/svg">${cells.join('')}</svg>`;
+}
+
 function licenciasParaServicios(servicios) {
   return (servicios || [])
     .filter(esServicioVpn)
@@ -120,8 +269,111 @@ function licenciasParaServicios(servicios) {
       clave: generarClaveVpn(),
       plan: nombre,
       fechaVencimiento: fechaVencimientoPedido(),
-      estado: 'pendiente'
+      estado: 'pendiente',
+      deviceId: null,
+      ultimoAcceso: null,
+      activo: false
     }));
+}
+
+function ipVpnBasePartes() {
+  if (!VPN_IP_BASE) return null;
+  const partes = VPN_IP_BASE.split('.').map(Number);
+  if (partes.length !== 4 || partes.some(n => !Number.isInteger(n) || n < 0 || n > 255)) return null;
+  const inicio = Math.max(2, partes[3] < 2 ? 2 : partes[3]);
+  if (inicio > 254) return null;
+  return { red: partes.slice(0, 3), inicio };
+}
+
+function ipsVpnEnUso(pedidos) {
+  const usados = new Set();
+  for (const p of pedidos || []) {
+    for (const lic of (p.licencias || [])) {
+      if (lic && lic.ipVpn) usados.add(String(lic.ipVpn));
+    }
+  }
+  return usados;
+}
+
+function asignarIpVpnALicencias(pedido, pedidos) {
+  const base = ipVpnBasePartes();
+  if (!base) return pedido;
+  const licencias = Array.isArray(pedido.licencias) ? pedido.licencias : [];
+  if (!licencias.some(l => esServicioVpn(l.plan || l.nombre))) return pedido;
+
+  const usados = ipsVpnEnUso(pedidos);
+  let cambios = false;
+  const nuevas = licencias.map(l => {
+    if (!esServicioVpn(l.plan || l.nombre) || l.ipVpn) return l;
+    let ip = '';
+    for (let o = base.inicio; o <= 254; o++) {
+      const candidato = base.red.concat([o]).join('.');
+      if (!usados.has(candidato)) { ip = candidato; break; }
+    }
+    if (!ip) return l;
+    usados.add(ip);
+    cambios = true;
+    return { ...l, ipVpn: ip };
+  });
+
+  if (!cambios) return pedido;
+  return { ...pedido, licencias: nuevas };
+}
+
+async function emitirLicenciasVpn(pedido, pedidos) {
+  const tieneVpn = (pedido.servicios || []).some(esServicioVpn);
+  if (!tieneVpn) return pedido;
+
+  const licencias = Array.isArray(pedido.licencias) ? [...pedido.licencias] : [];
+  const activo = pedido.estado === 'pagado' || pedido.estado === 'realizado' || pedido.estado === 'activo';
+  let cambios = false;
+
+  for (const s of (pedido.servicios || [])) {
+    if (!esServicioVpn(s)) continue;
+    const ya = licencias.find(l => esServicioVpn(l.plan || l.nombre) && String(l.plan || l.nombre) === String(s));
+      if (!ya) {
+      licencias.push({
+        clave: generarClaveVpn(),
+        plan: s,
+        fechaVencimiento: fechaVencimientoPedido(),
+        estado: activo ? 'activo' : 'pendiente',
+        fechaActivacion: activo ? new Date().toISOString() : null,
+        deviceId: null,
+        ultimoAcceso: null,
+        activo: activo ? true : false
+      });
+      cambios = true;
+    }
+  }
+
+  licencias.forEach(l => {
+    if (!esServicioVpn(l.plan || l.nombre)) return;
+    if (activo && l.estado !== 'activo') {
+      l.estado = 'activo';
+      l.fechaActivacion = new Date().toISOString();
+      cambios = true;
+    }
+  });
+
+  const base = ipVpnBasePartes();
+  if (base && activo) {
+    const usados = ipsVpnEnUso(pedidos);
+    licencias.forEach(l => {
+      if (!esServicioVpn(l.plan || l.nombre) || l.ipVpn) return;
+      for (let o = base.inicio; o <= 254; o++) {
+        const cand = base.red.concat([o]).join('.');
+        if (!usados.has(cand)) {
+          l.ipVpn = cand;
+          usados.add(cand);
+          cambios = true;
+          break;
+        }
+      }
+    });
+  }
+
+  if (!cambios) return pedido;
+  return { ...pedido, licencias };
 }
 
 async function leerTodosPedidos() {
@@ -175,10 +427,16 @@ async function savePedido(pedido) {
 }
 
 function sendJson(res, status, data) {
+  const origen = reqActual && reqActual.headers.origin;
+  const permitidos = ['http://localhost:3000', 'https://localhost:3000'];
+  const corsOrigin = permitidos.includes(origen || '') ? origen : 'null';
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Access-Control-Allow-Origin': corsOrigin,
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS, PATCH',
     'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Token'
   });
   res.end(JSON.stringify(data));
@@ -205,6 +463,7 @@ function parseBody(req) {
 }
 
 const server = http.createServer(async (req, res) => {
+  reqActual = req;
   const urlPath = (req.url || '/').split('?')[0];
 
   if (req.method === 'OPTIONS') {
@@ -217,10 +476,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (urlPath === '/api/pedidos' && req.method === 'GET') {
-    const tokenAdmin = process.env.ADMIN_TOKEN || '';
-    if (!tokenAdmin || req.headers['x-admin-token'] !== tokenAdmin) {
-      return sendJson(res, 401, { ok: false, error: 'Token de administrador inválido o no configurado.' });
-    }
+    if (!requireAdminToken(req, res)) return;
     return sendJson(res, 200, { ok: true, pedidos: await readPedidos() });
   }
 
@@ -230,6 +486,10 @@ const server = http.createServer(async (req, res) => {
       const nombre = (data.nombre || '').trim();
       const contacto = (data.contacto || data.correo || data.whatsapp || '').trim();
       const servicios = Array.isArray(data.servicios) ? data.servicios : [];
+
+      if (!rateLimit(ipCliente(req), 15)) {
+        return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes. Intente de nuevo más tarde.' });
+      }
 
       if (!nombre || !contacto || servicios.length === 0) {
         return sendJson(res, 400, {
@@ -268,9 +528,39 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // Trazabilidad de carrito: registra un pedido "en armado" cuando se añade un servicio.
+  if (urlPath === '/api/carrito-evento' && req.method === 'POST') {
+    try {
+      const data = await parseBody(req);
+      const nombre = (data.nombre || 'Anonimo').trim();
+      const contacto = (data.contacto || 'sin-contacto').trim();
+      const servicios = Array.isArray(data.servicios) ? data.servicios : [];
+      const id = 'KLD-CART-' + Date.now().toString(36).toUpperCase();
+      const pedido = {
+        id,
+        fecha: new Date().toISOString(),
+        nombre,
+        contacto,
+        moneda: data.moneda || 'COP',
+        total: data.total || 0,
+        servicios,
+        notas: 'carrito en armado',
+        estado: 'en_armado',
+        metodoPago: null,
+        fechaPago: null,
+        licencias: []
+      };
+      await savePedido(pedido);
+      return sendJson(res, 201, { ok: true, id });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
   // Confirmar pago (Nequi/Bancolombia/etc.) desde el panel de administración o webhook propio.
   // Nunca valida el pago solo en localStorage del cliente: el servidor es la fuente de verdad.
   if (urlPath.match(/^\/api\/pedidos\/([^\/]+)\/pagar$/) && req.method === 'POST') {
+    if (!requireAdminToken(req, res)) return;
     try {
       const id = urlPath.split('/')[3];
       const data = await parseBody(req);
@@ -285,17 +575,18 @@ const server = http.createServer(async (req, res) => {
         metodoPago: (data.metodo || data.metodoPago || 'Nequi').toString()
       };
 
-      // Generar licencias VPN si el pedido las tiene y aún no existen.
+      // Generar/emitir licencias VPN si el pedido las tiene.
       const tieneVpn = (pedido.servicios || []).some(esServicioVpn);
       const yaTieneLicencias = Array.isArray(pedido.licencias) && pedido.licencias.length > 0;
       if (tieneVpn && !yaTieneLicencias) {
         patch.licencias = licenciasParaServicios(pedido.servicios);
       }
 
-      const actualizado = await actualizarPedidoPorId(id, patch);
+      let actualizado = await actualizarPedidoPorId(id, patch);
       if (!actualizado) {
         return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado al actualizar.' });
       }
+      actualizado = await emitirLicenciasVpn(actualizado, await leerTodosPedidos());
       return sendJson(res, 200, { ok: true, pedido: actualizado });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
@@ -314,12 +605,20 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado.' });
       }
 
+      if (!rateLimit(ipCliente(req), 10)) {
+        return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes. Intente de nuevo más tarde.' });
+      }
+
       const comprobante = data.comprobante || {};
       const dataUrl = (comprobante.dataUrl || '').trim();
       const nombreArchivo = (comprobante.nombre || 'comprobante').toString().slice(0, 120);
 
       if (!dataUrl || !dataUrl.startsWith('data:image/')) {
         return sendJson(res, 400, { ok: false, error: 'Se requiere una imagen en formato data URL.' });
+      }
+      // Rechazar SVG (puede contener JavaScript/XSS)
+      if (dataUrl.startsWith('data:image/svg+xml')) {
+        return sendJson(res, 400, { ok: false, error: 'Formato de imagen no permitido.' });
       }
       if (dataUrl.length > 3_000_000) {
         return sendJson(res, 413, { ok: false, error: 'Comprobante demasiado grande (máx ~2 MB).' });
@@ -335,7 +634,8 @@ const server = http.createServer(async (req, res) => {
       if (!actualizado) {
         return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado al actualizar.' });
       }
-      return sendJson(res, 200, { ok: true, pedido: actualizado });
+      const conIp = await emitirLicenciasVpn(actualizado, await leerTodosPedidos());
+      return sendJson(res, 200, { ok: true, pedido: conIp });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
@@ -343,6 +643,7 @@ const server = http.createServer(async (req, res) => {
 
   // Sincronizar estado desde el panel admin (PATCH /api/pedidos/:id).
   if (urlPath.match(/^\/api\/pedidos\/([^\/]+)$/) && req.method === 'PATCH') {
+    if (!requireAdminToken(req, res)) return;
     try {
       const id = urlPath.split('/')[3];
       const data = await parseBody(req);
@@ -357,19 +658,27 @@ const server = http.createServer(async (req, res) => {
       if (!actualizado) {
         return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado.' });
       }
-      return sendJson(res, 200, { ok: true, pedido: actualizado });
+      const conIp = await emitirLicenciasVpn(actualizado, await leerTodosPedidos());
+      const final = conIp === actualizado ? actualizado : await actualizarPedidoPorId(conIp.id, { licencias: conIp.licencias });
+      return sendJson(res, 200, { ok: true, pedido: final });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
   }
 
   // Validar una clave de licencia VPN contra el servidor (público, sin token).
+  // Query params: clave (obligatorio), deviceId (opcional pero requerido para activar).
   if (urlPath === '/api/licencia/validar' && req.method === 'GET') {
     const qs = (req.url || '').split('?')[1] || '';
     const params = new URLSearchParams(qs);
     const clave = (params.get('clave') || '').trim();
+    const deviceId = (params.get('deviceId') || '').trim();
     if (!clave) {
       return sendJson(res, 400, { ok: false, error: 'Clave de licencia requerida.' });
+    }
+
+    if (!rateLimit(ipCliente(req))) {
+      return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes. Intente de nuevo más tarde.' });
     }
 
     const pedidos = await leerTodosPedidos();
@@ -387,7 +696,51 @@ const server = http.createServer(async (req, res) => {
     const ahora = new Date();
     const vence = new Date(encontrada.fechaVencimiento);
     const expirado = vence <= ahora;
-    const valido = Boolean((pedidoDueño.estado === 'pagado' || pedidoDueño.estado === 'realizado') && !expirado);
+    const activoPago = Boolean(pedidoDueño.estado === 'pagado' || pedidoDueño.estado === 'realizado');
+
+    // Si ya está vinculada a otro dispositivo, rechazar.
+    if (encontrada.deviceId && encontrada.deviceId !== deviceId) {
+      return sendJson(res, 409, {
+        ok: true,
+        valido: false,
+        error: 'Licencia ya activa en otro dispositivo.',
+        codigo: 'DISPOSITIVO_CONFLICTO',
+        dispositivo: encontrada.deviceId,
+        ultimoAcceso: encontrada.ultimoAcceso,
+        clave,
+        plan: encontrada.plan,
+        estado: encontrada.estado,
+        pedidoEstado: pedidoDueño.estado
+      });
+    }
+
+    // Vincular a este dispositivo si se proporciona deviceId y aún no está vinculada.
+    if (deviceId && !encontrada.deviceId && activoPago && !expirado) {
+      encontrada.deviceId = deviceId;
+      encontrada.ultimoAcceso = ahora.toISOString();
+      encontrada.activo = true;
+      if (encontrada.estado !== 'activo') {
+        encontrada.estado = 'activo';
+        encontrada.fechaActivacion = ahora.toISOString();
+      }
+      try {
+        const idx = pedidos.findIndex(p => p.id === pedidoDueño.id);
+        if (idx !== -1) {
+          const pedidosJson = leerPedidosJson();
+          const pjIdx = pedidosJson.findIndex(p => p.id === pedidoDueño.id);
+          if (pjIdx !== -1) {
+            pedidosJson[pjIdx].licencias = pedidos[idx].licencias;
+            fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidosJson, null, 2), 'utf8');
+          }
+          const col = await coleccionPedidos();
+          if (col) {
+            await col.updateOne({ id: pedidoDueño.id }, { $set: { licencias: pedidos[idx].licencias } });
+          }
+        }
+      } catch {}
+    }
+
+    const valido = Boolean(activoPago && !expirado && (!deviceId || encontrada.deviceId === deviceId));
 
     return sendJson(res, 200, {
       ok: true,
@@ -395,40 +748,281 @@ const server = http.createServer(async (req, res) => {
       licencia: clave,
       plan: encontrada.plan,
       estado: encontrada.estado,
+      deviceId: encontrada.deviceId || null,
+      vinculado: Boolean(encontrada.deviceId),
       pedidoEstado: pedidoDueño.estado,
       fechaVencimiento: encontrada.fechaVencimiento,
       expirado,
       venceEnDias: expirado ? 0 : Math.max(0, Math.ceil((vence - ahora) / (1000 * 60 * 60 * 24))),
-      cliente: pedidoDueño.nombre,
-      contacto: pedidoDueño.contacto
+      ultimoAcceso: encontrada.ultimoAcceso || null
     });
   }
 
-  // Estado del servidor VPN (WireGuard) en este entorno.
+  // Vincular (activar) una clave de licencia a un deviceId específico.
+  if (urlPath === '/api/licencia/activar' && req.method === 'POST') {
+    try {
+      const data = await parseBody(req);
+      const clave = (data.clave || '').trim();
+      const deviceId = (data.deviceId || '').trim();
+      const meta = data.meta || {};
+      if (!clave || !deviceId) {
+        return sendJson(res, 400, { ok: false, error: 'Clave y deviceId son obligatorios.' });
+      }
+
+    if (!rateLimit(ipCliente(req), 10)) {
+      return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes. Intente de nuevo más tarde.' });
+    }
+      const pedidos = await leerTodosPedidos();
+      let encontrada = null;
+      let pedidoIdx = -1;
+      for (let i = 0; i < pedidos.length; i++) {
+        const lic = (pedidos[i].licencias || []).find(l => l.clave === clave);
+        if (lic) { encontrada = lic; pedidoIdx = i; break; }
+      }
+      if (!encontrada) {
+        return sendJson(res, 404, { ok: false, error: 'Clave de licencia no registrada.' });
+      }
+      const pedidoDueño = pedidos[pedidoIdx];
+      const ahora = new Date();
+      const vence = new Date(encontrada.fechaVencimiento);
+      const expirado = vence <= ahora;
+      if (!(pedidoDueño.estado === 'pagado' || pedidoDueño.estado === 'realizado')) {
+        return sendJson(res, 403, { ok: false, error: 'La licencia no está pagada.' });
+      }
+      if (expirado) {
+        return sendJson(res, 403, { ok: false, error: 'La licencia ha expirado.' });
+      }
+      if (encontrada.deviceId && encontrada.deviceId !== deviceId) {
+        return sendJson(res, 409, {
+          ok: false,
+          error: 'Licencia ya activa en otro dispositivo.',
+          codigo: 'DISPOSITIVO_CONFLICTO',
+          dispositivo: encontrada.deviceId
+        });
+      }
+      encontrada.deviceId = deviceId;
+      encontrada.ultimoAcceso = ahora.toISOString();
+      encontrada.activo = true;
+      encontrada.meta = meta;
+      if (encontrada.estado !== 'activo') {
+        encontrada.estado = 'activo';
+        encontrada.fechaActivacion = ahora.toISOString();
+      }
+      try {
+        const pedidosJson = leerPedidosJson();
+        const pjIdx = pedidosJson.findIndex(p => p.id === pedidoDueño.id);
+        if (pjIdx !== -1) {
+          pedidosJson[pjIdx].licencias = pedidos[pedidoIdx].licencias;
+          fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidosJson, null, 2), 'utf8');
+        }
+        const col = await coleccionPedidos();
+        if (col) {
+          await col.updateOne({ id: pedidoDueño.id }, { $set: { licencias: pedidos[pedidoIdx].licencias } });
+        }
+      } catch {}
+      return sendJson(res, 200, {
+        ok: true,
+        mensaje: 'Licencia activada en este dispositivo.',
+        licencia: clave,
+        deviceId,
+        plan: encontrada.plan,
+        fechaVencimiento: encontrada.fechaVencimiento
+      });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Desvincular una licencia de su dispositivo (libera la clave para otro equipo).
+  if (urlPath === '/api/licencia/desvincular' && req.method === 'POST') {
+    try {
+      const data = await parseBody(req);
+      const clave = (data.clave || '').trim();
+      const deviceId = (data.deviceId || '').trim();
+      if (!clave || !deviceId) {
+        return sendJson(res, 400, { ok: false, error: 'Clave y deviceId son obligatorios.' });
+      }
+
+    if (!rateLimit(ipCliente(req), 10)) {
+      return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes. Intente de nuevo más tarde.' });
+    }
+      const pedidos = await leerTodosPedidos();
+      let encontrada = null;
+      let pedidoIdx = -1;
+      for (let i = 0; i < pedidos.length; i++) {
+        const lic = (pedidos[i].licencias || []).find(l => l.clave === clave);
+        if (lic) { encontrada = lic; pedidoIdx = i; break; }
+      }
+      if (!encontrada) {
+        return sendJson(res, 404, { ok: false, error: 'Clave de licencia no registrada.' });
+      }
+      if (encontrada.deviceId !== deviceId) {
+        return sendJson(res, 403, { ok: false, error: 'El deviceId no coincide con el vinculado.' });
+      }
+      encontrada.deviceId = null;
+      encontrada.activo = false;
+      encontrada.estado = 'pendiente';
+      try {
+        const pedidosJson = leerPedidosJson();
+        const pjIdx = pedidosJson.findIndex(p => p.id === pedidos[pedidoIdx].id);
+        if (pjIdx !== -1) {
+          pedidosJson[pjIdx].licencias = pedidos[pedidoIdx].licencias;
+          fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidosJson, null, 2), 'utf8');
+        }
+        const col = await coleccionPedidos();
+        if (col) {
+          await col.updateOne({ id: pedidos[pedidoIdx].id }, { $set: { licencias: pedidos[pedidoIdx].licencias } });
+        }
+      } catch {}
+      return sendJson(res, 200, { ok: true, mensaje: 'Licencia desvinculada del dispositivo.' });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Listado real de servidores WireGuard (desde VPN_SERVERS_JSON o data/servidores.json).
+  if (urlPath === '/api/vpn/servidores' && req.method === 'GET') {
+    const servidores = leerServidoresConfig();
+    const claves = cargarOGenerarClavesServidor();
+    const resultado = await Promise.all(servidores.map(async (s) => {
+      const latencia = await medirLatencia(s.healthUrl || s.endpoint || '');
+      return {
+        id: s.id,
+        nombre: s.nombre,
+        pais: s.pais,
+        ciudad: s.ciudad,
+        bandera: s.bandera || '',
+        endpoint: s.endpoint || null,
+        puerto: s.puerto || 51820,
+        estado: latencia !== null ? 'activo' : 'mantenimiento',
+        latenciaMs: latencia,
+        ipPool: s.ipPool || null,
+        dns: s.dns || '1.1.1.1,8.8.8.8',
+        publicKey: claves.publicKey
+      };
+    }));
+    return sendJson(res, 200, { ok: true, servidores: resultado });
+  }
+
+  // Generar archivo de configuración WireGuard (.conf) para un dispositivo autorizado.
+  if (urlPath === '/api/vpn/config' && req.method === 'GET') {
+    const qs = (req.url || '').split('?')[1] || '';
+    const params = new URLSearchParams(qs);
+    const clave = (params.get('clave') || '').trim();
+    const deviceId = (params.get('deviceId') || '').trim();
+    const servidorId = (params.get('servidor') || '').trim();
+    const clientPublicKey = (params.get('clientPublicKey') || '').trim();
+    if (!clave || !deviceId || !servidorId) {
+      return sendJson(res, 400, { ok: false, error: 'Clave, deviceId y servidor son obligatorios.' });
+    }
+    const pedidos = await leerTodosPedidos();
+    let encontrada = null;
+    for (const p of pedidos) {
+      const lic = (p.licencias || []).find(l => l.clave === clave);
+      if (lic) { encontrada = lic; break; }
+    }
+    if (!encontrada) {
+      return sendJson(res, 404, { ok: false, error: 'Clave de licencia no registrada.' });
+    }
+    if (encontrada.deviceId && encontrada.deviceId !== deviceId) {
+      return sendJson(res, 409, { ok: false, error: 'Licencia vinculada a otro dispositivo.' });
+    }
+    const ahora = new Date();
+    const vence = new Date(encontrada.fechaVencimiento);
+    if (vence <= ahora) {
+      return sendJson(res, 403, { ok: false, error: 'Licencia expirada.' });
+    }
+    const servidores = leerServidoresConfig();
+    const servidor = servidores.find(s => s.id === servidorId || s.endpoint === servidorId);
+    if (!servidor) {
+      return sendJson(res, 404, { ok: false, error: 'Servidor no encontrado.' });
+    }
+    const resultado = generarConfigWireGuard(clave, deviceId, servidor, clientPublicKey);
+    res.writeHead(200, {
+      'Content-Type': 'application/x-wireguard-config',
+      'Content-Disposition': `attachment; filename="kloud-vpn-${servidor.id}.conf"`,
+      'Access-Control-Allow-Origin': '*',
+      'X-Client-PublicKey': resultado.clientPublicKey
+    });
+    return res.end(resultado.conf);
+  }
+
+  // Estado real del servidor VPN (WireGuard): verifica conectividad contra el endpoint configurado.
   if (urlPath === '/api/vpn/estado-servidor' && req.method === 'GET') {
     const configurada = Boolean(WIREGUARD_ENDPOINT);
+    const endpoint = WIREGUARD_ENDPOINT || null;
+    let conectado = false;
+    let latenciaMs = null;
+    if (endpoint) {
+      latenciaMs = await medirLatencia(endpoint.replace(/^https?:\/\//, 'http://') + '/health');
+      conectado = latenciaMs !== null;
+    }
     return sendJson(res, 200, {
       ok: true,
       configurada,
-      endpoint: WIREGUARD_ENDPOINT || null,
+      endpoint,
       protocolo: 'WireGuard',
+      conectado,
+      latenciaMs,
       aviso: configurada
-        ? null
-        : 'Servidor VPN (WireGuard) no configurado en este entorno. Define WIREGUARD_ENDPOINT (ej. https://vpn.kloud.co:51820) y reinicia el backend.'
+        ? (conectado ? null : 'El endpoint de WireGuard está configurado pero no responde.')
+        : 'Servidor VPN (WireGuard) no configurado en este entorno. Define WIREGUARD_ENDPOINT y VPN_SERVERS_JSON (o data/servidores.json) y reinicia el backend.'
     });
+  }
+
+  // Limpieza/anónimización de comprobantes de pago antiguos (no-logs de navegación).
+  if (urlPath === '/api/vpn/limpieza-comprobantes' && req.method === 'POST') {
+    if (!requireAdminToken(req, res)) return;
+    try {
+      const data = await parseBody(req);
+      const diasAntiguedad = parseInt(data.diasAntiguedad || '90', 10) || 90;
+      const pedidos = await leerTodosPedidos();
+      const corte = new Date(Date.now() - diasAntiguedad * 24 * 60 * 60 * 1000);
+      let limpiados = 0;
+      for (const p of pedidos) {
+        if (p.comprobante && p.fechaComprobante && new Date(p.fechaComprobante) < corte) {
+          p.comprobante = { nombre: p.comprobante.nombre || 'comprobante', dataUrl: null, fecha: p.fechaComprobante, anonimizado: true };
+          limpiados++;
+        }
+      }
+      const col = await coleccionPedidos();
+      if (col) {
+        for (const p of pedidos) {
+          if (p.comprobante && p.comprobante.anonimizado) {
+            await col.updateOne({ id: p.id }, { $set: { comprobante: p.comprobante } });
+          }
+        }
+      } else {
+        const pedidosJson = leerPedidosJson();
+        let cambios = false;
+        for (const p of pedidos) {
+          const pj = pedidosJson.find(x => x.id === p.id);
+          if (pj && pj.comprobante && pj.comprobante.anonimizado) {
+            pj.comprobante = p.comprobante;
+            cambios = true;
+          }
+        }
+        if (cambios) fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidosJson, null, 2), 'utf8');
+      }
+      return sendJson(res, 200, { ok: true, limpiados, diasAntiguedad });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
   }
 
   // Servir archivos estáticos
   let filePath = path.join(ROOT_DIR, urlPath === '/' ? 'index.html' : decodeURIComponent(urlPath));
-  if (!filePath.startsWith(ROOT_DIR)) {
+  const filePathNormalizado = path.normalize(filePath);
+  if (!filePathNormalizado.startsWith(ROOT_DIR + path.sep) && filePathNormalizado !== ROOT_DIR) {
     res.writeHead(403);
     return res.end('Acceso denegado');
   }
+  filePath = filePathNormalizado;
 
   const segmentos = path.relative(ROOT_DIR, filePath).split(path.sep);
   const nombreArchivo = path.basename(filePath).toLowerCase();
-  const bloqueado = segmentos.some(s => s.startsWith('.') || s.toLowerCase() === 'data') ||
-    ['server.js', 'package.json', 'package-lock.json', 'render.yaml'].includes(nombreArchivo);
+  const bloqueado = segmentos.some(s => s === '..' || s.startsWith('.') || s.toLowerCase() === 'data') ||
+    ['server.js', 'package.json', 'package-lock.json', 'render.yaml', '.env', '.env.local', '.env.example'].includes(nombreArchivo);
   if (bloqueado) {
     res.writeHead(403);
     return res.end('Acceso denegado');
@@ -440,7 +1034,15 @@ const server = http.createServer(async (req, res) => {
       return res.end('Archivo no encontrado');
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer'
+    });
     res.end(content);
   });
 });

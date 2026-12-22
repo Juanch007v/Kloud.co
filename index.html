@@ -2139,10 +2139,11 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
 
     function agregarAlPaquete(nombre, botonEl) {
       if (!CATALOGO_SERVICIOS[nombre]) return;
-      if (!paquete.includes(nombre)) {
-        paquete.push(nombre);
-        guardarYRenderizarPaquete();
-      }
+       if (!paquete.includes(nombre)) {
+         paquete.push(nombre);
+         guardarYRenderizarPaquete();
+         fetch('/api/carrito-evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: 'Visitante', contacto: 'web', servicios: [nombre], total: 0 }) }).catch(() => {});
+       }
       if (botonEl) {
         const textoOriginal = botonEl.innerHTML;
         botonEl.innerHTML = '<i class="fa-solid fa-check"></i> <span data-i18n="carrito.btnAgregado">Agregado</span>';
