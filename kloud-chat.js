@@ -505,8 +505,24 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', () => {
+      try { init(); } catch (err) {
+        console.error('[Kloud Chat] Error al inicializar:', err);
+        const fb = document.getElementById('kc-btn-fallback');
+        if (fb) {
+          fb.style.display = 'flex';
+          fb.onclick = () => { window.location.href = 'https://wa.me/573001234567?text=Hola, me interesa saber más sobre los servicios de Kloud.co'; };
+        }
+      }
+    });
   } else {
-    init();
+    try { init(); } catch (err) {
+      console.error('[Kloud Chat] Error al inicializar:', err);
+      const fb = document.getElementById('kc-btn-fallback');
+      if (fb) {
+        fb.style.display = 'flex';
+        fb.onclick = () => { window.location.href = 'https://wa.me/573001234567?text=Hola, me interesa saber más sobre los servicios de Kloud.co'; };
+      }
+    }
   }
 })();
