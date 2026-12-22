@@ -221,7 +221,7 @@
 
   const CSS = `
 /* ===== Kloud Chat Widget ===== */
-#kc-root{--kc-primary:#38bdf8;--kc-bg:#0b0b0f;--kc-surface:#121218;--kc-text:#eaeef3;--kc-muted:#7a8290;--kc-border:#2a2f3a;--kc-radius:14px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:fixed;bottom:24px;right:24px;z-index:9999;pointer-events:none}
+#kc-root{--kc-primary:#38bdf8;--kc-bg:#0b0b0f;--kc-surface:#121218;--kc-text:#eaeef3;--kc-muted:#7a8290;--kc-border:#2a2f3a;--kc-radius:14px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:fixed!important;bottom:24px!important;right:24px!important;z-index:2147483647!important;pointer-events:none}
 #kc-root *{box-sizing:border-box}
 #kc-btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;background:linear-gradient(135deg,var(--kc-primary),#2563eb);color:#000;border:0;border-radius:50%;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(56,189,248,0.35);transition:transform .15s,box-shadow .15s}
 #kc-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(56,189,248,0.45)}
