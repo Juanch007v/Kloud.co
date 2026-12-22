@@ -77,92 +77,146 @@
     return null;
   }
 
+  // Contexto conversacional simple: recuerda el último tema consultado
+  let ultimoTema = null;
+
+  function detectarIdioma(texto) {
+
+  function detectarIdioma(texto) {
+    const es = texto.toLowerCase();
+    const palabrasEs = ['cómo', 'qué', 'cuál', 'cuáles', 'dónde', 'cuando', 'por qué', 'para qué', 'precio', 'pagar', 'servicio', 'demo', 'certificado', 'ssl', 'vpn', 'hosting', 'dominio', 'cloud', 'antivirus', 'horario', 'nequi', 'bancolombia', 'ayuda', 'hola', 'gracias', 'buenos', 'buenas'];
+    const palabrasEn = ['how', 'what', 'which', 'where', 'when', 'why', 'price', 'pay', 'service', 'demo', 'certificate', 'ssl', 'vpn', 'hosting', 'domain', 'cloud', 'antivirus', 'hours', 'help', 'hello', 'hi', 'thanks', 'good'];
+    let scoreEs = 0, scoreEn = 0;
+    for (const p of palabrasEs) if (es.includes(p)) scoreEs++;
+    for (const p of palabrasEn) if (es.includes(p)) scoreEn++;
+    return scoreEs >= scoreEn ? 'es' : 'en';
+  }
+
+  function normalizar(texto) {
+    return texto.toLowerCase()
+      .replace(/á/g, 'a').replace(/é/g, 'e').replace(/í/g, 'i').replace(/ó/g, 'o').replace(/ú/g, 'u')
+      .replace(/ñ/g, 'n').replace(/ü/g, 'u')
+      .replace(/[¿?¡!.,;:]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function contieneAlgunas(texto, palabras) {
+    const n = normalizar(texto);
+    return palabras.some(p => n.includes(normalizar(p)));
+  }
+
   function respuestaLocal(mensaje, lang) {
-    const m = mensaje.toLowerCase();
-    const cat = CATALOGO_LOCAL.es;
+    const m = normalizar(mensaje);
+    const raw = mensaje.toLowerCase();
+    const idiomaDetectado = lang === 'es' || lang === 'en' ? lang : detectarIdioma(raw);
+    const t = idiomaDetectado === 'es' ? (l, e) => l : (l, e) => e;
+    const cat = CATALOGO_LOCAL;
 
-    const temasPago = ['pago', 'pagar', 'cómo pago', 'como pago', 'metodo de pago', 'método de pago', 'nequi', 'bancolombia', 'tarjeta', 'transferencia'];
-    const temasHorario = ['horario', 'atención', 'atencion', 'soporte', 'ayuda', 'contacto', 'whatsapp', 'correo'];
-    const temasDominio = ['dominio', '.co', '.com', 'dominios', 'registro de dominio'];
-    const temasVpn = ['vpn', 'privada', 'ip', 'cifrado', 'wifi'];
-    const temasCloud = ['cloud', 'almacenamiento', 'nube', 'respaldos', 'backup', 'gb', 'tb'];
-    const temasSSL = ['ssl', 'https', 'candado', 'seguridad', 'certificado'];
-    const temasPrecio = ['precio', 'precios', 'plan', 'planes', 'cuesta', 'vale', 'costo', 'cotiza', 'cotización'];
-    const temasDemo = ['demo', 'prueba', 'pruebas', 'demostración', 'demostracion', 'simulación', 'simulacion', 'probar demo', 'modo demo'];
-    const temasCertificado = ['certificado', 'ssl', 'https', 'candado', 'que es ssl', 'qué es ssl', 'certificado ssl', 'certificado digital', 'seguridad web'];
-    const temasVerPagina = ['ver pagina', 'ver página', 'ver la página', 'ver la pagina', 'sitio web', 'web', 'página principal', 'pagina principal', 'kloud.co', 'home', 'inicio'];
-    const temasQueSon = ['qué son', 'que son', 'es una', 'es un', 'qué es', 'que es', 'significa', 'explicame', 'explícame', 'guía', 'guia'];
-    const temasGeneral = ['kloud', 'empresa', 'servicios', 'qué ofrecen', 'que ofrecen', 'qué hacen', 'que hacen', 'nosotros', 'quienes', 'quiénes'];
+    // --- Temas de demo ---
+    if (contieneAlgunas(m, ['demo', 'prueba', 'pruebas', 'demostracion', 'demostración', 'simulacion', 'simulación', 'probar demo', 'modo demo'])) {
+      ultimoTema = 'demo';
+      return t(
+        `Las pruebas demo son simulaciones gratuitas de nuestros servicios para que veas cómo funcionan antes de comprar.\n\n• Demo VPN: descarga el archivo .conf, ve el código QR WireGuard y prueba la conexión.\n• Demo Antivirus: gestiona hasta 3 dispositivos, escanea, pausa/retoma protección y renombra equipos.\n• Demo Dominio/Hosting: crea y previsualiza tu página en el "Creador de páginas".\n\nSon solo simulaciones de referencia. Para usar el servicio real, adquiere el plan en el catálogo y completa el pago.`,
+        `Demo tests are free simulations of our services so you can see how they work before buying.\n\n• Demo VPN: download the .conf file, view the WireGuard QR code and test the connection.\n• Demo Antivirus: manage up to 3 devices, scan, pause/resume protection and rename devices.\n• Demo Domain/Hosting: create and preview your page in the "Page Creator".\n\nThey are reference simulations only. To use the real service, purchase the plan in the catalog and complete the payment.`
+      );
+    }
 
-    if (temasDemo.some(t => m.includes(t))) {
-      if (lang === 'en') {
-        return `Las pruebas demo son simulaciones gratuitas de nuestros servicios para que veas cómo funcionan antes de comprar.\n\n• Demo VPN: descarga el archivo .conf, ve el código QR y prueba la conexión.\n• Demo Antivirus: gestiona hasta 3 dispositivos, escanea, pausa/retoma protección y renombra equipos.\n• Demo Dominio/Hosting: crea y previsualiza tu página en el "Creador de páginas".\n\nSon solo simulaciones de referencia. Para usar el servicio real, adquiere el plan en el catálogo y completa el pago.`;
-      }
-      return `Las pruebas demo son simulaciones gratuitas de nuestros servicios para que veas cómo funcionan antes de comprar.\n\n• Demo VPN: descarga el archivo .conf, ve el código QR WireGuard y prueba la conexión.\n• Demo Antivirus: gestiona hasta 3 dispositivos, escanea, pausa/retoma protección y renombra equipos.\n• Demo Dominio/Hosting: crea y previsualiza tu página en el "Creador de páginas".\n\nSon solo simulaciones de referencia. Para usar el servicio real, adquiere el plan en el catálogo y completa el pago.`;
+    // --- Certificado SSL ---
+    if (contieneAlgunas(m, ['certificado', 'ssl', 'https', 'candado', 'que es ssl', 'qué es ssl', 'certificado ssl', 'certificado digital', 'seguridad web', 'cifrado ssl'])) {
+      ultimoTema = 'ssl';
+      return t(
+        `Un certificado SSL (Secure Sockets Layer) es un archivo de seguridad que activa el candado HTTPS en tu sitio web.\n\n¿Para qué sirve?\n• Cifra la información entre tu web y los visitantes (256 bits).\n• Evita alertas de «sitio no seguro» en Chrome y otros navegadores.\n• Protege formularios de contacto, datos de login y pagos.\n• Mejora el SEO en Google y genera confianza en tus clientes.\n\nKloud.co incluye la instalación asistida y renovación anual guiada.`,
+        `An SSL certificate (Secure Sockets Layer) is a security file that activates the HTTPS padlock on your website.\n\nWhat is it for?\n• Encrypts information between your web and visitors (256-bit).\n• Avoids "not secure site" alerts in Chrome and other browsers.\n• Protects contact forms, login data and payments.\n• Improves SEO on Google and generates trust with your customers.\n\nKloud.co includes assisted installation and annual guided renewal.`
+      );
     }
-    if (temasCertificado.some(t => m.includes(t)) && !m.includes('precio') && !m.includes('cuesta') && !m.includes('vale')) {
-      if (lang === 'en') {
-        return `Un certificado SSL (Secure Sockets Layer) es un archivo de seguridad que activa el candado HTTPS en tu sitio web.\n\n¿Para qué sirve?\n• Cifra la información entre tu web y los visitantes (256 bits).\n• Evita alertas de «sitio no seguro» en Chrome y otros navegadores.\n• Protege formularios de contacto, datos de login y pagos.\n• Mejora el SEO en Google y genera confianza en tus clientes.\n\nKloud.co incluye la instalación asistida y renovación anual guiada.`;
-      }
-      return `Un certificado SSL (Secure Sockets Layer) es un archivo de seguridad que activa el candado HTTPS en tu sitio web.\n\n¿Para qué sirve?\n• Cifra la información entre tu web y los visitantes (256 bits).\n• Evita alertas de «sitio no seguro» en Chrome y otros navegadores.\n• Protege formularios de contacto, datos de login y pagos.\n• Mejora el SEO en Google y genera confianza en tus clientes.\n\nKloud.co incluye la instalación asistida y renovación anual guiada.`;
+
+    // --- Cómo ver la página ---
+    if (contieneAlgunas(m, ['ver pagina', 'ver página', 'ver la página', 'ver la pagina', 'sitio web', 'web', 'página principal', 'pagina principal', 'kloud.co', 'home', 'inicio', 'dónde ver', 'donde ver', 'cómo ver', 'como ver'])) {
+      ultimoTema = 'pagina';
+      return t(
+        `Puedes ver la página de Kloud.co en: https://juanch007v.github.io/Kloud.co/\n\nDesde allí puedes:\n• Explorar el catálogo de servicios (hosting, VPN, cloud, dominios, SSL, antivirus).\n• Armar tu paquete y solicitar cotización.\n• Probar las demos de cada servicio.\n• Contactarnos por WhatsApp o Instagram.\n\nEl panel de administración está en admin.html (solo para el administrador).`,
+        `You can view the Kloud.co page at: https://juanch007v.github.io/Kloud.co/\n\nFrom there you can:\n• Browse the service catalog (hosting, VPN, cloud, domains, SSL, antivirus).\n• Build your package and request a quote.\n• Try demos for each service.\n• Contact us via WhatsApp or Instagram.\n\nThe administration panel is at admin.html (administrator only).`
+      );
     }
-    if (temasVerPagina.some(t => m.includes(t)) || m.includes('dónde ver') || m.includes('donde ver') || m.includes('cómo ver') || m.includes('como ver')) {
-      if (lang === 'en') {
-        return `Puedes ver la página de Kloud.co en: https://juanch007v.github.io/Kloud.co/\n\nDesde allí puedes:\n• Explorar el catálogo de servicios (hosting, VPN, cloud, dominios, SSL, antivirus).\n• Armar tu paquete y solicitar cotización.\n• Probar las demos de cada servicio.\n• Contactarnos por WhatsApp o Instagram.\n\nEl panel de administración está en admin.html (solo para el administrador).`;
-      }
-      return `Puedes ver la página de Kloud.co en: https://juanch007v.github.io/Kloud.co/\n\nDesde allí puedes:\n• Explorar el catálogo de servicios (hosting, VPN, cloud, dominios, SSL, antivirus).\n• Armar tu paquete y solicitar cotización.\n• Probar las demos de cada servicio.\n• Contactarnos por WhatsApp o Instagram.\n\nEl panel de administración está en admin.html (solo para el administrador).`;
+
+    // --- Qué es Kloud.co / servicios generales ---
+    if (contieneAlgunas(m, ['qué son', 'que son', 'es una', 'es un', 'qué es', 'que es', 'significa', 'explícame', 'explicame', 'guía', 'guia', 'kloud', 'empresa', 'servicios', 'qué ofrecen', 'que ofrecen', 'qué hacen', 'que hacen', 'nosotros', 'quienes', 'quiénes'])) {
+      ultimoTema = 'general';
+      return t(
+        `Kloud.co es una plataforma de servicios digitales en Colombia que ofrece:\n\n• Hosting (web con SSD NVMe y SSL gratis)\n• VPN Personal y Familiar (WireGuard, sin registros)\n• Cloud Storage 100 GB y 1 TB (respaldo en la nube)\n• Dominios .co y .com (registro y DNS)\n• Certificado SSL (candado HTTPS)\n• Antivirus Premium (protección para hasta 3 dispositivos)\n\nCada servicio tiene una prueba demo gratuita para que lo conozcas antes de comprar.`,
+        `Kloud.co is a digital services platform in Colombia that offers:\n\n• Hosting (web with SSD NVMe and free SSL)\n• Personal and Family VPN (WireGuard, no logs)\n• Cloud Storage 100 GB and 1 TB (cloud backup)\n• .co and .com domains (registration and DNS)\n• SSL Certificate (HTTPS padlock)\n• Antivirus Premium (protection for up to 3 devices)\n\nEach service has a free demo test so you can get to know it before buying.`
+      );
     }
-    if (temasQueSon.some(t => m.includes(t)) && (m.includes('kloud') || m.includes('servicio') || m.includes('demo') || m.includes('certificado') || m.includes('vpn') || m.includes('hosting') || m.includes('dominio') || m.includes('cloud') || m.includes('antivirus') || m.includes('ssl'))) {
-      if (lang === 'en') {
-        return `Kloud.co es una plataforma de servicios digitales en Colombia que ofrece:\n\n• Hosting (web con SSD NVMe y SSL gratis)\n• VPN Personal y Familiar (WireGuard, sin registros)\n• Cloud Storage 100 GB y 1 TB (respaldo en la nube)\n• Dominios .co y .com (registro y DNS)\n• Certificado SSL (candado HTTPS)\n• Antivirus Premium (protección para hasta 3 dispositivos)\n\nCada servicio tiene una prueba demo gratuita para que lo conozcas antes de comprar.`;
-      }
-      return `Kloud.co es una plataforma de servicios digitales en Colombia que ofrece:\n\n• Hosting (web con SSD NVMe y SSL gratis)\n• VPN Personal y Familiar (WireGuard, sin registros)\n• Cloud Storage 100 GB y 1 TB (respaldo en la nube)\n• Dominios .co y .com (registro y DNS)\n• Certificado SSL (candado HTTPS)\n• Antivirus Premium (protección para hasta 3 dispositivos)\n\nCada servicio tiene una prueba demo gratuita para que lo conozcas antes de comprar.`;
+
+    // --- Saludos ---
+    if (contieneAlgunas(m, ['hola', 'buenas', 'buen día', 'buen dia', 'hey', 'hello', 'hi', 'buenas tardes', 'buenos días', 'buenos dias'])) {
+      ultimoTema = 'saludo';
+      return t(
+        `¡Hola! Soy el asistente de Kloud.co. Puedo ayudarte con:\n\n• Precios y planes de hosting, VPN, cloud, dominios, SSL y antivirus.\n• Cómo pagar (Nequi, Bancolombia, tarjeta).\n• Pruebas demo gratuitas de nuestros servicios.\n• Qué es un certificado SSL y para qué sirve.\n• Cómo ver y navegar la página web.\n• Horario de soporte (lun–vie 7am-12pm y 2pm-5pm, hora Colombia).\n\nEscríbeme lo que necesites saber.`,
+        `Hello! I'm the Kloud.co assistant. I can help you with:\n\n• Prices and plans for hosting, VPN, cloud, domains, SSL and antivirus.\n• How to pay (Nequi, Bancolombia, card).\n• Free demo tests of our services.\n• What an SSL certificate is and what it's for.\n• How to view and navigate the website.\n• Support hours (Mon–Fri 7am-12pm and 2pm-5pm, Colombia time).\n\nTell me what you need to know.`
+      );
     }
-    if (temasGeneral.some(t => m.includes(t)) || m.includes('hola') || m.includes('buenas') || m.includes('hey') || m.includes('buen día') || m.includes('buen dia')) {
-      if (lang === 'en') {
-        return `¡Hola! Soy el asistente de Kloud.co. Puedo ayudarte con:\n\n• Precios y planes de hosting, VPN, cloud, dominios, SSL y antivirus.\n• Cómo pagar (Nequi, Bancolombia, tarjeta).\n• Pruebas demo gratuitas de nuestros servicios.\n• Qué es un certificado SSL y para qué sirve.\n• Cómo ver y navegar la página web.\n• Horario de soporte (lun–vie 7am-12pm y 2pm-5pm, hora Colombia).\n\nEscríbeme lo que necesites saber.`;
-      }
-      return `¡Hola! Soy el asistente de Kloud.co. Puedo ayudarte con:\n\n• Precios y planes de hosting, VPN, cloud, dominios, SSL y antivirus.\n• Cómo pagar (Nequi, Bancolombia, tarjeta).\n• Pruebas demo gratuitas de nuestros servicios.\n• Qué es un certificado SSL y para qué sirve.\n• Cómo ver y navegar la página web.\n• Horario de soporte (lun–vie 7am-12pm y 2pm-5pm, hora Colombia).\n\nEscríbeme lo que necesites saber.`;
+
+    // --- Gracias / despedida ---
+    if (contieneAlgunas(m, ['gracias', 'thank you', 'thanks', 'adios', 'adiós', 'chao', 'bye', 'hasta luego', 'nos vemos'])) {
+      ultimoTema = 'despedida';
+      return t(
+        `¡De nada! Si tienes más dudas sobre Kloud.co, aquí estaré. También puedes escribirnos por WhatsApp o Instagram. ¡Que tengas un excelente día!`,
+        `You're welcome! If you have more questions about Kloud.co, I'm here. You can also write to us on WhatsApp or Instagram. Have a great day!`
+      );
     }
+
+    // --- Pago ---
+    if (contieneAlgunas(m, ['pago', 'pagar', 'cómo pago', 'como pago', 'metodo de pago', 'método de pago', 'nequi', 'bancolombia', 'tarjeta', 'transferencia'])) {
+      ultimoTema = 'pago';
+      return t(
+        `Aceptamos pagos por Nequi, Bancolombia y tarjeta. Tu servicio se activa una vez confirmamos el pago, normalmente el mismo día en menos de 2 horas en horario de atención.`,
+        `We accept payments via Nequi, Bancolombia and card. Your service is activated once we confirm the payment, usually the same day in less than 2 hours during support hours.`
+      );
+    }
+
+    // --- Horario / soporte ---
+    if (contieneAlgunas(m, ['horario', 'atención', 'atencion', 'soporte', 'ayuda', 'contacto', 'whatsapp', 'correo', 'cuando atienden', 'cuándo atienden'])) {
+      ultimoTema = 'horario';
+      return t(
+        `Atendemos lunes a viernes de 7am a 12pm y de 2pm a 5pm (hora Colombia). Escríbenos por WhatsApp o correo y te ayudamos.`,
+        `Support hours: Monday to Friday, 7am-12pm and 2pm-5pm (Colombia time). Write us on WhatsApp or email.`
+      );
+    }
+
+    // --- Precios generales ---
+    if (contieneAlgunas(m, ['precio', 'precios', 'plan', 'planes', 'cuesta', 'vale', 'costo', 'cotiza', 'cotización', 'cotizacion', 'cuanto cuesta', 'cuánto cuesta'])) {
+      ultimoTema = 'precios';
+      const items = Object.entries(cat.es).map(([nombre, s]) => `• ${nombre}: ${formatoPrecio(s.cop, s.usd, s.periodo, idiomaDetectado)}`).join('\n');
+      return t(
+        `Precios de referencia de Kloud.co:\n${items}\n\nPagos: Nequi, Bancolombia y tarjeta. Soporte: lun–vie 7am-12pm y 2pm-5pm (hora Colombia).`,
+        `Kloud.co service prices (reference):\n${items}\n\nPayments: Nequi, Bancolombia and card. Support: Mon–Fri 7am-12pm & 2pm-5pm (Colombia time).`
+      );
+    }
+
+    // --- Servicio específico ---
     const svc = buscarServicio(mensaje);
-      return lang === 'en'
-        ? 'We accept payments via Nequi, Bancolombia and card. Your service is activated once we confirm the payment.'
-        : 'Aceptamos pagos por Nequi, Bancolombia y tarjeta. Tu servicio se activa una vez confirmamos el pago, normalmente el mismo día en menos de 2 horas en horario de atención.';
-    }
-    if (temasHorario.some(t => m.includes(t))) {
-      return lang === 'en'
-        ? 'Support hours: Monday to Friday, 7am-12pm and 2pm-5pm (Colombia time). Write us on WhatsApp or email.'
-        : 'Atendemos lunes a viernes de 7am a 12pm y de 2pm a 5pm (hora Colombia). Escríbenos por WhatsApp o correo y te ayudamos.';
-    }
-    if (temasSSL.some(t => m.includes(t))) {
-      if (lang === 'en') {
-        return 'SSL availability depends on the plan contracted or it may be an additional security service. Check our catalog for details.';
-      }
-      return 'La disponibilidad de SSL depende del plan contratado o es un servicio de seguridad adicional. Consulta nuestro catálogo para más detalles.';
-    }
-    const svc = buscarServicio(mensaje);
-    if (svc && cat[svc]) {
-      const s = cat[svc];
-      const precio = formatoPrecio(s.cop, s.usd, s.periodo, lang);
-      const specs = lang === 'en' ? s.specs : s.specs;
-      const lista = specs.map(x => `• ${x}`).join('\n');
-      if (lang === 'en') {
-        return `${svc} — ${s.desc}\nPrice: ${precio}.\nIncludes:\n${lista}`;
-      }
-      return `${svc} — ${s.desc}\nPrecio: ${precio}.\nIncluye:\n${lista}`;
+    if (svc && cat.es[svc]) {
+      ultimoTema = svc;
+      const s = cat.es[svc];
+      const precio = formatoPrecio(s.cop, s.usd, s.periodo, idiomaDetectado);
+      const lista = s.specs.map(x => `• ${x}`).join('\n');
+      return t(
+        `${svc} — ${s.desc}\nPrecio: ${precio}.\nIncluye:\n${lista}`,
+        `${svc} — ${s.desc}\nPrice: ${precio}.\nIncludes:\n${lista}`
+      );
     }
 
-    if (temasPrecio.some(t => m.includes(t)) || m.includes('hosting') || m.includes('vpn') || m.includes('cloud') || m.includes('ssl')) {
-      const items = Object.entries(cat).map(([nombre, s]) => `• ${nombre}: ${formatoPrecio(s.cop, s.usd, s.periodo, lang)}`).join('\n');
-      if (lang === 'en') {
-        return `Kloud.co service prices (reference):\n${items}\n\nPayments: Nequi, Bancolombia and card. Support: Mon–Fri 7am-12pm & 2pm-5pm (Colombia time).`;
-      }
-      return `Precios de referencia de Kloud.co:\n${items}\n\nPagos: Nequi, Bancolombia y tarjeta. Soporte: lun–vie 7am-12pm y 2pm-5pm (hora Colombia).`;
-    }
-
-    return lang === 'en'
-      ? "I don't have that information. Write us on WhatsApp to confirm."
-      : 'No tengo ese dato. Escríbenos por WhatsApp para confirmarlo.';
+    // --- Fallback mejorado con sugerencias según contexto ---
+    const sugerencias = t(
+      'Temas que puedo responder: pruebas demo, certificado SSL, precios, pagos, horario de soporte, cómo ver la página, y detalles de cada servicio (hosting, VPN, cloud, dominios, antivirus). ¿Sobre qué te gustaría saber?',
+      'Topics I can answer: demo tests, SSL certificate, prices, payments, support hours, how to view the page, and details of each service (hosting, VPN, cloud, domains, antivirus). What would you like to know?'
+    );
+    return t(
+      `No tengo esa información específica. ${sugerencias}\n\nTambién puedes escribirnos por WhatsApp para confirmarlo directamente.`,
+      `I don't have that specific information. ${sugerencias}\n\nYou can also write to us on WhatsApp to confirm directly.`
+    );
   }
 
   const CSS = `
