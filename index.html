@@ -2667,19 +2667,10 @@
               }, 2000);
             });
 
-            // Botón: Gestionar dispositivos
-            card.querySelector('.btn-antivirus-demo-dispositivos').addEventListener('click', () => {
-              const modalDemo = document.getElementById('modalDemoServicio');
-              const bodyDemo = document.getElementById('demoServicioBody');
-              const titleDemo = document.getElementById('demoServicioTitulo');
-              const badgeDemo = document.getElementById('demoServicioBadge');
-              titleDemo.textContent = nombre;
-              badgeDemo.textContent = t('simulacion.demo');
-              badgeDemo.style.background = 'rgba(56,189,248,0.15)';
-              badgeDemo.style.color = '#38bdf8';
-              modalDemo.style.display = 'flex';
-              abrirGestionDispositivosAV(bodyDemo, modalDemo, titleDemo, `${licencia}`, nombre);
-            });
+             // Botón: Gestionar dispositivos
+             card.querySelector('.btn-antivirus-demo-dispositivos').addEventListener('click', () => {
+               window.open('panel-antivirus.html?licencia=' + encodeURIComponent(licencia) + '&plan=' + encodeURIComponent(nombre), '_blank');
+             });
 
             // Botón: Revalidar licencia / Reportar incidencia
             const btnRevalidar = document.createElement('button');

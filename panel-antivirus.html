@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kloud.co — Panel Antivirus Premium</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: #0a0a0a; color: #f8fafc; min-height: 100vh; }
+    .topbar { height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; background: #0f172a; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand i { color: #8b5cf6; }
+    .btn-volver { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-volver:hover { border-color: rgba(139,92,246,0.5); background: rgba(139,92,246,0.15); }
+    .badge-demo { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: rgba(139,92,246,0.15); color: #c4b5fd; font-weight: 600; border: 1px solid rgba(139,92,246,0.3); }
+    .badge-protegido { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: rgba(34,197,94,0.15); color: #22c55e; font-weight: 600; border: 1px solid rgba(34,197,94,0.3); }
+    .main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 16px; }
+    .btn { padding: 8px 14px; border-radius: 8px; border: none; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: #8b5cf6; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .progress { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: #8b5cf6; border-radius: 3px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+    .pill-activo { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .pill-pausado { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .pill-pendiente { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .device-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .device-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .device-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .device-btns button { flex: 1 1 0; min-width: 0; padding: 6px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .history-item { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; justify-content: space-between; font-size: 0.75rem; }
+    input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; font-size: 0.85rem; box-sizing: border-box; }
+    @media (max-width: 640px) { .device-grid { grid-template-columns: 1fr; } .device-btns button { flex: 1 1 45%; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><i class="fa-solid fa-shield-halved"></i> Kloud.co — Antivirus Premium</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="badge-demo">DEMO · SIMULACIÓN</span>
+      <span class="badge-protegido" id="badgeEstado">Protegido</span>
+      <a href="index.html" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver a servicios</a>
+    </div>
+  </div>
+
+  <div class="main" id="app"></div>
+
+  <script>
+    const VIOLET = '#8b5cf6';
+    const VIOLET_BG = 'rgba(139, 92, 246, 0.12)';
+    const VIOLET_BORDER = 'rgba(139, 92, 246, 0.3)';
+    const AV_MAX = 3;
+
+    const params = new URLSearchParams(window.location.search);
+    const licencia = params.get('licencia') || 'SEC-AV-KVTTAQW7';
+    const plan = params.get('plan') || 'Antivirus Premium';
+
+    const DISPOSITIVOS_INICIALES = [
+      { id: 'd1', nombre: 'Laptop-Juan', tipo: 'PC', so: 'Windows 11 23H2', ip: '192.168.1.45', agente: '2.4.1', ultimoEscaneo: 'Hoy 10:30', amenazas: 0, proteccionActiva: true, estado: 'activo' },
+      { id: 'd2', nombre: 'iPhone-Maria', tipo: 'iOS', so: 'iOS 17.4', ip: '192.168.1.82', agente: '2.4.1', ultimoEscaneo: 'Ayer 18:15', amenazas: 0, proteccionActiva: true, estado: 'activo' },
+      { id: 'd3', nombre: 'PC-Oficina', tipo: 'PC', so: 'Windows 10 22H2', ip: '192.168.1.12', agente: '2.3.8', ultimoEscaneo: 'Hace 3 días', amenazas: 2, proteccionActiva: false, estado: 'pendiente' }
+    ];
+    const HISTORIAL_INICIAL = [
+      { accion: 'alta', nombre: 'Laptop-Juan', fecha: '2024-12-20 09:15' },
+      { accion: 'alta', nombre: 'iPhone-Maria', fecha: '2024-12-20 09:16' },
+      { accion: 'alta', nombre: 'PC-Oficina', fecha: '2024-12-20 09:17' }
+    ];
+
+    function cargarDispositivos(key) { try { const d = JSON.parse(localStorage.getItem('av_dispositivos_' + key)); return Array.isArray(d) ? d : [...DISPOSITIVOS_INICIALES]; } catch { return [...DISPOSITIVOS_INICIALES]; } }
+    function guardarDispositivos(key, d) { localStorage.setItem('av_dispositivos_' + key, JSON.stringify(d)); }
+    function cargarHistorial(key) { try { const h = JSON.parse(localStorage.getItem('av_historial_' + key)); return Array.isArray(h) ? h : [...HISTORIAL_INICIAL]; } catch { return [...HISTORIAL_INICIAL]; } }
+    function guardarHistorial(key, h) { localStorage.setItem('av_historial_' + key, JSON.stringify(h)); }
+    function agregarHistorial(key, accion, nombre) { const h = cargarHistorial(key); h.unshift({ accion, nombre, fecha: new Date().toLocaleString('es-CO') }); if (h.length > 20) h.pop(); guardarHistorial(key, h); }
+    function tipoIcono(tipo) { return tipo === 'PC' ? '💻' : tipo === 'Mac' ? '🍎' : tipo === 'Android' ? '📱' : '📱'; }
+
+    let dispositivos = cargarDispositivos(licencia);
+    let historial = cargarHistorial(licencia);
+
+    const app = document.getElementById('app');
+
+    function render() {
+      const enUso = dispositivos.length;
+      const cupoDisponible = enUso < AV_MAX;
+      const protegidos = dispositivos.filter(d => d.proteccionActiva).length;
+
+      app.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);">
+          <div>
+            <strong style="font-size:1.15rem;color:#f8fafc;">Administración de dispositivos</strong>
+            <div style="font-size:0.78rem;color:#94a3b8;">${plan} · <code style="color:#c4b5fd;">${licencia}</code></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a href="index.html" class="btn btn-ghost" style="font-size:0.8rem;"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <div class="card" style="flex:1;min-width:180px;padding:14px;">
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">Dispositivos: ${enUso} de 3 en uso</div>
+            <div class="progress"><div class="progress-fill" style="width:${(enUso / AV_MAX) * 100}%;"></div></div>
+          </div>
+          <div class="card" style="flex:1;min-width:180px;padding:14px;">
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">Estado general</div>
+            <div style="font-size:0.85rem;font-weight:600;color:#f8fafc;">${protegidos} protegido${protegidos !== 1 ? 's' : ''} · ${enUso - protegidos} sin protección</div>
+          </div>
+          <div class="card" style="flex:1;min-width:180px;padding:14px;">
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">Último escaneo</div>
+            <div style="font-size:0.85rem;color:#f8fafc;">${new Date().toLocaleDateString('es-CO')}</div>
+          </div>
+          <div class="card" style="flex:1;min-width:180px;padding:14px;">
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">Amenazas</div>
+            <div style="font-size:0.85rem;color:#22c55e;font-weight:600;">0</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+          ${cupoDisponible
+            ? `<button type="button" id="btn-agregar" class="btn btn-primary" style="font-size:0.8rem;"><i class="fa-solid fa-plus"></i> Agregar dispositivo</button>`
+            : `<span style="color:#fca5a5;font-size:0.75rem;padding:8px 14px;border-radius:8px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);display:inline-flex;align-items:center;gap:6px;"><i class="fa-solid fa-triangle-exclamation"></i> Cupo completo: desvincula un dispositivo antes de agregar otro.</span>`
+          }
+          <button type="button" id="btn-escanear-todos" class="btn btn-ghost" style="font-size:0.8rem;border-color:${VIOLET_BORDER};color:${VIOLET};"><i class="fa-solid fa-magnifying-glass"></i> Escanear todos los dispositivos</button>
+          <button type="button" id="btn-restablecer" class="btn btn-ghost" style="font-size:0.8rem;"><i class="fa-solid fa-rotate-left"></i> Restablecer demo</button>
+        </div>
+
+        <div class="device-grid">
+          ${dispositivos.map(d => `
+            <div class="device-card">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;border-radius:10px;background:${VIOLET_BORDER};display:flex;align-items:center;justify-content:center;color:${VIOLET};font-size:1.2rem;">${tipoIcono(d.tipo)}</div>
+                <div style="flex:1;">
+                  <div style="font-weight:600;color:#f8fafc;font-size:0.9rem;">${d.nombre}</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;">${d.tipo} · ${d.so}</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;">IP: ${d.ip}</div>
+                </div>
+                <div class="pill ${d.proteccionActiva ? 'pill-activo' : d.estado === 'pendiente' ? 'pill-pendiente' : 'pill-pausado'}">
+                  ${d.proteccionActiva ? 'Protección activa' : d.estado === 'pendiente' ? 'Pendiente' : 'Protección pausada'}
+                </div>
+              </div>
+              <div class="device-btns">
+                <button type="button" class="gd-btn-escanear" data-id="${d.id}"><i class="fa-solid fa-magnifying-glass"></i> Escanear</button>
+                <button type="button" class="gd-btn-detalles" data-id="${d.id}"><i class="fa-solid fa-eye"></i> Ver detalles</button>
+                <button type="button" class="gd-btn-renombrar" data-id="${d.id}"><i class="fa-solid fa-pen"></i> Renombrar</button>
+                <button type="button" class="gd-btn-proteccion" data-id="${d.id}"><i class="fa-solid ${d.proteccionActiva ? 'fa-pause' : 'fa-play'}"></i> ${d.proteccionActiva ? 'Pausar' : 'Reanudar'}</button>
+                <button type="button" class="gd-btn-quitar" data-id="${d.id}"><i class="fa-solid fa-trash"></i> Desvincular</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;">
+          <div style="font-size:0.8rem;color:#cbd5e1;font-weight:600;margin-bottom:10px;">Actividad reciente</div>
+          <div style="font-size:0.75rem;color:#94a3b8;line-height:1.6;">
+            ${historial.length > 0
+              ? historial.map(h => `<div class="history-item"><span style="color:#cbd5e1;"><i class="fa-solid fa-clock-rotate-left" style="color:#64748b;"></i> ${h.accion === 'alta' ? 'Dispositivo agregado' : h.accion === 'desvincular' ? 'Dispositivo desvinculado' : h.accion} <strong style="color:#f8fafc;">${h.nombre}</strong></span><span style="color:#475569;">${h.fecha}</span></div>`).join('')
+              : '<div style="color:#94a3b8;">Sin actividad registrada.</div>'}
+          </div>
+        </div>
+      `;
+
+      // Eventos
+      if (cupoDisponible) {
+        document.getElementById('btn-agregar').onclick = () => {
+          const nombre = prompt('Nombre del dispositivo:');
+          if (!nombre || !nombre.trim()) return;
+          const tipo = 'PC';
+          const nuevo = { id: 'd' + Date.now(), nombre: nombre.trim(), tipo, so: 'Windows 11 23H2', ip: '192.168.1.' + Math.floor(100 + Math.random() * 150), agente: '2.4.1', ultimoEscaneo: 'Nunca', amenazas: 0, proteccionActiva: true, estado: 'activo' };
+          dispositivos.push(nuevo);
+          guardarDispositivos(licencia, dispositivos);
+          agregarHistorial(licencia, 'alta', nombre.trim());
+          render();
+        };
+      }
+
+      document.getElementById('btn-escanear-todos').onclick = () => {
+        const btn = document.getElementById('btn-escanear-todos');
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Escaneando...';
+        btn.disabled = true;
+        setTimeout(() => {
+          dispositivos.forEach(d => { d.ultimoEscaneo = 'Ahora'; d.amenazas = 0; d.proteccionActiva = true; });
+          guardarDispositivos(licencia, dispositivos);
+          agregarHistorial(licencia, 'escaneo', 'todos los dispositivos');
+          render();
+        }, 1200);
+      };
+
+      document.getElementById('btn-restablecer').onclick = () => {
+        dispositivos = [...DISPOSITIVOS_INICIALES];
+        historial = [...HISTORIAL_INICIAL];
+        guardarDispositivos(licencia, dispositivos);
+        guardarHistorial(licencia, historial);
+        render();
+      };
+
+      document.querySelectorAll('.gd-btn-detalles').forEach(btn => {
+        btn.onclick = () => alert('Dispositivo: ' + dispositivos.find(d => d.id === btn.dataset.id)?.nombre);
+      });
+
+      document.querySelectorAll('.gd-btn-escanear').forEach(btn => {
+        btn.onclick = () => {
+          const d = dispositivos.find(x => x.id === btn.dataset.id);
+          if (!d) return;
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+          btn.disabled = true;
+          setTimeout(() => {
+            d.ultimoEscaneo = 'Ahora'; d.amenazas = 0; d.proteccionActiva = true;
+            guardarDispositivos(licencia, dispositivos);
+            agregarHistorial(licencia, 'escaneo', d.nombre);
+            render();
+          }, 1200);
+        };
+      });
+
+      document.querySelectorAll('.gd-btn-renombrar').forEach(btn => {
+        btn.onclick = () => {
+          const d = dispositivos.find(x => x.id === btn.dataset.id);
+          if (!d) return;
+          const nuevo = prompt('Nuevo nombre:', d.nombre);
+          if (nuevo && nuevo.trim()) {
+            d.nombre = nuevo.trim();
+            guardarDispositivos(licencia, dispositivos);
+            agregarHistorial(licencia, 'renombra', nuevo.trim());
+            render();
+          }
+        };
+      });
+
+      document.querySelectorAll('.gd-btn-proteccion').forEach(btn => {
+        btn.onclick = () => {
+          const d = dispositivos.find(x => x.id === btn.dataset.id);
+          if (!d) return;
+          d.proteccionActiva = !d.proteccionActiva;
+          guardarDispositivos(licencia, dispositivos);
+          agregarHistorial(licencia, d.proteccionActiva ? 'proteccionReanudada' : 'proteccionPausada', d.nombre);
+          render();
+        };
+      });
+
+      document.querySelectorAll('.gd-btn-quitar').forEach(btn => {
+        btn.onclick = () => {
+          if (!confirm('¿Desvincular este dispositivo de la licencia?')) return;
+          const idx = dispositivos.findIndex(x => x.id === btn.dataset.id);
+          if (idx !== -1) {
+            const nombre = dispositivos[idx].nombre;
+            dispositivos.splice(idx, 1);
+            guardarDispositivos(licencia, dispositivos);
+            agregarHistorial(licencia, 'desvincular', nombre);
+            render();
+          }
+        };
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
