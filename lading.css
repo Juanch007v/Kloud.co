@@ -554,6 +554,10 @@ body.layout-app {
     border-color: rgba(196, 181, 253, 0.45);
 }
 
+.destacado-card-antivirus {
+    border-color: rgba(253, 164, 175, 0.45);
+}
+
 .destacado-precio strong {
     display: block;
     font-size: 17px;
