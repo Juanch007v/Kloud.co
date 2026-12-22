@@ -426,10 +426,17 @@ async function savePedido(pedido) {
   guardarPedidoJson(pedido);
 }
 
-function sendJson(res, status, data) {
+function sendJson(res, status, data, opciones = {}) {
   const origen = reqActual && reqActual.headers.origin;
-  const permitidos = ['http://localhost:3000', 'https://localhost:3000'];
-  const corsOrigin = permitidos.includes(origen || '') ? origen : 'null';
+  const esAdmin = Boolean(opciones.requiereAdmin);
+  // CORS: endpoints públicos reflejan el origen (o '*'), admin exige origen permitido si hay token configurado.
+  let corsOrigin = '*';
+  if (esAdmin && ADMIN_TOKEN) {
+    const permitidos = ['http://localhost:3000', 'https://localhost:3000'];
+    corsOrigin = permitidos.includes(origen || '') ? origen : 'null';
+  } else if (origen && origen !== 'null') {
+    corsOrigin = origen;
+  }
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
@@ -463,8 +470,9 @@ function parseBody(req) {
 }
 
 const server = http.createServer(async (req, res) => {
-  reqActual = req;
-  const urlPath = (req.url || '/').split('?')[0];
+  try {
+    reqActual = req;
+    const urlPath = (req.url || '/').split('?')[0];
 
   if (req.method === 'OPTIONS') {
     return sendJson(res, 204, {});
@@ -477,7 +485,7 @@ const server = http.createServer(async (req, res) => {
 
   if (urlPath === '/api/pedidos' && req.method === 'GET') {
     if (!requireAdminToken(req, res)) return;
-    return sendJson(res, 200, { ok: true, pedidos: await readPedidos() });
+    return sendJson(res, 200, { ok: true, pedidos: await readPedidos() }, { requiereAdmin: true });
   }
 
   if (urlPath === '/api/pedidos' && req.method === 'POST') {
@@ -587,7 +595,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado al actualizar.' });
       }
       actualizado = await emitirLicenciasVpn(actualizado, await leerTodosPedidos());
-      return sendJson(res, 200, { ok: true, pedido: actualizado });
+      return sendJson(res, 200, { ok: true, pedido: actualizado }, { requiereAdmin: true });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
@@ -641,6 +649,40 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // Consultar estado de un pedido específico (público, sin token de admin).
+  if (urlPath.match(/^\/api\/pedidos\/([^\/]+)$/) && req.method === 'GET') {
+    try {
+      const id = urlPath.split('/')[3];
+      const pedido = await buscarPedidoPorId(id);
+      if (!pedido) {
+        return sendJson(res, 404, { ok: false, error: 'Pedido no encontrado.' });
+      }
+      return sendJson(res, 200, {
+        ok: true,
+        pedido: {
+          id: pedido.id,
+          fecha: pedido.fecha,
+          estado: pedido.estado,
+          servicios: pedido.servicios,
+          total: pedido.total,
+          moneda: pedido.moneda,
+          metodoPago: pedido.metodoPago,
+          fechaPago: pedido.fechaPago,
+          licencias: (pedido.licencias || []).map(l => ({
+            clave: l.clave,
+            plan: l.plan,
+            estado: l.estado,
+            fechaVencimiento: l.fechaVencimiento,
+            activo: l.activo,
+            deviceId: l.deviceId || null
+          }))
+        }
+      });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
   // Sincronizar estado desde el panel admin (PATCH /api/pedidos/:id).
   if (urlPath.match(/^\/api\/pedidos\/([^\/]+)$/) && req.method === 'PATCH') {
     if (!requireAdminToken(req, res)) return;
@@ -660,7 +702,7 @@ const server = http.createServer(async (req, res) => {
       }
       const conIp = await emitirLicenciasVpn(actualizado, await leerTodosPedidos());
       const final = conIp === actualizado ? actualizado : await actualizarPedidoPorId(conIp.id, { licencias: conIp.licencias });
-      return sendJson(res, 200, { ok: true, pedido: final });
+      return sendJson(res, 200, { ok: true, pedido: final }, { requiereAdmin: true });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
@@ -1004,7 +1046,7 @@ const server = http.createServer(async (req, res) => {
         }
         if (cambios) fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidosJson, null, 2), 'utf8');
       }
-      return sendJson(res, 200, { ok: true, limpiados, diasAntiguedad });
+      return sendJson(res, 200, { ok: true, limpiados, diasAntiguedad }, { requiereAdmin: true });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
@@ -1045,6 +1087,11 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(content);
   });
+  } catch (err) {
+    if (!res.writableEnded) {
+      return sendJson(res, 500, { ok: false, error: 'Error interno del servidor.' });
+    }
+  }
 });
 
 server.listen(PORT, () => {
