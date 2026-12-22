@@ -544,9 +544,10 @@ body.layout-app {
     color: #0b1220;
     background: #c4b5fd;
 }
-.destacado-promo-seguridad {
+.destacado-promo.destacado-promo-seguridad {
     background: #fda4af;
     color: #0b1220;
+    border-color: #fda4af;
 }
 
 .destacado-card-promo {
