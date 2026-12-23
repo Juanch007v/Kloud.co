@@ -3593,4 +3593,4 @@ p, li, .card-desc {
 }
 
 /* WhatsApp flotante: forzar visibilidad */
-.btn-whatsapp-flotante, a.btn-whatsapp-flotante { position: fixed !important; left: 20px !important; bottom: 20px !important; z-index: 9999 !important; display: flex !important; visibility: visible !important; opacity: 1 !important; }
+.btn-whatsapp-flotante, a.btn-whatsapp-flotante { position: fixed !important; left: 20px !important; bottom: 20px !important; z-index: 2147483647 !important; display: flex !important; visibility: visible !important; opacity: 1 !important; }
