@@ -190,7 +190,11 @@ const dict = {
       resumenMensuales: 'Mensuales: {total}/mes',
       resumenAnuales: 'Anuales: {total}/año',
       btnAgregado: 'Agregado',
-      itemPrecio: '{cop} {periodo} · ≈ ${usd} USD'
+      itemPrecio: '{cop} {periodo} · ≈ ${usd} USD',
+      cerrar: 'Cerrar',
+      verCatalogo: 'Ver catálogo',
+      omitidos: 'Se omitieron {n} servicios no válidos.',
+      btnCotizar: 'Solicitar cotización'
     },
 
     // ---------- WhatsApp flotante ----------
@@ -1062,7 +1066,11 @@ const dict = {
       resumenMensuales: 'Monthly: {total}/month',
       resumenAnuales: 'Yearly: {total}/year',
       btnAgregado: 'Added',
-      itemPrecio: '{cop} {periodo} · ≈ ${usd} USD'
+      itemPrecio: '{cop} {periodo} · ≈ ${usd} USD',
+      cerrar: 'Close',
+      verCatalogo: 'View catalog',
+      omitidos: '{n} invalid services were skipped.',
+      btnCotizar: 'Request a quote'
     },
 
     // ---------- WhatsApp flotante ----------

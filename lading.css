@@ -1882,6 +1882,7 @@ body.layout-app {
     background: #0a0a0c;
     border-left: 1px solid var(--border);
     z-index: 11000;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     transition: right 0.28s ease;
@@ -1931,6 +1932,8 @@ body.layout-app {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    position: relative;
+    z-index: 1;
 }
 
 .carrito-vacio {
@@ -1946,6 +1949,45 @@ body.layout-app {
 .carrito-vacio i { font-size: 32px; color: #3f3f46; }
 .carrito-vacio p { font-weight: 600; color: #ffffff; font-size: 14px; }
 .carrito-vacio span { font-size: 12.5px; }
+
+.carrito-aviso {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #fde68a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.carrito-vacio-acciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.btn-carrito-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-carrito-accion:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); }
+
+.btn-carrito-catalogo { background: #2563eb; border-color: #2563eb; }
+.btn-carrito-catalogo:hover { background: #1d4ed8; }
 
 .carrito-item {
     border: 1px solid var(--border);
@@ -1982,6 +2024,8 @@ body.layout-app {
     border-top: 1px solid var(--border);
     padding: 18px 20px 22px;
     background: #060608;
+    position: relative;
+    z-index: 1;
 }
 
 .carrito-resumen { margin-bottom: 12px; }
@@ -2016,6 +2060,25 @@ body.layout-app {
 }
 
 .btn-vaciar-paquete:hover { color: #fda4af; }
+
+.btn-cotizar-paquete {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+    color: #e0f2fe;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.btn-cotizar-paquete:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.7); }
 
 /* =====================
    FOOTER
