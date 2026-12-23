@@ -2396,6 +2396,11 @@ body.layout-app {
         overflow-x: auto;
         padding-bottom: 8px;
         scrollbar-width: none;
+        position: sticky;
+        top: 64px;
+        z-index: 150;
+        background: var(--bg);
+        padding-top: 8px;
     }
     .filtros::-webkit-scrollbar { display: none; }
 
@@ -2405,6 +2410,8 @@ body.layout-app {
         font-size: 13px;
         flex-shrink: 0;
     }
+
+    .servicio-card { padding: 16px; }
 
     .moneda-toggle { 
       display: flex !important;
@@ -2443,8 +2450,8 @@ body.layout-app {
     .carrito-drawer { max-width: 100%; width: 100%; }
 
     /* Footer móvil */
-    .main-footer { padding: 24px 16px 56px; }
-    .footer-container { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
+    .main-footer { padding: 24px 16px 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+    .footer-container { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; display: flex; flex-direction: column; align-items: center; }
     .footer-brand { justify-self: center; text-align: center; }
     .copyright { justify-self: center; }
     .footer-links { justify-self: center; justify-content: center; flex-wrap: wrap; gap: 10px 14px; }
@@ -3584,3 +3591,6 @@ p, li, .card-desc {
     from { opacity: 0; transform: translateY(20px) scale(0.95); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* WhatsApp flotante: forzar visibilidad */
+.btn-whatsapp-flotante, a.btn-whatsapp-flotante { position: fixed !important; left: 20px !important; bottom: 20px !important; z-index: 9999 !important; display: flex !important; visibility: visible !important; opacity: 1 !important; }
