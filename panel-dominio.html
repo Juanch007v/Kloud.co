@@ -452,33 +452,79 @@
 </div>
 
 <script>
+    console.log('[panel-dominio] script iniciado', location.href);
     /* ========================================================================
        CONFIGURACIÓN INICIAL Y DATOS DEL DOMINIO
        ======================================================================== */
-    const params = new URLSearchParams(location.search);
+    /* ========================================================================
+       HIDRATACIÓN DE DATOS DEL DOMINIO (con fallback demo)
+       Lee de query params, hash, sessionStorage y localStorage. Si falta todo,
+       aplica un objeto demo coherente (DEMO · SIMULACIÓN) y rellena banner +
+       campos de registro sin dejar huecos. Todo protegido con try/catch.
+       ======================================================================== */
+    const DEMO_DEFAULT = {
+      dominio: 'mi-proyecto.com',
+      plan: 'Dominio .com',
+      orden: 'KLD-' + String(Math.floor(1000 + Math.random() * 9000)),
+      precio: '$45.500 COP / año · ≈ $12.99 USD',
+      registrado: new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }),
+      vence: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }),
+      registradoRaw: new Date(),
+      venceRaw: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+    };
+
     const PLANES = {
       'Dominio .com': { precio: '$45.500 COP / año · ≈ $12.99 USD', ext: '.com', nota: 'extensión comercial' },
       'Dominio .co': { precio: '$66.500 COP / año · ≈ $18.99 USD', ext: '.co', nota: 'extensión colombiana' }
     };
-    const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Dominio .com';
-    const plan = PLANES[planNombre];
-    const ordenId = params.get('orden') || 'KLD-' + Math.floor(Math.random()*9000+1000);
-    const dominio = params.get('dominio') || `mi-proyecto${plan.ext}`;
-    const hoy = new Date();
-    const vencimiento = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-    const formatoFecha = f => f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
 
     const $ = id => document.getElementById(id);
-    $('topDominio').textContent = dominio;
-    $('heroDominio').textContent = dominio;
-    $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} (${plan.nota}) · Registrado`;
-    $('heroVencimiento').textContent = `Vence el ${formatoFecha(vencimiento)} · Precio ${plan.precio}`;
-    $('datoDominio').textContent = dominio;
-    $('datoPlan').textContent = planNombre;
-    $('datoOrden').textContent = ordenId;
-    $('datoPrecio').textContent = plan.precio;
-    $('datoRegistro').textContent = formatoFecha(hoy);
-    $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
+    const formatoFecha = f => f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    function leerDatosDominio() {
+      try {
+        const params = new URLSearchParams(location.search);
+        const hash = new URLSearchParams(location.hash.replace('#', ''));
+        const fuentes = [
+          () => ({ dominio: params.get('dominio'), plan: params.get('plan'), orden: params.get('orden') }),
+          () => ({ dominio: hash.get('dominio'), plan: hash.get('plan'), orden: hash.get('orden') }),
+          () => { try { const s = sessionStorage.getItem('kloudDominioDemo'); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
+          () => { try { const s = localStorage.getItem('kloudDominioDemo'); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+        ];
+        for (const leer of fuentes) {
+          const d = leer();
+          if (d && (d.dominio || d.plan || d.orden)) return d;
+        }
+      } catch (e) {
+        console.error('hidratación URL/storage:', e);
+      }
+      return null;
+    }
+
+    const datos = leerDatosDominio() || { ...DEMO_DEFAULT };
+    try { sessionStorage.setItem('kloudDominioDemo', JSON.stringify(datos)); } catch (e) { console.error('guardar demo sessionStorage:', e); }
+
+    const planNombre = (datos.plan && PLANES[datos.plan]) ? datos.plan : 'Dominio .com';
+    const plan = PLANES[planNombre];
+    const dominio = datos.dominio || `mi-proyecto${plan.ext}`;
+    const ordenId = datos.orden || DEMO_DEFAULT.orden;
+    const hoy = datos.registradoRaw || new Date();
+    const vencimiento = datos.venceRaw || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+
+    try {
+      $('topDominio').textContent = dominio;
+      $('heroDominio').textContent = dominio;
+      $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} (${plan.nota}) · Registrado`;
+      $('heroVencimiento').textContent = `Vence el ${formatoFecha(vencimiento)} · Precio ${plan.precio}`;
+      $('datoDominio').textContent = dominio;
+      $('datoPlan').textContent = planNombre;
+      $('datoOrden').textContent = ordenId;
+      $('datoPrecio').textContent = plan.precio;
+      $('datoRegistro').textContent = formatoFecha(hoy);
+      $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
+    } catch (e) {
+      console.error('rellenar campos dominio:', e);
+    }
 
     function mostrarMensaje(texto) {
       $('demoMsg').textContent = '✓ ' + texto;
@@ -521,7 +567,7 @@
        ======================================================================== */
     const STORAGE_KEY = 'kloudDominio_' + ordenId;
     function cargarEstado() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { console.error('cargarEstado:', e); return {}; }
     }
     function guardarEstado(e) { localStorage.setItem(STORAGE_KEY, JSON.stringify(e)); }
     let estado = cargarEstado();
@@ -722,7 +768,7 @@
 </head>
 <body>
 ${bloquesHtml}
-<footer>${escapar(s.titulo)} · Hecho con Kloud.co (demo) · ${dominio}</footer>
+<footer>${s.titulo ? escapar(s.titulo) + ' · ' : ''}Hecho con Kloud.co (demo)</footer>
 </body>
 </html>`;
     }
@@ -733,7 +779,7 @@ ${bloquesHtml}
       switch (b.tipo) {
         case 'hero':
           return `<section class="hero" id="blk-${b.id}">
-            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${esc(b.contenido.color || s.color || '#38bdf8')};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml ? b.contenido.tituloHtml : esc(b.contenido.titulo || s.titulo)}</h1>
+            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${esc(b.contenido.color || s.color || '#38bdf8')};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml ? b.contenido.tituloHtml : esc((b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.titulo : ((s.titulo != null ? s.titulo : '')))}</h1>
             <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${b.contenido.subtituloHtml ? b.contenido.subtituloHtml : esc(b.contenido.subtitulo || s.subtitulo)}</h2>
             <p contenteditable data-blk="${b.id}" data-field="descripcion">${b.contenido.descripcionHtml ? b.contenido.descripcionHtml : esc(b.contenido.descripcion || s.descripcion)}</p>
             ${b.contenido.btnTexto ? `<a href="${esc(b.contenido.btnUrl || '#')}" class="btn-big" style="${esc(b.contenido.btnStyle || '')}">${esc(b.contenido.btnTexto)}</a>` : ''}
@@ -943,7 +989,7 @@ ${bloquesHtml}
       const field = editable.dataset.field;
       const b = estado.sitio.bloques.find(x => x.id === blkId);
       if (!b) return;
-      if (field === 'titulo') { b.contenido.titulo = editable.textContent; b.contenido.tituloHtml = editable.innerHTML; estado.sitio.titulo = editable.textContent; }
+      if (field === 'titulo') { b.contenido.titulo = editable.textContent; b.contenido.tituloHtml = editable.innerHTML; estado.sitio.titulo = editable.textContent; syncSitioInputs(); }
       else if (field === 'subtitulo') { b.contenido.subtitulo = editable.textContent; b.contenido.subtituloHtml = editable.innerHTML; estado.sitio.subtitulo = editable.textContent; }
       else if (field === 'descripcion') { b.contenido.descripcion = editable.textContent; b.contenido.descripcionHtml = editable.innerHTML; estado.sitio.descripcion = editable.textContent; }
       guardarEstado(estado);
@@ -1025,7 +1071,7 @@ ${bloquesHtml}
     // --- Inputs del builder ---
     function syncSitioInputs() {
       const s = estado.sitio;
-       $('sitioTitulo').value = s.titulo;
+       $('sitioTitulo').value = (s.titulo != null ? s.titulo : '');
        $('sitioSubtitulo').value = s.subtitulo;
        $('sitioDescripcion').value = s.descripcion;
        $('sitioColor').value = s.color;
@@ -1236,10 +1282,11 @@ ${bloquesHtml}
         scheduleCanvasFormatBar();
       });
     });
+    $('btnCerrarPreview').onclick = () => {
       modalPreview.classList.remove('activo');
       framePreview.src = 'about:blank';
       URL.revokeObjectURL(framePreview.src || '');
-    });
+    };
     modalPreview.addEventListener('click', e => { if (e.target === modalPreview) { modalPreview.classList.remove('activo'); framePreview.src = 'about:blank'; } });
 
     $('btnPreviewExport').onclick = () => {
@@ -1374,7 +1421,7 @@ ${bloquesHtml}
         case 'set':
           if (args[0] === 'title') {
             const t = cmd.replace(/^set\s+title\s+/i, '').replace(/"/g, '');
-            estado.sitio.titulo = t || 'Mi Sitio Web';
+            estado.sitio.titulo = t;
           } else if (args[0] === 'subtitle-color') {
             estado.sitio.colorSecundario = args[1] || '#8b5cf6';
           } else if (args[0] === 'color') {
