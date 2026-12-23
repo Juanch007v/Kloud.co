@@ -13,8 +13,8 @@ HOSTING PRO - $70.000 COP/mes
 
 VPN PERSONAL - $17.500 COP/mes
 - 1 dispositivo
-- Más de 50 servidores
-- Sin límite de velocidad
+- Servidores WireGuard propios (lista en la extensión)
+- Sin límite de velocidad impuesto por la app
 
 VPN FAMILIAR - $35.000 COP/mes
 - 5 dispositivos

@@ -699,6 +699,11 @@
       detalle.innerHTML = html;
       modal.style.display = 'flex';
 
+      // Mostrar guía de activación VPN si el paquete incluye servicio VPN
+      const guiaVpn = document.getElementById('modalExitoGuiaVpn');
+      const tieneVpn = cotizacion.servicios && cotizacion.servicios.some(s => String(s.nombre || '').toLowerCase().includes('vpn'));
+      if (guiaVpn) guiaVpn.style.display = tieneVpn ? 'block' : 'none';
+
       // Sección de comprobante de pago (opcional, para marcar el pedido como realizado)
       const pagoSection = document.getElementById('modalExitoPago');
       const inputComprobante = document.getElementById('inputComprobante');
@@ -955,6 +960,20 @@
         </div>
         <div id="comprobanteEstado" style="font-size:12.5px;color:#9ca3af;margin-top:10px;min-height:18px;"></div>
       </div>
+
+      <!-- Guía de activación VPN (solo si el paquete incluye VPN) -->
+      <div id="modalExitoGuiaVpn" style="display:none;margin-top:16px;text-align:left;padding:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.2);border-radius:10px;">
+        <p style="font-size:13px;color:#38bdf8;margin:0 0 10px;font-weight:700;">🔐 Próximos pasos para activar tu VPN Personal</p>
+        <ol style="font-size:12.5px;color:#cbd5e1;padding-left:18px;margin:0 0 10px;">
+          <li><strong>Guarda tu clave:</strong> recibirás una clave <code>KLD-VPN-XXXXXX</code> por WhatsApp/correo tras confirmar el pago.</li>
+          <li><strong>Instala WireGuard:</strong> descarga la app oficial desde wireguard.com (PC, Mac, Android o iOS).</li>
+          <li><strong>Vincula tu dispositivo:</strong> abre la extensión Kloud.co VPN, ingresa tu clave y pulsa "Validar".</li>
+          <li><strong>Descarga el perfil:</strong> elige un servidor y descarga el archivo <code>.conf</code> (o escanea el QR con el móvil).</li>
+          <li><strong>Importa y conecta:</strong> abre el archivo <code>.conf</code> en la app WireGuard y activa el túnel.</li>
+        </ol>
+        <p style="font-size:11.5px;color:#94a3b8;margin:0;">La extensión no monta túneles por sí sola: el perfil .conf se usa en la app oficial de WireGuard.</p>
+      </div>
+
       <button type="button" class="btn btn-primary modal-exito-close" id="btnCerrarModalExito">Entendido</button>
     </div>
   </div>

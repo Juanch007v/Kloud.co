@@ -5,7 +5,7 @@
   <title>Kloud.co VPN</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { width: 320px; background: #0a0a0a; color: #f8fafc; }
+    body { width: 360px; background: #0a0a0a; color: #f8fafc; overflow-y: auto; }
     .header {
       padding: 16px;
       background: linear-gradient(135deg, #0f172a, #111827);
@@ -29,20 +29,44 @@
     }
     input:checked + .slider { background: #22c55e; }
     input:checked + .slider:before { transform: translateX(20px); }
-    .content { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    input:disabled + .slider { background: #475569; cursor: not-allowed; }
+    .content { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
     .row {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 12px; border-radius: 10px;
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
       font-size: 0.85rem;
     }
+    .label { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; display: block; }
     select, input[type="text"] {
       width: 100%; padding: 8px 10px; border-radius: 8px;
       background: #111827; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14);
       font-size: 0.82rem; outline: none;
     }
-    .label { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; display: block; }
+    select option { background: #111827; color: #e2e8f0; }
+    .btn-group { display: flex; gap: 8px; }
+    button {
+      flex: 1; padding: 8px 12px; border-radius: 8px; border: none;
+      background: rgba(56,189,248,0.15); color: #38bdf8; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: rgba(100,116,139,0.2); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+    button.danger { background: rgba(248,113,113,0.15); color: #fca5a5; border: 1px solid rgba(248,113,113,0.3); }
+    #apiAviso { font-size: 0.72rem; color: #fca5a5; background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.2); border-radius: 8px; padding: 8px 10px; display: none; }
+    #infoSuscripcion { font-size: 0.72rem; color: #cbd5e1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 10px; display: none; }
+    #deviceInfo { font-size: 0.72rem; color: #cbd5e1; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); border-radius: 8px; padding: 8px 10px; display: none; margin-top: 8px; }
+    #deviceIdDisplay { color: #38bdf8; font-family: ui-monospace, monospace; }
+    .conf-box { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.72rem; color: #e2e8f0; display: none; max-height: 200px; overflow: auto; margin-top: 8px; }
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; display: none; }
+    #qrImage { border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; background: #fff; }
+    .pasos { margin-top: 10px; padding: 10px 12px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2); border-radius: 10px; display: none; }
+    .pasos h4 { font-size: 0.85rem; color: #38bdf8; margin-bottom: 6px; }
+    .pasos ol { font-size: 0.75rem; color: #cbd5e1; padding-left: 18px; }
+    .pasos li { margin-bottom: 4px; line-height: 1.4; }
+    .pasos li strong { color: #f8fafc; }
     .footer { padding: 10px 16px 14px; text-align: center; font-size: 0.72rem; color: #64748b; }
+    code { color: #38bdf8; background: rgba(56,189,248,0.15); padding: 1px 4px; border-radius: 4px; font-size: 0.75rem; }
   </style>
 </head>
 <body>
@@ -64,9 +88,7 @@
     <div>
       <span class="label">Servidor</span>
       <select id="servidorSelect">
-        <option value="us-mia-01.kloud.co">🇺🇸 Miami (us-mia-01)</option>
-        <option value="co-bog-01.kloud.co">🇨🇴 Bogotá (co-bog-01)</option>
-        <option value="es-mad-01.kloud.co">🇪🇸 Madrid (es-mad-01)</option>
+        <option value="">Cargando servidores…</option>
       </select>
     </div>
 
@@ -75,10 +97,19 @@
     </div>
     <div style="display:flex;gap:8px;">
       <input type="text" id="licenciaInput" placeholder="Ej: KLD-VPN-GSZ62C" style="flex:1;">
-      <button type="button" id="btnValidarLicencia" style="padding:8px 12px;border-radius:8px;border:1px solid #38bdf8;background:rgba(56,189,248,0.15);color:#38bdf8;font-weight:700;font-size:0.82rem;cursor:pointer;">Validar</button>
+      <button type="button" id="btnValidarLicencia">Validar</button>
+      <button type="button" id="btnDesvincular" class="secondary" style="display:none;">Desvincular</button>
     </div>
-    <div id="apiAviso" style="font-size:0.72rem;color:#fca5a5;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:8px;padding:8px 10px;display:none;"></div>
-    <div id="infoSuscripcion" style="font-size:0.72rem;color:#cbd5e1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:8px 10px;display:none;"></div>
+    <div id="apiAviso"></div>
+    <div id="infoSuscripcion"></div>
+    <div id="deviceInfo">
+      <strong>Device ID:</strong> <span id="deviceIdDisplay">—</span>
+    </div>
+
+    <div>
+      <span class="label">Clave pública WireGuard (opcional, para generar .conf)</span>
+      <input type="text" id="clientPublicKeyInput" placeholder="Tu públicaKey de WireGuard (deja vacío si no tienes)">
+    </div>
 
     <div class="row">
       <span>Kill Switch automático</span>
@@ -95,9 +126,31 @@
         <span class="slider"></span>
       </label>
     </div>
+
+    <div id="ipInfo">Sin túnel activo</div>
+
+    <div class="btn-group" style="margin-top:8px;">
+      <button type="button" id="btnDescargarConf" disabled>Descargar .conf</button>
+      <button type="button" id="btnCopiarConf" disabled class="secondary">Copiar</button>
+    </div>
+
+    <div class="conf-box" id="confPreview"></div>
+    <div class="qr-box" id="qrContainer">
+      <div><strong>Escanea con la app WireGuard (iOS/Android)</strong></div>
+      <img id="qrImage" width="160" height="160" alt="QR configuración">
+    </div>
+
+    <div class="pasos" id="pasosContainer">
+      <h4>Guía de activación (WireGuard)</h4>
+      <ol>
+        <li><strong>Copia la clave</strong> <code id="pasoClave">—</code> mostrada arriba.</li>
+        <li><strong>Elige un servidor</strong> y pulsa <strong>Descargar .conf</strong> (o escanea el QR con la app móvil).</li>
+        <li><strong>Importa el perfil</strong> en la app oficial de WireGuard (PC, Mac, Android o iOS) y actívalo.</li>
+      </ol>
+    </div>
   </div>
 
-  <div class="footer" id="ipInfo">Sin túnel activo</div>
+  <div class="footer" id="ipInfoFooter">Sin túnel activo</div>
   <script src="popup.js"></script>
 </body>
 </html>

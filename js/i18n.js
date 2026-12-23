@@ -294,7 +294,64 @@ const dict = {
         escaneando: 'Escaneando sistema...',
         escaneoCompleto: 'Escaneo completado sin amenazas',
         proteccionTiempoReal: 'Protección en tiempo real: ON',
-        dispositivosGestionados: 'Dispositivos bajo licencia:'
+        dispositivosGestionados: 'Dispositivos bajo licencia:',
+        gestionDispositivos: {
+          titulo: 'Administración de dispositivos',
+          volver: 'Volver al resumen',
+          cerrar: 'Cerrar',
+          dispositivosUso: 'Dispositivos: {n} de 3 en uso',
+          agregarDispositivo: '+ Agregar dispositivo',
+          cupoCompleto: 'Cupo completo: desvincula un dispositivo antes de agregar otro.',
+          escanearTodos: 'Escanear todos los dispositivos',
+          restablecerDemo: 'Restablecer demo',
+          historial: 'Actividad reciente',
+          sinHistorial: 'Sin actividad registrada.',
+          detalle: {
+            titulo: 'Detalles del dispositivo',
+            so: 'Sistema operativo',
+            ip: 'IP local',
+            agente: 'Versión del agente',
+            ultimoEscaneo: 'Último escaneo',
+            amenazas: 'Amenazas detectadas',
+            proteccion: 'Protección en tiempo real'
+          },
+          accion: {
+            detalles: 'Ver detalles',
+            escanear: 'Escanear',
+            pausar: 'Pausar protección',
+            reanudar: 'Reanudar protección',
+            renombrar: 'Renombrar',
+            desvincular: 'Desvincular',
+            guardar: 'Guardar',
+            cancelar: 'Cancelar'
+          },
+          nuevo: {
+            nombre: 'Nombre del dispositivo',
+            tipo: 'Tipo de dispositivo',
+            pc: 'PC',
+            mac: 'Mac',
+            android: 'Android',
+            ios: 'iOS'
+          },
+          estado: {
+            activo: 'Activo',
+            pendiente: 'Pendiente'
+          },
+          proteccion: {
+            activa: 'Activa',
+            pausada: 'Pausada'
+          },
+          mensaje: {
+            dispositivoAgregado: 'Dispositivo agregado correctamente.',
+            dispositivoDesvinculado: 'Dispositivo desvinculado. Cupo liberado.',
+            dispositivoRenombrado: 'Dispositivo renombrado.',
+            proteccionPausada: 'Protección pausada.',
+            proteccionReanudada: 'Protección reanudada.',
+            escaneoIniciado: 'Escaneo iniciado en {nombre}.',
+            escaneoCompletado: 'Escaneo completado en {nombre}.',
+            demoRestablecida: 'Datos restablecidos a valores iniciales.'
+          }
+        }
       },
       hosting: {
         activo: 'Activo · Demo',
@@ -368,9 +425,9 @@ const dict = {
         desc: 'Navega cifrado en redes Wi-Fi públicas, protege tu IP al jugar o estudiar y accede sin bloqueos geográficos.',
         specs: [
           'Licencia activa para 1 dispositivo (PC, Mac, Android o iOS)',
-          'Acceso a +50 servidores globales optimizados',
-          'Ancho de banda ilimitado y baja latencia',
-          'Política estricta de cero registros de navegación',
+          'Servidores WireGuard propios (lista en la extensión)',
+          'Sin límite de velocidad impuesto por la app',
+          'Cero registros de navegación en el túnel VPN',
           'Activación rápida con guía paso a paso'
         ]
       },
@@ -1106,7 +1163,64 @@ const dict = {
         escaneando: 'Scanning system...',
         escaneoCompleto: 'Scan completed - no threats',
         proteccionTiempoReal: 'Real-time protection: ON',
-        dispositivosGestionados: 'Licensed devices:'
+        dispositivosGestionados: 'Licensed devices:',
+        gestionDispositivos: {
+          titulo: 'Device administration',
+          volver: 'Back to summary',
+          cerrar: 'Close',
+          dispositivosUso: 'Devices: {n} of 3 in use',
+          agregarDispositivo: '+ Add device',
+          cupoCompleto: 'Full quota: unlink a device before adding another.',
+          escanearTodos: 'Scan all devices',
+          restablecerDemo: 'Reset demo',
+          historial: 'Recent activity',
+          sinHistorial: 'No activity recorded.',
+          detalle: {
+            titulo: 'Device details',
+            so: 'Operating system',
+            ip: 'Local IP',
+            agente: 'Agent version',
+            ultimoEscaneo: 'Last scan',
+            amenazas: 'Threats detected',
+            proteccion: 'Real-time protection'
+          },
+          accion: {
+            detalles: 'View details',
+            escanear: 'Scan',
+            pausar: 'Pause protection',
+            reanudar: 'Resume protection',
+            renombrar: 'Rename',
+            desvincular: 'Unlink',
+            guardar: 'Save',
+            cancelar: 'Cancel'
+          },
+          nuevo: {
+            nombre: 'Device name',
+            tipo: 'Device type',
+            pc: 'PC',
+            mac: 'Mac',
+            android: 'Android',
+            ios: 'iOS'
+          },
+          estado: {
+            activo: 'Active',
+            pendiente: 'Pending'
+          },
+          proteccion: {
+            activa: 'Active',
+            pausada: 'Paused'
+          },
+          mensaje: {
+            dispositivoAgregado: 'Device added successfully.',
+            dispositivoDesvinculado: 'Device unlinked. Quota freed.',
+            dispositivoRenombrado: 'Device renamed.',
+            proteccionPausada: 'Protection paused.',
+            proteccionReanudada: 'Protection resumed.',
+            escaneoIniciado: 'Scan started on {nombre}.',
+            escaneoCompletado: 'Scan completed on {nombre}.',
+            demoRestablecida: 'Data reset to initial values.'
+          }
+        }
       },
       hosting: {
         activo: 'Active · Demo',
@@ -1180,9 +1294,9 @@ const dict = {
         desc: 'Browse encrypted on public Wi-Fi networks, protect your IP while gaming or studying, and access without geographic blocks.',
         specs: [
           'Active license for 1 device (PC, Mac, Android or iOS)',
-          'Access to +50 optimized global servers',
-          'Unlimited bandwidth and low latency',
-          'Strict zero browsing logs policy',
+          'Own WireGuard servers (list in the extension)',
+          'No speed limit imposed by the app',
+          'Zero browsing logs in the VPN tunnel',
           'Quick activation with step-by-step guide'
         ]
       },
@@ -1625,13 +1739,9 @@ function t(path, params) {
   }
   // Normaliza: catalogoServicios['Hosting Básico'].specs[0] → catalogoServicios.Hosting Básico.specs.0
   let normalized = String(path)
-    // Primero: cierra bracket+comilla seguido de . o [ o fin → inserta . si hay continuación
-    .replace(/['"]\]\s*(?=\.|\[)/g, '.')
-    // Segundo: abre bracket+comilla precedido de identificador → inserta . antes
-    .replace(/(?<=[a-zA-Z0-9_])\[['"]/g, '.')
-    // Tercero: limpia comillas y brackets restantes
+    .replace(/['"]\]\s*(?=[\.\[])/g, '.')
+    .replace(/\[['"]/g, '.')
     .replace(/['"]\]/g, '')
-    .replace(/\[['"]/g, '')
     .replace(/\]\s*\.\s*\[/g, '.')
     .replace(/\]\s*\./g, '.')
     .replace(/\.\s*\[/g, '.')

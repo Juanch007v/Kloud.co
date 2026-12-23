@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kloud.co — Antivirus Premium</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0b10;
+      --panel: #14151f;
+      --panel-2: #1a1c28;
+      --border: rgba(255,255,255,0.07);
+      --border-strong: rgba(255,255,255,0.13);
+      --text: #e6e8f0;
+      --muted: #9aa0b4;
+      --muted-2: #6b7280;
+      --violet: #8b5cf6;
+      --violet-soft: rgba(139,92,246,0.14);
+      --violet-border: rgba(139,92,246,0.38);
+      --green: #22c55e;
+      --green-soft: rgba(34,197,94,0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245,158,11,0.14);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 20px 64px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px; flex: 0 0 auto;
+      background: var(--violet-soft); border: 1px solid var(--violet-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--violet); font-size: 1.15rem;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 1.02rem; font-weight: 700; letter-spacing: 0.1px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge-demo {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.4px;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(139,92,246,0.12); color: #c4b5fd;
+      border: 1px solid rgba(139,92,246,0.28); text-transform: lowercase;
+    }
+    .brand-license { font-size: 0.72rem; color: var(--muted-2); margin-top: 2px; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-strong); text-decoration: none; cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--violet-border); background: var(--violet-soft); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      background: var(--green-soft); color: #86efac; border: 1px solid rgba(34,197,94,0.28);
+      white-space: nowrap;
+    }
+    .status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
+    .status-pill.partial { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+    .status-pill.partial .dot { box-shadow: 0 0 0 3px rgba(245,158,11,0.18); }
+    .status-pill.none { background: rgba(239,68,68,0.12); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+    .status-pill.none .dot { box-shadow: 0 0 0 3px rgba(239,68,68,0.18); }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; min-width: 0;
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; letter-spacing: 0.2px; }
+    .kpi-icon { font-size: 0.95rem; color: var(--muted-2); }
+    .kpi-icon.green { color: var(--green); }
+    .kpi-value { font-size: 0.88rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .kpi-value.small { font-size: 0.82rem; font-weight: 500; color: #c7cad6; }
+    .kpi-bottom { display: flex; align-items: baseline; gap: 7px; }
+    .big-num { font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--green); }
+    .unit { font-size: 0.78rem; color: var(--muted); }
+    .progress.thin { height: 5px; margin-top: 2px; }
+    .progress {
+      height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--violet); border-radius: 999px; transition: width 0.4s; }
+
+    .actions {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 16px; margin-bottom: 24px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: 0.15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--violet); color: #fff; border: 1px solid var(--violet); }
+    .btn-primary:hover { background: #9b6bff; border-color: #9b6bff; }
+    .btn-primary:disabled { opacity: 0.6; cursor: default; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.04); color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.08); }
+    .cupo {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.76rem; color: var(--muted); font-weight: 500;
+    }
+    .cupo i { color: var(--muted-2); }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .section-title { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+    .section-title i { color: var(--violet); }
+    .count-chip {
+      font-size: 0.7rem; font-weight: 700; color: #c4b5fd;
+      background: var(--violet-soft); border: 1px solid var(--violet-border);
+      padding: 2px 9px; border-radius: 999px;
+    }
+
+    .device-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+    .device-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 13px; min-width: 0;
+    }
+    .device-top { display: flex; align-items: flex-start; gap: 12px; }
+    .device-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .device-info { flex: 1; min-width: 0; }
+    .device-name { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .device-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+      font-size: 0.68rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill.on { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34,197,94,0.28); }
+    .pill.off { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+    .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .device-status { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .device-status .safe { color: #86efac; }
+    .device-status .pausado { color: #fcd34d; }
+    .device-actions { display: flex; gap: 6px; }
+    .act {
+      flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+      align-items: center; gap: 5px; padding: 9px 4px; cursor: pointer;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--muted); font-family: inherit;
+      transition: 0.15s;
+    }
+    .act:hover { border-color: var(--violet-border); background: var(--violet-soft); color: var(--text); }
+    .act-ico { font-size: 0.95rem; }
+    .act-label { font-size: 0.6rem; font-weight: 600; text-align: center; line-height: 1.15; white-space: nowrap; }
+    .act-danger:hover { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); color: #fca5a5; }
+
+    .accordion {
+      margin-top: 16px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .accordion-head {
+      display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+      cursor: pointer; user-select: none; transition: 0.15s;
+    }
+    .accordion-head:hover { background: rgba(255,255,255,0.02); }
+    .accordion-head .ico { color: var(--violet); font-size: 0.95rem; }
+    .accordion-head .txt { font-size: 0.86rem; font-weight: 700; flex: 1; }
+    .accordion-head .chev { color: var(--muted-2); font-size: 0.75rem; transition: transform 0.2s; }
+    .accordion.open .chev { transform: rotate(180deg); }
+    .accordion-body { display: none; padding: 0 16px 14px; }
+    .accordion.open .accordion-body { display: block; }
+    .activity-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem; color: #c7cad6;
+    }
+    .activity-item .a-ico { font-size: 0.8rem; flex: 0 0 auto; }
+    .activity-item .a-ico.green { color: var(--green); }
+    .activity-item .a-ico.muted { color: var(--muted-2); }
+    .activity-item .a-text { flex: 1; min-width: 0; }
+    .activity-empty { padding: 12px 0; font-size: 0.8rem; color: var(--muted-2); }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translate(-50%, -12px);
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 11px 18px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5); opacity: 0; pointer-events: none;
+      transition: 0.25s; z-index: 3000;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5,6,10,0.72);
+      backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 2000;
+    }
+    .modal-backdrop.abierto { display: flex; }
+    .modal-card {
+      background: var(--panel-2); border: 1px solid var(--border-strong);
+      border-radius: 18px; width: 100%; max-width: 440px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .modal-head h3 { font-size: 0.98rem; font-weight: 700; }
+    .modal-x { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+    .modal-x:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    .modal-body { padding: 18px; }
+    .modal-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 0 18px 18px; }
+    .f-label { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+    .f-input {
+      width: 100%; padding: 11px 13px; border-radius: 10px; font-size: 0.88rem;
+      background: var(--panel); border: 1px solid var(--border-strong); color: var(--text);
+      font-family: inherit;
+    }
+    .f-input:focus { outline: none; border-color: var(--violet-border); box-shadow: 0 0 0 3px var(--violet-soft); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+    .detail-item .d-label { font-size: 0.7rem; color: var(--muted-2); margin-bottom: 3px; }
+    .detail-item .d-val { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+    .detail-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .detail-hero .device-icon { width: 52px; height: 52px; font-size: 1.3rem; }
+
+    @media (max-width: 900px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: 1fr; }
+      .cupo { margin-left: 0; width: 100%; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .device-actions { flex-wrap: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-text">
+          <div class="brand-title">
+            Kloud.co / Antivirus Premium
+            <span class="badge-demo">simulacion.demo</span>
+          </div>
+          <div class="brand-license">SEC-AV-K2XF0HGO</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="index.html#catalogo"><i class="fa-solid fa-arrow-left"></i> Volver al catálogo</a>
+        <span class="status-pill" id="statusPill"><span class="dot"></span><span>Demo en ejecución · <span id="statusText">Protegido</span></span></span>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="actions">
+      <button class="btn-primary" id="btnScanAll"><i class="fa-solid fa-magnifying-glass"></i> Escanear todos los dispositivos</button>
+      <button class="btn-secondary" id="btnReset"><i class="fa-solid fa-rotate-right"></i> Restablecer demo</button>
+      <span class="cupo" id="cupoText"><i class="fa-solid fa-circle-info"></i> <span id="cupoLabel">Cupo completo (3/3)</span></span>
+    </section>
+
+    <div class="section-head">
+      <div class="section-title"><i class="fa-solid fa-mobile-screen-button"></i> Dispositivos <span class="count-chip" id="deviceCount">3</span></div>
+    </div>
+    <section class="device-grid" id="deviceGrid"></section>
+
+    <div class="accordion" id="accordion">
+      <div class="accordion-head" id="accordionHead">
+        <i class="fa-solid fa-clock-rotate-left ico"></i>
+        <span class="txt">Actividad reciente</span>
+        <i class="fa-solid fa-chevron-down chev"></i>
+      </div>
+      <div class="accordion-body" id="accordionBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <script>
+    const VIOLET = '#8b5cf6';
+    const AV_MAX = 3;
+    const LICENCIA_DEMO = 'SEC-AV-K2XF0HGO';
+    const FECHA_INICIAL_ESCANEO = '23/12/2026, 7:17 a. m.';
+
+    const params = new URLSearchParams(window.location.search);
+    const licencia = params.get('licencia') || LICENCIA_DEMO;
+
+    function hashClave(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) { h = ((h << 5) + h) + str.charCodeAt(i); h = h & h; }
+      return String(h >>> 0);
+    }
+    const ESTADO_KEY = 'kloud_av2_' + hashClave(licencia);
+
+    const DISPOSITIVOS_INICIALES = [
+      { id: 'd1', nombre: 'Laptop-Juan', tipo: 'PC', so: 'Windows 11 23H2', ip: '192.168.1.45', agente: '2.4.1', ultimoEscaneo: 'Hace 10 min', amenazas: 0, proteccionActiva: true },
+      { id: 'd2', nombre: 'iPhone-Maria', tipo: 'iOS', so: 'iOS 17.4', ip: '192.168.1.78', agente: '1.8.3', ultimoEscaneo: 'Hace 2 horas', amenazas: 0, proteccionActiva: true },
+      { id: 'd3', nombre: 'PC-Oficina', tipo: 'PC', so: 'Windows 10 22H2', ip: '192.168.1.102', agente: '2.4.1', ultimoEscaneo: 'Hace 1 día', amenazas: 0, proteccionActiva: true }
+    ];
+    const HISTORIAL_INICIAL = [
+      { icono: 'fa-solid fa-circle-check', texto: 'Escaneo programado completado en Laptop-Juan', verde: true },
+      { icono: 'fa-solid fa-circle-check', texto: 'Base de firmas actualizada', verde: true },
+      { icono: 'fa-solid fa-plus', texto: 'Dispositivo agregado: PC-Oficina' },
+      { icono: 'fa-solid fa-plus', texto: 'Dispositivo agregado: iPhone-Maria' },
+      { icono: 'fa-solid fa-plus', texto: 'Dispositivo agregado: Laptop-Juan' }
+    ];
+
+    function defaults() {
+      return {
+        dispositivos: DISPOSITIVOS_INICIALES.map(d => Object.assign({}, d)),
+        historial: HISTORIAL_INICIAL.map(h => Object.assign({}, h)),
+        ultimoEscaneoGlobal: FECHA_INICIAL_ESCANEO
+      };
+    }
+    function cargarEstado() {
+      try {
+        const raw = localStorage.getItem(ESTADO_KEY);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s && Array.isArray(s.dispositivos) && s.dispositivos.length > 0 && Array.isArray(s.historial)) return s;
+        }
+      } catch (e) {}
+      return null;
+    }
+    function persistir() {
+      try {
+        localStorage.setItem(ESTADO_KEY, JSON.stringify({
+          dispositivos: dispositivos,
+          historial: historial,
+          ultimoEscaneoGlobal: ultimoEscaneoGlobal
+        }));
+      } catch (e) {}
+    }
+
+    let estado = cargarEstado() || defaults();
+    let dispositivos = estado.dispositivos;
+    let historial = estado.historial;
+    let ultimoEscaneoGlobal = estado.ultimoEscaneoGlobal;
+
+    function nuevoId() { return 'd' + Date.now() + Math.floor(Math.random() * 1000); }
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function ahora() { return new Date().toLocaleString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }); }
+    function tipoInfo(tipo) {
+      switch (tipo) {
+        case 'PC': return { ic: 'fa-solid fa-desktop', c: '#7dd3fc' };
+        case 'Mac': return { ic: 'fa-solid fa-laptop', c: '#c4b5fd' };
+        case 'Android': return { ic: 'fa-solid fa-mobile-screen-button', c: '#34d399' };
+        case 'iOS': return { ic: 'fa-solid fa-mobile-screen', c: '#f472b6' };
+        default: return { ic: 'fa-solid fa-desktop', c: '#94a3b8' };
+      }
+    }
+    function pushHistorial(icono, texto, verde) {
+      historial.unshift({ icono: icono, texto: texto, verde: !!verde });
+      if (historial.length > 12) historial.pop();
+    }
+
+    const kpisEl = document.getElementById('kpis');
+    const deviceGrid = document.getElementById('deviceGrid');
+    const accordionBody = document.getElementById('accordionBody');
+    const accordion = document.getElementById('accordion');
+    const toastEl = document.getElementById('toast');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function estadoGeneral() {
+      const total = dispositivos.length;
+      const protegidos = dispositivos.filter(d => d.proteccionActiva).length;
+      let cls = 'none', txt = 'Sin protección';
+      if (total > 0 && protegidos === total) { cls = ''; txt = 'Protegido'; }
+      else if (protegidos > 0) { cls = 'partial'; txt = 'Parcialmente protegido'; }
+      return { total: total, protegidos: protegidos, cls: cls, txt: txt };
+    }
+
+    function renderKpis() {
+      const gen = estadoGeneral();
+      const amenazas = dispositivos.reduce((a, d) => a + (d.amenazas || 0), 0);
+      const pct = Math.round((dispositivos.length / AV_MAX) * 100);
+
+      kpisEl.innerHTML = `
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Estado de seguridad</span><i class="fa-solid fa-circle-check kpi-icon green"></i></div>
+          <div class="kpi-value">Protección activa · ${gen.protegidos} de ${gen.total} dispositivos seguros</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Licencia &amp; Uso</span><i class="fa-solid fa-key kpi-icon"></i></div>
+          <div class="kpi-value small">${dispositivos.length} de ${AV_MAX} dispositivos en uso</div>
+          <div class="progress thin"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Último escaneo</span><i class="fa-solid fa-rotate kpi-icon"></i></div>
+          <div class="kpi-value small">${esc(ultimoEscaneoGlobal)}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Amenazas detectadas</span><i class="fa-solid fa-shield-halved kpi-icon green"></i></div>
+          <div class="kpi-bottom"><span class="big-num">${amenazas}</span><span class="unit">amenazas</span></div>
+        </div>
+      `;
+
+      const pill = document.getElementById('statusPill');
+      pill.className = 'status-pill' + (gen.cls ? ' ' + gen.cls : '');
+      document.getElementById('statusText').textContent = gen.txt;
+
+      const cupoLabel = document.getElementById('cupoLabel');
+      if (dispositivos.length >= AV_MAX) cupoLabel.textContent = 'Cupo completo (' + dispositivos.length + '/' + AV_MAX + ')';
+      else if (dispositivos.length === 0) cupoLabel.textContent = 'Sin dispositivos vinculados';
+      else cupoLabel.textContent = dispositivos.length + '/' + AV_MAX + ' dispositivos en uso';
+
+      document.getElementById('deviceCount').textContent = String(dispositivos.length);
+    }
+
+    function renderDevices() {
+      if (dispositivos.length === 0) {
+        deviceGrid.innerHTML = '<div class="activity-empty" style="grid-column:1/-1;padding:24px;text-align:center;">No hay dispositivos vinculados. Usa "Restablecer demo" para volver al estado inicial.</div>';
+        return;
+      }
+      deviceGrid.innerHTML = dispositivos.map(d => {
+        const info = tipoInfo(d.tipo);
+        const on = d.proteccionActiva;
+        return `
+          <div class="device-card">
+            <div class="device-top">
+              <div class="device-icon" style="color:${info.c};"><i class="${info.ic}"></i></div>
+              <div class="device-info">
+                <div class="device-name">${esc(d.nombre)}</div>
+                <div class="device-sub">${esc(d.tipo)} · ${esc(d.so)} · ${esc(d.ip)}</div>
+              </div>
+              <span class="pill ${on ? 'on' : 'off'}"><span class="dot"></span>${on ? 'Protección activa' : 'Pendiente'}</span>
+            </div>
+            <div class="device-status">
+              Último análisis: ${esc(d.ultimoEscaneo)} ·
+              <span class="${on ? 'safe' : 'pausado'}">${on ? 'Todo seguro' : 'Protección pausada'}</span>
+            </div>
+            <div class="device-actions">
+              <button class="act" data-action="escanear" data-id="${d.id}" title="Escanear este dispositivo"><span class="act-ico"><i class="fa-solid fa-magnifying-glass"></i></span><span class="act-label">Escanear</span></button>
+              <button class="act" data-action="detalles" data-id="${d.id}" title="Ver detalles"><span class="act-ico"><i class="fa-solid fa-eye"></i></span><span class="act-label">Ver</span></button>
+              <button class="act" data-action="renombrar" data-id="${d.id}" title="Renombrar"><span class="act-ico"><i class="fa-solid fa-pen"></i></span><span class="act-label">Renombrar</span></button>
+              <button class="act" data-action="proteccion" data-id="${d.id}" title="${on ? 'Pausar protección' : 'Reanudar protección'}"><span class="act-ico"><i class="fa-solid ${on ? 'fa-pause' : 'fa-play'}"></i></span><span class="act-label">${on ? 'Pausar' : 'Reanudar'}</span></button>
+              <button class="act act-danger" data-action="desvincular" data-id="${d.id}" title="Desvincular dispositivo"><span class="act-ico"><i class="fa-solid fa-trash"></i></span><span class="act-label">Desvincular</span></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActivity() {
+      if (historial.length === 0) {
+        accordionBody.innerHTML = '<div class="activity-empty">Sin actividad reciente.</div>';
+        return;
+      }
+      accordionBody.innerHTML = historial.map(h => `
+        <div class="activity-item">
+          <i class="a-ico ${h.verde ? 'green' : 'muted'} ${h.icono}"></i>
+          <span class="a-text">${esc(h.texto)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderDevices();
+      renderActivity();
+    }
+
+    function encontrar(id) { return dispositivos.find(d => d.id === id); }
+
+    function escanearDispositivo(id) {
+      const d = encontrar(id);
+      if (!d) return;
+      const btn = deviceGrid.querySelector('[data-action="escanear"][data-id="' + id + '"]');
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span class="act-ico"><i class="fa-solid fa-spinner fa-spin"></i></span><span class="act-label">Escaneando</span>'; }
+      setTimeout(() => {
+        d.ultimoEscaneo = 'Ahora';
+        d.amenazas = 0;
+        ultimoEscaneoGlobal = ahora();
+        pushHistorial('fa-solid fa-circle-check', 'Escaneo completado en ' + d.nombre, true);
+        persistir();
+        renderAll();
+        toast('Escaneo completado: ' + d.nombre);
+      }, 1100);
+    }
+
+    function escanearTodos() {
+      const btn = document.getElementById('btnScanAll');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Escaneando...';
+      setTimeout(() => {
+        dispositivos.forEach(d => { d.ultimoEscaneo = 'Ahora'; d.amenazas = 0; });
+        ultimoEscaneoGlobal = ahora();
+        pushHistorial('fa-solid fa-circle-check', 'Escaneo completado en todos los dispositivos', true);
+        persistir();
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Escanear todos los dispositivos';
+        renderAll();
+        toast('Escaneo completado: todos los dispositivos');
+      }, 1400);
+    }
+
+    function alternarProteccion(id) {
+      const d = encontrar(id);
+      if (!d) return;
+      d.proteccionActiva = !d.proteccionActiva;
+      if (d.proteccionActiva) pushHistorial('fa-solid fa-play', 'Protección reanudada en ' + d.nombre, true);
+      else pushHistorial('fa-solid fa-pause', 'Protección pausada en ' + d.nombre, false);
+      persistir();
+      renderAll();
+      toast(d.proteccionActiva ? 'Protección reanudada' : 'Protección pausada');
+    }
+
+    function desvincular(id) {
+      const d = encontrar(id);
+      if (!d) return;
+      if (!confirm('¿Desvincular "' + d.nombre + '" de la licencia?')) return;
+      dispositivos = dispositivos.filter(x => x.id !== id);
+      pushHistorial('fa-solid fa-trash', 'Dispositivo desvinculado: ' + d.nombre, false);
+      persistir();
+      renderAll();
+      toast('Dispositivo desvinculado');
+    }
+
+    function abrirModal(html) {
+      modalContent.innerHTML = html;
+      modalBackdrop.classList.add('abierto');
+    }
+    function cerrarModal() { modalBackdrop.classList.remove('abierto'); modalContent.innerHTML = ''; }
+
+    function modalDetalles(id) {
+      const d = encontrar(id);
+      if (!d) return;
+      const info = tipoInfo(d.tipo);
+      const on = d.proteccionActiva;
+      abrirModal(`
+        <div class="modal-head">
+          <h3>${esc(d.nombre)}</h3>
+          <button class="modal-x" id="mX" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-hero">
+            <div class="device-icon" style="color:${info.c};"><i class="${info.ic}"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:1rem;">${esc(d.tipo)} · ${esc(d.so)}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">${esc(d.ip)}</div>
+            </div>
+            <span class="pill ${on ? 'on' : 'off'}" style="margin-left:auto;"><span class="dot"></span>${on ? 'Protección activa' : 'Pendiente'}</span>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="d-label">IP local</div><div class="d-val">${esc(d.ip)}</div></div>
+            <div class="detail-item"><div class="d-label">Versión del agente</div><div class="d-val">v${esc(d.agente)}</div></div>
+            <div class="detail-item"><div class="d-label">Último análisis</div><div class="d-val">${esc(d.ultimoEscaneo)}</div></div>
+            <div class="detail-item"><div class="d-label">Amenazas detectadas</div><div class="d-val">${d.amenazas}</div></div>
+            <div class="detail-item"><div class="d-label">Protección en tiempo real</div><div class="d-val" style="color:${on ? '#86efac' : '#fcd34d'};">${on ? 'Activa' : 'Pausada'}</div></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn-secondary" id="mRenombrar"><i class="fa-solid fa-pen"></i> Renombrar</button>
+          <button class="btn-primary" id="mCerrar">Cerrar</button>
+        </div>
+      `);
+      document.getElementById('mX').onclick = cerrarModal;
+      document.getElementById('mCerrar').onclick = cerrarModal;
+      document.getElementById('mRenombrar').onclick = () => modalRenombrar(id);
+    }
+
+    function modalRenombrar(id) {
+      const d = encontrar(id);
+      if (!d) return;
+      abrirModal(`
+        <div class="modal-head">
+          <h3>Renombrar dispositivo</h3>
+          <button class="modal-x" id="mX" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <label class="f-label" for="mNombre">Nombre del dispositivo</label>
+          <input class="f-input" id="mNombre" value="${esc(d.nombre)}" maxlength="40" autocomplete="off">
+        </div>
+        <div class="modal-foot">
+          <button class="btn-secondary" id="mCancelar">Cancelar</button>
+          <button class="btn-primary" id="mGuardar">Guardar</button>
+        </div>
+      `);
+      document.getElementById('mX').onclick = cerrarModal;
+      document.getElementById('mCancelar').onclick = cerrarModal;
+      document.getElementById('mGuardar').onclick = () => {
+        const v = document.getElementById('mNombre').value.trim();
+        if (!v) { document.getElementById('mNombre').focus(); return; }
+        d.nombre = v;
+        pushHistorial('fa-solid fa-pen', 'Dispositivo renombrado a ' + v, true);
+        persistir();
+        renderAll();
+        cerrarModal();
+        toast('Dispositivo renombrado');
+      };
+      const inp = document.getElementById('mNombre');
+      inp.focus(); inp.select();
+    }
+
+    deviceGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.act');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      if (action === 'escanear') escanearDispositivo(id);
+      else if (action === 'detalles') modalDetalles(id);
+      else if (action === 'renombrar') modalRenombrar(id);
+      else if (action === 'proteccion') alternarProteccion(id);
+      else if (action === 'desvincular') desvincular(id);
+    });
+
+    document.getElementById('btnScanAll').onclick = escanearTodos;
+    document.getElementById('btnReset').onclick = () => {
+      estado = defaults();
+      dispositivos = estado.dispositivos;
+      historial = estado.historial;
+      ultimoEscaneoGlobal = estado.ultimoEscaneoGlobal;
+      persistir();
+      renderAll();
+      toast('Demo restablecida');
+    };
+
+    document.getElementById('accordionHead').onclick = () => accordion.classList.toggle('open');
+
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) cerrarModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+
+    renderAll();
+  </script>
+</body>
+</html>

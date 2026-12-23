@@ -560,7 +560,7 @@
 
       const detComprobante = $('#detComprobante');
       const comp = c.comprobante;
-      if (comp && comp.dataUrl) {
+      if (comp && comp.dataUrl && /^data:image\/(png|jpeg|jpg|gif|webp|bmp)/i.test(comp.dataUrl)) {
         detComprobante.innerHTML = '<a href="' + comp.dataUrl + '" target="_blank" rel="noopener" style="color:#38bdf8;">Ver comprobante</a> <span style="font-size:0.7rem;color:#9ca3af;">(' + escapar(comp.nombre || 'imagen') + ')</span>';
       } else if (c.estado === 'realizado') {
         detComprobante.textContent = 'Realizado (sin comprobante adjunto)';

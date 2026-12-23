@@ -1,0 +1,60 @@
+# =====================================================================
+# Kloud.co VPN - Nodo WireGuard real (Docker Compose)
+# =====================================================================
+# Levanta un nodo WireGuard con endpoint de salud (/health) para que
+# el backend de Kloud.co pueda medir latencia y marcar el servidor como activo.
+#
+# Requisitos: Docker + Docker Compose
+# Uso:
+#   1. Copia este archivo como docker-compose.yml en un servidor VPS con IP pública.
+#   2. Edita WIREGUARD_PUBLIC_IP con la IP pública del VPS.
+#   3. Ejecuta: docker compose up -d
+#   4. Copia la PUBLIC KEY generada en /data/wireguard_public_key y pégala en
+#      .env de Kloud.co como WIREGUARD_SERVER_PUBLIC_KEY.
+#   5. Agrega este nodo a C:\Kloud.co\data/servidores.json o a VPN_SERVERS_JSON.
+# =====================================================================
+
+version: "3.8"
+
+services:
+  wireguard:
+    image: lscr.io/linuxserver/wireguard:latest
+    container_name: kloud-wg
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Bogota
+      - SERVERURL=__PUBLIC_IP_OR_DOMAIN__   # <-- reemplaza con IP pública o dominio
+      - SERVERPORT=51820
+      - PEERS=kloud-client
+      - PEERDNS=1.1.1.1,8.8.8.8
+      - INTERNAL_SUBNET=10.8.0.0/24
+    volumes:
+      - ./data/wireguard:/config
+    ports:
+      - "51820:51820/udp"
+    restart: unless-stopped
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    networks:
+      - kloud-vpn
+
+  health:
+    image: nginx:alpine
+    container_name: kloud-wg-health
+    volumes:
+      - ./health.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - wireguard
+    restart: unless-stopped
+    networks:
+      - kloud-vpn
+
+networks:
+  kloud-vpn:
+    driver: bridge

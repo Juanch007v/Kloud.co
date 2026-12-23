@@ -722,10 +722,14 @@ body.layout-app {
     padding: 0 16px;
 }
 
-.faq-item.abierto .faq-respuesta {
-    max-height: 160px;
-    padding: 0 16px 14px;
-}
+    .faq-item.abierto .faq-respuesta {
+      max-height: 160px;
+      padding: 0 16px 14px;
+    }
+
+    .faq-item.abierto .faq-respuesta--amplia {
+      max-height: 620px;
+    }
 
 .faq-respuesta p {
     font-size: 13px;
@@ -1966,6 +1970,7 @@ body.layout-app {
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
+    position: relative;
 }
 
 .footer-brand strong {
@@ -2002,31 +2007,43 @@ body.layout-app {
 
 .footer-links a:hover { color: #ffffff; }
 
-.footer-links a.footer-admin-link {
+.footer-admin-link {
     border: 0;
     border-radius: 0;
     background: transparent;
     padding: 0;
     font-size: 12.5px;
+    color: var(--muted);
     line-height: 1.6;
     white-space: normal;
     min-height: 0;
     min-width: 0;
-    margin-left: 16px;
     transition: color 0.2s, text-decoration 0.2s;
+    text-decoration: none;
 }
 
 @media (min-width: 769px) {
-    .footer-links a.footer-admin-link {
-        margin-right: clamp(-24px, 686px - 50vw, 40px);
+    .footer-admin-link {
+        position: absolute;
+        right: 150px;
+        bottom: 12px;
+        margin: 0;
+        z-index: 10;
+        text-align: right;
     }
 }
 
-@media (max-width: 380px) {
-    .footer-links a.footer-admin-link { margin-right: 12px; }
+@media (max-width: 768px) {
+    .footer-admin-link {
+        position: static;
+        margin-left: 10px;
+        text-align: center;
+        display: inline-block;
+        width: auto;
+    }
 }
 
-.footer-links a.footer-admin-link:hover {
+.footer-admin-link:hover {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 3px;

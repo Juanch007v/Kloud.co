@@ -189,6 +189,12 @@
     const vencimiento = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
     const formatoFecha = f => f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
 
+    const dispositivos = [
+      { nombre: 'PC-OFICINA-01', detalle: 'Windows · este equipo' },
+      { nombre: 'Portátil personal', detalle: 'Sin instalar (disponible)' }
+    ];
+    const enUso = dispositivos.filter(d => d.detalle.includes('este equipo')).length;
+
     const $ = id => document.getElementById(id);
     const mostrar = u => { document.querySelectorAll(u ? '.solo-ssl' : '.solo-antivirus').forEach(el => { el.style.display = ''; }); document.querySelectorAll(u ? '.solo-antivirus' : '.solo-ssl').forEach(el => { el.style.display = 'none'; }); };
     mostrar(esSsl);
@@ -204,7 +210,7 @@
     $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
     if (!esSsl) {
       $('datoSitio').textContent = sitio;
-      $('datoDispositivos').textContent = '1 de 3 en uso';
+      $('datoDispositivos').textContent = `${enUso} de 3 en uso`;
       $('datoActualizacion').textContent = formatoFecha(hoy);
       $('estadoBoxTexto').innerHTML = '<i class="fa-solid fa-shield-halved" style="color:#22c55e;"></i> Activa · 0 amenazas';
     }
@@ -240,14 +246,10 @@
         });
       });
 
-      const dispositivos = [
-        { nombre: 'PC-OFICINA-01', detalle: 'Windows · este equipo' },
-        { nombre: 'Portátil personal', detalle: 'Sin instalar (disponible)' }
-      ];
       $('listaDispositivos').innerHTML = dispositivos
         .map(d => `<div class="dispositivo"><i class="fa-solid fa-laptop" style="color:#38bdf8;"></i><span><strong>${d.nombre}</strong> <span style="color:#94a3b8;">— ${d.detalle}</span></span></div>`)
         .join('') + '<div class="dispositivo" style="color:#94a3b8;"><i class="fa-solid fa-plus"></i> Te quedan 2 dispositivos disponibles de tu licencia</div>';
-      $('dispositivosUso').textContent = '(1 de 3 en uso)';
+      $('dispositivosUso').textContent = `(${enUso} de 3 en uso)`;
 
       const pasosEscaneo = [
         'Analizando archivos y programas…',
