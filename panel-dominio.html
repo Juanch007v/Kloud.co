@@ -768,7 +768,7 @@
 </head>
 <body>
 ${bloquesHtml}
-<footer>${s.titulo ? escapar(s.titulo) + ' · ' : ''}Hecho con Kloud.co (demo)</footer>
+<footer>${escapar(s.titulo || '')}</footer>
 </body>
 </html>`;
     }
@@ -778,10 +778,13 @@ ${bloquesHtml}
       const esc = escapar;
       switch (b.tipo) {
         case 'hero':
+          const h1 = (b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.titulo : (s.titulo != null ? s.titulo : '');
+          const h2 = (b.contenido.subtitulo && b.contenido.subtitulo !== 'Descripción del hero') ? b.contenido.subtitulo : (s.subtitulo != null ? s.subtitulo : '');
+          const hp = (b.contenido.descripcion && b.contenido.descripcion !== 'Texto de bienvenida') ? b.contenido.descripcion : (s.descripcion != null ? s.descripcion : '');
           return `<section class="hero" id="blk-${b.id}">
-            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${esc(b.contenido.color || s.color || '#38bdf8')};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml ? b.contenido.tituloHtml : esc((b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.titulo : ((s.titulo != null ? s.titulo : '')))}</h1>
-            <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${b.contenido.subtituloHtml ? b.contenido.subtituloHtml : esc(b.contenido.subtitulo || s.subtitulo)}</h2>
-            <p contenteditable data-blk="${b.id}" data-field="descripcion">${b.contenido.descripcionHtml ? b.contenido.descripcionHtml : esc(b.contenido.descripcion || s.descripcion)}</p>
+            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${esc(b.contenido.color || s.color || '#38bdf8')};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml && (b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.tituloHtml : esc(h1)}</h1>
+            <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${b.contenido.subtituloHtml && (b.contenido.subtitulo && b.contenido.subtitulo !== 'Descripción del hero') ? b.contenido.subtituloHtml : esc(h2)}</h2>
+            <p contenteditable data-blk="${b.id}" data-field="descripcion">${b.contenido.descripcionHtml && (b.contenido.descripcion && b.contenido.descripcion !== 'Texto de bienvenida') ? b.contenido.descripcionHtml : esc(hp)}</p>
             ${b.contenido.btnTexto ? `<a href="${esc(b.contenido.btnUrl || '#')}" class="btn-big" style="${esc(b.contenido.btnStyle || '')}">${esc(b.contenido.btnTexto)}</a>` : ''}
           </section>`;
         case 'features':
@@ -791,7 +794,7 @@ ${bloquesHtml}
               <h4 contenteditable data-blk="${b.id}" data-field="feature${idx}t">${it.tituloHtml ? it.tituloHtml : esc(it.titulo || 'Característica')}</h4>
               <p contenteditable data-blk="${b.id}" data-field="feature${idx}d">${it.descHtml ? it.descHtml : esc(it.desc || 'Descripción de la característica.')}</p>
             </div>`).join('');
-          return `<section class="section"><h3>${esc(b.contenido.titulo || 'Características')}</h3><div class="feature"><h3>${esc(b.contenido.titulo || 'Características')}</h3></div><div class="features">${cards}</div></section>`;
+          return `<section class="section"><h3>${esc(b.contenido.titulo || 'Características')}</h3><div class="features">${cards}</div></section>`;
         case 'gallery':
           const imgs = (b.contenido.images || []).map(img => `<img src="${esc(img)}" alt="${esc(b.contenido.titulo || 'Imagen')}">`).join('');
           return `<section class="section"><h3>${esc(b.contenido.titulo || 'Galería')}</h3><div class="gallery">${imgs}</div></section>`;
@@ -1057,6 +1060,11 @@ ${bloquesHtml}
               } else {
                 b.contenido[field] = el.textContent;
                 b.contenido[field + 'Html'] = el.innerHTML;
+                if (b.tipo === 'hero' && (field === 'titulo' || field === 'subtitulo' || field === 'descripcion')) {
+                  estado.sitio[field] = el.textContent;
+                  estado.sitio[field + 'Html'] = el.innerHTML;
+                  syncSitioInputs();
+                }
               }
             }
           } else {
@@ -1080,9 +1088,19 @@ ${bloquesHtml}
        $('swSitioActivo').checked = s.publicado !== false;
     }
 
-    $('sitioTitulo').addEventListener('input', e => { estado.sitio.titulo = e.target.value; delete estado.sitio.tituloHtml; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-    $('sitioSubtitulo').addEventListener('input', e => { estado.sitio.subtitulo = e.target.value; delete estado.sitio.subtituloHtml; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-    $('sitioDescripcion').addEventListener('input', e => { estado.sitio.descripcion = e.target.value; delete estado.sitio.descripcionHtml; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    function sincronizarHeroes(campo, valor) {
+      estado.sitio[campo] = valor;
+      estado.sitio[campo + 'Html'] = null;
+      estado.sitio.bloques.forEach(b => {
+        if (b.tipo === 'hero') {
+          b.contenido[campo] = valor;
+          b.contenido[campo + 'Html'] = null;
+        }
+      });
+    }
+    $('sitioTitulo').addEventListener('input', e => { sincronizarHeroes('titulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioSubtitulo').addEventListener('input', e => { sincronizarHeroes('subtitulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioDescripcion').addEventListener('input', e => { sincronizarHeroes('descripcion', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
