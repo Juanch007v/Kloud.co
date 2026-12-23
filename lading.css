@@ -1956,20 +1956,25 @@ body.layout-app {
 /* =====================
    FOOTER
    ===================== */
-.main-footer {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    padding: 28px 56px;
-}
-
 .footer-container {
     max-width: 1180px;
+    width: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
+}
+
+.main-footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 28px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     position: relative;
 }
 
@@ -2025,10 +2030,10 @@ body.layout-app {
 @media (min-width: 769px) {
     .footer-admin-link {
         position: absolute;
-        right: 150px;
-        bottom: 12px;
+        bottom: 18px;
+        right: 96px;
+        z-index: 90;
         margin: 0;
-        z-index: 10;
         text-align: right;
     }
 }
@@ -2036,7 +2041,7 @@ body.layout-app {
 @media (max-width: 768px) {
     .footer-admin-link {
         position: static;
-        margin-left: 10px;
+        margin-top: 8px;
         text-align: center;
         display: inline-block;
         width: auto;
