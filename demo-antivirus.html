@@ -223,6 +223,25 @@
       overflow: hidden;
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .modal-body .form-group input,
+    .modal-body .form-group select,
+    .modal-body .form-group textarea {
+      background-color: #12131a !important;
+      border: 1px solid rgba(167, 139, 250, 0.35) !important;
+      color: #f3f4f6 !important;
+      color-scheme: dark;
+    }
+    .modal-body .form-group input:focus,
+    .modal-body .form-group select:focus,
+    .modal-body .form-group textarea:focus {
+      background-color: #171826 !important;
+      border-color: rgba(167, 139, 250, 0.55) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16) !important;
+    }
+    .modal-body .form-group select {
+      color-scheme: dark;
+    }
     .modal-head h3 { font-size: 0.98rem; font-weight: 700; }
     .modal-x { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
     .modal-x:hover { background: rgba(255,255,255,0.06); color: var(--text); }
@@ -276,6 +295,7 @@
     <section class="actions">
       <button class="btn-primary" id="btnScanAll"><i class="fa-solid fa-magnifying-glass"></i> Escanear todos los dispositivos</button>
       <button class="btn-secondary" id="btnReset"><i class="fa-solid fa-rotate-right"></i> Restablecer demo</button>
+      <button class="btn-primary" id="btnVincular"><i class="fa-solid fa-link"></i> + Vincular dispositivo</button>
       <span class="cupo" id="cupoText"><i class="fa-solid fa-circle-info"></i> <span id="cupoLabel">Cupo completo (3/3)</span></span>
     </section>
 
@@ -440,6 +460,11 @@
       else cupoLabel.textContent = dispositivos.length + '/' + AV_MAX + ' dispositivos en uso';
 
       document.getElementById('deviceCount').textContent = String(dispositivos.length);
+      const btnVincular = document.getElementById('btnVincular');
+      if (btnVincular) {
+        btnVincular.disabled = dispositivos.length >= AV_MAX;
+        btnVincular.title = dispositivos.length >= AV_MAX ? 'Límite de ' + AV_MAX + ' dispositivos alcanzado' : 'Vincular un nuevo dispositivo';
+      }
     }
 
     function renderDevices() {
@@ -650,6 +675,77 @@
       renderAll();
       toast('Demo restablecida');
     };
+
+    document.getElementById('btnVincular').onclick = () => {
+      if (dispositivos.length >= AV_MAX) {
+        toast('Límite alcanzado: desvincula un dispositivo antes de vincular otro.');
+        return;
+      }
+      abrirModalVincular();
+    };
+
+    function abrirModalVincular() {
+      const sugerencia = 'Dispositivo-' + (dispositivos.length + 1);
+      abrirModal(`
+        <div class="modal-head">
+          <h3><i class="fa-solid fa-link" style="color:#8b5cf6;margin-right:8px;"></i>Vincular dispositivo</h3>
+          <button class="modal-x" id="mX" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row" style="display:grid;gap:12px;">
+            <div class="form-group">
+              <label>Nombre del dispositivo</label>
+              <input type="text" id="mNombreDispositivo" value="${esc(sugerencia)}" placeholder="Ej. Laptop-Juan">
+            </div>
+            <div class="form-group">
+              <label>Tipo / plataforma</label>
+              <select id="mTipoDispositivo">
+                <option value="PC">Windows</option>
+                <option value="Mac">macOS</option>
+                <option value="Android">Android</option>
+                <option value="iOS">iOS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>IP simulada (opcional)</label>
+              <input type="text" id="mIpDispositivo" placeholder="Se genera automáticamente si se deja vacío">
+            </div>
+          </div>
+          <div class="modal-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+            <button class="btn-secondary" id="mCancelarVincular" type="button">Cancelar</button>
+            <button class="btn-primary" id="mVincular" type="button"><i class="fa-solid fa-link"></i> Vincular</button>
+          </div>
+        </div>
+      `);
+      const nombreInput = document.getElementById('mNombreDispositivo');
+      if (nombreInput) { nombreInput.focus(); nombreInput.select(); }
+      document.getElementById('mX').onclick = cerrarModal;
+      document.getElementById('mCancelarVincular').onclick = cerrarModal;
+      document.getElementById('mVincular').onclick = () => {
+        const nombre = (document.getElementById('mNombreDispositivo').value || '').trim();
+        if (!nombre) { toast('Ingresa un nombre para el dispositivo.'); return; }
+        const tipo = document.getElementById('mTipoDispositivo').value;
+        const ipInput = (document.getElementById('mIpDispositivo').value || '').trim();
+        const soDefault = tipo === 'Mac' ? 'macOS 14' : tipo === 'Android' ? 'Android 14' : tipo === 'iOS' ? 'iOS 17' : 'Windows 11 23H2';
+        const nuevo = {
+          id: nuevoId(),
+          nombre: nombre,
+          tipo: tipo,
+          so: soDefault,
+          ip: ipInput || ('192.168.1.' + Math.floor(10 + Math.random() * 240)),
+          agente: '2.4.1',
+          ultimoEscaneo: 'Nunca',
+          amenazas: 0,
+          proteccionActiva: true
+        };
+        dispositivos.push(nuevo);
+        pushHistorial('fa-solid fa-plus', 'Dispositivo vinculado: ' + nuevo.nombre, true);
+        persistir();
+        renderAll();
+        cerrarModal();
+        toast('Dispositivo vinculado: ' + nuevo.nombre);
+      };
+    }
 
     document.getElementById('accordionHead').onclick = () => accordion.classList.toggle('open');
 

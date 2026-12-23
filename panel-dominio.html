@@ -61,7 +61,11 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group label { font-size: 0.78rem; color: #94a3b8; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea { padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #fff; font-size: 0.88rem; outline: none; transition: 0.15s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #38bdf8; background: rgba(255,255,255,0.08); }
+    .form-group input:hover, .form-group select:hover, .form-group textarea:hover { border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.08); color: #f8fafc; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #38bdf8; background: rgba(56,189,248,0.1); color: #fff; box-shadow: 0 0 0 3px rgba(56,189,248,0.14); }
+    .form-group input[type="color"] { padding: 4px; height: 38px; cursor: pointer; background: rgba(255,255,255,0.06); }
+    .form-group input[type="color"]:hover { border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.1); }
+    .form-group input[type="color"]:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.14); }
     .btn-sm { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; cursor: pointer; font-weight: 600; transition: 0.15s; }
     .btn-sm:hover { background: rgba(56,189,248,0.22); }
     .btn-sm.rojo { border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); color: #fca5a5; }
@@ -99,7 +103,17 @@
     .conmutador .pista::after { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s; }
     .conmutador input:checked + .pista { background: #22c55e; }
     .conmutador input:checked + .pista::after { transform: translateX(22px); }
-    .builder-preview { background: #0b1120; border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; height: 420px; display: flex; flex-direction: column; margin-top: 16px; }
+    .builder-preview { background: #0b1120; border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: visible; height: 420px; display: flex; flex-direction: column; margin-top: 16px; position: relative; }
+    .canvas-format-bar { position: fixed; z-index: 2147483647; display: none; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 10px; background: rgba(15,23,42,0.98); border: 1px solid rgba(139,92,246,0.45); box-shadow: 0 12px 36px rgba(0,0,0,0.55); backdrop-filter: blur(10px); max-width: calc(100vw - 16px); flex-wrap: wrap; pointer-events: auto; }
+    .canvas-format-bar.visible { display: flex !important; }
+    .canvas-format-bar[hidden] { display: none !important; }
+    body.canvas-edit .canvas-block [contenteditable] { user-select: text !important; -webkit-user-select: text !important; cursor: text; }
+    body.canvas-edit .canvas-block { pointer-events: auto; }
+    .cfb-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #cbd5e1; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .cfb-btn:hover { background: rgba(139,92,246,0.18); border-color: rgba(139,92,246,0.4); color: #fff; }
+    .cfb-swatch { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; padding: 0; }
+    .cfb-input { width: 30px; height: 28px; border: none; border-radius: 7px; cursor: pointer; background: transparent; padding: 0; }
+    .cfb-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.18); margin: 0 2px; }
     .builder-frame { flex: 1; border: none; width: 100%; background: #fff; }
     .builder-toolbar { display: flex; gap: 8px; padding: 10px; background: #111827; border-top: 1px solid rgba(255,255,255,0.08); border-radius: 0 0 10px 10px; flex-wrap: wrap; }
     .builder-toolbar .btn-sm { white-space: nowrap; }
@@ -227,6 +241,8 @@
             <h3><i class="fa-solid fa-paintbrush"></i> Creador de páginas web</h3>
             <button type="button" class="btn-sm verde" id="btnGuardarSitio"><i class="fa-solid fa-floppy-disk"></i> Guardar cambios</button>
             <button type="button" class="btn-sm" id="btnPrevisualizarSitio"><i class="fa-solid fa-eye"></i> Previsualizar</button>
+            <button type="button" class="btn-sm" id="btnEditarCanvas" data-edit-mode="false"><i class="fa-solid fa-pen-to-square"></i> Editar lienzo</button>
+            <span id="badgeModoEdicion" style="display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.04em;background:rgba(255,255,255,0.08);color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);">VISTA</span>
             <button type="button" class="btn-sm" id="btnAbrirCode"><i class="fa-solid fa-code"></i> Código / Terminal</button>
           </div>
           <div class="section-body">
@@ -258,6 +274,29 @@
             </div>
             <div class="builder-preview" id="builderPreview">
               <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
+              <div id="canvasFormatBar" class="canvas-format-bar" hidden>
+                <input type="color" id="cfbColor" class="cfb-input" value="#ffffff" title="Color de texto">
+                <button type="button" class="cfb-swatch" data-color="#ffffff" style="background:#ffffff" title="Blanco"></button>
+                <button type="button" class="cfb-swatch" data-color="#0f172a" style="background:#0f172a" title="Negro"></button>
+                <button type="button" class="cfb-swatch" data-color="#38bdf8" style="background:#38bdf8" title="Azul"></button>
+                <button type="button" class="cfb-swatch" data-color="#22c55e" style="background:#22c55e" title="Verde"></button>
+                <button type="button" class="cfb-swatch" data-color="#f59e0b" style="background:#f59e0b" title="Ámbar"></button>
+                <div class="cfb-sep"></div>
+                <button type="button" class="cfb-btn" data-cfb="bold" title="Negrita"><i class="fa-solid fa-bold"></i></button>
+                <button type="button" class="cfb-btn" data-cfb="italic" title="Cursiva"><i class="fa-solid fa-italic"></i></button>
+                <button type="button" class="cfb-btn" data-cfb="underline" title="Subrayado"><i class="fa-solid fa-underline"></i></button>
+                <div class="cfb-sep"></div>
+                <button type="button" class="cfb-btn" data-cfb="upper" title="Mayúsculas">AA</button>
+                <button type="button" class="cfb-btn" data-cfb="lower" title="Minúsculas">aa</button>
+                <button type="button" class="cfb-btn" data-cfb="capitalize" title="Capitalizar">Aa</button>
+                <div class="cfb-sep"></div>
+                <button type="button" class="cfb-btn" data-cfb="alignLeft" title="Alinear izquierda"><i class="fa-solid fa-align-left"></i></button>
+                <button type="button" class="cfb-btn" data-cfb="alignCenter" title="Centrar"><i class="fa-solid fa-align-center"></i></button>
+                <button type="button" class="cfb-btn" data-cfb="alignRight" title="Alinear derecha"><i class="fa-solid fa-align-right"></i></button>
+                <div class="cfb-sep"></div>
+                <button type="button" class="cfb-btn" data-cfb="sizeDown" title="Reducir tamaño">A-</button>
+                <button type="button" class="cfb-btn" data-cfb="sizeUp" title="Aumentar tamaño">A+</button>
+              </div>
               <div class="builder-float-toolbar" id="floatToolbar">
                 <button type="button" class="tb-btn tb-active" id="tbUndo" title="Deshacer (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
                 <button type="button" class="tb-btn" id="tbRedo" title="Rehacer (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
@@ -616,7 +655,18 @@
     // --- Generador de HTML del sitio ---
     function generarHTMLSitio() {
       const s = estado.sitio;
-      const bloquesHtml = estado.sitio.bloques.map(b => renderBlock(b)).join('');
+      const bloquesHtml = estado.sitio.bloques.map(b => `<div class="canvas-block" data-blk="${b.id}">${renderBlock(b)}<div class="canvas-toolbar">
+        <span class="canvas-drag-handle" draggable="true" data-canvas-drag="${b.id}" title="Arrastrar sección">⋮⋮</span>
+        <button type="button" data-canvas-action="up" data-blk="${b.id}" title="Subir sección"><i class="fa-solid fa-arrow-up"></i></button>
+        <button type="button" data-canvas-action="down" data-blk="${b.id}" title="Bajar sección"><i class="fa-solid fa-arrow-down"></i></button>
+        <input type="color" class="canvas-color" data-blk="${b.id}" value="${esc(b.contenido.color || s.color || '#38bdf8')}" title="Color del bloque">
+        <select class="canvas-size" data-blk="${b.id}" title="Tamaño del título">
+          <option value="2.8rem" ${(b.contenido.fontSize || '2.8rem') === '2.8rem' ? 'selected' : ''}>Grande</option>
+          <option value="2rem" ${(b.contenido.fontSize || '') === '2rem' ? 'selected' : ''}>Normal</option>
+          <option value="1.4rem" ${(b.contenido.fontSize || '') === '1.4rem' ? 'selected' : ''}>Pequeño</option>
+        </select>
+        <button type="button" data-canvas-action="delete" data-blk="${b.id}" title="Eliminar sección"><i class="fa-solid fa-trash"></i></button>
+      </div></div>`).join('');
       const btnStyle = `background:${s.btnColor};color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;margin-top:16px;`;
       const fondoStyle = s.fondoHero ? `background-image:url('${s.fondoHero}');background-size:cover;background-position:center;` : '';
       const overlayStyle = s.fondoHero ? `background:rgba(0,0,0,${s.fondoOpacidad || 0.5});` : '';
@@ -655,6 +705,19 @@
   .contact input:focus,.contact textarea:focus{border-color:${s.color || '#38bdf8'}}
   .contact button{grid-column:span 2;background:${s.color || '#38bdf8'};border:none;cursor:pointer;font-weight:600}
   footer{margin-top:60px;padding:30px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;color:#94a3b8;font-size:0.85rem}
+  .canvas-block{position:relative;border:2px solid transparent;border-radius:14px;transition:border-color .18s,box-shadow .18s;margin:8px 0}
+  body.canvas-edit .canvas-block{cursor:default}
+  body.canvas-edit .canvas-block:hover{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+  .canvas-block.selected{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+  .canvas-block .canvas-toolbar{display:none;position:absolute;top:8px;right:8px;gap:6px;align-items:center;padding:6px;border-radius:10px;background:rgba(15,23,42,.94);border:1px solid rgba(255,255,255,.16);z-index:30;backdrop-filter:blur(8px)}
+  body.canvas-edit .canvas-block:hover .canvas-toolbar,.canvas-block.selected .canvas-toolbar{display:flex}
+  .canvas-toolbar button,.canvas-toolbar .canvas-drag-handle{width:28px;height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cbd5e1;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .canvas-toolbar button:hover{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.4);color:#fff}
+  .canvas-toolbar input[type="color"]{width:30px;height:28px;border:none;border-radius:7px;cursor:pointer;background:transparent;padding:0}
+  .canvas-toolbar select{height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:.75rem}
+  .canvas-drag-handle{cursor:grab;user-select:none}
+  .canvas-block.dragging{opacity:.45}
+  .canvas-block.drop-target{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.16)}
 </style>
 </head>
 <body>
@@ -670,17 +733,17 @@ ${bloquesHtml}
       switch (b.tipo) {
         case 'hero':
           return `<section class="hero" id="blk-${b.id}">
-            <h1 contenteditable data-blk="${b.id}" data-field="titulo">${esc(b.contenido.titulo || s.titulo)}</h1>
-            <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${esc(b.contenido.subtitulo || s.subtitulo)}</h2>
-            <p contenteditable data-blk="${b.id}" data-field="descripcion">${esc(b.contenido.descripcion || s.descripcion)}</p>
+            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${esc(b.contenido.color || s.color || '#38bdf8')};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml ? b.contenido.tituloHtml : esc(b.contenido.titulo || s.titulo)}</h1>
+            <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${b.contenido.subtituloHtml ? b.contenido.subtituloHtml : esc(b.contenido.subtitulo || s.subtitulo)}</h2>
+            <p contenteditable data-blk="${b.id}" data-field="descripcion">${b.contenido.descripcionHtml ? b.contenido.descripcionHtml : esc(b.contenido.descripcion || s.descripcion)}</p>
             ${b.contenido.btnTexto ? `<a href="${esc(b.contenido.btnUrl || '#')}" class="btn-big" style="${esc(b.contenido.btnStyle || '')}">${esc(b.contenido.btnTexto)}</a>` : ''}
           </section>`;
         case 'features':
           const cards = (b.contenido.items || []).map((it, idx) => `
             <div class="feature">
               <i class="${it.icono || 'fa-solid fa-cube'}" style="color:${it.color || s.color || '#38bdf8'}"></i>
-              <h4 contenteditable data-blk="${b.id}" data-field="feature${idx}t">${esc(it.titulo || 'Característica')}</h4>
-              <p contenteditable data-blk="${b.id}" data-field="feature${idx}d">${esc(it.desc || 'Descripción de la característica.')}</p>
+              <h4 contenteditable data-blk="${b.id}" data-field="feature${idx}t">${it.tituloHtml ? it.tituloHtml : esc(it.titulo || 'Característica')}</h4>
+              <p contenteditable data-blk="${b.id}" data-field="feature${idx}d">${it.descHtml ? it.descHtml : esc(it.desc || 'Descripción de la característica.')}</p>
             </div>`).join('');
           return `<section class="section"><h3>${esc(b.contenido.titulo || 'Características')}</h3><div class="feature"><h3>${esc(b.contenido.titulo || 'Características')}</h3></div><div class="features">${cards}</div></section>`;
         case 'gallery':
@@ -699,12 +762,233 @@ ${bloquesHtml}
 
     // --- Render en iframe de preview (builder) ---
     const iframeSitio = $('frameSitio');
+    let canvasEditMode = false;
+    let canvasSelectedBlockId = null;
     function sitioDoc() { return iframeSitio.contentDocument || iframeSitio.contentWindow.document; }
     function renderSitioIframe() {
+      try {
       const html = generarHTMLSitio();
       const doc = sitioDoc();
       doc.open(); doc.write(html); doc.close();
       initSitioInline(doc);
+      if (canvasEditMode) {
+        doc.body.classList.add('canvas-edit');
+        initCanvasEditor(doc);
+        const w = iframeSitio.contentWindow;
+        if (w) {
+          w.document.addEventListener('selectionchange', scheduleCanvasFormatBar);
+          w.document.addEventListener('mouseup', scheduleCanvasFormatBar);
+          w.document.addEventListener('keyup', scheduleCanvasFormatBar);
+          w.addEventListener('mouseup', scheduleCanvasFormatBar);
+          w.addEventListener('keyup', scheduleCanvasFormatBar);
+        }
+        const preview = $('builderPreview');
+        if (preview) {
+          preview.addEventListener('mouseup', scheduleCanvasFormatBar);
+          preview.addEventListener('keyup', scheduleCanvasFormatBar);
+        }
+        if (canvasSelectedBlockId) {
+          const sel = doc.querySelector(`.canvas-block[data-blk="${canvasSelectedBlockId}"]`);
+          if (sel) sel.classList.add('selected');
+        }
+      } else {
+        hideCanvasFormatBar();
+      }
+      } catch (err) {
+        console.error('Error al renderizar el lienzo:', err);
+        toast('Error al renderizar el lienzo. Revisa la consola.');
+      }
+    }
+    function initCanvasEditor(doc) {
+      doc.querySelectorAll('.canvas-block').forEach(block => {
+        block.addEventListener('click', (e) => {
+          canvasSelectedBlockId = block.dataset.blk;
+          doc.querySelectorAll('.canvas-block').forEach(b => b.classList.toggle('selected', b === block));
+        });
+      });
+      doc.querySelectorAll('.canvas-drag-handle').forEach(handle => {
+        const block = handle.closest('.canvas-block');
+        handle.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', block.dataset.blk);
+          block.classList.add('dragging');
+        });
+        handle.addEventListener('dragend', () => block.classList.remove('dragging'));
+      });
+      doc.querySelectorAll('.canvas-block').forEach(block => {
+        block.addEventListener('dragover', (e) => { e.preventDefault(); block.classList.add('drop-target'); });
+        block.addEventListener('dragleave', () => block.classList.remove('drop-target'));
+        block.addEventListener('drop', (e) => {
+          e.preventDefault();
+          block.classList.remove('drop-target');
+          const fromId = e.dataTransfer.getData('text/plain');
+          const toId = block.dataset.blk;
+          if (fromId && toId && fromId !== toId) reordenarBloque(fromId, toId);
+        });
+      });
+      doc.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-canvas-action]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const blkId = btn.dataset.blk;
+        if (btn.dataset.canvasAction === 'up') moverBloqueCanvas(blkId, -1);
+        if (btn.dataset.canvasAction === 'down') moverBloqueCanvas(blkId, 1);
+        if (btn.dataset.canvasAction === 'delete') removeBlock(blkId);
+      });
+      doc.addEventListener('change', (e) => {
+        const target = e.target;
+        const block = target.closest('.canvas-block');
+        if (!block) return;
+        const blkId = block.dataset.blk;
+        const b = estado.sitio.bloques.find(x => x.id === blkId);
+        if (!b) return;
+        if (target.classList.contains('canvas-color')) {
+          b.contenido.color = target.value;
+          estado.sitio.color = target.value;
+          const input = $('sitioColor');
+          if (input) input.value = target.value;
+          guardarEstado(estado);
+          sitioSnapshot();
+          renderSitioIframe();
+        }
+        if (target.classList.contains('canvas-size')) {
+          b.contenido.fontSize = target.value;
+          guardarEstado(estado);
+          sitioSnapshot();
+          renderSitioIframe();
+        }
+      });
+    }
+    const canvasFormatBar = $('canvasFormatBar');
+    let lastCanvasSelectionRange = null;
+    function hideCanvasFormatBar() { if (canvasFormatBar) { canvasFormatBar.classList.remove('visible'); canvasFormatBar.setAttribute('hidden', ''); } }
+    function scheduleCanvasFormatBar() {
+      if (!canvasEditMode) { hideCanvasFormatBar(); return; }
+      setTimeout(updateCanvasFormatBar, 0);
+    }
+    function updateCanvasFormatBar() {
+      if (!canvasEditMode || !canvasFormatBar) { hideCanvasFormatBar(); return; }
+      const win = iframeSitio.contentWindow;
+      const doc = iframeSitio.contentDocument;
+      if (!win || !doc) { hideCanvasFormatBar(); return; }
+      const sel = win.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) { hideCanvasFormatBar(); return; }
+      const range = sel.getRangeAt(0);
+      const node = range.commonAncestorContainer;
+      const editable = node.nodeType === 3 ? node.parentElement : node;
+      if (!editable || !editable.closest || !editable.closest('[contenteditable]')) { hideCanvasFormatBar(); return; }
+      const block = editable.closest('.canvas-block');
+      if (!block) { hideCanvasFormatBar(); return; }
+      canvasSelectedBlockId = block.dataset.blk;
+      doc.querySelectorAll('.canvas-block').forEach(b => b.classList.toggle('selected', b === block));
+      lastCanvasSelectionRange = range.cloneRange();
+      let rect = range.getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) rect = editable.getBoundingClientRect();
+      const barWidth = canvasFormatBar.offsetWidth || 320;
+      const barHeight = canvasFormatBar.offsetHeight || 40;
+      let left = rect.left + rect.width / 2 - barWidth / 2;
+      let top = rect.top - barHeight - 10;
+      left = Math.max(8, Math.min(left, window.innerWidth - barWidth - 8));
+      if (top < 8) top = rect.bottom + 10;
+      if (top + barHeight > window.innerHeight - 8) top = Math.max(8, window.innerHeight - barHeight - 8);
+      canvasFormatBar.style.left = left + 'px';
+      canvasFormatBar.style.top = top + 'px';
+      canvasFormatBar.removeAttribute('hidden');
+      canvasFormatBar.classList.add('visible');
+    }
+    function restoreCanvasSelection() {
+      const win = iframeSitio.contentWindow;
+      if (!win) return false;
+      const sel = win.getSelection();
+      if (sel && !sel.isCollapsed) return true;
+      if (lastCanvasSelectionRange) {
+        sel.removeAllRanges();
+        sel.addRange(lastCanvasSelectionRange.cloneRange());
+        return true;
+      }
+      return false;
+    }
+    function getCanvasSelectedEditable() {
+      const win = iframeSitio.contentWindow;
+      const doc = iframeSitio.contentDocument;
+      if (!win || !doc) return null;
+      const sel = win.getSelection();
+      if (!sel || sel.rangeCount === 0) return null;
+      const node = sel.getRangeAt(0).commonAncestorContainer;
+      const el = node.nodeType === 3 ? node.parentElement : node;
+      return el && el.closest ? el.closest('[contenteditable]') : null;
+    }
+    function wrapCanvasSelection(style) {
+      const win = iframeSitio.contentWindow;
+      const doc = iframeSitio.contentDocument;
+      if (!restoreCanvasSelection()) return;
+      const sel = win.getSelection();
+      const range = sel.getRangeAt(0);
+      const contents = range.extractContents();
+      const span = doc.createElement('span');
+      Object.assign(span.style, style);
+      span.appendChild(contents);
+      range.insertNode(span);
+      const newRange = doc.createRange();
+      newRange.selectNodeContents(span);
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      lastCanvasSelectionRange = newRange.cloneRange();
+      syncCanvasSelectionToState();
+    }
+    function syncCanvasSelectionToState() {
+      const editable = getCanvasSelectedEditable();
+      if (!editable) return;
+      const blkId = editable.dataset.blk;
+      const field = editable.dataset.field;
+      const b = estado.sitio.bloques.find(x => x.id === blkId);
+      if (!b) return;
+      if (field === 'titulo') { b.contenido.titulo = editable.textContent; b.contenido.tituloHtml = editable.innerHTML; estado.sitio.titulo = editable.textContent; }
+      else if (field === 'subtitulo') { b.contenido.subtitulo = editable.textContent; b.contenido.subtituloHtml = editable.innerHTML; estado.sitio.subtitulo = editable.textContent; }
+      else if (field === 'descripcion') { b.contenido.descripcion = editable.textContent; b.contenido.descripcionHtml = editable.innerHTML; estado.sitio.descripcion = editable.textContent; }
+      guardarEstado(estado);
+      sitioSnapshot();
+    }
+    function applyCanvasFormat(action) {
+      const win = iframeSitio.contentWindow;
+      const doc = iframeSitio.contentDocument;
+      if (!win || !doc || !restoreCanvasSelection()) return;
+      const editable = getCanvasSelectedEditable();
+      if (!editable) return;
+      if (action === 'bold' || action === 'italic' || action === 'underline') {
+        doc.execCommand(action, false, null);
+      } else if (action === 'alignLeft' || action === 'alignCenter' || action === 'alignRight') {
+        editable.style.textAlign = action === 'alignLeft' ? 'left' : action === 'alignCenter' ? 'center' : 'right';
+      } else if (action === 'upper' || action === 'lower' || action === 'capitalize') {
+        wrapCanvasSelection({ textTransform: action === 'upper' ? 'uppercase' : action === 'lower' ? 'lowercase' : 'capitalize' });
+        return;
+      } else if (action === 'sizeDown' || action === 'sizeUp') {
+        wrapCanvasSelection({ fontSize: action === 'sizeDown' ? '0.85em' : '1.15em' });
+        return;
+      }
+      lastCanvasSelectionRange = win.getSelection().rangeCount ? win.getSelection().getRangeAt(0).cloneRange() : lastCanvasSelectionRange;
+      syncCanvasSelectionToState();
+    }
+    function moverBloqueCanvas(blkId, direccion) {
+      const idx = estado.sitio.bloques.findIndex(b => b.id === blkId);
+      if (idx < 0) return;
+      const nuevo = idx + direccion;
+      if (nuevo < 0 || nuevo >= estado.sitio.bloques.length) return;
+      const [bloque] = estado.sitio.bloques.splice(idx, 1);
+      estado.sitio.bloques.splice(nuevo, 0, bloque);
+      guardarEstado(estado);
+      sitioSnapshot();
+      renderSitioIframe();
+    }
+    function reordenarBloque(fromId, toId) {
+      const fromIdx = estado.sitio.bloques.findIndex(b => b.id === fromId);
+      const toIdx = estado.sitio.bloques.findIndex(b => b.id === toId);
+      if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return;
+      const [bloque] = estado.sitio.bloques.splice(fromIdx, 1);
+      estado.sitio.bloques.splice(toIdx, 0, bloque);
+      guardarEstado(estado);
+      sitioSnapshot();
+      renderSitioIframe();
     }
     function initSitioInline(doc) {
       doc.querySelectorAll('[contenteditable]').forEach(el => {
@@ -722,9 +1006,11 @@ ${bloquesHtml}
                   if (!b.contenido.items) b.contenido.items = [];
                   if (!b.contenido.items[idx]) b.contenido.items[idx] = {};
                   b.contenido.items[idx][part === 't' ? 'titulo' : 'desc'] = el.textContent;
+                  b.contenido.items[idx][part === 't' ? 'tituloHtml' : 'descHtml'] = el.innerHTML;
                 }
               } else {
                 b.contenido[field] = el.textContent;
+                b.contenido[field + 'Html'] = el.innerHTML;
               }
             }
           } else {
@@ -748,9 +1034,9 @@ ${bloquesHtml}
        $('swSitioActivo').checked = s.publicado !== false;
     }
 
-    $('sitioTitulo').addEventListener('input', e => { estado.sitio.titulo = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-    $('sitioSubtitulo').addEventListener('input', e => { estado.sitio.subtitulo = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-    $('sitioDescripcion').addEventListener('input', e => { estado.sitio.descripcion = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioTitulo').addEventListener('input', e => { estado.sitio.titulo = e.target.value; delete estado.sitio.tituloHtml; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioSubtitulo').addEventListener('input', e => { estado.sitio.subtitulo = e.target.value; delete estado.sitio.subtituloHtml; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioDescripcion').addEventListener('input', e => { estado.sitio.descripcion = e.target.value; delete estado.sitio.descripcionHtml; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
@@ -880,7 +1166,76 @@ ${bloquesHtml}
       toast('Vista previa abierta.');
     };
 
-    btnCerrarPreview.addEventListener('click', () => {
+    $('btnEditarCanvas').onclick = () => {
+      canvasEditMode = !canvasEditMode;
+      estado.sitio.editMode = canvasEditMode;
+      guardarEstado(estado);
+      const btn = $('btnEditarCanvas');
+      btn.dataset.editMode = String(canvasEditMode);
+      const preview = $('builderPreview');
+      if (preview) preview.dataset.editMode = String(canvasEditMode);
+      const badge = $('badgeModoEdicion');
+      if (badge) {
+        badge.textContent = canvasEditMode ? 'EDITANDO' : 'VISTA';
+        badge.style.background = canvasEditMode ? 'rgba(34,197,94,0.14)' : 'rgba(255,255,255,0.08)';
+        badge.style.color = canvasEditMode ? '#86efac' : '#cbd5e1';
+        badge.style.borderColor = canvasEditMode ? 'rgba(34,197,94,0.35)' : 'rgba(255,255,255,0.14)';
+      }
+      btn.innerHTML = canvasEditMode
+        ? '<i class="fa-solid fa-eye"></i> Salir de edición'
+        : '<i class="fa-solid fa-pen-to-square"></i> Editar lienzo';
+      btn.classList.toggle('verde', canvasEditMode);
+      renderSitioIframe();
+      toast(canvasEditMode ? 'Modo lienzo editable activado.' : 'Modo lienzo editable desactivado.');
+    };
+
+    $('cfbColor').addEventListener('input', (e) => {
+      const color = e.target.value;
+      const editable = getCanvasSelectedEditable();
+      if (!editable) return;
+      const span = editable.ownerDocument.createElement('span');
+      span.style.color = color;
+      // apply to whole selected text by wrapping
+      if (!restoreCanvasSelection()) return;
+      const sel = iframeSitio.contentWindow.getSelection();
+      const range = sel.getRangeAt(0);
+      const contents = range.extractContents();
+      span.appendChild(contents);
+      range.insertNode(span);
+      const newRange = iframeSitio.contentDocument.createRange();
+      newRange.selectNodeContents(span);
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      lastCanvasSelectionRange = newRange.cloneRange();
+      syncCanvasSelectionToState();
+    });
+    document.querySelectorAll('#canvasFormatBar .cfb-swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const color = btn.dataset.color;
+        $('cfbColor').value = color;
+        if (!restoreCanvasSelection()) return;
+        const doc = iframeSitio.contentDocument;
+        const sel = iframeSitio.contentWindow.getSelection();
+        const range = sel.getRangeAt(0);
+        const contents = range.extractContents();
+        const span = doc.createElement('span');
+        span.style.color = color;
+        span.appendChild(contents);
+        range.insertNode(span);
+        const newRange = doc.createRange();
+        newRange.selectNodeContents(span);
+        sel.removeAllRanges();
+        sel.addRange(newRange);
+        lastCanvasSelectionRange = newRange.cloneRange();
+        syncCanvasSelectionToState();
+      });
+    });
+    document.querySelectorAll('#canvasFormatBar [data-cfb]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyCanvasFormat(btn.dataset.cfb);
+        scheduleCanvasFormatBar();
+      });
+    });
       modalPreview.classList.remove('activo');
       framePreview.src = 'about:blank';
       URL.revokeObjectURL(framePreview.src || '');
@@ -1110,7 +1465,22 @@ ${bloquesHtml}
     };
 
     // --- Inicialización del builder ---
+    canvasEditMode = !!estado.sitio.editMode;
     syncSitioInputs();
+    const btnEditarCanvas = $('btnEditarCanvas');
+    if (btnEditarCanvas) {
+      btnEditarCanvas.dataset.editMode = String(canvasEditMode);
+      if (canvasEditMode) { btnEditarCanvas.innerHTML = '<i class="fa-solid fa-eye"></i> Salir de edición'; btnEditarCanvas.classList.add('verde'); }
+    }
+    const previewDiag = $('builderPreview');
+    if (previewDiag) previewDiag.dataset.editMode = String(canvasEditMode);
+    const badgeDiag = $('badgeModoEdicion');
+    if (badgeDiag) {
+      badgeDiag.textContent = canvasEditMode ? 'EDITANDO' : 'VISTA';
+      badgeDiag.style.background = canvasEditMode ? 'rgba(34,197,94,0.14)' : 'rgba(255,255,255,0.08)';
+      badgeDiag.style.color = canvasEditMode ? '#86efac' : '#cbd5e1';
+      badgeDiag.style.borderColor = canvasEditMode ? 'rgba(34,197,94,0.35)' : 'rgba(255,255,255,0.14)';
+    }
     renderSitioIframe();
     injectBlockControls();
 
