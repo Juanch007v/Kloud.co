@@ -138,7 +138,7 @@
 
       <section class="section-card solo-antivirus" id="escaneo">
         <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Análisis del equipo</h3>
-        <p style="font-size:0.85rem;color:#94a3b8;">Escanea archivos, procesos y conexiones en busca de virus, ransomware y malware.</p>
+        <p style="font-size:0.85rem;color:#94a3b8;">Demostración: simula un análisis de archivos, procesos y conexiones en busca de virus, ransomware y malware. El motor antivirus propio y la protección en tiempo real están en desarrollo; mientras se lanza, se recomienda mantener protección local activa.</p>
         <button type="button" class="btn primary" id="btnEscaneo" style="margin-top:12px;"><i class="fa-solid fa-play"></i> Ejecutar análisis rápido</button>
         <div class="bar"><div class="bar-fill" id="scanBar"></div></div>
         <div class="escaneo-paso" id="scanPaso">Aún no hay análisis en esta sesión. El último escaneo terminó sin amenazas.</div>
@@ -177,7 +177,7 @@
       'Antivirus Premium': {
         precio: '$105.000 COP / año · ≈ $29.99 USD',
         titulo: '¡Tu equipo está protegido!',
-        heroDetalleExtra: 'Escudo en tiempo real activo'
+        heroDetalleExtra: 'Panel de demostración · gestión de dispositivos y escaneo simulado'
       }
     };
     const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Antivirus Premium';
@@ -230,10 +230,10 @@
 
     if (!esSsl) {
       const modulos = [
-        { nombre: 'Escudo en tiempo real', detalle: 'Detecta virus y malware al abrir archivos o descargar.', activo: true },
-        { nombre: 'Protección anti-ransomware', detalle: 'Bloquea el cifrado malicioso de tus archivos.', activo: true },
-        { nombre: 'Protección anti-phishing', detalle: 'Bloquea enlaces falsos de banca, compras y robo de contraseñas.', activo: true },
-        { nombre: 'Actualizaciones automáticas', detalle: 'Nuevas definiciones de virus sin interrumpir tu trabajo.', activo: true }
+        { nombre: 'Gestión de dispositivos', detalle: 'Administra hasta 3 equipos bajo la licencia (demo).', activo: true },
+        { nombre: 'Análisis simulado', detalle: 'Simula un escaneo sin analizar archivos reales (demo).', activo: true },
+        { nombre: 'Motor y escudo en desarrollo', detalle: 'Motor antivirus propio, escudo activo y anti-phishing en desarrollo; mientras se lanza, se recomienda mantener protección local activa.', activo: false },
+        { nombre: 'Renovación y soporte', detalle: 'Renovación de licencia y soporte para configuración y primer uso (demo).', activo: true }
       ];
       $('listaModulos').innerHTML = modulos.map((m, i) => `
         <div class="switch-row">
@@ -255,7 +255,7 @@
         'Analizando archivos y programas…',
         'Revisando procesos en memoria…',
         'Comprobando conexiones y descargas…',
-        'Buscando ransomware y phishing…'
+        'Simulando búsqueda de ransomware y phishing…'
       ];
       let escaneando = false;
       function ejecutarEscaneo() {

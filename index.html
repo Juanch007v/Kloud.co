@@ -123,7 +123,7 @@
               <span class="destacado-tag tag-seguridad" data-i18n="catalogo.badgeSeguridad">Seguridad</span>
               <span class="destacado-promo destacado-promo-seguridad" data-i18n="destacados.promo" style="background:#fda4af;color:#0b1220;border:1px solid rgba(253,164,175,0.45);">Con respaldo de Kloud</span>
               <h4>Antivirus Premium</h4>
-              <p>Protección contra malware, ransomware y phishing para tus equipos.</p>
+              <p>Gestión de licencias y panel de control para tus equipos. Motor antivirus propio y protección en tiempo real en desarrollo (actualmente en modo demostración).</p>
             </div>
             <div class="destacado-bottom">
               <div class="destacado-precio">
@@ -433,11 +433,13 @@
               <button type="button" class="btn-detalles" data-servicio="VPN Personal"><i class="fa-solid fa-circle-info"></i> <span data-i18n="catalogo.btnDetalles">Detalles</span></button>
             </div>
             <h3>VPN Personal</h3>
-            <p class="card-desc" data-i18n="catalogoServicios['VPN Personal'].desc">Navega de forma segura y cifrada desde cualquier red con WireGuard.</p>
+            <p class="card-desc" data-i18n="catalogoServicios['VPN Personal'].desc">Gestión de licencia y generación de configuración WireGuard lista para importar en la app oficial (requiere nodo WireGuard activo).</p>
             <ul class="card-features">
-              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[0]">1 dispositivo</span></li>
-              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[1]">Servidores WireGuard propios (lista en la extensión)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[0]">Licencia vinculada a 1 dispositivo (PC, Mac, Android o iOS)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[1]">Catálogo de nodos WireGuard (Miami, Bogotá, Madrid) en modo prueba/mantenimiento hasta desplegar VPS propio</span></li>
               <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[2]">Sin límite de velocidad impuesto por la app</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[3]">Política sin registros en el túnel (no aplica a comprobantes de pago/facturación)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['VPN Personal'].specs[4]">Guía paso a paso de activación</span></li>
             </ul>
             <div class="card-garantia" style="margin-top:10px;padding:10px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px;color:#c4b5fd;font-size:0.8rem;line-height:1.5;">
               ✓ <strong>Garantía y respaldo:</strong> activación original verificada, soporte técnico durante el año y reposición de licencia sin costo en caso de fallas.
@@ -660,11 +662,12 @@
               <button type="button" class="btn-detalles" data-servicio="Antivirus Premium"><i class="fa-solid fa-circle-info"></i> <span data-i18n="catalogo.btnDetalles">Detalles</span></button>
             </div>
             <h3>Antivirus Premium</h3>
-            <p class="card-desc" data-i18n="catalogoServicios['Antivirus Premium'].desc">Protección contra malware, ransomware y phishing para tus equipos de trabajo o estudio.</p>
+            <p class="card-desc" data-i18n="catalogoServicios['Antivirus Premium'].desc">Gestión de licencias y panel de control para tus equipos. Motor antivirus propio y protección en tiempo real en desarrollo (actualmente en modo demostración).</p>
             <ul class="card-features">
-              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[0]">Hasta 3 dispositivos</span></li>
-              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[1]">Escudo en tiempo real</span></li>
-              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[2]">Licencia por 1 año</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[0]">Licencia para 3 dispositivos / 1 año (gestión en el panel)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[1]">Panel de administración: agregar, renombrar, desvincular y seguimiento hasta 3 dispositivos</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[2]">Escaneo y protección simulados de referencia en demostración (se ejecutan sobre datos de ejemplo, no archivos reales)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="catalogoServicios['Antivirus Premium'].specs[3]">Motor antivirus propio, escudo activo y anti-phishing en desarrollo; mientras se lanza, se recomienda mantener protección local activa</span></li>
             </ul>
             <div class="card-garantia" style="margin-top:10px;padding:10px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px;color:#c4b5fd;font-size:0.8rem;line-height:1.5;">
               ✓ <strong>Garantía y respaldo:</strong> activación original verificada, soporte técnico durante el año y reposición de licencia sin costo en caso de fallas.
@@ -779,13 +782,13 @@
       </div>
       <p class="copyright" data-i18n="common.copyright">© 2026 Kloud.co</p>
       <div class="footer-links">
+        <a href="admin.html" class="footer-admin-link" data-i18n="footer.admin">Panel de administración (interno)</a>
         <a href="#catalogo" data-go-tab="servicios" data-i18n="footer.servicios">Servicios</a>
         <a href="#Nosotros" data-go-tab="nosotros" data-i18n="footer.nosotros">Nosotros</a>
         <a href="#contacto-directo" data-go-tab="contacto" data-i18n="footer.contacto">Contacto</a>
         <a href="legal.html" data-i18n="footer.terminos">Términos y privacidad</a>
       </div>
     </div>
-    <a href="admin.html" class="footer-admin-link" data-i18n="footer.admin">Panel de administración (interno)</a>
   </footer>
 
   <!-- MODAL DETALLES DEL PLAN -->
@@ -2051,13 +2054,13 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="color:#22c55e;">✓</span> <span style="color:#cbd5e1;">${t('simulacion.seguridad.checkLicencia', { fallback: 'Licencia oficial activada (sin modo prueba)' })}</span>
+                  <span style="color:#22c55e;">✓</span> <span style="color:#cbd5e1;">${t('simulacion.seguridad.checkLicencia', { fallback: 'Licencia de gestión simulada (demo): 3 dispositivos, 1 año' })}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="color:#22c55e;">✓</span> <span style="color:#cbd5e1;">${t('simulacion.seguridad.checkEscudo', { fallback: 'Escudo en tiempo real activo (ransomware/malware)' })}</span>
+                  <span style="color:#22c55e;">✓</span> <span style="color:#cbd5e1;">${t('simulacion.seguridad.checkEscudo', { fallback: 'Escaneo y protección simulados (demo): motor antivirus, escudo activo y anti-phishing en desarrollo' })}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="color:#22c55e;">✓</span> <span style="color:#cbd5e1;">${t('simulacion.seguridad.checkPhishing', { fallback: 'Protección anti-phishing activa en navegador/banca' })}</span>
+                  <span style="color:#22c55e;">✓</span> <span style="color:#cbd5e1;">${t('simulacion.seguridad.checkPhishing', { fallback: 'Anti-phishing propio en desarrollo; se recomienda mantener protección local activa mientras se lanza' })}</span>
                 </div>
               </div>
             </div>
@@ -2195,9 +2198,9 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
                 `Orden: ${ordenId}`,
                 `Licencia: ${licencia}`,
                 `Vence: ${venceAntivirus}`,
-                `1. Licencia oficial activada: ${t('simulacion.seguridad.checkLicencia', { fallback: 'ok' })}`,
-                `2. Escudo en tiempo real (ransomware/malware): ${t('simulacion.seguridad.checkEscudo', { fallback: 'ok' })}`,
-                `3. Protección anti-phishing (navegador/banca): ${t('simulacion.seguridad.checkPhishing', { fallback: 'ok' })}`
+                `1. Licencia de gestión simulada (demo): ${t('simulacion.seguridad.checkLicencia', { fallback: 'ok' })}`,
+                `2. Escaneo y protección simulados (demo): ${t('simulacion.seguridad.checkEscudo', { fallback: 'ok' })}`,
+                `3. Anti-phishing propio en desarrollo: ${t('simulacion.seguridad.checkPhishing', { fallback: 'ok' })}`
               ].join('%0A');
               const langPref = lang === 'es' ? 'es' : 'en';
               const asunto = encodeURIComponent(lang === 'es' ? 'Revalidación de licencia Antivirus Premium - ' + ordenId : 'Antivirus Premium license revalidation - ' + ordenId);

@@ -292,8 +292,11 @@ const dict = {
         cadenaCompleta: 'Cadena de certificación completa',
         ocspOk: 'OCSP Stapling OK',
         escaneando: 'Escaneando sistema...',
-        escaneoCompleto: 'Escaneo completado sin amenazas',
-        proteccionTiempoReal: 'Protección en tiempo real: ON',
+        escaneoCompleto: 'Escaneo simulado completado sin amenazas (demo)',
+        proteccionTiempoReal: 'Protección en tiempo real: simulada (demo)',
+        checkLicencia: 'Licencia de gestión simulada (demo): 3 dispositivos, 1 año',
+        checkEscudo: 'Escaneo y protección simulados (demo): motor antivirus, escudo activo y anti-phishing en desarrollo',
+        checkPhishing: 'Anti-phishing propio en desarrollo; se recomienda mantener protección local activa mientras se lanza',
         dispositivosGestionados: 'Dispositivos bajo licencia:',
         gestionDispositivos: {
           titulo: 'Administración de dispositivos',
@@ -422,13 +425,13 @@ const dict = {
       },
       'VPN Personal': {
         badge: 'VPN',
-        desc: 'Navega cifrado en redes Wi-Fi públicas, protege tu IP al jugar o estudiar y accede sin bloqueos geográficos.',
+        desc: 'Gestión de licencia y generación de configuración WireGuard lista para importar en la app oficial (requiere nodo WireGuard activo).',
         specs: [
-          'Licencia activa para 1 dispositivo (PC, Mac, Android o iOS)',
-          'Servidores WireGuard propios (lista en la extensión)',
+          'Licencia vinculada a 1 dispositivo (PC, Mac, Android o iOS)',
+          'Catálogo de nodos WireGuard (Miami, Bogotá, Madrid) en modo prueba/mantenimiento hasta desplegar VPS propio',
           'Sin límite de velocidad impuesto por la app',
-          'Cero registros de navegación en el túnel VPN',
-          'Activación rápida con guía paso a paso'
+          'Política sin registros en el túnel (no aplica a comprobantes de pago/facturación)',
+          'Guía paso a paso de activación'
         ]
       },
       'VPN Familiar': {
@@ -499,13 +502,13 @@ const dict = {
       },
       'Antivirus Premium': {
         badge: 'Seguridad',
-        desc: 'Defensa completa para tus equipos contra virus, ransomware, enlaces falsos y robo de contraseñas.',
+        desc: 'Gestión de licencias y panel de control para tus equipos. Motor antivirus propio y protección en tiempo real en desarrollo (actualmente en modo demostración).',
         specs: [
-          'Licencia oficial válida para 3 dispositivos por 1 año',
-          'Escudo en tiempo real contra ransomware y malware',
-          'Protección anti-phishing para banca en línea y compras',
-          'Actualizaciones automáticas silenciosas de bajo consumo',
-          'Asistencia remota para instalación y primer escaneo'
+          'Licencia para 3 dispositivos por 1 año (gestión de dispositivos en el panel)',
+          'Panel de administración: agregar, renombrar, desvincular y dar seguimiento a hasta 3 dispositivos',
+          'Escaneo y protección simulados de referencia en demostración (se ejecutan sobre datos de ejemplo, no archivos reales)',
+          'Motor antivirus propio, escudo activo y anti-phishing en desarrollo; mientras se lanza, se recomienda mantener protección local activa',
+          'Renovación de licencia y soporte para la configuración y el primer uso del panel'
         ]
       }
     },
@@ -774,7 +777,7 @@ const dict = {
       dispositivos: 'Dispositivos',
       ultimaActualizacion: 'Última actualización',
       analisisEquipo: 'Análisis del equipo',
-      analisisDesc: 'Escanea archivos, procesos y conexiones en busca de virus, ransomware y malware.',
+      analisisDesc: 'Simulación de análisis: escanea archivos, procesos y conexiones en busca de virus, ransomware y malware (demo: motor antivirus y protección en desarrollo).',
       btnEjecutarAnalisis: 'Ejecutar análisis rápido',
       modulos: 'Módulos de protección',
       dispositivosTitulo: 'Tus dispositivos',
@@ -811,7 +814,7 @@ const dict = {
       paso1: 'Analizando archivos y programas…',
       paso2: 'Revisando procesos en memoria…',
       paso3: 'Comprobando conexiones y descargas…',
-      paso4: 'Buscando ransomware y phishing…',
+      paso4: 'Simulando búsqueda de ransomware y phishing…',
       respaldoTexto: 'Tu sitio queda respaldado según tu plan (demo).'
     },
 
@@ -1161,8 +1164,11 @@ const dict = {
         cadenaCompleta: 'Full certificate chain',
         ocspOk: 'OCSP Stapling OK',
         escaneando: 'Scanning system...',
-        escaneoCompleto: 'Scan completed - no threats',
-        proteccionTiempoReal: 'Real-time protection: ON',
+        escaneoCompleto: 'Simulated scan completed - no threats (demo)',
+        proteccionTiempoReal: 'Real-time protection: simulated (demo)',
+        checkLicencia: 'Simulated management license (demo): 3 devices, 1 year',
+        checkEscudo: 'Simulated scan and protection (demo): proprietary engine, active shield and anti-phishing in development',
+        checkPhishing: 'Built-in anti-phishing in development; we recommend keeping local protection active while it launches',
         dispositivosGestionados: 'Licensed devices:',
         gestionDispositivos: {
           titulo: 'Device administration',
@@ -1291,13 +1297,13 @@ const dict = {
       },
       'VPN Personal': {
         badge: 'VPN',
-        desc: 'Browse encrypted on public Wi-Fi networks, protect your IP while gaming or studying, and access without geographic blocks.',
+        desc: 'License management and WireGuard config generation ready to import into the official app (requires an active WireGuard node).',
         specs: [
-          'Active license for 1 device (PC, Mac, Android or iOS)',
-          'Own WireGuard servers (list in the extension)',
+          'License tied to 1 device (PC, Mac, Android or iOS)',
+          'WireGuard node catalog (Miami, Bogotá, Madrid) in test/maintenance until own VPS is deployed',
           'No speed limit imposed by the app',
-          'Zero browsing logs in the VPN tunnel',
-          'Quick activation with step-by-step guide'
+          'No-log tunnel policy (does not apply to payment/invoice receipts)',
+          'Step-by-step activation guide'
         ]
       },
       'VPN Familiar': {
@@ -1368,13 +1374,13 @@ const dict = {
       },
       'Antivirus Premium': {
         badge: 'Security',
-        desc: 'Complete defense for your devices against viruses, ransomware, fake links and password theft.',
+        desc: 'License management and control panel for your teams. Proprietary antivirus engine and real-time protection in development (currently in demo mode).',
         specs: [
-          'Official license valid for 3 devices for 1 year',
-          'Real-time shield against ransomware and malware',
-          'Anti-phishing protection for online banking and shopping',
-          'Silent automatic low-consumption updates',
-          'Remote assistance for installation and first scan'
+          'License for 3 devices for 1 year (device management in the panel)',
+          'Administration panel: add, rename, unlink and track up to 3 devices',
+          'Simulated reference scan and protection in demo mode (runs on sample data, not real files)',
+          'Proprietary antivirus engine, active shield and anti-phishing in development; while it launches, we recommend keeping local protection active',
+          'License renewal and support for panel setup and first use'
         ]
       }
     },
@@ -1625,7 +1631,7 @@ const dict = {
       dispositivos: 'Devices',
       ultimaActualizacion: 'Last update',
       analisisEquipo: 'Device analysis',
-      analisisDesc: 'Scans files, processes and connections for viruses, ransomware and malware.',
+      analisisDesc: 'Simulated analysis: scans files, processes and connections for viruses, ransomware and malware (demo: antivirus engine and protection in development).',
       btnEjecutarAnalisis: 'Run quick scan',
       modulos: 'Protection modules',
       dispositivosTitulo: 'Your devices',
@@ -1662,7 +1668,7 @@ const dict = {
       paso1: 'Analyzing files and programs…',
       paso2: 'Checking processes in memory…',
       paso3: 'Checking connections and downloads…',
-      paso4: 'Looking for ransomware and phishing…',
+      paso4: 'Simulating ransomware and phishing search…',
       respaldoTexto: 'Your site is backed up according to your plan (demo).'
     },
 
