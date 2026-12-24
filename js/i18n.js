@@ -504,13 +504,13 @@ const dict = {
           'Renovación y validación guiada cada año'
         ]
       },
-      'Antivirus Premium': {
+      'Seguridad y Respaldo Gestionado': {
         badge: 'Seguridad',
         desc: 'Gestión de licencias y panel de control para tus equipos. Motor antivirus propio y protección en tiempo real en desarrollo (actualmente en modo demostración).',
         specs: [
           'Licencia para 3 dispositivos por 1 año (gestión de dispositivos en el panel)',
           'Panel de administración: agregar, renombrar, desvincular y dar seguimiento a hasta 3 dispositivos',
-          'Escaneo y protección simulados de referencia en demostración (se ejecutan sobre datos de ejemplo, no archivos reales)',
+          'Windows Defender + Firewall de Windows + revisión y soporte para 3 dispositivos',
           'Motor antivirus propio, escudo activo y anti-phishing en desarrollo; mientras se lanza, se recomienda mantener protección local activa',
           'Renovación de licencia y soporte para la configuración y el primer uso del panel'
         ]
@@ -1380,7 +1380,7 @@ const dict = {
           'Guided renewal and validation every year'
         ]
       },
-      'Antivirus Premium': {
+      'Seguridad y Respaldo Gestionado': {
         badge: 'Security',
         desc: 'License management and control panel for your teams. Proprietary antivirus engine and real-time protection in development (currently in demo mode).',
         specs: [
