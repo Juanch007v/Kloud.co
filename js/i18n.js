@@ -90,7 +90,7 @@ const dict = {
     cierre: {
       titulo: 'Activación el mismo día.',
       subtitulo: 'Cuéntanos qué proyecto tienes y armamos el plan que mejor te sirva.',
-      btnCotizacion: 'Solicitar cotización',
+      btnCotizacion: 'Solicitar cotización por WhatsApp',
       btnWhatsApp: 'Escribir por WhatsApp',
       btnInstagram: 'Ir a Instagram',
       btnCorreo: 'Enviar correo',
@@ -966,7 +966,7 @@ const dict = {
     cierre: {
       titulo: 'Same-day activation.',
       subtitulo: 'Tell us about your project and we will build the plan that suits you best.',
-      btnCotizacion: 'Request a quote',
+      btnCotizacion: 'Request a quote via WhatsApp',
       btnWhatsApp: 'Message on WhatsApp',
       btnInstagram: 'Go to Instagram',
       btnCorreo: 'Send email',
