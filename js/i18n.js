@@ -48,7 +48,7 @@ const dict = {
       titulo: 'Tu nube, tus reglas.',
       subtitulo: 'Hosting, VPN, dominios y cloud · Colombia',
       btnVerServicios: 'Ver servicios',
-      btnCotizacion: 'Solicitar cotización'
+      btnCotizacion: 'Solicitar cotización por WhatsApp'
     },
 
     // ---------- Servicios destacados ----------
@@ -194,7 +194,7 @@ const dict = {
       cerrar: 'Cerrar',
       verCatalogo: 'Ver catálogo',
       omitidos: 'Se omitieron {n} servicios no válidos.',
-      btnCotizar: 'Solicitar cotización'
+      btnCotizar: 'Solicitar cotización por WhatsApp'
     },
 
     // ---------- WhatsApp flotante ----------
@@ -923,7 +923,7 @@ const dict = {
       titulo: 'Your cloud, your rules.',
       subtitulo: 'Hosting, VPN, domains and cloud · Colombia',
       btnVerServicios: 'View services',
-      btnCotizacion: 'Request a quote'
+      btnCotizacion: 'Request a quote via WhatsApp'
     },
 
     // ---------- Servicios destacados ----------
@@ -1070,7 +1070,7 @@ const dict = {
       cerrar: 'Close',
       verCatalogo: 'View catalog',
       omitidos: '{n} invalid services were skipped.',
-      btnCotizar: 'Request a quote'
+      btnCotizar: 'Request a quote via WhatsApp'
     },
 
     // ---------- WhatsApp flotante ----------
