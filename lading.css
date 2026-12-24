@@ -2249,7 +2249,7 @@ body.layout-app {
     }
     .catalogo-grid { grid-template-columns: 1fr; }
     .container-form { padding: 28px 20px; }
-    .main-footer { padding: 26px 24px 72px; }
+    .main-footer { padding: 26px 24px 72px; padding-right: 80px; }
     .footer-container { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; }
     .footer-brand { justify-self: center; text-align: center; }
     .copyright { justify-self: center; }
@@ -2558,7 +2558,7 @@ body.layout-app {
 
     .modal-box { margin: 14px; padding: 16px 14px; }
 
-    .main-footer { padding-bottom: 64px; }
+    .main-footer { padding-bottom: 64px; padding-right: 72px; }
 
     /* Botón WhatsApp móvil - siempre a la izquierda, compacto circular */
     .btn-whatsapp-flotante {
