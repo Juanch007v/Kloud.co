@@ -270,7 +270,7 @@
 /* Móvil: chat cerca del borde inferior derecho, panel más ancho */
 @media (max-width: 480px){
   #kc-root{bottom:16px;right:16px}
-  #kc-btn{width:44px;height:44px}
+  #kc-btn{width:44px!important;height:44px!important}
   #kc-panel{width:calc(100vw - 40px);max-width:100vw;height:60vh;max-height:60vh;bottom:0;right:0;border-radius:var(--kc-radius) var(--kc-radius) 0 0;transform:translateY(calc(100% + 16px))}
   #kc-panel.open{transform:translateY(0)}
 }
