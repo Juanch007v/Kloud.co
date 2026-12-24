@@ -477,7 +477,7 @@
       console.log('[Kloud Chat] #kc-btn encontrado');
 
       // Asegurar que el botón sea visible: forzar estilo inline como respaldo
-      btn.style.cssText = 'display:flex!important;align-items:center!important;justify-content:center!important;width:56px!important;height:56px!important;padding:0!important;background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#000!important;border:0!important;border-radius:50%!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(56,189,248,0.35)!important;position:fixed!important;bottom:24px!important;right:24px!important;z-index:2147483647!important;pointer-events:auto!important;';
+      btn.style.cssText = 'display:flex!important;align-items:center!important;justify-content:center!important;width:56px;height:56px;padding:0!important;background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#000!important;border:0!important;border-radius:50%!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(56,189,248,0.35)!important;position:fixed!important;bottom:24px!important;right:24px!important;z-index:2147483647!important;pointer-events:auto!important;';
 
       let currentLang = (window.KloudI18n?.getLang?.() || 'es');
       renderSugerencias(sugerencias, currentLang, text => sendMessage(root, text, currentLang));
