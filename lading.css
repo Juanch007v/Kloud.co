@@ -11,6 +11,17 @@
     --accent: #38bdf8;
     --wa: #25d366;
 }
+html[data-theme="light"] {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface-hover: #eaeaea;
+    --border: #d4d4d8;
+    --border-hover: #a1a1aa;
+    --text: #0a0a0c;
+    --muted: #52525b;
+    --accent: #0284c7;
+    --wa: #25d366;
+}
 
 *, *::before, *::after {
     box-sizing: border-box;
