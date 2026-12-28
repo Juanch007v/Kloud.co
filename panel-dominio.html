@@ -452,6 +452,7 @@
 </div>
 
 <script>
+window.addEventListener("error",function(e){console.error("[panel-dominio] error global:",e.message,e.filename,e.lineno);});
     console.log('[panel-dominio] script iniciado', location.href);
     /* ========================================================================
        CONFIGURACIÓN INICIAL Y DATOS DEL DOMINIO

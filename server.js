@@ -3,9 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-function cargarEnvLocal() {
+function cargarEnv(ruta) {
   try {
-    const ruta = path.join(__dirname, '.env.local');
     if (!fs.existsSync(ruta)) return;
     fs.readFileSync(ruta, 'utf8').split(/\r?\n/).forEach(linea => {
       const i = linea.indexOf('=');
@@ -17,7 +16,8 @@ function cargarEnvLocal() {
   } catch {}
 }
 
-cargarEnvLocal();
+cargarEnv(path.join(__dirname, '.env'));
+cargarEnv(path.join(__dirname, '.env.local'));
 
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
