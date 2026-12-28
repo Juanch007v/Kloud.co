@@ -17,10 +17,34 @@
     <meta name="twitter:description" content="Pide tu servicio Kloud.co en minutos: hosting, VPN, dominios, cloud y seguridad. Pagos por Nequi o Bancolombia." data-i18n="cotizacion.desc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=20261228a">
+    <link rel="stylesheet" href="lading.css?v=20261228v">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/i18n.js"></script>
+    <script>
+      (function(){
+        var t = (function(){ try { return localStorage.getItem('kloud_tema'); } catch(e){ return null; } })();
+        var theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('kloud_tema', theme); } catch (e) {}
+      })();
+
+      (function(){
+        var btn = document.getElementById('btnTemaToggle');
+        var icono = document.getElementById('temaIcono');
+        var aplicar = function(t){
+          document.documentElement.setAttribute('data-theme', t);
+          if (icono) icono.className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+          try { localStorage.setItem('kloud_tema', t); } catch (e) {}
+        };
+        if (btn) {
+          btn.addEventListener('click', function(){
+            var actual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            aplicar(actual === 'light' ? 'dark' : 'light');
+          });
+        }
+      })();
+    </script>
 </head>
 <body class="pagina-cotizacion">
 
@@ -41,6 +65,11 @@
       <div class="idioma-toggle" aria-label="Selector de idioma">
         <button type="button" class="btn-idioma-toggle" id="btnIdiomaToggle" aria-label="Cambiar idioma">
           <span class="idioma-label" id="idiomaLabel">ES</span>
+        </button>
+      </div>
+      <div class="tema-toggle" aria-label="Selector de tema">
+        <button type="button" class="btn-tema-toggle" id="btnTemaToggle" aria-label="Cambiar tema">
+          <i class="fa-solid fa-sun" id="temaIcono"></i>
         </button>
       </div>
       <button type="button" class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false">
