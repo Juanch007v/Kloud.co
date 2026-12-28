@@ -3737,3 +3737,12 @@ p, li, .card-desc {
 
 /* WhatsApp flotante: forzar visibilidad */
 .btn-whatsapp-flotante, a.btn-whatsapp-flotante { position: fixed !important; left: 20px !important; bottom: 20px !important; z-index: 2147483647 !important; display: flex !important; visibility: visible !important; opacity: 1 !important; }
+/* Light theme contact/drawer overrides */
+html[data-theme="light"] .dropdown-menu { background: #ffffff !important; box-shadow: 0 16px 40px rgba(0,0,0,0.12) !important; }
+html[data-theme="light"] .dropdown-menu::before { background: #ffffff !important; border-color: var(--border) !important; }
+html[data-theme="light"] .menu li .dropdown-menu a:hover { background: var(--surface-hover) !important; }
+html[data-theme="light"] .nav-dropdown:hover > a.nav-tab, html[data-theme="light"] .nav-dropdown.abierto > a.nav-tab { color: var(--accent) !important; border-bottom-color: var(--accent) !important; }
+html[data-theme="light"] .carrito-drawer { background: #ffffff !important; color: #0f172a !important; }
+html[data-theme="light"] .carrito-drawer .carrito-header, html[data-theme="light"] .carrito-drawer .carrito-footer { background: var(--surface) !important; }
+html[data-theme="light"] .carrito-item { background: var(--surface) !important; color: #0f172a !important; }
+html[data-theme="light"] .btn-cotizar-paquete { background: var(--surface) !important; color: #0f172a !important; border-color: var(--border) !important; }
