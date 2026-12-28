@@ -570,6 +570,7 @@
     window.addEventListener('hashchange', () => { const h = location.hash.replace('#',''); if (h && TABS.includes(h)) activarTabla(h); });
 
     function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function esc(t) { return escapar(t); }
 
     /* ========================================================================
        ESTADO PERSISTENTE (localStorage asociado al dominio)
