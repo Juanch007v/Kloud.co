@@ -3767,16 +3767,22 @@ html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; colo
 /* Light theme whatsapp float */
 html[data-theme="light"] .btn-whatsapp-flotante { background: #ffffff !important; color: var(--wa) !important; border-color: rgba(37,211,102,0.5) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
 html[data-theme="light"] .btn-whatsapp-flotante:hover { background: var(--wa) !important; color: #000000 !important; }
-/* Light theme contacto directo */
+/* Light theme contacto directo (high specificity) */
+html[data-theme="light"] .seccion-contacto-directo .contacto-card h3,
 html[data-theme="light"] .contacto-card h3 { color: #0f172a !important; }
+html[data-theme="light"] .seccion-contacto-directo .contacto-card p,
 html[data-theme="light"] .contacto-card p { color: #475569 !important; }
+html[data-theme="light"] .seccion-contacto-directo .contacto-card strong,
 html[data-theme="light"] .contacto-card strong { color: #0f172a !important; }
+html[data-theme="light"] .seccion-contacto-directo .contacto-card .contacto-card-icono,
 html[data-theme="light"] .contacto-card-icono { color: #0f172a !important; border-color: #cbd5e1 !important; }
 html[data-theme="light"] .contacto-card-icono.wa { color: #16a34a !important; }
 html[data-theme="light"] .contacto-card-icono.mail { color: #0284c7 !important; }
 html[data-theme="light"] .btn-contacto-wa { background: #16a34a !important; color: #ffffff !important; }
 html[data-theme="light"] .btn-contacto-mail { background: #0284c7 !important; color: #ffffff !important; }
+html[data-theme="light"] .seccion-contacto-directo .contacto-nota-cotizacion,
 html[data-theme="light"] .contacto-nota-cotizacion { color: #475569 !important; }
-html[data-theme="light"] .contacto-nota-cotizacion a { color: #0284c7 !important; border-bottom-color: #cbd5e1 !important; }
+html[data-theme="light"] .seccion-contacto-directo .contacto-nota-cotizacion a,
+html[data-theme="light"] .contacto-nota-cotizacion a { color: #0284c7 !important; border-bottom: 1px solid #cbd5e1 !important; }
 html[data-theme="light"] .contacto-nota-cotizacion a:hover { border-color: #0284c7 !important; }
 html[data-theme="light"] .contacto-nota-cotizacion a i { color: #0284c7 !important; }
