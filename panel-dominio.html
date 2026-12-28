@@ -826,27 +826,32 @@ ${bloquesHtml}
      function renderSitioIframe() {
        try {
        const html = generarHTMLSitio();
-       const iframe = $('frameSitio');
-       if (iframe) {
-         iframe.srcdoc = html;
+       const doc = sitioDoc();
+       doc.open(); doc.write(html); doc.close();
+       initSitioInline(doc);
+       if (canvasEditMode) {
+         doc.body.classList.add('canvas-edit');
+         initCanvasEditor(doc);
+         const w = iframeSitio.contentWindow;
+         if (w) {
+           w.document.addEventListener('selectionchange', scheduleCanvasFormatBar);
+           w.document.addEventListener('mouseup', scheduleCanvasFormatBar);
+           w.document.addEventListener('keyup', scheduleCanvasFormatBar);
+           w.addEventListener('mouseup', scheduleCanvasFormatBar);
+           w.addEventListener('keyup', scheduleCanvasFormatBar);
+         }
+         const preview = $('builderPreview');
+         if (preview) {
+           preview.addEventListener('mouseup', scheduleCanvasFormatBar);
+           preview.addEventListener('keyup', scheduleCanvasFormatBar);
+         }
+         if (canvasSelectedBlockId) {
+           const sel = doc.querySelector(`.canvas-block[data-blk="${canvasSelectedBlockId}"]`);
+           if (sel) sel.classList.add('selected');
+         }
+       } else {
+         hideCanvasFormatBar();
        }
-       // keep edit-mode wiring via load event
-       iframe.addEventListener('load', function onLoad() {
-         iframe.removeEventListener('load', onLoad);
-         try {
-           const doc = iframe.contentDocument || iframe.contentWindow.document;
-           initSitioInline(doc);
-           if (canvasEditMode) {
-             doc.body.classList.add('canvas-edit');
-             initCanvasEditor(doc);
-             const w = iframe.contentWindow;
-             if (w) { w.document.addEventListener('selectionchange', scheduleCanvasFormatBar); w.document.addEventListener('mouseup', scheduleCanvasFormatBar); w.document.addEventListener('keyup', scheduleCanvasFormatBar); w.addEventListener('mouseup', scheduleCanvasFormatBar); w.addEventListener('keyup', scheduleCanvasFormatBar); }
-             const preview = $('builderPreview');
-             if (preview) { preview.addEventListener('mouseup', scheduleCanvasFormatBar); preview.addEventListener('keyup', scheduleCanvasFormatBar); }
-             if (canvasSelectedBlockId) { const sel = doc.querySelector(`.canvas-block[data-blk="${canvasSelectedBlockId}"]`); if (sel) sel.classList.add('selected'); }
-           } else { hideCanvasFormatBar(); }
-         } catch (e) { console.warn('iframe post-load wiring failed', e); }
-       }, { once: true });
        } catch (err) {
          console.error('Error al renderizar el lienzo:', err);
          toast('Error al renderizar el lienzo. Revisa la consola.');
