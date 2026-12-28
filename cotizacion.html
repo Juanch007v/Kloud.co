@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Pide tu servicio Kloud.co en minutos: hosting, VPN, dominios, cloud y seguridad. Pagos por Nequi o Bancolombia." data-i18n="cotizacion.desc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=20261228v">
+    <link rel="stylesheet" href="lading.css?v=20261228w">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/i18n.js"></script>
@@ -27,22 +27,6 @@
         var theme = t === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         try { localStorage.setItem('kloud_tema', theme); } catch (e) {}
-      })();
-
-      (function(){
-        var btn = document.getElementById('btnTemaToggle');
-        var icono = document.getElementById('temaIcono');
-        var aplicar = function(t){
-          document.documentElement.setAttribute('data-theme', t);
-          if (icono) icono.className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-          try { localStorage.setItem('kloud_tema', t); } catch (e) {}
-        };
-        if (btn) {
-          btn.addEventListener('click', function(){
-            var actual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-            aplicar(actual === 'light' ? 'dark' : 'light');
-          });
-        }
       })();
     </script>
 </head>
@@ -1024,6 +1008,23 @@
     window.KLOUD_API_BASE = 'https://kloud-asistente.onrender.com';
   </script>
   <script src="kloud-chat.js"></script>
+  <script>
+    (function(){
+      var btn = document.getElementById('btnTemaToggle');
+      var icono = document.getElementById('temaIcono');
+      var aplicar = function(t){
+        document.documentElement.setAttribute('data-theme', t);
+        if (icono) icono.className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        try { localStorage.setItem('kloud_tema', t); } catch (e) {}
+      };
+      if (btn) {
+        btn.addEventListener('click', function(){
+          var actual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          aplicar(actual === 'light' ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
 

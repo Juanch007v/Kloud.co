@@ -3790,3 +3790,12 @@ html[data-theme="light"] .contacto-nota-cotizacion a:hover { border-color: #0284
 html[data-theme="light"] .contacto-nota-cotizacion a i { color: #0284c7 !important; }
 html[data-theme="light"] .valor-item h4 { color: #0284c7 !important; }
 html[data-theme="light"] .valor-item p { color: #475569 !important; }
+/* Cotizador: light theme modal and hardcoded dark elements */
+html[data-theme="light"] .modal-exito-backdrop { background: rgba(0,0,0,0.35) !important; }
+html[data-theme="light"] .modal-exito-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: 0 24px 48px rgba(0,0,0,0.12) !important; }
+html[data-theme="light"] .modal-exito-title { color: #0f172a !important; }
+html[data-theme="light"] .modal-exito-text { color: #475569 !important; }
+html[data-theme="light"] .modal-exito-detalle { background: #f8fafc !important; border: 1px solid #e2e8f0 !important; color: #334155 !important; }
+html[data-theme="light"] .modal-exito-detalle strong { color: #0f172a !important; }
+html[data-theme="light"] .modal-exito-close { color: #0f172a !important; }
+html[data-theme="light"] #comprobantePreview img { border-color: #cbd5e1 !important; }
