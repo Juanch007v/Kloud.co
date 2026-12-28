@@ -259,30 +259,21 @@
                 <label>Descripción</label>
                 <input type="text" id="sitioDescripcion" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-                <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                  <label>Color primario</label>
-                  <div style="display:flex;gap:6px;">
-                    <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="flex:0 0 44px;box-sizing:border-box;">
-                    <input type="text" id="sitioColorHex" value="#38bdf8" style="flex:1;min-width:0;box-sizing:border-box;font-family:monospace;">
-                  </div>
-                </div>
-                <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                  <label>Color del subtítulo</label>
-                  <div style="display:flex;gap:6px;">
-                    <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="flex:0 0 44px;box-sizing:border-box;">
-                    <input type="text" id="subColorHex" value="#94a3b8" style="flex:1;min-width:0;box-sizing:border-box;font-family:monospace;">
-                  </div>
-                </div>
-                <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                  <label>Color de la descripción</label>
-                  <div style="display:flex;gap:6px;">
-                    <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="flex:0 0 44px;box-sizing:border-box;">
-                    <input type="text" id="descColorHex" value="#cbd5e1" style="flex:1;min-width:0;box-sizing:border-box;font-family:monospace;">
-                  </div>
-                </div>
+               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                 <label>Color primario</label>
+                 <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
+               </div>
+               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                 <label>Color del subtítulo</label>
+                 <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
+               </div>
+               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                 <label>Color de la descripción</label>
+                 <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
+               </div>
             </div>
             <div class="builder-preview" id="builderPreview">
-              <div id="creador-canvas" style="flex:1;min-height:460px;overflow:auto;background:#fff;color:#000;padding:16px;border-radius:12px;"></div>
+              <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
               <div id="canvasFormatBar" class="canvas-format-bar" hidden>
                 <input type="color" id="cfbColor" class="cfb-input" value="#ffffff" title="Color de texto">
                 <button type="button" class="cfb-swatch" data-color="#ffffff" style="background:#ffffff" title="Blanco"></button>
@@ -462,7 +453,6 @@
 
 <script>
     console.log('[panel-dominio] script iniciado', location.href);
-    const esc = (str) => String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     /* ========================================================================
        CONFIGURACIÓN INICIAL Y DATOS DEL DOMINIO
        ======================================================================== */
@@ -571,7 +561,6 @@
     window.addEventListener('hashchange', () => { const h = location.hash.replace('#',''); if (h && TABS.includes(h)) activarTabla(h); });
 
     function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-    function esc(t) { return escapar(t); }
 
     /* ========================================================================
        ESTADO PERSISTENTE (localStorage asociado al dominio)
@@ -822,32 +811,43 @@ ${bloquesHtml}
 
     // --- Render en iframe de preview (builder) ---
     const iframeSitio = $('frameSitio');
-    let canvasEditMode = true;
+    let canvasEditMode = false;
     let canvasSelectedBlockId = null;
     function sitioDoc() { return iframeSitio.contentDocument || iframeSitio.contentWindow.document; }
-     function renderSitioIframe() {
-       try {
-       const html = generarHTMLSitio();
-       const canvas = $('creador-canvas');
-       if (!canvas) { console.warn('creador-canvas not found'); return; }
-       const m = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-       const bodyHtml = m ? m[1] : html;
-       const styleMatch = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
-       const styleHtml = styleMatch ? '<style>' + styleMatch[1] + '</style>' : '';
-       canvas.innerHTML = styleHtml + bodyHtml;
-       console.log('creador-canvas rendered, blocks:', (estado.sitio.bloques||[]).length);
-       if (canvasEditMode) {
-         canvas.querySelectorAll('.canvas-block').forEach(block => {
-           block.addEventListener('click', (e) => { canvasSelectedBlockId = block.dataset.blk; canvas.querySelectorAll('.canvas-block').forEach(b => b.classList.toggle('selected', b === block)); });
-         });
-       }
-       } catch (err) {
-         console.error('Error al renderizar el lienzo:', err);
-         const canvas = $('creador-canvas');
-         if (canvas) canvas.innerHTML = '<div style="padding:16px;color:#ef4444;">Error: ' + String(err) + '</div>';
-         toast('Error al renderizar el lienzo. Revisa la consola.');
-       }
-     }
+    function renderSitioIframe() {
+      try {
+      const html = generarHTMLSitio();
+      const doc = sitioDoc();
+      doc.open(); doc.write(html); doc.close();
+      initSitioInline(doc);
+      if (canvasEditMode) {
+        doc.body.classList.add('canvas-edit');
+        initCanvasEditor(doc);
+        const w = iframeSitio.contentWindow;
+        if (w) {
+          w.document.addEventListener('selectionchange', scheduleCanvasFormatBar);
+          w.document.addEventListener('mouseup', scheduleCanvasFormatBar);
+          w.document.addEventListener('keyup', scheduleCanvasFormatBar);
+          w.addEventListener('mouseup', scheduleCanvasFormatBar);
+          w.addEventListener('keyup', scheduleCanvasFormatBar);
+        }
+        const preview = $('builderPreview');
+        if (preview) {
+          preview.addEventListener('mouseup', scheduleCanvasFormatBar);
+          preview.addEventListener('keyup', scheduleCanvasFormatBar);
+        }
+        if (canvasSelectedBlockId) {
+          const sel = doc.querySelector(`.canvas-block[data-blk="${canvasSelectedBlockId}"]`);
+          if (sel) sel.classList.add('selected');
+        }
+      } else {
+        hideCanvasFormatBar();
+      }
+      } catch (err) {
+        console.error('Error al renderizar el lienzo:', err);
+        toast('Error al renderizar el lienzo. Revisa la consola.');
+      }
+    }
     function initCanvasEditor(doc) {
       doc.querySelectorAll('.canvas-block').forEach(block => {
         block.addEventListener('click', (e) => {
@@ -1082,12 +1082,9 @@ ${bloquesHtml}
        $('sitioTitulo').value = (s.titulo != null ? s.titulo : '');
        $('sitioSubtitulo').value = s.subtitulo;
        $('sitioDescripcion').value = s.descripcion;
-        $('sitioColor').value = s.color;
-        $('sitioColorHex').value = s.color;
-        $('subColor').value = s.subColor || '#94a3b8';
-        $('subColorHex').value = s.subColor || '#94a3b8';
-        $('descColor').value = s.descColor || '#cbd5e1';
-        $('descColorHex').value = s.descColor || '#cbd5e1';
+       $('sitioColor').value = s.color;
+       $('subColor').value = s.subColor || '#94a3b8';
+       $('descColor').value = s.descColor || '#cbd5e1';
        $('swSitioActivo').checked = s.publicado !== false;
     }
 
@@ -1104,12 +1101,9 @@ ${bloquesHtml}
     $('sitioTitulo').addEventListener('input', e => { sincronizarHeroes('titulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
     $('sitioSubtitulo').addEventListener('input', e => { sincronizarHeroes('subtitulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
     $('sitioDescripcion').addEventListener('input', e => { sincronizarHeroes('descripcion', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-      $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; $('sitioColorHex').value = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-      $('sitioColorHex').addEventListener('input', e => { const v=e.target.value; if(/^#[0-9a-fA-F]{6}$/.test(v)){ estado.sitio.color=v; $('sitioColor').value=v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); } });
-      $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; $('subColorHex').value = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-      $('subColorHex').addEventListener('input', e => { const v=e.target.value; if(/^#[0-9a-fA-F]{6}$/.test(v)){ estado.sitio.subColor=v; $('subColor').value=v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); } });
-      $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; $('descColorHex').value = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-      $('descColorHex').addEventListener('input', e => { const v=e.target.value; if(/^#[0-9a-fA-F]{6}$/.test(v)){ estado.sitio.descColor=v; $('descColor').value=v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); } });
+     $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
      $('swSitioActivo').addEventListener('change', e => { estado.sitio.publicado = e.target.checked; guardarEstado(estado); sitioSnapshot(); toast(e.target.checked ? 'Sitio publicado y visible.' : 'Sitio oculto.'); });
 
     // --- Gestión de bloques ---
@@ -1536,15 +1530,7 @@ ${bloquesHtml}
     };
 
     // --- Inicialización del builder ---
-    if (!estado.sitio.bloques || estado.sitio.bloques.length === 0) {
-      estado.sitio.bloques = [];
-      const id1 = 'blk_' + Date.now().toString(36);
-      estado.sitio.bloques.push({ id: id1, tipo: 'hero', contenido: { titulo: estado.sitio.titulo || 'Mi Sitio', subtitulo: estado.sitio.subtitulo || 'Bienvenido', descripcion: estado.sitio.descripcion || '', btnTexto: 'Contratar ahora', btnUrl: '#', btnStyle: 'background:#22c55e;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none' } });
-      const id2 = 'blk_' + (Date.now()+1).toString(36);
-      estado.sitio.bloques.push({ id: id2, tipo: 'gallery', contenido: { titulo: 'Galería', images: [] } });
-      guardarEstado(estado);
-    }
-    canvasEditMode = estado.sitio.editMode !== false;
+    canvasEditMode = !!estado.sitio.editMode;
     syncSitioInputs();
     const btnEditarCanvas = $('btnEditarCanvas');
     if (btnEditarCanvas) {
@@ -1560,8 +1546,8 @@ ${bloquesHtml}
       badgeDiag.style.color = canvasEditMode ? '#86efac' : '#cbd5e1';
       badgeDiag.style.borderColor = canvasEditMode ? 'rgba(34,197,94,0.35)' : 'rgba(255,255,255,0.14)';
     }
-    try { if (location.hash === '#creador') activarTabla('creador'); } catch (e) { console.error('activarTabla error:', e); }
-    try { renderSitioIframe(); injectBlockControls(); } catch (e) { console.error('render/init error:', e); }
+    renderSitioIframe();
+    injectBlockControls();
 
     /* ========================================================================
        TRASLADO (intacto)
