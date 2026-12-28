@@ -17,14 +17,32 @@ html[data-theme="light"] {
     --surface-hover: #eaeaea;
     --border: #d4d4d8;
     --border-hover: #a1a1aa;
-    --text: #0a0a0c;
-    --muted: #52525b;
+    --text: #0f172a;
+    --muted: #475569;
     --accent: #0284c7;
     --wa: #25d366;
 }
-html[data-theme="light"] .carrito-drawer,
-html[data-theme="light"] .modal-exito-detalle { background: var(--surface) !important; }
-html[data-theme="light"] .whatsapp-float { background: var(--surface) !important; }
+/* Hero */
+html[data-theme="light"] h2[data-i18n="hero.titulo"],
+html[data-theme="light"] .hero h2 { color: #0f172a !important; }
+html[data-theme="light"] .hero-sub { color: #475569 !important; }
+html[data-theme="light"] .btn-pill-outline { color: #0f172a !important; background: rgba(2,132,199,0.08) !important; border-color: #0284c7 !important; }
+html[data-theme="light"] .btn-pill-outline i { color: #0284c7 !important; }
+html[data-theme="light"] .btn-pill-primary { color: #ffffff !important; background: #0284c7 !important; }
+/* Navbar */
+html[data-theme="light"] .navbar { background: rgba(255,255,255,0.85) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+html[data-theme="light"] .navbar a, html[data-theme="light"] .nav-tab { color: #0f172a !important; }
+html[data-theme="light"] .btn-idioma-toggle, html[data-theme="light"] .btn-tema-toggle, html[data-theme="light"] .btn-carrito-nav { background: var(--surface) !important; color: #0f172a !important; border-color: var(--border) !important; }
+/* Cards & sections */
+html[data-theme="light"] .seccion-destacados h2, html[data-theme="light"] h2 { color: #0f172a !important; }
+html[data-theme="light"] .card, html[data-theme="light"] .card-servicio { background: var(--surface) !important; color: #0f172a !important; border-color: var(--border) !important; }
+html[data-theme="light"] .card h3, html[data-theme="light"] .card .nombre { color: #0f172a !important; }
+html[data-theme="light"] .destacado-card, html[data-theme="light"] .card-destacado { background: var(--surface) !important; }
+/* Floating widgets */
+html[data-theme="light"] .whatsapp-float, html[data-theme="light"] .chat-float { background: var(--surface) !important; color: #0f172a !important; }
+/* Modals */
+html[data-theme="light"] .modal, html[data-theme="light"] .modal-content { background: var(--surface) !important; color: #0f172a !important; }
+html[data-theme="light"] .carrito-drawer, html[data-theme="light"] .modal-exito-detalle { background: var(--surface) !important; }
 
 *, *::before, *::after {
     box-sizing: border-box;
