@@ -48,9 +48,11 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PEDIDOS_FILE = path.join(DATA_DIR, 'pedidos.json');
 const SERVIDORES_FILE = path.join(DATA_DIR, 'servidores.json');
 const WIREGUARD_KEYS_FILE = path.join(DATA_DIR, 'wireguard_keys.json');
+const SEGURIDAD_FILE = path.join(DATA_DIR, 'seguridad.json');
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const DB_MONGO = 'kloudco';
 const COL_PEDIDOS = 'pedidos';
+const COL_SEGURIDAD = 'seguridad_dispositivos';
 
 // Rate limiting simple en memoria (ventana deslizante por IP)
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
@@ -112,6 +114,32 @@ async function conectarMongo() {
 async function coleccionPedidos() {
   const cliente = await conectarMongo();
   return cliente ? cliente.db(DB_MONGO).collection(COL_PEDIDOS) : null;
+}
+
+async function coleccionSeguridad() {
+  const cliente = await conectarMongo();
+  return cliente ? cliente.db(DB_MONGO).collection(COL_SEGURIDAD) : null;
+}
+
+function leerSeguridadJson() {
+  try {
+    if (!fs.existsSync(SEGURIDAD_FILE)) return [];
+    return JSON.parse(fs.readFileSync(SEGURIDAD_FILE, 'utf8'));
+  } catch { return []; }
+}
+
+function guardarSeguridadJson(arr) {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(SEGURIDAD_FILE, JSON.stringify(arr, null, 2), 'utf8');
+}
+
+async function listarDispositivosSeguridad(licencia) {
+  const col = await coleccionSeguridad();
+  if (col) {
+    const docs = await col.find({ licencia }).sort({ ultimoReporte: -1 }).toArray();
+    return docs.map(d => ({ ...d, _id: d._id.toString() }));
+  }
+  return leerSeguridadJson().filter(d => d.licencia === licencia);
 }
 
 const MIME_TYPES = {
@@ -1050,6 +1078,102 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
     }
+  }
+
+  // ==================== SEGURIDAD Y RESPALDO GESTIONADO ====================
+  if (urlPath === '/api/seguridad/reporte' && req.method === 'POST') {
+    if (!rateLimit(ipCliente(req), 30)) {
+      return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes.' });
+    }
+    try {
+      const data = await parseBody(req);
+      const licencia = String(data.licencia || '').trim().toUpperCase();
+      const equipo = String(data.equipo || '').trim();
+      if (!licencia || !equipo) {
+        return sendJson(res, 400, { ok: false, error: 'licencia y equipo son obligatorios.' });
+      }
+      const existentes = await listarDispositivosSeguridad(licencia);
+      const yaExiste = existentes.find(d => d.equipo.toLowerCase() === equipo.toLowerCase());
+      if (!yaExiste && existentes.length >= 3) {
+        return sendJson(res, 409, { ok: false, error: 'Límite de 3 dispositivos alcanzado para esta licencia.' });
+      }
+      const dispositivoId = yaExiste ? yaExiste.id : ('DEV-' + crypto.createHash('sha1').update(licencia + ':' + equipo.toLowerCase()).digest('hex').slice(0, 8).toUpperCase());
+      const registro = {
+        id: dispositivoId,
+        licencia,
+        equipo,
+        nombre: (yaExiste && yaExiste.nombre) ? yaExiste.nombre : equipo,
+        so: String(data.sistemaOperativo || 'Windows').trim(),
+        ip: String(data.ip || ipCliente(req)).trim(),
+        defenderActivo: Boolean(data.defenderActivo),
+        firmasActualizadas: String(data.firmasActualizadas || '').trim(),
+        firewallActivo: Boolean(data.firewallActivo),
+        respaldoOk: data.respaldoOk === undefined ? null : Boolean(data.respaldoOk),
+        respaldoArchivos: Number(data.respaldoArchivos) || 0,
+        ultimoReporte: new Date().toISOString()
+      };
+      const col = await coleccionSeguridad();
+      if (col) {
+        await col.updateOne({ id: dispositivoId, licencia }, { $set: registro }, { upsert: true });
+      } else {
+        const todos = leerSeguridadJson().filter(d => !(d.id === dispositivoId && d.licencia === licencia));
+        todos.push(registro);
+        guardarSeguridadJson(todos);
+      }
+      return sendJson(res, 200, { ok: true, dispositivo: registro });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  if (urlPath === '/api/seguridad/dispositivos' && req.method === 'GET') {
+    const u = new URL(req.url || '/', 'http://localhost');
+    const licencia = String(u.searchParams.get('licencia') || '').trim().toUpperCase();
+    if (!licencia) return sendJson(res, 400, { ok: false, error: 'Falta parámetro licencia.' });
+    const dispositivos = await listarDispositivosSeguridad(licencia);
+    return sendJson(res, 200, { ok: true, licencia, maxDispositivos: 3, dispositivos });
+  }
+
+  if (urlPath.match(/^\/api\/seguridad\/dispositivos\/([^\/]+)$/) && req.method === 'PATCH') {
+    try {
+      const id = decodeURIComponent(urlPath.split('/')[4]);
+      const data = await parseBody(req);
+      const licencia = String(data.licencia || '').trim().toUpperCase();
+      const nombre = String(data.nombre || '').trim();
+      if (!licencia || !nombre) return sendJson(res, 400, { ok: false, error: 'licencia y nombre son obligatorios.' });
+      const col = await coleccionSeguridad();
+      if (col) {
+        const resUpd = await col.updateOne({ id, licencia }, { $set: { nombre } });
+        if (resUpd.matchedCount === 0) return sendJson(res, 404, { ok: false, error: 'Dispositivo no encontrado.' });
+      } else {
+        const todos = leerSeguridadJson();
+        const item = todos.find(d => d.id === id && d.licencia === licencia);
+        if (!item) return sendJson(res, 404, { ok: false, error: 'Dispositivo no encontrado.' });
+        item.nombre = nombre;
+        guardarSeguridadJson(todos);
+      }
+      return sendJson(res, 200, { ok: true, id, nombre });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  if (urlPath.match(/^\/api\/seguridad\/dispositivos\/([^\/]+)$/) && req.method === 'DELETE') {
+    const id = decodeURIComponent(urlPath.split('/')[4]);
+    const u = new URL(req.url || '/', 'http://localhost');
+    const licencia = String(u.searchParams.get('licencia') || '').trim().toUpperCase();
+    if (!licencia) return sendJson(res, 400, { ok: false, error: 'Falta parámetro licencia.' });
+    const col = await coleccionSeguridad();
+    if (col) {
+      const resDel = await col.deleteOne({ id, licencia });
+      if (resDel.deletedCount === 0) return sendJson(res, 404, { ok: false, error: 'Dispositivo no encontrado.' });
+    } else {
+      const todos = leerSeguridadJson();
+      const filtrados = todos.filter(d => !(d.id === id && d.licencia === licencia));
+      if (filtrados.length === todos.length) return sendJson(res, 404, { ok: false, error: 'Dispositivo no encontrado.' });
+      guardarSeguridadJson(filtrados);
+    }
+    return sendJson(res, 200, { ok: true, id });
   }
 
   // Servir archivos estáticos

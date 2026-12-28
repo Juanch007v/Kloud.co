@@ -84,7 +84,7 @@
     <div class="topbar-right">
       <span class="pill" id="topPlan"></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Protegido</span>
-      <span class="pill demo">DEMO · SIMULACIÓN</span>
+      <span class="pill demo" id="pillEstadoModo">DEMO · SIMULACIÓN</span>
     </div>
   </header>
 
@@ -150,6 +150,10 @@
         <div id="listaModulos"></div>
         <h3 style="margin-top:22px;"><i class="fa-solid fa-laptop"></i> Tus dispositivos <span style="color:#94a3b8;font-size:0.8rem;" id="dispositivosUso"></span></h3>
         <div id="listaDispositivos"></div>
+        <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:0.82rem;color:#cbd5e1;">
+          <strong>Vincular PC Windows (gratis):</strong> Ejecuta en PowerShell como Administrador:
+          <div style="margin-top:6px;"><code id="cmdHardening">.\infra\seguridad\hardening-windows.ps1 -Licencia SEC-KLD-DEMO</code></div>
+        </div>
       </section>
 
       <section class="section-card solo-ssl" id="ssl">
@@ -189,11 +193,13 @@
     const vencimiento = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
     const formatoFecha = f => f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
 
-    const dispositivos = [
-      { nombre: 'PC-OFICINA-01', detalle: 'Windows · este equipo' },
-      { nombre: 'Portátil personal', detalle: 'Sin instalar (disponible)' }
+    const API_BASE_SEGURIDAD = 'https://kloud-backend-lo8s.onrender.com';
+    const licenciaSeg = (params.get('licencia') || `SEC-${ordenId}`).toUpperCase();
+    const dispositivosDemo = [
+      { id: 'demo-1', nombre: 'PC-OFICINA-01', so: 'Windows (demo)', defenderActivo: true, firewallActivo: true, respaldoOk: null, demo: true }
     ];
-    const enUso = dispositivos.filter(d => d.detalle.includes('este equipo')).length;
+    let dispositivos = [...dispositivosDemo];
+    let enUso = 1;
 
     const $ = id => document.getElementById(id);
     const mostrar = u => { document.querySelectorAll(u ? '.solo-ssl' : '.solo-antivirus').forEach(el => { el.style.display = ''; }); document.querySelectorAll(u ? '.solo-antivirus' : '.solo-ssl').forEach(el => { el.style.display = 'none'; }); };
@@ -203,7 +209,8 @@
     $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} · ${plan.heroDetalleExtra}`;
     $('heroVencimiento').textContent = `Vence el ${formatoFecha(vencimiento)} · Precio ${plan.precio}`;
     $('datoPlan').textContent = planNombre;
-    $('datoLicencia').textContent = `SEC-${ordenId}`;
+    $('datoLicencia').textContent = licenciaSeg;
+    if ($('cmdHardening')) $('cmdHardening').textContent = `.\\infra\\seguridad\\hardening-windows.ps1 -Licencia ${licenciaSeg}`;
     $('datoOrden').textContent = ordenId;
     $('datoPrecio').textContent = plan.precio;
     $('datoActivacion').textContent = formatoFecha(hoy);
@@ -246,10 +253,55 @@
         });
       });
 
-      $('listaDispositivos').innerHTML = dispositivos
-        .map(d => `<div class="dispositivo"><i class="fa-solid fa-laptop" style="color:#38bdf8;"></i><span><strong>${d.nombre}</strong> <span style="color:#94a3b8;">— ${d.detalle}</span></span></div>`)
-        .join('') + '<div class="dispositivo" style="color:#94a3b8;"><i class="fa-solid fa-plus"></i> Te quedan 2 dispositivos disponibles de tu licencia</div>';
-      $('dispositivosUso').textContent = `(${enUso} de 3 en uso)`;
+      function renderDispositivos() {
+        enUso = dispositivos.filter(d => !d.demo).length || dispositivos.length;
+        const libres = Math.max(0, 3 - dispositivos.filter(d => !d.demo).length);
+        $('listaDispositivos').innerHTML = dispositivos.map(d => {
+          const def = d.defenderActivo ? '<span style="color:#22c55e;">Defender OK</span>' : '<span style="color:#f87171;">Defender inactivo</span>';
+          const fw = d.firewallActivo ? '<span style="color:#22c55e;">Firewall OK</span>' : '<span style="color:#f87171;">Firewall inactivo</span>';
+          const resp = d.respaldoOk === true ? ' · <span style="color:#38bdf8;">Respaldo OK</span>' : (d.respaldoOk === false ? ' · <span style="color:#fbbf24;">Sin respaldo</span>' : '');
+          const acciones = d.demo ? '' : ` <button type="button" class="btn" style="padding:3px 8px;font-size:0.75rem;margin-left:auto;" onclick="renombrarDisp('${d.id}','${d.nombre.replace(/'/g,'')}')">Renombrar</button> <button type="button" class="btn" style="padding:3px 8px;font-size:0.75rem;border-color:rgba(248,113,113,0.4);color:#fca5a5;" onclick="desvincularDisp('${d.id}')">Desvincular</button>`;
+          return `<div class="dispositivo" style="flex-wrap:wrap;"><i class="fa-solid fa-laptop" style="color:#38bdf8;"></i><span><strong>${d.nombre}</strong> <span style="color:#94a3b8;">— ${d.so || 'Windows'} · ${def} · ${fw}${resp}</span></span>${acciones}</div>`;
+        }).join('') + `<div class="dispositivo" style="color:#94a3b8;"><i class="fa-solid fa-plus"></i> Te quedan ${libres} dispositivos disponibles de tu licencia</div>`;
+        $('dispositivosUso').textContent = `(${dispositivos.filter(d => !d.demo).length} de 3 en uso)`;
+        $('datoDispositivos').textContent = `${dispositivos.filter(d => !d.demo).length} de 3 en uso`;
+      }
+
+      async function cargarDispositivosReales() {
+        try {
+          const res = await fetch(`${API_BASE_SEGURIDAD}/api/seguridad/dispositivos?licencia=${encodeURIComponent(licenciaSeg)}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.ok && Array.isArray(data.dispositivos) && data.dispositivos.length > 0) {
+            dispositivos = data.dispositivos;
+            const pill = $('pillEstadoModo');
+            if (pill) { pill.textContent = 'CONECTADO · TELEMETRÍA REAL'; pill.className = 'pill activo'; }
+            $('estadoBoxTexto').innerHTML = `<i class="fa-solid fa-shield-halved" style="color:#22c55e;"></i> ${dispositivos.length} equipo(s) reportando`;
+          }
+        } catch {}
+        renderDispositivos();
+      }
+
+      window.renombrarDisp = async (id, actual) => {
+        const nuevo = prompt('Nuevo nombre para el dispositivo:', actual);
+        if (!nuevo || !nuevo.trim()) return;
+        const res = await fetch(`${API_BASE_SEGURIDAD}/api/seguridad/dispositivos/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ licencia: licenciaSeg, nombre: nuevo.trim() })
+        });
+        if (res.ok) { mostrarMensaje('Dispositivo renombrado.'); cargarDispositivosReales(); }
+      };
+
+      window.desvincularDisp = async (id) => {
+        if (!confirm('¿Desvincular este dispositivo de la licencia?')) return;
+        const res = await fetch(`${API_BASE_SEGURIDAD}/api/seguridad/dispositivos/${encodeURIComponent(id)}?licencia=${encodeURIComponent(licenciaSeg)}`, {
+          method: 'DELETE'
+        });
+        if (res.ok) { mostrarMensaje('Dispositivo desvinculado.'); cargarDispositivosReales(); }
+      };
+
+      cargarDispositivosReales();
 
       const pasosEscaneo = [
         'Analizando archivos y programas…',

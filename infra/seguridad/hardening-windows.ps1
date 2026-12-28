@@ -3,7 +3,9 @@
 # Ejecutar en PowerShell como Administrador.
 
 param(
-    [string]$BackupFolder = ""
+    [string]$BackupFolder = "",
+    [string]$Licencia = "",
+    [string]$ApiUrl = "https://kloud-backend-lo8s.onrender.com"
 )
 
 function Write-ReportLine {
@@ -36,16 +38,46 @@ foreach ($p in $fwProfiles) {
 }
 
 # Verificacion opcional de respaldo
+$respaldoOk = $null
+$respaldoArchivos = 0
 if ($BackupFolder -ne "") {
     Write-ReportLine ""
     Write-ReportLine "Carpeta de respaldo: $BackupFolder"
     if (Test-Path $BackupFolder) {
-        $count = (Get-ChildItem -Path $BackupFolder -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count
-        Write-ReportLine ("  Estado: OK (" + $count + " archivos)")
+        $respaldoArchivos = (Get-ChildItem -Path $BackupFolder -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count
+        $respaldoOk = $true
+        Write-ReportLine ("  Estado: OK (" + $respaldoArchivos + " archivos)")
     } else {
+        $respaldoOk = $false
         Write-ReportLine "  Estado: NO ENCONTRADA"
     }
 }
 
 Write-ReportLine ""
 Write-ReportLine ("Reporte guardado en: " + $script:reportPath)
+
+# Enviar telemetria al panel Kloud.co si se indico -Licencia
+if ($Licencia -ne "") {
+    $fwActivo = ($fwProfiles | Where-Object { $_.Enabled -eq $true }).Count -gt 0
+    $osInfo = (Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue).Caption
+    $payload = @{
+        licencia = $Licencia.Trim().ToUpper()
+        equipo = $env:COMPUTERNAME
+        sistemaOperativo = if ($osInfo) { $osInfo } else { "Windows" }
+        defenderActivo = [bool]$defender.RealTimeProtectionEnabled
+        firmasActualizadas = [string]$defender.AntivirusSignatureLastUpdated
+        firewallActivo = [bool]$fwActivo
+        respaldoOk = $respaldoOk
+        respaldoArchivos = $respaldoArchivos
+    } | ConvertTo-Json -Compress
+
+    try {
+        $endpoint = ($ApiUrl.TrimEnd('/')) + "/api/seguridad/reporte"
+        $resp = Invoke-RestMethod -Uri $endpoint -Method Post -ContentType "application/json" -Body $payload -TimeoutSec 15
+        if ($resp.ok) {
+            Write-Host ("Telemetria enviada a Kloud.co (ID: " + $resp.dispositivo.id + ")") -ForegroundColor Green
+        }
+    } catch {
+        Write-Warning ("No se pudo enviar el reporte a Kloud.co: " + $_.Exception.Message)
+    }
+}
