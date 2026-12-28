@@ -82,6 +82,14 @@
     .file-info { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
     .file-info i { color: #38bdf8; font-size: 1.1rem; }
     .file-info strong { color: #f8fafc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pill.demo { font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.25); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+    .editor-segmented { display: inline-flex; gap: 2px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 3px; }
+    .seg-btn { flex: 1; padding: 7px 10px; border-radius: 7px; border: none; background: transparent; color: #94a3b8; font-size: 0.75rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; justify-content: center; transition: 0.15s; }
+    .seg-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .seg-btn.seg-active { background: #38bdf8; color: #0f172a; box-shadow: 0 2px 8px rgba(56,189,248,0.25); }
+    .seg-btn i { font-size: 0.85rem; }
+    .seg-btn.seg-active i { color: #0f172a; }
     .file-info small { color: #64748b; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .demo-msg { font-size: 0.85rem; color: #22c55e; min-height: 1.2em; padding: 4px 0; }
     .volver { color: #38bdf8; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
@@ -238,12 +246,16 @@
       <section class="tabpanel" role="tabpanel" data-tab="creador" id="creador">
         <section class="section-card">
           <div class="section-header">
-            <h3><i class="fa-solid fa-paintbrush"></i> Creador de páginas web</h3>
+            <div class="header-title-row">
+              <h3><i class="fa-solid fa-paintbrush"></i> Creador de páginas web</h3>
+              <span class="pill demo">DEMO · SIMULACIÓN</span>
+            </div>
+            <div class="editor-segmented" id="editorSegmented">
+              <button type="button" class="seg-btn seg-active" data-view="vista" title="Vista previa del sitio"><i class="fa-solid fa-eye"></i> VISTA</button>
+              <button type="button" class="seg-btn" data-view="canvas" title="Editar lienzo y secciones"><i class="fa-solid fa-pen-to-square"></i> Editar lienzo</button>
+              <button type="button" class="seg-btn" data-view="code" title="Código HTML / Terminal"><i class="fa-solid fa-code"></i> Código / Terminal</button>
+            </div>
             <button type="button" class="btn-sm verde" id="btnGuardarSitio"><i class="fa-solid fa-floppy-disk"></i> Guardar cambios</button>
-            <button type="button" class="btn-sm" id="btnPrevisualizarSitio"><i class="fa-solid fa-eye"></i> Previsualizar</button>
-            <button type="button" class="btn-sm" id="btnEditarCanvas" data-edit-mode="false"><i class="fa-solid fa-pen-to-square"></i> Editar lienzo</button>
-            <span id="badgeModoEdicion" style="display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.04em;background:rgba(255,255,255,0.08);color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);">VISTA</span>
-            <button type="button" class="btn-sm" id="btnAbrirCode"><i class="fa-solid fa-code"></i> Código / Terminal</button>
           </div>
           <div class="section-body">
             <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
@@ -259,18 +271,37 @@
                 <label>Descripción</label>
                 <input type="text" id="sitioDescripcion" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                 <label>Color primario</label>
-                 <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-               </div>
-               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                 <label>Color del subtítulo</label>
-                 <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-               </div>
-               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                 <label>Color de la descripción</label>
-                 <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-               </div>
+                <div class="form-group color-group" style="width:100%; box-sizing:border-box; min-width:0;display:flex;flex-direction:column;gap:6px;">
+                  <label>Color primario</label>
+                  <div class="color-wrap" style="display:flex;align-items:center;gap:8px;">
+                    <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="height:36px;width:44px;border:none;border-radius:8px;cursor:pointer;">
+                    <input type="text" id="sitioColorHex" value="#38bdf8" style="flex:1;font-size:0.78rem;font-family:monospace;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:4px 8px;color:#fff;" maxlength="7" title="Código HEX">
+                    <span class="hex-chip" data-color="#0284c7" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#0284c7;border:1px solid rgba(255,255,255,0.2);cursor:pointer;" title="Azul corporativo"></span>
+                    <span class="hex-chip" data-color="#38bdf8" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#38bdf8;border:1px solid rgba(255,255,255,0.2);cursor:pointer;" title="Celeste"></span>
+                    <span class="hex-chip" data-color="#0f172a" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#0f172a;border:1px solid rgba(255,255,255,0.2);cursor:pointer;" title="Oscuro"></span>
+                  </div>
+                </div>
+                <div class="form-group color-group" style="width:100%; box-sizing:border-box; min-width:0;display:flex;flex-direction:column;gap:6px;">
+                  <label>Color del subtítulo</label>
+                  <div class="color-wrap" style="display:flex;align-items:center;gap:8px;">
+                    <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="height:36px;width:44px;border:none;border-radius:8px;cursor:pointer;">
+                    <input type="text" id="subColorHex" value="#94a3b8" style="flex:1;font-size:0.78rem;font-family:monospace;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:4px 8px;color:#fff;" maxlength="7" title="Código HEX">
+                    <span class="hex-chip" data-color="#94a3b8" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#94a3b8;border:1px solid rgba(255,255,255,0.2);cursor:pointer;"></span>
+                    <span class="hex-chip" data-color="#cbd5e1" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#cbd5e1;border:1px solid rgba(255,255,255,0.2);cursor:pointer;"></span>
+                    <span class="hex-chip" data-color="#e2e8f0" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#e2e8f0;border:1px solid rgba(255,255,255,0.2);cursor:pointer;"></span>
+                  </div>
+                </div>
+                <div class="form-group color-group" style="width:100%; box-sizing:border-box; min-width:0;display:flex;flex-direction:column;gap:6px;">
+                  <label>Color de la descripción</label>
+                  <div class="color-wrap" style="display:flex;align-items:center;gap:8px;">
+                    <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="height:36px;width:44px;border:none;border-radius:8px;cursor:pointer;">
+                    <input type="text" id="descColorHex" value="#cbd5e1" style="flex:1;font-size:0.78rem;font-family:monospace;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;padding:4px 8px;color:#fff;" maxlength="7" title="Código HEX">
+                    <span class="hex-chip" data-color="#cbd5e1" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#cbd5e1;border:1px solid rgba(255,255,255,0.2);cursor:pointer;"></span>
+                    <span class="hex-chip" data-color="#94a3b8" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#94a3b8;border:1px solid rgba(255,255,255,0.2);cursor:pointer;"></span>
+                    <span class="hex-chip" data-color="#bae6fd" style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#bae6fd;border:1px solid rgba(255,255,255,0.2);cursor:pointer;"></span>
+                  </div>
+                </div>
+                <div id="alertaContraste" style="font-size:0.72rem;color:#f59e0b;display:none;margin-top:4px;">⚠ El color primario puede tener bajo contraste sobre el fondo oscuro.</div>
             </div>
             <div class="builder-preview" id="builderPreview">
               <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
@@ -312,6 +343,33 @@
                 <div class="tb-sep"></div>
                 <button type="button" class="tb-btn" id="tbBold" title="Negrita (Ctrl+B)"><i class="fa-solid fa-bold"></i></button>
               </div>
+              <div class="builder-preview-toolbar" id="builderPreviewToolbar" style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:0.72rem;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Vista previa:</span>
+                <button type="button" class="pv-btn pv-active" data-pv="desktop" title="Escritorio"><i class="fa-solid fa-desktop"></i></button>
+                <button type="button" class="pv-btn" data-pv="tablet" title="Tablet"><i class="fa-solid fa-tablet"></i></button>
+                <button type="button" class="pv-btn" data-pv="mobile" title="Móvil"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                <div class="tb-sep" style="margin:0 6px;"></div>
+                <button type="button" class="btn-sm" id="btnResetSitio" title="Restablecer valores por defecto"><i class="fa-solid fa-rotate-left"></i> Restablecer</button>
+                <div class="tb-sep" style="margin:0 6px;"></div>
+                <button type="button" class="btn-sm" id="btnExportHtml" title="Copiar HTML"><i class="fa-solid fa-code"></i> HTML</button>
+                <button type="button" class="btn-sm" id="btnExportJson" title="Descargar JSON"><i class="fa-solid fa-download"></i> JSON</button>
+                <span id="indicadorGuardado" style="font-size:0.72rem;color:#cbd5e1;margin-left:auto;">Listo</span>
+              </div>
+            </div>
+            <div id="codeEditorWrap" style="display:none;margin-top:10px;display:flex;flex-direction:column;gap:8px;background:#0b1120;border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;">
+              <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.72rem;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;">
+                <span>Código HTML generado (vista de solo lectura)</span>
+                <button type="button" class="btn-sm" id="btnCodeCopyFromWrap" title="Copiar código"><i class="fa-solid fa-copy"></i> Copiar</button>
+                <button type="button" class="btn-sm verde" id="btnCodeApplyFromWrap" title="Aplicar cambios del código"><i class="fa-solid fa-refresh"></i> Aplicar</button>
+              </div>
+              <textarea id="codeEditorWrapText" style="flex:1;width:100%;background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:0.8rem;border:none;outline:none;padding:12px;resize:none;min-height:300px;line-height:1.5;"></textarea>
+            </div>
+            <div id="blockEditorPanel" style="display:none;margin-top:10px;background:#0b1120;border:1px solid rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;">
+              <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.72rem;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;">
+                <span>Editar sección seleccionada</span>
+                <button type="button" id="btnBlockEditorClose" style="background:transparent;border:none;color:#9ca3af;cursor:pointer;font-size:1.1rem;"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <div id="blockEditorForm" style="padding:12px;display:flex;flex-direction:column;gap:10px;"></div>
             </div>
             <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
               <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;color:#cbd5e1;"><input type="checkbox" id="swSitioActivo" checked style="accent-color:#38bdf8;"> Sitio publicado y visible</label>
@@ -702,10 +760,16 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     // --- Generador de HTML del sitio ---
     function generarHTMLSitio() {
       const s = estado.sitio;
-      const bloquesHtml = estado.sitio.bloques.map(b => `<div class="canvas-block" data-blk="${b.id}">${renderBlock(b)}<div class="canvas-toolbar">
+      if (!Array.isArray(s.bloques)) s.bloques = [];
+      const bloquesHtml = s.bloques.map(b => {
+        const oculto = b.contenido?.oculto === true;
+        const estiloOculto = canvasEditMode && oculto ? 'opacity:0.5;filter:grayscale(1);border-style:dashed' : (oculto ? 'display:none' : '');
+        return `<div class="canvas-block" data-blk="${b.id}" style="${estiloOculto}">${renderBlock(b)}<div class="canvas-toolbar">
         <span class="canvas-drag-handle" draggable="true" data-canvas-drag="${b.id}" title="Arrastrar sección">⋮⋮</span>
         <button type="button" data-canvas-action="up" data-blk="${b.id}" title="Subir sección"><i class="fa-solid fa-arrow-up"></i></button>
         <button type="button" data-canvas-action="down" data-blk="${b.id}" title="Bajar sección"><i class="fa-solid fa-arrow-down"></i></button>
+        <button type="button" data-canvas-action="duplicate" data-blk="${b.id}" title="Duplicar sección"><i class="fa-solid fa-copy"></i></button>
+        <button type="button" data-canvas-action="toggle-visibility" data-blk="${b.id}" title="Ocultar/Mostrar sección"><i class="fa-solid ${oculto ? 'fa-eye-slash' : 'fa-eye'}"></i></button>
         <input type="color" class="canvas-color" data-blk="${b.id}" value="${esc(b.contenido.color || s.color || '#38bdf8')}" title="Color del bloque">
         <select class="canvas-size" data-blk="${b.id}" title="Tamaño del título">
           <option value="2.8rem" ${(b.contenido.fontSize || '2.8rem') === '2.8rem' ? 'selected' : ''}>Grande</option>
@@ -729,6 +793,11 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
   body{background:#0a0a0a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
   .container{max-width:1000px;margin:0 auto;padding:40px 20px}
   .hero{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:24px;overflow:hidden;position:relative}
+  .hero-nav{width:100%;max-width:900px;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1;margin-bottom:10px}
+  .hero-logo{font-weight:700;color:#fff;font-size:1.15rem;letter-spacing:-0.02em}
+  .hero-links{display:flex;gap:16px}
+  .hero-links a{color:#cbd5e1;text-decoration:none;font-size:0.9rem}
+  .hero-links a:hover{color:#fff}
   .hero::before{content:'';position:absolute;inset:0;${fondoStyle}${overlayStyle}z-index:0}
   .hero > *{position:relative;z-index:1}
   .hero h1{font-size:2.8rem;margin-bottom:12px;color:${s.color || '#38bdf8'};font-weight:700;text-align:${s.alineacion || 'center'}}
@@ -765,6 +834,15 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
   .canvas-drag-handle{cursor:grab;user-select:none}
   .canvas-block.dragging{opacity:.45}
   .canvas-block.drop-target{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.16)}
+  /* Vista previa responsive dentro del iframe */
+  body.pv-mobile .hero{min-height:45vh;padding-top:10px}
+  body.pv-mobile .hero h1{font-size:2rem}
+  body.pv-mobile .hero h2{font-size:1.1rem}
+  body.pv-mobile .hero p{font-size:1rem}
+  body.pv-mobile .hero-nav{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  body.pv-mobile .hero-links{gap:10px}
+  body.pv-mobile .container{padding:20px 14px}
+  body.pv-tablet .hero{min-height:50vh}
 </style>
 </head>
 <body>
@@ -782,11 +860,19 @@ ${bloquesHtml}
           const h1 = (b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.titulo : (s.titulo != null ? s.titulo : '');
           const h2 = (b.contenido.subtitulo && b.contenido.subtitulo !== 'Descripción del hero') ? b.contenido.subtitulo : (s.subtitulo != null ? s.subtitulo : '');
           const hp = (b.contenido.descripcion && b.contenido.descripcion !== 'Texto de bienvenida') ? b.contenido.descripcion : (s.descripcion != null ? s.descripcion : '');
+          const colorHero = esc(b.contenido.color || s.color || '#38bdf8');
+          const btnH = esc(b.contenido.btnTexto || 'Contratar ahora');
+          const btnU = esc(b.contenido.btnUrl || '#');
+          const btnS = esc(b.contenido.btnStyle || `background:${colorHero};color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:600`);
           return `<section class="hero" id="blk-${b.id}">
-            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${esc(b.contenido.color || s.color || '#38bdf8')};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml && (b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.tituloHtml : esc(h1)}</h1>
+            <nav class="hero-nav">
+              <div class="hero-logo" contenteditable data-blk="${b.id}" data-field="logo">${esc(s.titulo || 'Kloud.co')}</div>
+              <div class="hero-links"><a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></div>
+            </nav>
+            <h1 contenteditable data-blk="${b.id}" data-field="titulo" style="color:${colorHero};font-size:${esc(b.contenido.fontSize || '2.8rem')}">${b.contenido.tituloHtml && (b.contenido.titulo && b.contenido.titulo !== 'Nuevo Hero') ? b.contenido.tituloHtml : esc(h1)}</h1>
             <h2 contenteditable data-blk="${b.id}" data-field="subtitulo">${b.contenido.subtituloHtml && (b.contenido.subtitulo && b.contenido.subtitulo !== 'Descripción del hero') ? b.contenido.subtituloHtml : esc(h2)}</h2>
             <p contenteditable data-blk="${b.id}" data-field="descripcion">${b.contenido.descripcionHtml && (b.contenido.descripcion && b.contenido.descripcion !== 'Texto de bienvenida') ? b.contenido.descripcionHtml : esc(hp)}</p>
-            ${b.contenido.btnTexto ? `<a href="${esc(b.contenido.btnUrl || '#')}" class="btn-big" style="${esc(b.contenido.btnStyle || '')}">${esc(b.contenido.btnTexto)}</a>` : ''}
+            ${b.contenido.btnTexto ? `<a href="${btnU}" class="btn-big" style="${btnS}">${btnH}</a>` : ''}
           </section>`;
         case 'features':
           const cards = (b.contenido.items || []).map((it, idx) => `
@@ -840,10 +926,12 @@ ${bloquesHtml}
         if (canvasSelectedBlockId) {
           const sel = doc.querySelector(`.canvas-block[data-blk="${canvasSelectedBlockId}"]`);
           if (sel) sel.classList.add('selected');
+          if (canvasEditMode) renderBlockEditorPanel(canvasSelectedBlockId);
         }
       } else {
         hideCanvasFormatBar();
       }
+      chequearContraste();
       } catch (err) {
         console.error('Error al renderizar el lienzo:', err);
         toast('Error al renderizar el lienzo. Revisa la consola.');
@@ -854,6 +942,7 @@ ${bloquesHtml}
         block.addEventListener('click', (e) => {
           canvasSelectedBlockId = block.dataset.blk;
           doc.querySelectorAll('.canvas-block').forEach(b => b.classList.toggle('selected', b === block));
+          if (canvasEditMode) renderBlockEditorPanel(block.dataset.blk);
         });
       });
       doc.querySelectorAll('.canvas-drag-handle').forEach(handle => {
@@ -881,9 +970,11 @@ ${bloquesHtml}
         e.preventDefault();
         e.stopPropagation();
         const blkId = btn.dataset.blk;
-        if (btn.dataset.canvasAction === 'up') moverBloqueCanvas(blkId, -1);
-        if (btn.dataset.canvasAction === 'down') moverBloqueCanvas(blkId, 1);
-        if (btn.dataset.canvasAction === 'delete') removeBlock(blkId);
+      if (btn.dataset.canvasAction === 'up') moverBloqueCanvas(blkId, -1);
+      if (btn.dataset.canvasAction === 'down') moverBloqueCanvas(blkId, 1);
+      if (btn.dataset.canvasAction === 'duplicate') duplicateBlock(blkId);
+      if (btn.dataset.canvasAction === 'toggle-visibility') toggleBlockVisibility(blkId);
+      if (btn.dataset.canvasAction === 'delete') removeBlock(blkId);
       });
       doc.addEventListener('change', (e) => {
         const target = e.target;
@@ -1099,12 +1190,159 @@ ${bloquesHtml}
         }
       });
     }
-    $('sitioTitulo').addEventListener('input', e => { sincronizarHeroes('titulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+    $('sitioTitulo').addEventListener('input', e => { const len=e.target.value.length; const lab=document.querySelector('label[for="sitioTitulo"]'); if(lab) lab.textContent='Título del sitio ('+len+'/60)'; sincronizarHeroes('titulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); marcarSinGuardar(); });
     $('sitioSubtitulo').addEventListener('input', e => { sincronizarHeroes('subtitulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
     $('sitioDescripcion').addEventListener('input', e => { sincronizarHeroes('descripcion', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-     $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); chequearContraste(); });
      $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-     $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+     $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); chequearContraste(); });
+
+    // Hex inputs editables y chips de preset
+    function aplicarHex(inputId, estadoKey, pickerId) {
+      const el = $(inputId);
+      if (!el) return;
+      el.addEventListener('input', e => {
+        let v = e.target.value.trim();
+        if (!v.startsWith('#')) v = '#' + v;
+        if (!/^#[0-9A-Fa-f]{6}$/.test(v)) return;
+        e.target.value = v;
+        estado.sitio[estadoKey] = v;
+        const picker = $(pickerId);
+        if (picker) picker.value = v;
+        guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); chequearContraste(); marcarSinGuardar();
+      });
+    }
+    aplicarHex('sitioColorHex','color','sitioColor');
+    aplicarHex('subColorHex','subColor','subColor');
+    aplicarHex('descColorHex','descColor','descColor');
+    document.querySelectorAll('.hex-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const v = chip.dataset.color;
+        const inputWrap = chip.closest('.color-wrap');
+        const picker = inputWrap.querySelector('input[type="color"]');
+        const hex = inputWrap.querySelector('input[type="text"]');
+        if (picker) picker.value = v;
+        if (hex) hex.value = v;
+        const key = picker && (picker.id === 'sitioColor' ? 'color' : picker.id === 'subColor' ? 'subColor' : 'descColor');
+        if (key) { estado.sitio[key] = v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); chequearContraste(); marcarSinGuardar(); }
+      });
+    });
+
+    // --- Vista previa responsive ---
+    let previewMode = 'desktop';
+    function aplicarPreviewMode() {
+      const frame = $('frameSitio');
+      const btns = document.querySelectorAll('.pv-btn');
+      btns.forEach(b => b.classList.toggle('pv-active', b.dataset.pv === previewMode));
+      if (!frame || !frame.contentWindow) return;
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.body.className = doc.body.className.replace(/pv-\w+/g, '').trim() + ' pv-' + previewMode;
+    }
+    document.querySelectorAll('.pv-btn').forEach(b => {
+      b.addEventListener('click', () => { previewMode = b.dataset.pv; aplicarPreviewMode(); });
+    });
+
+    // --- Restablecer valores por defecto ---
+    $('btnResetSitio').addEventListener('click', () => {
+      if (!confirm('¿Restablecer valores por defecto? Se perderán los cambios no guardados.')) return;
+      const s = estado.sitio;
+      s.titulo = 'Mi sitio web';
+      s.subtitulo = 'Tu presencia en la nube, lista en minutos.';
+      s.descripcion = 'Hosting rápido, dominios seguros y soporte directo.';
+      s.color = '#38bdf8';
+      s.subColor = '#94a3b8';
+      s.descColor = '#cbd5e1';
+      s.publicado = true;
+      syncSitioInputs();
+      sitioSnapshot();
+      renderSitioIframe();
+      toast('Valores restablecidos.');
+    });
+
+    // --- Exportador rápido ---
+    function exportarHtml() {
+      const html = generarHTMLSitio();
+      navigator.clipboard.writeText(html).then(() => toast('HTML copiado al portapapeles.'));
+    }
+    function exportarJson() {
+      const blob = new Blob([JSON.stringify(estado.sitio, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'sitio-kloud.json'; a.click();
+      URL.revokeObjectURL(url);
+      toast('Plantilla JSON descargada.');
+    }
+    $('btnExportHtml').addEventListener('click', exportarHtml);
+    $('btnExportJson').addEventListener('click', exportarJson);
+
+    // --- Código en línea (vista Código / Terminal) ---
+    const codeEditorWrapText = $('codeEditorWrapText');
+    const btnCodeCopyFromWrap = $('btnCodeCopyFromWrap');
+    const btnCodeApplyFromWrap = $('btnCodeApplyFromWrap');
+    if (btnCodeCopyFromWrap) btnCodeCopyFromWrap.addEventListener('click', () => {
+      const html = generarHTMLSitio();
+      codeEditorWrapText.value = html;
+      navigator.clipboard.writeText(html).then(() => toast('Código HTML copiado al portapapeles.'));
+    });
+    if (btnCodeApplyFromWrap) btnCodeApplyFromWrap.addEventListener('click', () => {
+      const val = codeEditorWrapText.value;
+      if (!val || !val.includes('</html>')) { toast('El código no parece un HTML válido.', 'warn'); return; }
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(val, 'text/html');
+        const title = doc.querySelector('title');
+        if (title) estado.sitio.titulo = title.textContent;
+        const bodyStyles = doc.querySelector('body')?.getAttribute('style') || '';
+        const colorMatch = val.match(/color:\s*([#\w]+)/);
+        if (colorMatch) estado.sitio.color = colorMatch[1];
+        syncSitioInputs();
+        guardarEstado(estado);
+        sitioSnapshot();
+        renderSitioIframe();
+        toast('Código aplicado al sitio.');
+      } catch (e) { toast('Error aplicando el código.', 'error'); }
+    });
+
+    // --- Cambios sin guardar ---
+    let cambiosSinGuardar = false;
+    function marcarSinGuardar() {
+      cambiosSinGuardar = true;
+      const ind = $('indicadorGuardado');
+      if (ind) { ind.textContent = 'Cambios sin guardar'; ind.style.color = '#f59e0b'; }
+    }
+    function marcarGuardado() {
+      cambiosSinGuardar = false;
+      const ind = $('indicadorGuardado');
+      if (ind) { ind.textContent = 'Guardado'; ind.style.color = '#22c55e'; const ts = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); ind.title = 'Último guardado: ' + ts; }
+    }
+    const _guardarEstado = guardarEstado;
+    guardarEstado = function(est) { _guardarEstado(est); marcarGuardado(); };
+    window.addEventListener('beforeunload', e => {
+      if (cambiosSinGuardar) {
+        e.preventDefault();
+        e.returnValue = 'Tienes cambios sin guardar en el creador de páginas.';
+      }
+    });
+
+    // --- Contrast warning (luminancia relativa simple) ---
+    function luminanciaRelativa(hex) {
+      const c = hex.replace('#','');
+      const rgb = c.length === 3 ? c.split('').map(x=>x+x) : c.match(/.{2}/g).map(x=>parseInt(x,16));
+      const s = rgb.map(v => { v = v/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); });
+      return 0.2126*s[0] + 0.7152*s[1] + 0.0722*s[2];
+    }
+    function ratioContraste(a,b) { const la = luminanciaRelativa(a), lb = luminanciaRelativa(b); return (Math.max(la,lb)+0.05)/(Math.min(la,lb)+0.05); }
+    function chequearContraste() {
+      const s = estado.sitio;
+      const fondo = '#0a0a0a';
+      const warnings = [];
+      if (s.color && ratioContraste(s.color, fondo) < 3) warnings.push('El color primario puede tener bajo contraste sobre el fondo oscuro.');
+      const el = $('alertaContraste');
+      if (!el) return;
+      if (warnings.length) { el.textContent = warnings[0]; el.style.display = 'block'; }
+      else { el.style.display = 'none'; }
+    }
      $('swSitioActivo').addEventListener('change', e => { estado.sitio.publicado = e.target.checked; guardarEstado(estado); sitioSnapshot(); toast(e.target.checked ? 'Sitio publicado y visible.' : 'Sitio oculto.'); });
 
     // --- Gestión de bloques ---
@@ -1114,12 +1352,13 @@ ${bloquesHtml}
 
     function addBlock(type) {
       const id = 'blk_' + Date.now().toString(36);
+      const primario = estado.sitio.color || '#38bdf8';
       let contenido = {};
       switch(type) {
-        case 'hero': contenido = { titulo: 'Nuevo Hero', subtitulo: 'Descripción del hero', descripcion: 'Texto de bienvenida', btnTexto: 'Contratar ahora', btnUrl: '#', btnStyle: 'background:#22c55e;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none' }; break;
-        case 'features': contenido = { titulo: 'Nuestras Características', items: [{ titulo: 'Rápido', desc: 'Carga veloz', icono: 'fa-solid fa-bolt', color: '#22c55e' }, { titulo: 'Seguro', desc: 'Protección avanzada', icono: 'fa-solid fa-shield-halved', color: '#38bdf8' }, { titulo: 'Soporte', desc: '24/7 disponible', icono: 'fa-solid fa-headset', color: '#8b5cf6' }] }; break;
+        case 'hero': contenido = { titulo: 'Nuevo Hero', subtitulo: 'Descripción del hero', descripcion: 'Texto de bienvenida', btnTexto: 'Contratar ahora', btnUrl: '#', btnStyle: `background:${primario};color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:600` }; break;
+        case 'features': contenido = { titulo: 'Nuestras Características', items: [{ titulo: 'Rápido', desc: 'Carga veloz', icono: 'fa-solid fa-bolt', color: primario }, { titulo: 'Seguro', desc: 'Protección avanzada', icono: 'fa-solid fa-shield-halved', color: primario }, { titulo: 'Soporte', desc: '24/7 disponible', icono: 'fa-solid fa-headset', color: primario }] }; break;
         case 'gallery': contenido = { titulo: 'Galería', images: [] }; break;
-        case 'cta': contenido = { titulo: '¿Listo para empezar?', desc: 'Contacta hoy mismo.', texto: 'Contratar ahora', url: '#', color: '#22c55e' }; break;
+        case 'cta': contenido = { titulo: '¿Listo para empezar?', desc: 'Contacta hoy mismo.', texto: 'Contratar ahora', url: '#', color: primario }; break;
         case 'contact': contenido = { titulo: 'Contáctanos' }; break;
         case 'footer': contenido = { texto: '© ' + new Date().getFullYear() + ' ' + dominio }; break;
       }
@@ -1138,6 +1377,144 @@ ${bloquesHtml}
       toast('Bloque eliminado.');
     }
 
+    function duplicateBlock(id) {
+      const b = estado.sitio.bloques.find(x => x.id === id);
+      if (!b) return;
+      const copia = JSON.parse(JSON.stringify(b));
+      copia.id = 'blk_' + Date.now().toString(36);
+      if (copia.contenido.titulo) copia.contenido.titulo = copia.contenido.titulo + ' (copia)';
+      estado.sitio.bloques.push(copia);
+      guardarEstado(estado);
+      sitioSnapshot();
+      renderSitioIframe();
+      toast('Bloque duplicado.');
+    }
+
+    function toggleBlockVisibility(id) {
+      const b = estado.sitio.bloques.find(x => x.id === id);
+      if (!b) return;
+      if (!b.contenido) b.contenido = {};
+      b.contenido.oculto = !b.contenido.oculto;
+      guardarEstado(estado);
+      sitioSnapshot();
+      renderSitioIframe();
+      toast(b.contenido.oculto ? 'Sección oculta.' : 'Sección visible.');
+    }
+
+    // --- Editor inline de bloque seleccionado ---
+    function renderBlockEditorPanel(blkId) {
+      const b = estado.sitio.bloques.find(x => x.id === blkId);
+      const form = $('blockEditorForm');
+      const panel = $('blockEditorPanel');
+      if (!b || !form || !panel) { panel.style.display = 'none'; return; }
+      panel.style.display = 'block';
+      const esc = escapar;
+      let fields = '';
+      const c = b.contenido;
+      const colorField = `<div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Color</label><div class="color-wrap" style="display:flex;align-items:center;gap:8px;"><input type="color" id="beColor" value="${esc(c.color || estado.sitio.color || '#38bdf8')}" style="height:32px;width:40px;border:none;border-radius:6px;"><input type="text" id="beColorHex" value="${esc(c.color || estado.sitio.color || '#38bdf8')}" style="font-size:0.75rem;font-family:monospace;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:4px;padding:2px 6px;color:#fff;" maxlength="7"></div></div>`;
+      switch (b.tipo) {
+        case 'hero':
+          fields = `
+            ${colorField}
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Título</label><input type="text" id="beTitulo" value="${esc(c.titulo || '')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Subtítulo</label><input type="text" id="beSubtitulo" value="${esc(c.subtitulo || '')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Descripción</label><textarea id="beDescripcion" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;min-height:70px;">${esc(c.descripcion || '')}</textarea></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Texto del botón CTA</label><input type="text" id="beBtnTexto" value="${esc(c.btnTexto || 'Contratar ahora')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>URL del botón</label><input type="text" id="beBtnUrl" value="${esc(c.btnUrl || '#')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+          `;
+          break;
+        case 'features':
+          fields = `
+            ${colorField}
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Título</label><input type="text" id="beTitulo" value="${esc(c.titulo || 'Nuestras Características')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">Ítems (edita en el lienzo haciendo clic sobre cada tarjeta):</div>
+            ${(c.items || []).map((it, i) => `
+              <div class="form-group" style="display:flex;gap:8px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:8px;">
+                <input type="text" id="beItem${i}T" value="${esc(it.titulo || '')}" style="flex:1;padding:4px 6px;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:#fff;font-size:0.8rem;" placeholder="Título">
+                <input type="text" id="beItem${i}D" value="${esc(it.desc || '')}" style="flex:2;padding:4px 6px;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:4px;color:#fff;font-size:0.8rem;" placeholder="Descripción">
+                <button type="button" class="btn-sm rojo" style="padding:4px 8px;font-size:0.75rem;" onclick="document.getElementById('beItem${i}T').value='';document.getElementById('beItem${i}D').value='';">×</button>
+              </div>`).join('')}
+          `;
+          break;
+        case 'gallery':
+          fields = `
+            ${colorField}
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Título</label><input type="text" id="beTitulo" value="${esc(c.titulo || 'Galería')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">Agrega URLs de imagen (una por línea):</div>
+            <textarea id="beGalleryImages" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;min-height:80px;">${(c.images || []).join('\n')}</textarea>
+          `;
+          break;
+        case 'cta':
+          fields = `
+            ${colorField}
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Título</label><input type="text" id="beTitulo" value="${esc(c.titulo || '¿Listo para empezar?')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Descripción</label><input type="text" id="beDescripcion" value="${esc(c.desc || 'Contacta hoy mismo.')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Texto del botón</label><input type="text" id="beBtnTexto" value="${esc(c.texto || 'Contratar ahora')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>URL</label><input type="text" id="beBtnUrl" value="${esc(c.url || '#')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+          `;
+          break;
+        case 'contact':
+          fields = `
+            ${colorField}
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Título</label><input type="text" id="beTitulo" value="${esc(c.titulo || 'Contáctanos')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+          `;
+          break;
+        case 'footer':
+          fields = `
+            <div class="form-group" style="display:flex;flex-direction:column;gap:6px;"><label>Texto</label><input type="text" id="beTexto" value="${esc(c.texto || '')}" style="width:100%;padding:6px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:6px;color:#fff;"></div>
+          `;
+          break;
+      }
+      fields += `<div style="margin-top:8px;"><button type="button" id="beBtnAplicar" class="btn-sm verde" style="width:fit-content;padding:8px 16px;"><i class="fa-solid floppy-disk"></i> Aplicar cambios</button></div>`;
+      form.innerHTML = fields;
+      // Wire up change listeners
+      const wire = (id, key) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => { c[key] = el.value; marcarSinGuardar(); });
+      };
+      wire('beTitulo', 'titulo');
+      wire('beSubtitulo', 'subtitulo');
+      wire('beDescripcion', 'descripcion');
+      wire('beBtnTexto', b.tipo === 'cta' ? 'texto' : 'btnTexto');
+      wire('beBtnUrl', b.tipo === 'cta' ? 'url' : 'btnUrl');
+      wire('beTexto', 'texto');
+      wire('beColor', 'color');
+      wire('beColorHex', 'color');
+      wire('beGalleryImages', 'images');
+      const btnAplicar = document.getElementById('beBtnAplicar');
+      if (btnAplicar) btnAplicar.addEventListener('click', () => {
+        // Procesar hex
+        const hexEl = document.getElementById('beColorHex');
+        if (hexEl) { let v = hexEl.value.trim(); if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9A-Fa-f]{6}$/.test(v)) c.color = v; }
+        // Procesar items de features
+        if (b.tipo === 'features' && c.items) {
+          c.items.forEach((it, i) => {
+            const tEl = document.getElementById('beItem' + i + 'T');
+            const dEl = document.getElementById('beItem' + i + 'D');
+            if (tEl) it.titulo = tEl.value;
+            if (dEl) it.desc = dEl.value;
+          });
+        }
+        // Procesar gallery images
+        if (b.tipo === 'gallery') {
+          const ta = document.getElementById('beGalleryImages');
+          if (ta) c.images = ta.value.split('\n').map(x => x.trim()).filter(x => x);
+        }
+        guardarEstado(estado);
+        sitioSnapshot();
+        renderSitioIframe();
+        renderBlockEditorPanel(blkId);
+        toast('Sección actualizada.');
+      });
+    }
+
+    $('btnBlockEditorClose').addEventListener('click', () => {
+      $('blockEditorPanel').style.display = 'none';
+      const doc = sitioDoc();
+      if (doc) doc.querySelectorAll('.canvas-block').forEach(el => el.classList.remove('selected'));
+    });
+
     // Botones de agregar bloque (se inyectan después del preview)
     function injectBlockControls() {
       const existing = $('blockControls');
@@ -1155,6 +1532,7 @@ ${bloquesHtml}
         div.appendChild(btn);
       });
       const previewWrap = $('builderPreview');
+      if (!previewWrap) return;
       previewWrap.parentNode.insertBefore(div, previewWrap.nextSibling);
     }
 
@@ -1231,28 +1609,31 @@ ${bloquesHtml}
       toast('Vista previa abierta.');
     };
 
-    $('btnEditarCanvas').onclick = () => {
-      canvasEditMode = !canvasEditMode;
-      estado.sitio.editMode = canvasEditMode;
-      guardarEstado(estado);
-      const btn = $('btnEditarCanvas');
-      btn.dataset.editMode = String(canvasEditMode);
+    // --- Segmented control: VISTA | Editar lienzo | Código / Terminal ---
+    let editorView = estado.sitio.editView || 'vista';
+    function setEditorView(view) {
+      editorView = view;
+      estado.sitio.editView = view;
+      const segs = document.querySelectorAll('.seg-btn');
+      segs.forEach(s => {
+        const active = s.dataset.view === view;
+        s.classList.toggle('seg-active', active);
+        s.setAttribute('aria-pressed', String(active));
+      });
+      canvasEditMode = (view === 'canvas');
       const preview = $('builderPreview');
       if (preview) preview.dataset.editMode = String(canvasEditMode);
-      const badge = $('badgeModoEdicion');
-      if (badge) {
-        badge.textContent = canvasEditMode ? 'EDITANDO' : 'VISTA';
-        badge.style.background = canvasEditMode ? 'rgba(34,197,94,0.14)' : 'rgba(255,255,255,0.08)';
-        badge.style.color = canvasEditMode ? '#86efac' : '#cbd5e1';
-        badge.style.borderColor = canvasEditMode ? 'rgba(34,197,94,0.35)' : 'rgba(255,255,255,0.14)';
-      }
-      btn.innerHTML = canvasEditMode
-        ? '<i class="fa-solid fa-eye"></i> Salir de edición'
-        : '<i class="fa-solid fa-pen-to-square"></i> Editar lienzo';
-      btn.classList.toggle('verde', canvasEditMode);
+      const codeWrap = $('codeEditorWrap');
+      if (codeWrap) { codeWrap.style.display = (view === 'code') ? 'block' : 'none'; }
+      if (view === 'code') { syncCodeEditor(); }
+      const panel = $('blockEditorPanel');
+      if (panel) panel.style.display = (view === 'canvas' && canvasSelectedBlockId) ? 'block' : 'none';
       renderSitioIframe();
-      toast(canvasEditMode ? 'Modo lienzo editable activado.' : 'Modo lienzo editable desactivado.');
-    };
+      toast(view === 'canvas' ? 'Modo lienzo editable activado.' : view === 'code' ? 'Visor de código abierto.' : 'Vista previa activada.');
+    }
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => setEditorView(b.dataset.view));
+    });
 
     $('cfbColor').addEventListener('input', (e) => {
       const color = e.target.value;
@@ -1376,7 +1757,9 @@ ${bloquesHtml}
     }
 
     function syncCodeEditor() {
-      codeEditor.value = generarHTMLSitio();
+      const html = generarHTMLSitio();
+      codeEditor.value = html;
+      if (codeEditorWrapText) codeEditorWrapText.value = html;
     }
 
     function aplicarCodigoEditor() {
@@ -1524,30 +1907,20 @@ ${bloquesHtml}
     btnCerrarCode.addEventListener('click', () => { modalCode.classList.remove('activo'); });
     modalCode.addEventListener('click', e => { if (e.target === modalCode) modalCode.classList.remove('activo'); });
 
-    $('btnAbrirCode').onclick = () => {
-      modalCode.classList.add('activo');
-      if (!editorCodigoInicializado) { initCodeEditor(); editorCodigoInicializado = true; }
-      syncCodeEditor();
-    };
-
     // --- Inicialización del builder ---
-    canvasEditMode = !!estado.sitio.editMode;
-    syncSitioInputs();
-    const btnEditarCanvas = $('btnEditarCanvas');
-    if (btnEditarCanvas) {
-      btnEditarCanvas.dataset.editMode = String(canvasEditMode);
-      if (canvasEditMode) { btnEditarCanvas.innerHTML = '<i class="fa-solid fa-eye"></i> Salir de edición'; btnEditarCanvas.classList.add('verde'); }
+    try {
+      canvasEditMode = (editorView === 'canvas');
+      syncSitioInputs();
+      const previewDiag = $('builderPreview');
+      if (previewDiag) previewDiag.dataset.editMode = String(canvasEditMode);
+      const codeWrap = $('codeEditorWrap');
+      if (codeWrap) { codeWrap.style.display = (editorView === 'code') ? 'block' : 'none'; }
+      if (editorView === 'code') syncCodeEditor();
+      renderSitioIframe();
+    } catch (e) {
+      console.error('[panel-dominio] init builder error:', e);
+      toast('Error inicializando el constructor: ' + e.message, 'error');
     }
-    const previewDiag = $('builderPreview');
-    if (previewDiag) previewDiag.dataset.editMode = String(canvasEditMode);
-    const badgeDiag = $('badgeModoEdicion');
-    if (badgeDiag) {
-      badgeDiag.textContent = canvasEditMode ? 'EDITANDO' : 'VISTA';
-      badgeDiag.style.background = canvasEditMode ? 'rgba(34,197,94,0.14)' : 'rgba(255,255,255,0.08)';
-      badgeDiag.style.color = canvasEditMode ? '#86efac' : '#cbd5e1';
-      badgeDiag.style.borderColor = canvasEditMode ? 'rgba(34,197,94,0.35)' : 'rgba(255,255,255,0.14)';
-    }
-    renderSitioIframe();
     injectBlockControls();
 
     /* ========================================================================
