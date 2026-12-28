@@ -43,26 +43,25 @@ html[data-theme="light"] .whatsapp-float, html[data-theme="light"] .chat-float {
 /* Modals */
 html[data-theme="light"] .modal, html[data-theme="light"] .modal-content { background: var(--surface) !important; color: #0f172a !important; }
 /* FAQ accordion */
-html[data-theme="light"] .faq-item, html[data-theme="light"] .accordion-item { background: #ffffff !important; color: #0f172a !important; border-color: var(--border) !important; }
-html[data-theme="light"] .faq-item .question, html[data-theme="light"] .accordion-header { color: #0f172a !important; }
-html[data-theme="light"] .faq-item .chevron, html[data-theme="light"] .accordion-chevron { color: #0f172a !important; }
+html[data-theme="light"] .faq-box, html[data-theme="light"] .faq-item { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+html[data-theme="light"] .faq-box h3, html[data-theme="light"] .pagos-box h3 { color: #0f172a !important; }
+html[data-theme="light"] .faq-pregunta { color: #0f172a !important; }
+html[data-theme="light"] .faq-pregunta i { color: #475569 !important; }
+html[data-theme="light"] .faq-item.abierto .faq-pregunta i { color: #0f172a !important; }
 /* Payment methods */
-html[data-theme="light"] .metodos-pago h3, html[data-theme="light"] .metodos-pago .titulo { color: #0f172a !important; }
-html[data-theme="light"] .btn-pago, html[data-theme="light"] .metodo-pago { background: var(--surface) !important; color: #0f172a !important; border-color: var(--border) !important; }
-/* Assistant widget */
-html[data-theme="light"] .kc-header, html[data-theme="light"] .kc-messages, html[data-theme="light"] .kc-bubble-error { background: var(--surface) !important; color: #0f172a !important; }
-html[data-theme="light"] .kc-bubble-error { background: #fee2e2 !important; color: #991b1b !important; }
-/* Contact buttons & footer */
-html[data-theme="light"] .btn-contacto-wa, html[data-theme="light"] .btn-contacto-mail, html[data-theme="light"] .btn-contacto-ig { border-color: var(--border) !important; }
-html[data-theme="light"] .btn-contacto-wa:hover, html[data-theme="light"] .btn-contacto-mail:hover, html[data-theme="light"] .btn-contacto-ig:hover { border-color: var(--accent) !important; }
-html[data-theme="light"] footer a, html[data-theme="light"] .footer-links a { color: #0f172a !important; }
+html[data-theme="light"] .pagos-internacionales h4 { color: #334155 !important; }
+html[data-theme="light"] .pago-pill { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+/* Error bubble */
+html[data-theme="light"] .kc-bubble-error, html[data-theme="light"] .kc-msg.bot .kc-bubble.kc-error { background: #fee2e2 !important; color: #991b1b !important; border-color: #fca5a5 !important; }
+/* Footer */
+html[data-theme="light"] footer, html[data-theme="light"] .footer-links { flex-wrap: wrap !important; gap: 8px !important; padding-right: 16px !important; }
 html[data-theme="light"] .card-destacado h3, html[data-theme="light"] .card h3, html[data-theme="light"] .destacado-nombre { color: #0f172a !important; }
 html[data-theme="light"] .card-tag, html[data-theme="light"] .badge-categoria { color: #0f172a !important; }
 /* Carousel arrows */
 html[data-theme="light"] .carousel-arrow, html[data-theme="light"] .btn-carrusel { color: #0f172a !important; fill: #0f172a !important; stroke: #0f172a !important; }
 html[data-theme="light"] .carousel-arrow:hover { color: #0284c7 !important; }
 /* Assistant widget */
-html[data-theme="light"] .kc-panel, html[data-theme="light"] #kc-panel { background: var(--surface) !important; color: #0f172a !important; }
+html[data-theme="light"] #kc-root { --kc-primary:#0284c7; --kc-bg:#ffffff; --kc-surface:#f1f5f9; --kc-text:#0f172a; --kc-muted:#475569; --kc-border:#cbd5e1; }
 html[data-theme="light"] .kc-input, html[data-theme="light"] #kc-input { background: #ffffff !important; color: #0f172a !important; border-color: var(--border) !important; }
 html[data-theme="light"] .kc-chip { background: var(--surface-hover) !important; color: #0f172a !important; }
 
