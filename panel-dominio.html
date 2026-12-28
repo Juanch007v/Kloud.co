@@ -822,7 +822,7 @@ ${bloquesHtml}
 
     // --- Render en iframe de preview (builder) ---
     const iframeSitio = $('frameSitio');
-    let canvasEditMode = false;
+    let canvasEditMode = true;
     let canvasSelectedBlockId = null;
     function sitioDoc() { return iframeSitio.contentDocument || iframeSitio.contentWindow.document; }
      function renderSitioIframe() {
