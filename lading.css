@@ -22,6 +22,9 @@ html[data-theme="light"] {
     --accent: #0284c7;
     --wa: #25d366;
 }
+html[data-theme="light"] .carrito-drawer,
+html[data-theme="light"] .modal-exito-detalle { background: var(--surface) !important; }
+html[data-theme="light"] .whatsapp-float { background: var(--surface) !important; }
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -931,6 +934,29 @@ body.layout-app {
 .btn-idioma-toggle:hover {
     border-color: var(--accent);
     background: var(--surface-hover);
+}
+
+.btn-tema-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s, background 0.2s;
+}
+.btn-tema-toggle:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+.btn-tema-toggle i {
+    font-size: 13px;
+    color: var(--accent);
 }
 
 .btn-idioma-toggle i {
