@@ -1545,6 +1545,12 @@ ${bloquesHtml}
     };
 
     // --- Inicialización del builder ---
+    if (!estado.sitio.bloques || estado.sitio.bloques.length === 0) {
+      estado.sitio.bloques = [];
+      const id = 'blk_' + Date.now().toString(36);
+      estado.sitio.bloques.push({ id, tipo: 'hero', contenido: { titulo: estado.sitio.titulo || 'Mi Sitio', subtitulo: estado.sitio.subtitulo || 'Bienvenido', descripcion: estado.sitio.descripcion || '', btnTexto: 'Contratar ahora', btnUrl: '#', btnStyle: 'background:#22c55e;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none' } });
+      guardarEstado(estado);
+    }
     canvasEditMode = !!estado.sitio.editMode;
     syncSitioInputs();
     const btnEditarCanvas = $('btnEditarCanvas');
