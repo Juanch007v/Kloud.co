@@ -18,7 +18,7 @@ const deviceIdDisplay = document.getElementById('deviceIdDisplay');
 const pasosContainer = document.getElementById('pasosContainer');
 
 // Endpoint del backend propio de Kloud.co (configúralo al desplegar la extensión).
-const API_BASE_URL = '';
+const API_BASE_URL = 'https://kloud-backend-lo8s.onrender.com';
 
 let licenciaValidada = false;
 let licenciaVencida = false;
