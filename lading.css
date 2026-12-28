@@ -3760,3 +3760,7 @@ html[data-theme="light"] .card-nombre, html[data-theme="light"] .card h3 { color
 html[data-theme="light"] .orden-select, html[data-theme="light"] select.orden, html[data-theme="light"] #ordenSelect { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
 /* Agregar todos button */
 html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+/* Light theme catalog controls */
+html[data-theme="light"] #ordenPrecio { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+html[data-theme="light"] #ordenPrecio option { background: #ffffff !important; color: #0f172a !important; }
+html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
