@@ -3764,3 +3764,6 @@ html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; colo
 html[data-theme="light"] #ordenPrecio { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
 html[data-theme="light"] #ordenPrecio option { background: #ffffff !important; color: #0f172a !important; }
 html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+/* Light theme whatsapp float */
+html[data-theme="light"] .btn-whatsapp-flotante { background: #ffffff !important; color: var(--wa) !important; border-color: rgba(37,211,102,0.5) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
+html[data-theme="light"] .btn-whatsapp-flotante:hover { background: var(--wa) !important; color: #000000 !important; }
