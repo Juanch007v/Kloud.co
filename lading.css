@@ -3767,10 +3767,10 @@ html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; colo
 /* Light theme whatsapp float */
 html[data-theme="light"] .btn-whatsapp-flotante { background: #ffffff !important; color: var(--wa) !important; border-color: rgba(37,211,102,0.5) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
 html[data-theme="light"] .btn-whatsapp-flotante:hover { background: var(--wa) !important; color: #000000 !important; }
-/* Light theme contacto directo: tarjetas azules con texto blanco */
+/* Light theme contacto directo: tarjetas azul #0284c7 con texto blanco */
 html[data-theme="light"] .seccion-contacto-directo .contacto-card,
-html[data-theme="light"] .contacto-card { background: #1e3a8a !important; border-color: #1e40af !important; color: #ffffff !important; }
-html[data-theme="light"] .contacto-card:hover { background: #1e40af !important; border-color: #2563eb !important; }
+html[data-theme="light"] .contacto-card { background: #0284c7 !important; border-color: #0369a1 !important; color: #ffffff !important; }
+html[data-theme="light"] .contacto-card:hover { background: #0369a1 !important; border-color: #0284c7 !important; }
 html[data-theme="light"] .contacto-card h3 { color: #ffffff !important; }
 html[data-theme="light"] .contacto-card p { color: #dbeafe !important; }
 html[data-theme="light"] .contacto-card strong { color: #ffffff !important; }
