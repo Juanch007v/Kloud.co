@@ -14,7 +14,7 @@
     <meta property="og:locale" content="es_CO">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=20261223z">
+    <link rel="stylesheet" href="lading.css?v=20261228f">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="pagina-cotizacion">
@@ -38,6 +38,11 @@
       <div class="idioma-toggle" aria-label="Selector de idioma">
         <button type="button" class="btn-idioma-toggle" id="btnIdiomaToggle" aria-label="Cambiar idioma">
           <span class="idioma-label" id="idiomaLabel">ES</span>
+        </button>
+      </div>
+      <div class="tema-toggle" aria-label="Selector de tema">
+        <button type="button" class="btn-tema-toggle" id="btnTemaToggle" aria-label="Cambiar tema">
+          <i class="fa-solid fa-sun" id="temaIcono"></i>
         </button>
       </div>
     </div>
@@ -108,7 +113,21 @@
     const btnMenuMovil = document.getElementById('btnMenuMovil');
     const menuPrincipal = document.getElementById('menuPrincipal');
 
-    // Asegurar que el menú cierre al cargar
+    const btnTemaToggle = document.getElementById('btnTemaToggle');
+    const temaIcono = document.getElementById('temaIcono');
+    const aplicarTema = (t) => {
+      document.documentElement.setAttribute('data-theme', t);
+      if (temaIcono) temaIcono.className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      try { localStorage.setItem('kloud_tema', t); } catch (e) {}
+    };
+    const temaGuardado = (function(){ try { return localStorage.getItem('kloud_tema'); } catch(e){ return null; } })();
+    aplicarTema(temaGuardado === 'light' ? 'light' : 'dark');
+    if (btnTemaToggle) {
+      btnTemaToggle.addEventListener('click', () => {
+        const actual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        aplicarTema(actual === 'light' ? 'dark' : 'light');
+      });
+    }
     if (menuPrincipal) menuPrincipal.classList.remove('abierto');
     if (btnMenuMovil) {
       btnMenuMovil.setAttribute('aria-expanded', 'false');

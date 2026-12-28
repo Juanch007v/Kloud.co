@@ -44,6 +44,17 @@ html[data-theme="light"] .whatsapp-float, html[data-theme="light"] .chat-float {
 html[data-theme="light"] .modal, html[data-theme="light"] .modal-content { background: var(--surface) !important; color: #0f172a !important; }
 html[data-theme="light"] .carrito-drawer, html[data-theme="light"] .modal-exito-detalle { background: var(--surface) !important; }
 
+/* Cards titles & tags */
+html[data-theme="light"] .card-destacado h3, html[data-theme="light"] .card h3, html[data-theme="light"] .destacado-nombre { color: #0f172a !important; }
+html[data-theme="light"] .card-tag, html[data-theme="light"] .badge-categoria { color: #0f172a !important; }
+/* Carousel arrows */
+html[data-theme="light"] .carousel-arrow, html[data-theme="light"] .btn-carrusel { color: #0f172a !important; fill: #0f172a !important; stroke: #0f172a !important; }
+html[data-theme="light"] .carousel-arrow:hover { color: #0284c7 !important; }
+/* Assistant widget */
+html[data-theme="light"] .kc-panel, html[data-theme="light"] #kc-panel { background: var(--surface) !important; color: #0f172a !important; }
+html[data-theme="light"] .kc-input, html[data-theme="light"] #kc-input { background: #ffffff !important; color: #0f172a !important; border-color: var(--border) !important; }
+html[data-theme="light"] .kc-chip { background: var(--surface-hover) !important; color: #0f172a !important; }
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
