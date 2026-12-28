@@ -3746,3 +3746,17 @@ html[data-theme="light"] .carrito-drawer { background: #ffffff !important; color
 html[data-theme="light"] .carrito-drawer .carrito-header, html[data-theme="light"] .carrito-drawer .carrito-footer { background: var(--surface) !important; }
 html[data-theme="light"] .carrito-item { background: var(--surface) !important; color: #0f172a !important; }
 html[data-theme="light"] .btn-cotizar-paquete { background: var(--surface) !important; color: #0f172a !important; border-color: var(--border) !important; }
+/* Light theme solicitar dropdown */
+html[data-theme="light"] .solicitar-opciones { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important; }
+html[data-theme="light"] .solicitar-opcion { color: #0f172a !important; }
+html[data-theme="light"] .solicitar-opcion:not(:last-child) { border-bottom-color: #e2e8f0 !important; }
+html[data-theme="light"] .solicitar-opcion:hover { background: #f1f5f9 !important; }
+html[data-theme="light"] .solicitar-opcion.btn-probar-demo-menu { color: #0284c7 !important; }
+html[data-theme="light"] .solicitar-opcion.btn-probar-demo-menu:hover { background: #f1f5f9 !important; }
+/* Cards prices/titles */
+html[data-theme="light"] .card-precio, html[data-theme="light"] .card-precio * { color: #0f172a !important; }
+html[data-theme="light"] .card-nombre, html[data-theme="light"] .card h3 { color: #0f172a !important; }
+/* Select orden */
+html[data-theme="light"] .orden-select, html[data-theme="light"] select.orden, html[data-theme="light"] #ordenSelect { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+/* Agregar todos button */
+html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
