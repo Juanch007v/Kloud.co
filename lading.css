@@ -3767,22 +3767,19 @@ html[data-theme="light"] #btnAgregarTodos { background: #f1f5f9 !important; colo
 /* Light theme whatsapp float */
 html[data-theme="light"] .btn-whatsapp-flotante { background: #ffffff !important; color: var(--wa) !important; border-color: rgba(37,211,102,0.5) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
 html[data-theme="light"] .btn-whatsapp-flotante:hover { background: var(--wa) !important; color: #000000 !important; }
-/* Light theme contacto directo (high specificity) */
-html[data-theme="light"] .seccion-contacto-directo .contacto-card h3,
-html[data-theme="light"] .contacto-card h3 { color: #0f172a !important; }
-html[data-theme="light"] .seccion-contacto-directo .contacto-card p,
-html[data-theme="light"] .contacto-card p { color: #475569 !important; }
-html[data-theme="light"] .seccion-contacto-directo .contacto-card strong,
-html[data-theme="light"] .contacto-card strong { color: #0f172a !important; }
-html[data-theme="light"] .seccion-contacto-directo .contacto-card .contacto-card-icono,
-html[data-theme="light"] .contacto-card-icono { color: #0f172a !important; border-color: #cbd5e1 !important; }
-html[data-theme="light"] .contacto-card-icono.wa { color: #16a34a !important; }
-html[data-theme="light"] .contacto-card-icono.mail { color: #0284c7 !important; }
-html[data-theme="light"] .btn-contacto-wa { background: #16a34a !important; color: #ffffff !important; }
-html[data-theme="light"] .btn-contacto-mail { background: #0284c7 !important; color: #ffffff !important; }
-html[data-theme="light"] .seccion-contacto-directo .contacto-nota-cotizacion,
+/* Light theme contacto directo: tarjetas azules con texto blanco */
+html[data-theme="light"] .seccion-contacto-directo .contacto-card,
+html[data-theme="light"] .contacto-card { background: #1e3a8a !important; border-color: #1e40af !important; color: #ffffff !important; }
+html[data-theme="light"] .contacto-card:hover { background: #1e40af !important; border-color: #2563eb !important; }
+html[data-theme="light"] .contacto-card h3 { color: #ffffff !important; }
+html[data-theme="light"] .contacto-card p { color: #dbeafe !important; }
+html[data-theme="light"] .contacto-card strong { color: #ffffff !important; }
+html[data-theme="light"] .contacto-card-icono { color: #ffffff !important; border-color: rgba(255,255,255,0.3) !important; background: rgba(255,255,255,0.1) !important; }
+html[data-theme="light"] .contacto-card-icono.wa { color: #25d366 !important; }
+html[data-theme="light"] .contacto-card-icono.mail { color: #93c5fd !important; }
+html[data-theme="light"] .btn-contacto-wa { background: #25d366 !important; color: #000000 !important; border: 1px solid rgba(0,0,0,0.1) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important; }
+html[data-theme="light"] .btn-contacto-mail { background: #ffffff !important; color: #1e3a8a !important; border: 1px solid rgba(255,255,255,0.4) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important; }
 html[data-theme="light"] .contacto-nota-cotizacion { color: #475569 !important; }
-html[data-theme="light"] .seccion-contacto-directo .contacto-nota-cotizacion a,
 html[data-theme="light"] .contacto-nota-cotizacion a { color: #0284c7 !important; border-bottom: 1px solid #cbd5e1 !important; }
 html[data-theme="light"] .contacto-nota-cotizacion a:hover { border-color: #0284c7 !important; }
 html[data-theme="light"] .contacto-nota-cotizacion a i { color: #0284c7 !important; }
