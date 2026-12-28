@@ -1558,9 +1558,8 @@ ${bloquesHtml}
       badgeDiag.style.color = canvasEditMode ? '#86efac' : '#cbd5e1';
       badgeDiag.style.borderColor = canvasEditMode ? 'rgba(34,197,94,0.35)' : 'rgba(255,255,255,0.14)';
     }
-    try { activarTabla('creador'); } catch (e) {}
-    renderSitioIframe();
-    injectBlockControls();
+    try { if (location.hash === '#creador') activarTabla('creador'); } catch (e) { console.error('activarTabla error:', e); }
+    try { renderSitioIframe(); injectBlockControls(); } catch (e) { console.error('render/init error:', e); }
 
     /* ========================================================================
        TRASLADO (intacto)
