@@ -259,18 +259,27 @@
                 <label>Descripción</label>
                 <input type="text" id="sitioDescripcion" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
-               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                 <label>Color primario</label>
-                 <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-               </div>
-               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                 <label>Color del subtítulo</label>
-                 <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-               </div>
-               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                 <label>Color de la descripción</label>
-                 <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="width:100%; box-sizing:border-box; min-width:0;">
-               </div>
+                <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                  <label>Color primario</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="color" id="sitioColor" value="#38bdf8" class="color-picker" style="flex:0 0 44px;box-sizing:border-box;">
+                    <input type="text" id="sitioColorHex" value="#38bdf8" style="flex:1;min-width:0;box-sizing:border-box;font-family:monospace;">
+                  </div>
+                </div>
+                <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                  <label>Color del subtítulo</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="color" id="subColor" value="#94a3b8" class="color-picker" style="flex:0 0 44px;box-sizing:border-box;">
+                    <input type="text" id="subColorHex" value="#94a3b8" style="flex:1;min-width:0;box-sizing:border-box;font-family:monospace;">
+                  </div>
+                </div>
+                <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
+                  <label>Color de la descripción</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="color" id="descColor" value="#cbd5e1" class="color-picker" style="flex:0 0 44px;box-sizing:border-box;">
+                    <input type="text" id="descColorHex" value="#cbd5e1" style="flex:1;min-width:0;box-sizing:border-box;font-family:monospace;">
+                  </div>
+                </div>
             </div>
             <div class="builder-preview" id="builderPreview">
               <iframe class="builder-frame" id="frameSitio" src="about:blank"></iframe>
@@ -1082,9 +1091,12 @@ ${bloquesHtml}
        $('sitioTitulo').value = (s.titulo != null ? s.titulo : '');
        $('sitioSubtitulo').value = s.subtitulo;
        $('sitioDescripcion').value = s.descripcion;
-       $('sitioColor').value = s.color;
-       $('subColor').value = s.subColor || '#94a3b8';
-       $('descColor').value = s.descColor || '#cbd5e1';
+        $('sitioColor').value = s.color;
+        $('sitioColorHex').value = s.color;
+        $('subColor').value = s.subColor || '#94a3b8';
+        $('subColorHex').value = s.subColor || '#94a3b8';
+        $('descColor').value = s.descColor || '#cbd5e1';
+        $('descColorHex').value = s.descColor || '#cbd5e1';
        $('swSitioActivo').checked = s.publicado !== false;
     }
 
@@ -1101,9 +1113,12 @@ ${bloquesHtml}
     $('sitioTitulo').addEventListener('input', e => { sincronizarHeroes('titulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
     $('sitioSubtitulo').addEventListener('input', e => { sincronizarHeroes('subtitulo', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
     $('sitioDescripcion').addEventListener('input', e => { sincronizarHeroes('descripcion', e.target.value); guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-     $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-     $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
-     $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+      $('sitioColor').addEventListener('input', e => { estado.sitio.color = e.target.value; $('sitioColorHex').value = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+      $('sitioColorHex').addEventListener('input', e => { const v=e.target.value; if(/^#[0-9a-fA-F]{6}$/.test(v)){ estado.sitio.color=v; $('sitioColor').value=v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); } });
+      $('subColor').addEventListener('input', e => { estado.sitio.subColor = e.target.value; $('subColorHex').value = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+      $('subColorHex').addEventListener('input', e => { const v=e.target.value; if(/^#[0-9a-fA-F]{6}$/.test(v)){ estado.sitio.subColor=v; $('subColor').value=v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); } });
+      $('descColor').addEventListener('input', e => { estado.sitio.descColor = e.target.value; $('descColorHex').value = e.target.value; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); });
+      $('descColorHex').addEventListener('input', e => { const v=e.target.value; if(/^#[0-9a-fA-F]{6}$/.test(v)){ estado.sitio.descColor=v; $('descColor').value=v; guardarEstado(estado); sitioSnapshot(); renderSitioIframe(); } });
      $('swSitioActivo').addEventListener('change', e => { estado.sitio.publicado = e.target.checked; guardarEstado(estado); sitioSnapshot(); toast(e.target.checked ? 'Sitio publicado y visible.' : 'Sitio oculto.'); });
 
     // --- Gestión de bloques ---
