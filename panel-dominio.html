@@ -633,14 +633,14 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     const datos = leerDatosDominio() || { ...DEMO_DEFAULT };
     try { sessionStorage.setItem('kloudDominioDemo', JSON.stringify(datos)); } catch (e) { console.error('guardar demo sessionStorage:', e); }
 
-    const planNombre = (datos.plan && PLANES[datos.plan]) ? datos.plan : 'Dominio .com';
-    const plan = PLANES[planNombre];
-    const dominio = datos.dominio || `mi-proyecto${plan.ext}`;
-    const ordenId = datos.orden || DEMO_DEFAULT.orden;
-    const hoy = datos.registradoRaw || new Date();
-    const vencimiento = datos.venceRaw || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-
     try {
+      const planNombre = (datos.plan && PLANES[datos.plan]) ? datos.plan : 'Dominio .com';
+      const plan = PLANES[planNombre];
+      const dominio = datos.dominio || `mi-proyecto${plan.ext}`;
+      const ordenId = datos.orden || DEMO_DEFAULT.orden;
+      const hoy = datos.registradoRaw || new Date();
+      const vencimiento = datos.venceRaw || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+
       $('topDominio').textContent = dominio;
       $('heroDominio').textContent = dominio;
       $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} (${plan.nota}) · Registrado`;
@@ -652,7 +652,7 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
       $('datoRegistro').textContent = formatoFecha(hoy);
       $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
     } catch (e) {
-      console.error('rellenar campos dominio:', e);
+      console.error('hidratación dominio:', e);
     }
 
     function mostrarMensaje(texto) {
@@ -680,7 +680,10 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
         item.setAttribute('aria-active', active ? 'true' : 'false');
         item.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      panels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.tab === tab));
+      panels.forEach(panel => {
+        panel.classList.remove('is-active');
+        if (panel.dataset.tab === tab) panel.classList.add('is-active');
+      });
       setHashNoScroll('#' + tab);
       if (tab === 'creador') {
         initCreador();
