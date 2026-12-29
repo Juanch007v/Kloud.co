@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Hosting, VPN, dominios y cloud en Colombia. Precios en COP y USD, activación el mismo día." data-i18n="meta.twitterDesc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=paquete-v16">
+    <link rel="stylesheet" href="lading.css?v=paquete-v17">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
       html[data-theme="light"] .destacado-card { border-color: #cbd5e1 !important; background: #f8fafc !important; }
@@ -1698,7 +1698,11 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
             const servicios = document.getElementById('servicios');
             const catalogo = document.getElementById('catalogo');
             const hash = location.hash.replace('#', '').toLowerCase();
-            const yaServicios = hash === 'servicios' || hash === 'catalogo';
+            const rectServ = servicios ? servicios.getBoundingClientRect() : null;
+            const rectCat = catalogo ? catalogo.getBoundingClientRect() : null;
+            const enServicios = (rectServ && rectServ.top > -120 && rectServ.top < 120) || hash === 'servicios';
+            const enCatalogo = (rectCat && rectCat.top > -120 && rectCat.top < 120) || hash === 'catalogo';
+            const yaServicios = enServicios || enCatalogo;
             if (servicios) {
               const destino = yaServicios ? (catalogo || servicios) : servicios;
               const offset = yaServicios ? 140 : 80;
