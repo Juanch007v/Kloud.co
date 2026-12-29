@@ -1696,7 +1696,11 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
             e.preventDefault();
             cerrarCarrito();
             const seccion = document.getElementById('catalogo');
-            if (seccion) seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (seccion) {
+              setTimeout(() => seccion.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+            } else {
+              window.location.href = 'index.html#catalogo';
+            }
           });
         }
         return;

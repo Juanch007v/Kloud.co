@@ -867,6 +867,7 @@ body.layout-app {
    CATÁLOGO DE SERVICIOS
    ===================== */
 .seccion-catalogo {
+    scroll-margin-top: 80px;
     max-width: 1180px;
     margin: 0 auto;
     padding: 64px 48px 80px;
