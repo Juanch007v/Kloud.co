@@ -91,7 +91,7 @@ const dict = {
       titulo: 'Activación el mismo día.',
       subtitulo: 'Cuéntanos qué proyecto tienes y armamos el plan que mejor te sirva.',
       btnCotizacion: 'Solicitar cotización',
-      btnWhatsApp: 'Escribir',
+      btnWhatsApp: 'Escribir por WhatsApp',
       btnInstagram: 'Ir a Instagram',
       btnCorreo: 'Enviar correo',
       email: 'juanjose.correa.villany@gmail.com',
