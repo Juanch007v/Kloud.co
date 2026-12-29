@@ -782,34 +782,6 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     ];
     if (!estado.traslados) estado.traslados = [];
 
-    // Estado del sitio (builder)
-    const DEFAULT_SITIO = {
-      publicado: true,
-      titulo: 'Mi Sitio Web — ' + dominio,
-      subtitulo: 'Bienvenidos a mi página en Kloud.co',
-      descripcion: 'Este es un sitio web creado con Kloud.co Hosting.',
-       color: '#38bdf8',
-       subColor: '#94a3b8',
-       descColor: '#cbd5e1',
-       colorSecundario: '#8b5cf6',
-      fuente: "'Segoe UI', system-ui, -apple-system, sans-serif",
-      alineacion: 'center',
-      fondoHero: null,
-      fondoOpacidad: 0.5,
-      logoUrl: null,
-      btnTexto: 'Contratar ahora',
-      btnColor: '#22c55e',
-      btnUrl: 'https://kloud.co',
-      bloques: [],
-      estilos: {}
-    };
-    if (!estado.sitio) estado.sitio = { ...DEFAULT_SITIO };
-    // Migración: asegurar campos nuevos en sitios guardados anteriormente
-    for (const k of Object.keys(DEFAULT_SITIO)) {
-      if (estado.sitio[k] === undefined) estado.sitio[k] = DEFAULT_SITIO[k];
-    }
-    guardarEstado(estado);
-
     /* ========================================================================
        RESUMEN
        ======================================================================== */
