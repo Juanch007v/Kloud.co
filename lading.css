@@ -2444,8 +2444,8 @@ html[data-theme="light"] .btn-vaciar-paquete {
     min-width: 140px !important;
 }
 html[data-theme="light"] .btn-vaciar-paquete:hover {
-    border-color: #0f172a !important;
-    color: #0f172a !important;
+    border-color: #dc2626 !important;
+    color: #dc2626 !important;
 }
 /* Encabezado del cajón: modo claro */
 html[data-theme="light"] .carrito-drawer .carrito-header h3,
