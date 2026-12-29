@@ -4200,6 +4200,57 @@ html[data-theme="light"] .btn-vaciar-paquete:active {
     transform: translateY(0) scale(0.98) !important;
 }
 
+/* =====================
+   MODAL DETALLES — MODO CLARO (paleta azul)
+   ===================== */
+html[data-theme="light"] .modal-box {
+    background: #f8fafc !important;
+    border: 1px solid #bae6fd !important;
+    color: #0f172a !important;
+    box-shadow: 0 24px 60px rgba(2,132,199,0.12) !important;
+}
+html[data-theme="light"] .modal-box h3 {
+    color: #0f172a !important;
+}
+html[data-theme="light"] .modal-cerrar {
+    color: #475569 !important;
+    border-color: #bae6fd !important;
+}
+html[data-theme="light"] .modal-cerrar:hover {
+    color: #0284c7 !important;
+    border-color: #0284c7 !important;
+    background: #eff6ff !important;
+}
+html[data-theme="light"] .modal-desc {
+    color: #475569 !important;
+}
+html[data-theme="light"] .modal-specs-box {
+    background: #eff6ff !important;
+    border: 1px solid #bae6fd !important;
+}
+html[data-theme="light"] .modal-specs-box h4 {
+    color: #0284c7 !important;
+}
+html[data-theme="light"] .modal-specs li {
+    color: #1e293b !important;
+}
+html[data-theme="light"] .modal-specs li i {
+    color: #0284c7 !important;
+}
+html[data-theme="light"] .modal-footer-info {
+    border-top: 1px solid #bae6fd !important;
+}
+html[data-theme="light"] .modal-precio strong {
+    color: #0f172a !important;
+}
+html[data-theme="light"] .modal-precio span,
+html[data-theme="light"] .modal-precio small {
+    color: #475569 !important;
+}
+html[data-theme="light"] .modal-overlay {
+    background: rgba(0,0,0,0.35) !important;
+}
+
 /* ============================================================
    CREADOR DE PÁGINAS — panel-dominio.html (tema oscuro Kloud.co)
    ============================================================ */
