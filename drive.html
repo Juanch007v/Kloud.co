@@ -441,7 +441,7 @@
             b.classList.add('bloqueado');
             b.disabled = true;
             b.setAttribute('aria-disabled','true');
-            if (badge) badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible';
+            if (badge) { badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible'; badge.className = 'plan-badge plan-upgrade'; }
           } else {
             b.classList.remove('bloqueado');
             b.disabled = false;
