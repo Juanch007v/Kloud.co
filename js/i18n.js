@@ -90,7 +90,7 @@ const dict = {
     cierre: {
       titulo: 'Activación el mismo día.',
       subtitulo: 'Cuéntanos qué proyecto tienes y armamos el plan que mejor te sirva.',
-      btnCotizacion: 'Solicitar cotización por WhatsApp',
+      btnCotizacion: 'Solicitar cotización',
       btnWhatsApp: 'Escribir por WhatsApp',
       btnInstagram: 'Ir a Instagram',
       btnCorreo: 'Enviar correo',
@@ -194,7 +194,7 @@ const dict = {
       cerrar: 'Cerrar',
       verCatalogo: 'Ver catálogo',
       omitidos: 'Se omitieron {n} servicios no válidos.',
-      btnCotizar: 'Solicitar cotización por WhatsApp'
+      btnCotizar: 'Solicitar cotización'
     },
 
     // ---------- WhatsApp flotante ----------
@@ -966,7 +966,7 @@ const dict = {
     cierre: {
       titulo: 'Same-day activation.',
       subtitulo: 'Tell us about your project and we will build the plan that suits you best.',
-      btnCotizacion: 'Request a quote via WhatsApp',
+      btnCotizacion: 'Request a quote',
       btnWhatsApp: 'Message on WhatsApp',
       btnInstagram: 'Go to Instagram',
       btnCorreo: 'Send email',
@@ -1070,7 +1070,7 @@ const dict = {
       cerrar: 'Close',
       verCatalogo: 'View catalog',
       omitidos: '{n} invalid services were skipped.',
-      btnCotizar: 'Request a quote via WhatsApp'
+      btnCotizar: 'Request a quote',
     },
 
     // ---------- WhatsApp flotante ----------

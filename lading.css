@@ -849,6 +849,12 @@ body.layout-app {
     margin-bottom: 28px;
 }
 
+.cierre-btns .btn-pill-primary {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .cierre-meta {
     display: flex;
     flex-direction: column;
