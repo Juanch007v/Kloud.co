@@ -106,9 +106,9 @@
       <div class="capacidad-select">
         <label>Capacidad del plan</label>
         <button type="button" class="capacidad-btn activo" data-cap="100">100 GB <span class="plan-badge plan-actual">Tu plan</span></button>
-        <button type="button" class="capacidad-btn bloqueado" data-cap="500" disabled aria-disabled="true">500 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> Mejora tu plan</span></button>
-        <button type="button" class="capacidad-btn bloqueado" data-cap="1024" disabled aria-disabled="true">1 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> Mejora tu plan</span></button>
-        <button type="button" class="capacidad-btn bloqueado" data-cap="2048" disabled aria-disabled="true">2 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> Mejora tu plan</span></button>
+        <button type="button" class="capacidad-btn bloqueado" data-cap="500" disabled aria-disabled="true">500 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> No disponible</span></button>
+        <button type="button" class="capacidad-btn" data-cap="1024">1 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
+        <button type="button" class="capacidad-btn bloqueado" data-cap="2048" disabled aria-disabled="true">2 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> No disponible</span></button>
       </div>
       <div class="sidebar-footer">
         <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Almacenamiento</div>
@@ -195,8 +195,8 @@
     let rutaActual = [];
     let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
     if (!Array.isArray(archivos)) archivos = [];
-    const CAPACIDAD_MAX_GB = 100; // GB (fija, plan de 100 GB)
-    let capacidadSeleccionada = CAPACIDAD_MAX_GB; // GB
+    const PLANES_GB = { 100: 100, 1024: 1024 }; // planes disponibles (GB)
+    let capacidadSeleccionada = 100; // GB (dinamico segun plan)
     let renombrarIdx = null;
 
     const $ = id => document.getElementById(id);
@@ -241,9 +241,13 @@
       breadcrumb.textContent = obtenerRutaMostrar();
 
       const totalBytes = archivos.reduce((acc, a) => (a.ruta.join('/') === rutaActual.join('/') ? acc + a.size : acc), 0);
-      const capBytes = CAPACIDAD_MAX_GB * 1024 * 1024 * 1024;
-      $('storageText').textContent = `${formatSize(totalBytes)} usados de ${CAPACIDAD_MAX_GB} GB`;
+      const capBytes = capacidadSeleccionada * 1024 * 1024 * 1024;
+      const capLabel = capacidadSeleccionada >= 1024 ? (capacidadSeleccionada/1024) + ' TB' : capacidadSeleccionada + ' GB';
+      $('storageText').textContent = `${formatSize(totalBytes)} usados de ${capLabel}`;
       $('barFill').style.width = Math.min(100, (totalBytes / capBytes) * 100) + '%';
+      if (capacidadSeleccionada === 100 && totalBytes > capBytes) {
+        mostrarMensaje('Excedes el plan de 100 GB. Mejora a 1 TB.');
+      }
 
       filtrados.forEach((a, idx) => {
         const esCarpeta = a.tipo === 'carpeta';
@@ -318,14 +322,15 @@
     }
 
      $('inputSubir').addEventListener('change', (e) => {
-       const MAX_BYTES = CAPACIDAD_MAX_GB * 1024 * 1024 * 1024;
+       const MAX_BYTES = capacidadSeleccionada * 1024 * 1024 * 1024;
        const totalActual = archivos.reduce((acc, a) => (a.ruta.join('/') === rutaActual.join('/') ? acc + a.size : acc), 0);
        let bloqueado = false;
        Array.from(e.target.files).forEach(file => {
          if (bloqueado) return;
          if (totalActual + file.size > MAX_BYTES) {
            bloqueado = true;
-           mostrarMensaje('Has alcanzado el limite de ' + CAPACIDAD_MAX_GB + ' GB de tu plan.');
+           const label = capacidadSeleccionada >= 1024 ? (capacidadSeleccionada/1024) + ' TB' : capacidadSeleccionada + ' GB';
+           mostrarMensaje('Has alcanzado el limite de ' + label + ' de tu plan.');
            return;
          }
          const reader = new FileReader();
@@ -398,15 +403,19 @@
     document.querySelectorAll('.capacidad-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.classList.contains('bloqueado')) {
-          mostrarMensaje('Mejora tu plan para acceder a mayor capacidad.');
+          mostrarMensaje('No disponible en tu plan actual.');
           return;
         }
+        const cap = parseInt(btn.dataset.cap);
+        if (!PLANES_GB[cap]) return;
         document.querySelectorAll('.capacidad-btn').forEach(b => { b.classList.remove('activo'); b.style.borderColor = 'rgba(255,255,255,0.1)'; b.style.color = '#cbd5e1'; });
         btn.classList.add('activo');
         btn.style.borderColor = 'rgba(34,197,94,0.4)';
         btn.style.color = '#22c55e';
-        capacidadSeleccionada = CAPACIDAD_MAX_GB;
+        capacidadSeleccionada = cap;
         render();
+        const label = cap >= 1024 ? (cap/1024) + ' TB' : cap + ' GB';
+        mostrarMensaje('Capacidad actualizada a ' + label + '.');
       });
     });
 
