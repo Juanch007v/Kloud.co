@@ -106,7 +106,7 @@
       <div class="capacidad-select">
         <label>Capacidad del plan</label>
         <button type="button" class="capacidad-btn activo" data-cap="100">100 GB <span class="plan-badge plan-actual">Tu plan</span></button>
-        <button type="button" class="capacidad-btn bloqueado" data-cap="500" disabled aria-disabled="true">500 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> No disponible</span></button>
+        <button type="button" class="capacidad-btn" data-cap="500">500 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
         <button type="button" class="capacidad-btn" data-cap="1024">1 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
         <button type="button" class="capacidad-btn bloqueado" data-cap="2048" disabled aria-disabled="true">2 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> No disponible</span></button>
       </div>
@@ -195,7 +195,7 @@
     let rutaActual = [];
     let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
     if (!Array.isArray(archivos)) archivos = [];
-    const PLANES_GB = { 100: 100, 1024: 1024 }; // planes disponibles (GB)
+    const PLANES_GB = { 100: 100, 500: 500, 1024: 1024 }; // planes disponibles (GB)
     let capacidadSeleccionada = 100; // GB (dinamico segun plan)
     let renombrarIdx = null;
 
