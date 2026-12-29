@@ -4157,3 +4157,13 @@ html[data-theme="light"] .btn-carrito-nav .carrito-badge {
     top: -6px !important;
     right: -6px !important;
 }
+
+/* Vaciar paquete red hover - light mode */
+html[data-theme="light"] .btn-vaciar-paquete {
+    border-color: #dc2626 !important;
+    color: #dc2626 !important;
+}
+html[data-theme="light"] .btn-vaciar-paquete:hover {
+    border-color: #dc2626 !important;
+    color: #dc2626 !important;
+}
