@@ -2091,6 +2091,8 @@ body.layout-app {
     color: var(--text) !important;
     background: rgba(255,255,255,0.06) !important;
     width: fit-content !important;
+    position: static !important;
+    margin-bottom: 6px !important;
 }
 .carrito-badge.hosting   { color: #7dd3fc !important; border-color: rgba(125, 211, 252, 0.3) !important; background: rgba(125, 211, 252, 0.15) !important; }
 .carrito-badge.vpn       { color: #c4b5fd !important; border-color: rgba(196, 181, 253, 0.3) !important; background: rgba(196, 181, 253, 0.15) !important; }
@@ -3794,6 +3796,9 @@ html[data-theme="light"] .menu li .dropdown-menu a:hover { background: var(--sur
 html[data-theme="light"] .nav-dropdown:hover > a.nav-tab, html[data-theme="light"] .nav-dropdown.abierto > a.nav-tab { color: var(--accent) !important; border-bottom-color: var(--accent) !important; }
 html[data-theme="light"] .carrito-drawer { background: #ffffff !important; color: #0f172a !important; }
 html[data-theme="light"] .carrito-drawer .carrito-header, html[data-theme="light"] .carrito-drawer .carrito-footer { background: var(--surface) !important; }
+html[data-theme="light"] .carrito-drawer .carrito-header h3 { color: #0f172a !important; }
+html[data-theme="light"] .carrito-drawer .carrito-header h3 i { color: #0f172a !important; }
+html[data-theme="light"] .carrito-drawer .carrito-sub { color: #475569 !important; }
 html[data-theme="light"] .carrito-item { background: var(--surface) !important; color: #0f172a !important; }
 html[data-theme="light"] .btn-cotizar-paquete { background: #f1f5f9 !important; color: #0f172a !important; border-color: #38bdf8 !important; }
 /* Light theme carrito items / resumen */
