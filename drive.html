@@ -425,6 +425,24 @@
         btn.style.color = '#22c55e';
         capacidadSeleccionada = cap;
         try { localStorage.setItem('kloudDriveCap', String(cap)); } catch(e) {}
+        // Actualizar badges en modo 1TB
+        if (modoPrueba === '1tb') {
+          document.querySelectorAll('.capacidad-btn').forEach(b => {
+            const c = parseInt(b.dataset.cap);
+            const badge = b.querySelector('.plan-badge');
+            if (!badge) return;
+            if (b.classList.contains('bloqueado')) {
+              badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible';
+              badge.className = 'plan-badge plan-upgrade';
+            } else if (c === cap) {
+              badge.innerHTML = 'Tu plan';
+              badge.className = 'plan-badge plan-actual';
+            } else {
+              badge.innerHTML = 'Seleccionar';
+              badge.className = 'plan-badge plan-upgrade';
+            }
+          });
+        }
         render();
         const label = cap >= 1024 ? (cap/1024) + ' TB' : cap + ' GB';
         mostrarMensaje('Capacidad actualizada a ' + label + '.');
