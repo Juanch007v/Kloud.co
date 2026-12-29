@@ -4251,6 +4251,29 @@ html[data-theme="light"] .modal-overlay {
     background: rgba(0,0,0,0.35) !important;
 }
 
+/* =====================
+   BOTÓN "DETALLES" — MODO CLARO (fondo azul sólido)
+   ===================== */
+html[data-theme="light"] .btn-detalles {
+    background: #0284c7 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+}
+html[data-theme="light"] .btn-detalles i,
+html[data-theme="light"] .btn-detalles svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+html[data-theme="light"] .btn-detalles:hover {
+    background: #0369a1 !important;
+    border-color: #0369a1 !important;
+    color: #ffffff !important;
+}
+html[data-theme="light"] .btn-detalles:focus-visible {
+    outline: 2px solid #0284c7 !important;
+    outline-offset: 2px !important;
+}
+
 /* ============================================================
    CREADOR DE PÁGINAS — panel-dominio.html (tema oscuro Kloud.co)
    ============================================================ */
