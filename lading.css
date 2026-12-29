@@ -1630,11 +1630,11 @@ body.layout-app {
 .btn-volver:hover { color: #ffffff; }
 
 html[data-theme="light"] .btn-volver {
-    color: #0284c7;
+    color: #0284c7 !important;
 }
 
 html[data-theme="light"] .btn-volver:hover {
-    color: #0369a1;
+    color: #0369a1 !important;
 }
 
 html[data-theme="light"] .btn-volver:focus-visible {
@@ -1644,7 +1644,7 @@ html[data-theme="light"] .btn-volver:focus-visible {
 }
 
 html[data-theme="light"] .btn-volver:active {
-    color: #0369a1;
+    color: #0369a1 !important;
     transform: translateX(-2px);
 }
 
