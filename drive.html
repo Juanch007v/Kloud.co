@@ -105,9 +105,9 @@
       </label>
       <div class="capacidad-select">
         <label>Capacidad del plan</label>
-        <button type="button" class="capacidad-btn activo" data-cap="100">100 GB <span class="plan-badge plan-actual">Tu plan</span></button>
+        <button type="button" class="capacidad-btn" data-cap="100">100 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
         <button type="button" class="capacidad-btn" data-cap="500">500 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
-        <button type="button" class="capacidad-btn" data-cap="1024">1 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
+        <button type="button" class="capacidad-btn activo" data-cap="1024">1 TB <span class="plan-badge plan-actual">Tu plan</span></button>
         <button type="button" class="capacidad-btn bloqueado" data-cap="2048" disabled aria-disabled="true">2 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> No disponible</span></button>
       </div>
       <div class="sidebar-footer">
@@ -196,8 +196,9 @@
     let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
     if (!Array.isArray(archivos)) archivos = [];
     const PLANES_GB = { 100: 100, 500: 500, 1024: 1024 }; // planes disponibles (GB)
-    let capacidadSeleccionada = 100; // GB (dinamico segun plan)
+    let capacidadSeleccionada = 1024; // GB (dinamico segun plan, default 1 TB)
     let renombrarIdx = null;
+    try { const saved = localStorage.getItem('kloudDriveCap'); if (saved && PLANES_GB[parseInt(saved)]) capacidadSeleccionada = parseInt(saved); } catch(e) {}
 
     const $ = id => document.getElementById(id);
     const mostrarMensaje = (texto) => {
@@ -413,12 +414,26 @@
         btn.style.borderColor = 'rgba(34,197,94,0.4)';
         btn.style.color = '#22c55e';
         capacidadSeleccionada = cap;
+        try { localStorage.setItem('kloudDriveCap', String(cap)); } catch(e) {}
         render();
         const label = cap >= 1024 ? (cap/1024) + ' TB' : cap + ' GB';
         mostrarMensaje('Capacidad actualizada a ' + label + '.');
       });
     });
 
+    // Marcar boton activo segun capacidad persistida
+    document.querySelectorAll('.capacidad-btn').forEach(b => {
+      const cap = parseInt(b.dataset.cap);
+      if (cap === capacidadSeleccionada) {
+        b.classList.add('activo');
+        b.style.borderColor = 'rgba(34,197,94,0.4)';
+        b.style.color = '#22c55e';
+      } else {
+        b.classList.remove('activo');
+        b.style.borderColor = 'rgba(255,255,255,0.1)';
+        b.style.color = '#cbd5e1';
+      }
+    });
     render();
   </script>
 </body>
