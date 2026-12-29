@@ -880,6 +880,7 @@ html[data-theme="light"] .servicios-resaltado {
     border-radius: 8px;
     outline: 2px solid #0284c7;
     outline-offset: 2px;
+    transition: box-shadow 1.5s ease-out, outline 1.5s ease-out;
 }
 
 html[data-theme="dark"] .servicios-resaltado {
@@ -887,6 +888,7 @@ html[data-theme="dark"] .servicios-resaltado {
     border-radius: 8px;
     outline: 2px solid #0ea5e9;
     outline-offset: 2px;
+    transition: box-shadow 1.5s ease-out, outline 1.5s ease-out;
 }
 
 .seccion-header {

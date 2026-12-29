@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Hosting, VPN, dominios y cloud en Colombia. Precios en COP y USD, activación el mismo día." data-i18n="meta.twitterDesc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=paquete-v13">
+    <link rel="stylesheet" href="lading.css?v=paquete-v14">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
       html[data-theme="light"] .destacado-card { border-color: #cbd5e1 !important; background: #f8fafc !important; }
@@ -1697,10 +1697,14 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
             cerrarCarrito();
             const servicios = document.getElementById('servicios');
             const catalogo = document.getElementById('catalogo');
-            if (servicios) {
+            if (servicios || catalogo) {
               const hash = location.hash.replace('#', '').toLowerCase();
-              const yaServicios = hash === 'servicios' || hash === 'catalogo';
-              const destino = yaServicios ? catalogo || servicios : servicios;
+              const rectServ = servicios ? servicios.getBoundingClientRect() : null;
+              const rectCat = catalogo ? catalogo.getBoundingClientRect() : null;
+              const enServicios = (rectServ && Math.abs(rectServ.top) <= 90) || hash === 'servicios';
+              const enCatalogo = (rectCat && Math.abs(rectCat.top) <= 90) || hash === 'catalogo';
+              const yaServicios = enServicios || enCatalogo;
+              const destino = yaServicios ? (catalogo || servicios) : (servicios || catalogo);
               setTimeout(() => {
                 const rect = destino.getBoundingClientRect();
                 window.scrollTo({ top: window.scrollY + rect.top - 80, behavior: 'smooth' });
