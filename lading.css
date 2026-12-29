@@ -318,9 +318,25 @@ body.layout-app {
     position: absolute;
     top: -6px;
     right: -6px;
-    z-index: 10;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    border: 2px solid var(--bg, #0b0b0f);
+}
+
+/* Badge circular del botón Paquete en el navbar (sobrescribe position: static del panel) */
+.btn-carrito-nav .carrito-badge,
+#carritoBadge {
+    position: absolute !important;
+    top: -6px !important;
+    right: -6px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 5px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
 .btn-menu-movil {
@@ -2244,6 +2260,25 @@ html[data-theme="light"] .btn-quitar-item {
 html[data-theme="light"] .btn-quitar-item:hover {
     background: rgba(255,255,255,0.08) !important;
     color: #0f172a !important;
+}
+
+/* Badge circular del botón Paquete en el navbar — modo claro */
+html[data-theme="light"] .btn-carrito-nav .carrito-badge,
+html[data-theme="light"] #carritoBadge {
+    position: absolute !important;
+    top: -6px !important;
+    right: -6px !important;
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 5px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
 .carrito-footer {
