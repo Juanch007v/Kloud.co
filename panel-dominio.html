@@ -633,24 +633,31 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     const datos = leerDatosDominio() || { ...DEMO_DEFAULT };
     try { sessionStorage.setItem('kloudDominioDemo', JSON.stringify(datos)); } catch (e) { console.error('guardar demo sessionStorage:', e); }
 
-    try {
-      const planNombre = (datos.plan && PLANES[datos.plan]) ? datos.plan : 'Dominio .com';
-      const plan = PLANES[planNombre];
-      const dominio = datos.dominio || `mi-proyecto${plan.ext}`;
-      const ordenId = datos.orden || DEMO_DEFAULT.orden;
-      const hoy = datos.registradoRaw || new Date();
-      const vencimiento = datos.venceRaw || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const planNombre = 'Dominio .com';
+    const plan = PLANES[planNombre];
+    const dominio = datos.dominio || `mi-proyecto${plan.ext}`;
+    const ordenId = datos.orden || DEMO_DEFAULT.orden;
+    const hoy = new Date();
+    const vencimiento = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
-      $('topDominio').textContent = dominio;
-      $('heroDominio').textContent = dominio;
-      $('heroDetalle').textContent = `Orden ${ordenId} · Plan ${planNombre} (${plan.nota}) · Registrado`;
-      $('heroVencimiento').textContent = `Vence el ${formatoFecha(vencimiento)} · Precio ${plan.precio}`;
-      $('datoDominio').textContent = dominio;
-      $('datoPlan').textContent = planNombre;
-      $('datoOrden').textContent = ordenId;
-      $('datoPrecio').textContent = plan.precio;
-      $('datoRegistro').textContent = formatoFecha(hoy);
-      $('datoVencimiento').textContent = `${formatoFecha(vencimiento)} (por año)`;
+    try {
+      const pn = (datos.plan && PLANES[datos.plan]) ? datos.plan : 'Dominio .com';
+      const p = PLANES[pn];
+      const d = datos.dominio || `mi-proyecto${p.ext}`;
+      const o = datos.orden || DEMO_DEFAULT.orden;
+      const h = datos.registradoRaw || new Date();
+      const v = datos.venceRaw || new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+
+      $('topDominio').textContent = d;
+      $('heroDominio').textContent = d;
+      $('heroDetalle').textContent = `Orden ${o} · Plan ${pn} (${p.nota}) · Registrado`;
+      $('heroVencimiento').textContent = `Vence el ${formatoFecha(v)} · Precio ${p.precio}`;
+      $('datoDominio').textContent = d;
+      $('datoPlan').textContent = pn;
+      $('datoOrden').textContent = o;
+      $('datoPrecio').textContent = p.precio;
+      $('datoRegistro').textContent = formatoFecha(h);
+      $('datoVencimiento').textContent = `${formatoFecha(v)} (por año)`;
     } catch (e) {
       console.error('hidratación dominio:', e);
     }
