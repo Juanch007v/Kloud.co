@@ -91,10 +91,52 @@
     return enviar(tipo, datosExtra);
   }
 
+  function esEnlaceExterno(href) {
+    if (!href) return false;
+    try {
+      var a = document.createElement('a');
+      a.href = href;
+      return (a.protocol === 'http:' || a.protocol === 'https:') && a.hostname !== window.location.hostname;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Delegación global de clics en enlaces (capture phase, sin bloquear navegación).
+  function initLinkTracking() {
+    try {
+      document.addEventListener('click', function (e) {
+        try {
+          var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!link) return;
+          // Evitar duplicar enlaces ya rastreados mediante onclick explícito.
+          if (link.getAttribute('data-kloud-tracked') === '1') return;
+          var href = link.getAttribute('href') || '';
+          var text = (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+          var externo = esEnlaceExterno(href);
+          var targetBlank = (link.target || '').toLowerCase() === '_blank';
+
+          // Enviar evento de clic en enlace sin bloquear la navegación.
+          enviar('link_click', {
+            event: 'link_click',
+            href: href,
+            text: text,
+            external: externo ? '1' : '0',
+            targetBlank: targetBlank ? '1' : '0'
+          });
+          // No se llama preventDefault: el enlace navega normalmente; el beacon va en background.
+        } catch (err) {
+          // Nunca lanzar errores a consola por captura de tráfico.
+        }
+      }, true);
+    } catch (e) {}
+  }
+
   function init() {
     try {
       enviar('pageview');
     } catch (e) {}
+    initLinkTracking();
   }
 
   if (document.readyState === 'loading') {

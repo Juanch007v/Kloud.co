@@ -480,7 +480,7 @@ function sendJson(res, status, data, opciones = {}) {
   // CORS: endpoints públicos reflejan el origen (o '*'), admin exige origen permitido si hay token configurado.
   let corsOrigin = '*';
   if (esAdmin && ADMIN_TOKEN) {
-    const permitidos = ['http://localhost:3000', 'https://localhost:3000'];
+    const permitidos = ['http://localhost:3000', 'https://localhost:3000', 'https://juanch007v.github.io'];
     corsOrigin = permitidos.includes(origen || '') ? origen : 'null';
   } else if (origen && origen !== 'null') {
     corsOrigin = origen;

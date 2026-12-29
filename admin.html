@@ -313,16 +313,32 @@
     }
 
     async function leerEstadisticasRemota() {
-      if (!API_BASE_URL) return null;
+      if (!API_BASE_URL) return { ok: false, status: null, error: 'API_BASE_URL no configurada.' };
+      var controlador;
       try {
+        controlador = new AbortController();
+        var temporizador = setTimeout(function () { controlador.abort(); }, 8000);
         const base = API_BASE_URL.replace(/\/$/, '');
         const res = await fetch(base + '/api/estadisticas', {
-          headers: { 'X-Admin-Token': CLAVE_ADMIN }
+          headers: { 'X-Admin-Token': CLAVE_ADMIN },
+          signal: controlador.signal
         });
-        if (!res.ok) return null;
+        clearTimeout(temporizador);
+        if (!res.ok) {
+          return { ok: false, status: res.status, error: 'HTTP ' + res.status + ' (' + res.statusText + ')' };
+        }
         const data = await res.json();
-        return data && data.ok ? data : null;
-      } catch { return null; }
+        return data && data.ok ? { ok: true, data: data } : { ok: false, status: null, error: 'Respuesta inválida del servidor.' };
+      } catch (err) {
+        if (controlador && controlador.signal.aborted) {
+          return { ok: false, status: null, error: 'Tiempo de espera agotado (timeout) al consultar /api/estadisticas.' };
+        }
+        var motivo = String(err.name || err);
+        if (motivo.indexOf('Failed to fetch') !== -1 || motivo.indexOf('network') !== -1 || motivo.indexOf('TypeError') !== -1) {
+          return { ok: false, status: null, error: 'Error de red / CORS al contactar el backend (' + motivo + ').' };
+        }
+        return { ok: false, status: null, error: motivo || 'Error desconocido al consultar /api/estadisticas.' };
+      }
     }
 
     function leerLocal() {
@@ -414,20 +430,21 @@
       const cuerpoPaginas = $('#cuerpoPaginas');
       const estadoBadge = $('#estadoApiEventos');
       const avisoTraf = $('#avisoTrafico');
-      if (estadisticas) {
+      if (estadisticas && estadisticas.ok) {
+        var d = estadisticas.data;
         trafBox.style.display = 'grid';
         vacioTrafico.style.display = 'none';
-        $('#trafPv7').textContent = estadisticas.pageviews7d || 0;
-        $('#trafPv30').textContent = estadisticas.pageviews30d || 0;
-        $('#trafIg').textContent = estadisticas.visitasInstagram || 0;
-        const totalClics = (estadisticas.clicsTop || []).reduce((s, c) => s + c.count, 0);
+        $('#trafPv7').textContent = d.pageviews7d || 0;
+        $('#trafPv30').textContent = d.pageviews30d || 0;
+        $('#trafIg').textContent = d.visitasInstagram || 0;
+        const totalClics = (d.clicsTop || []).reduce(function (s, c) { return s + c.count; }, 0);
         $('#trafClics').textContent = totalClics;
-        $('#trafServidor').textContent = estadisticas.cotizacionesServidor || 0;
-        estadoBadge.textContent = 'Eventos: servidor (' + (estadisticas.storage || 'desconocido') + ')';
+        $('#trafServidor').textContent = d.cotizacionesServidor || 0;
+        estadoBadge.textContent = 'Eventos: servidor (' + (d.storage || 'desconocido') + ')';
         estadoBadge.className = 'badge';
         avisoTraf.style.display = 'none';
         cuerpoPaginas.innerHTML = '';
-        const paginas = (estadisticas.paginasTop || []).slice(0, 8);
+        const paginas = (d.paginasTop || []).slice(0, 8);
         if (paginas.length) {
           for (const p of paginas) {
             const tr = document.createElement('tr');
@@ -442,7 +459,7 @@
         vacioTrafico.style.display = 'block';
         estadoBadge.textContent = 'Eventos: sin datos del servidor';
         estadoBadge.className = 'badge';
-        avisoTraf.textContent = 'Sin datos del servidor aún. Configura API_BASE_URL y asegúrate de que /api/estadisticas responda; los datos de tráfico nunca se mezclan con las cotizaciones locales.';
+        avisoTraf.textContent = (estadisticas && estadisticas.error ? estadisticas.error : 'Sin datos del servidor aún. Configura API_BASE_URL y asegúrate de que /api/estadisticas responda; los datos de tráfico nunca se mezclan con las cotizaciones locales.');
         avisoTraf.className = 'aviso';
         avisoTraf.style.display = 'block';
         cuerpoPaginas.innerHTML = '';

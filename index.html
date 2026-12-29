@@ -80,7 +80,7 @@
             Contacto <i class="fa-solid fa-chevron-down nav-chevron"></i>
           </a>
           <div class="dropdown-menu">
-            <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" data-i18n="nav.whatsapp" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-navbar',accion:'abrir-whatsapp'})">
+            <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" data-i18n="nav.whatsapp" data-kloud-tracked="1" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-navbar',accion:'abrir-whatsapp'})">
               <i class="fab fa-whatsapp"></i> Ir a WhatsApp
             </a>
             <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer" data-i18n="nav.instagram">
@@ -121,7 +121,7 @@
           <p class="hero-sub" data-i18n="hero.subtitulo">Hosting, VPN, dominios y cloud · Colombia</p>
           <div class="hero-btns">
             <a href="#catalogo" class="btn-pill-primary" data-go-tab="servicios" data-i18n="hero.btnVerServicios">Ver servicios</a>
-            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" aria-label="Solicitar cotización" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-hero-cotizacion',accion:'ir-a-cotizador'})"><span data-i18n="hero.btnCotizacion">Solicitar cotización</span></a>
+            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" aria-label="Solicitar cotización" data-kloud-tracked="1" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-hero-cotizacion',accion:'ir-a-cotizador'})"><span data-i18n="hero.btnCotizacion">Solicitar cotización</span></a>
           </div>
         </div>
       </section>
@@ -354,7 +354,7 @@
         <h3 data-i18n="cierre.titulo">Activación el mismo día.</h3>
         <p data-i18n="cierre.subtitulo">Cuéntanos qué proyecto tienes y armamos el plan que mejor te sirva.</p>
         <div class="cierre-btns">
-            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-primary" aria-label="Solicitar cotización" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-cierre-cotizacion',accion:'ir-a-cotizador'})"><span data-i18n="cierre.btnCotizacion">Solicitar cotización</span></a>
+            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-primary" aria-label="Solicitar cotización" data-kloud-tracked="1" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-cierre-cotizacion',accion:'ir-a-cotizador'})"><span data-i18n="cierre.btnCotizacion">Solicitar cotización</span></a>
           <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" data-i18n="cierre.btnWhatsApp">Escribir por WhatsApp</a>
           <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" data-i18n="cierre.btnInstagram">Ir a Instagram</a>
           <a href="mailto:juanjose.correa.villany@gmail.com?subject=Consulta%20Kloud.co" class="btn-pill-outline" data-i18n="cierre.btnCorreo">Enviar correo</a>
@@ -806,6 +806,7 @@
                target="_blank"
                rel="noopener noreferrer"
                class="btn-contacto-wa" data-i18n="contacto.btnAbrirWA"
+               data-kloud-tracked="1"
                onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-contacto',accion:'abrir-whatsapp'})">
               <i class="fab fa-whatsapp"></i> Abrir WhatsApp
             </a>
@@ -2625,6 +2626,7 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
          target="_blank"
          rel="noopener noreferrer"
          title="Contáctanos por WhatsApp"
+         data-kloud-tracked="1"
          onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-flotante',accion:'abrir-whatsapp'})">
     <i class="fab fa-whatsapp"></i>
     <span class="wa-tooltip" data-i18n="wa.tooltip">Escríbenos</span>
