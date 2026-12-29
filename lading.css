@@ -3825,8 +3825,10 @@ html[data-theme="light"] .btn-vaciar-paquete:hover { border-color: #0f172a !impo
 /* Encabezado cajón Tu Paquete: título e ícono siempre oscuros en modo claro */
 html[data-theme="light"] .carrito-drawer .carrito-header h3,
 html[data-theme="light"] .carrito-drawer .carrito-header h3 *,
+html[data-theme="light"] .carrito-drawer .carrito-header h3 span,
 html[data-theme="light"] .carrito-header h3,
-html[data-theme="light"] .carrito-header h3 * { color: #0f172a !important; fill: #0f172a !important; }
+html[data-theme="light"] .carrito-header h3 *,
+html[data-theme="light"] .carrito-header h3 span { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; background: none !important; fill: #0f172a !important; }
 /* Light theme solicitar dropdown */
 html[data-theme="light"] .solicitar-opciones { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important; }
 html[data-theme="light"] .solicitar-opcion { color: #0f172a !important; }
