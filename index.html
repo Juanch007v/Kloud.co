@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Hosting, VPN, dominios y cloud en Colombia. Precios en COP y USD, activación el mismo día." data-i18n="meta.twitterDesc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=paquete-v10">
+    <link rel="stylesheet" href="lading.css?v=paquete-v11">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
       html[data-theme="light"] .destacado-card { border-color: #cbd5e1 !important; background: #f8fafc !important; }
@@ -126,7 +126,7 @@
       </section>
 
       <!-- PLANES DESTACADOS (CARRUSEL HORIZONTAL) -->
-      <section class="seccion-destacados">
+      <section class="seccion-destacados" id="servicios">
         <div class="destacados-head">
           <div>
             <h3 data-i18n="destacados.titulo">Servicios destacados.</h3>
@@ -1695,11 +1695,12 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
           catalogoVacio.addEventListener('click', (e) => {
             e.preventDefault();
             cerrarCarrito();
-            const seccion = document.getElementById('catalogo');
-            if (seccion) {
-              setTimeout(() => seccion.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+            const enInicio = location.pathname.endsWith('index.html') || location.pathname === '/';
+            const servicios = document.getElementById('servicios');
+            if (enInicio && servicios) {
+              setTimeout(() => servicios.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
             } else {
-              window.location.href = 'index.html#catalogo';
+              window.location.href = 'index.html#servicios';
             }
           });
         }
