@@ -105,8 +105,8 @@
       </label>
       <div class="capacidad-select">
         <label>Capacidad del plan</label>
-        <button type="button" class="capacidad-btn" data-cap="100">100 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
-        <button type="button" class="capacidad-btn" data-cap="500">500 GB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-unlock"></i> Seleccionar</span></button>
+        <button type="button" class="capacidad-btn" data-cap="100">100 GB <span class="plan-badge plan-upgrade">Seleccionar</span></button>
+        <button type="button" class="capacidad-btn" data-cap="500">500 GB <span class="plan-badge plan-upgrade">Seleccionar</span></button>
         <button type="button" class="capacidad-btn activo" data-cap="1024">1 TB <span class="plan-badge plan-actual">Tu plan</span></button>
         <button type="button" class="capacidad-btn bloqueado" data-cap="2048" disabled aria-disabled="true">2 TB <span class="plan-badge plan-upgrade"><i class="fa-solid fa-lock"></i> No disponible</span></button>
       </div>
@@ -465,7 +465,7 @@
                 badge.innerHTML = 'Tu plan';
                 badge.className = 'plan-badge plan-actual';
               } else {
-                badge.innerHTML = '<i class="fa-solid fa-unlock"></i> Seleccionar';
+                badge.innerHTML = 'Seleccionar';
                 badge.className = 'plan-badge plan-upgrade';
               }
             }
