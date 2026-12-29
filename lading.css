@@ -875,22 +875,6 @@ body.layout-app {
     padding: 64px 48px 80px;
 }
 
-html[data-theme="light"] .servicios-resaltado {
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35);
-    border-radius: 8px;
-    outline: 2px solid #0284c7;
-    outline-offset: 2px;
-    transition: box-shadow 1.5s ease-out, outline 1.5s ease-out;
-}
-
-html[data-theme="dark"] .servicios-resaltado {
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.5);
-    border-radius: 8px;
-    outline: 2px solid #0ea5e9;
-    outline-offset: 2px;
-    transition: box-shadow 1.5s ease-out, outline 1.5s ease-out;
-}
-
 .seccion-header {
     text-align: center;
     margin-bottom: 34px;
