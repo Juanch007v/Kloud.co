@@ -1629,6 +1629,25 @@ body.layout-app {
 
 .btn-volver:hover { color: #ffffff; }
 
+html[data-theme="light"] .btn-volver {
+    color: #0284c7;
+}
+
+html[data-theme="light"] .btn-volver:hover {
+    color: #0369a1;
+}
+
+html[data-theme="light"] .btn-volver:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+html[data-theme="light"] .btn-volver:active {
+    color: #0369a1;
+    transform: translateX(-2px);
+}
+
 .form-header { margin-bottom: 28px; }
 
 .form-header h2 {
