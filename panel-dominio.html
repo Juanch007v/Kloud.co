@@ -257,6 +257,7 @@
               <button type="button" class="btn publicar" id="btnPublicarSitio" title="Publicar sitio web"><i class="fa-solid fa-paper-plane"></i> Publicar sitio web</button>
               <button type="button" class="btn-sm" id="btnGuardarBorrador" title="Guardar borrador"><i class="fa-solid fa-floppy-disk"></i> Guardar borrador</button>
             </div>
+            <span class="badge badge-ok" style="font-size:0.65rem;margin-left:10px;">build 84c07af</span>
           </div>
           <div id="tabla-creador" class="tabla-creador">
             <!-- Columna Izquierda: Panel de herramientas (~30%) -->
@@ -579,7 +580,11 @@
   </div>
 </div>
 
+
+
 <script>
+window.addEventListener("error",function(e){console.error("[panel-dominio] error global:",e.message,e.filename,e.lineno);});
+(function() {
 window.addEventListener("error",function(e){console.error("[panel-dominio] error global:",e.message,e.filename,e.lineno);});
     console.log('[panel-dominio] script iniciado', location.href);
     /* ========================================================================
@@ -697,7 +702,16 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
       }
     }
 
-    navItems.forEach(item => item.addEventListener('click', () => activarTabla(item.dataset.tab)));
+    // Delegación de eventos en document para cambios de pestaña
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-item[data-tab], [data-tab="creador"], .btn.primary[data-tab="creador"]');
+      if (!btn) return;
+      const tab = btn.dataset.tab;
+      if (!tab || !TABS.includes(tab)) return;
+      e.preventDefault();
+      activarTabla(tab);
+    });
+    // Activar pestaña por hash al cargar (sin requerir clic previo)
     const hashInicial = location.hash.replace('#', '');
     if (hashInicial && TABS.includes(hashInicial)) activarTabla(hashInicial);
     window.addEventListener('hashchange', () => { const h = location.hash.replace('#',''); if (h && TABS.includes(h)) activarTabla(h); });
@@ -953,7 +967,6 @@ function generarSitioHTML() {
     </div>
   </section>
   <footer>${esc(s.footer || '')}</footer>
-  <script>
     (function(){
       const doc = document;
       let toolbar = doc.getElementById('floatingToolbar');
@@ -1270,6 +1283,8 @@ function initCreador(){
         }
       }, 700);
     };
-  </script>
+
+  })();
+</script>
 </body>
 </html>
