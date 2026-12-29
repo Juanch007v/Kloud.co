@@ -4167,3 +4167,17 @@ html[data-theme="light"] .btn-vaciar-paquete:hover {
     border-color: #dc2626 !important;
     color: #dc2626 !important;
 }
+
+/* btnVaciarCarrito red - light mode */
+html[data-theme="light"] #btnVaciarCarrito,
+html[data-theme="light"] .btn-vaciar-paquete {
+    background: #fef2f2 !important;
+    border: 1px solid #dc2626 !important;
+    color: #b91c1c !important;
+}
+html[data-theme="light"] #btnVaciarCarrito:hover,
+html[data-theme="light"] .btn-vaciar-paquete:hover {
+    background: #fef2f2 !important;
+    border: 1px solid #dc2626 !important;
+    color: #b91c1c !important;
+}
