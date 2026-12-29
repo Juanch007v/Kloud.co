@@ -191,14 +191,22 @@
 
   <script>
     const params = new URLSearchParams(location.search);
-    const capLabel = params.get('cap') || '100 GB';
+    const planParam = (params.get('plan') || '1tb').toLowerCase();
+    const modoPrueba100 = (planParam === '100gb' || planParam === '100');
     let rutaActual = [];
     let archivos = JSON.parse(localStorage.getItem('kloudDriveFiles') || '[]');
     if (!Array.isArray(archivos)) archivos = [];
     const PLANES_GB = { 100: 100, 500: 500, 1024: 1024 }; // planes disponibles (GB)
     let capacidadSeleccionada = 1024; // GB (dinamico segun plan, default 1 TB)
     let renombrarIdx = null;
-    try { const saved = localStorage.getItem('kloudDriveCap'); if (saved && PLANES_GB[parseInt(saved)]) capacidadSeleccionada = parseInt(saved); } catch(e) {}
+    let modoPrueba = modoPrueba100 ? '100gb' : '1tb';
+    if (modoPrueba === '100gb') {
+      capacidadSeleccionada = 100;
+      try { localStorage.removeItem('kloudDriveCap'); } catch(e) {}
+    } else {
+      try { const saved = localStorage.getItem('kloudDriveCap'); if (saved && PLANES_GB[parseInt(saved)]) capacidadSeleccionada = parseInt(saved); } catch(e) {}
+      if (!capacidadSeleccionada || !PLANES_GB[capacidadSeleccionada]) capacidadSeleccionada = 1024;
+    }
 
     const $ = id => document.getElementById(id);
     const mostrarMensaje = (texto) => {
@@ -408,6 +416,7 @@
           return;
         }
         const cap = parseInt(btn.dataset.cap);
+        if (modoPrueba === '100gb' && cap !== 100) return;
         if (!PLANES_GB[cap]) return;
         document.querySelectorAll('.capacidad-btn').forEach(b => { b.classList.remove('activo'); b.style.borderColor = 'rgba(255,255,255,0.1)'; b.style.color = '#cbd5e1'; });
         btn.classList.add('activo');
@@ -420,6 +429,51 @@
         mostrarMensaje('Capacidad actualizada a ' + label + '.');
       });
     });
+
+    // Configurar modo prueba: bloquear segun plan
+    function aplicarModoPrueba() {
+      document.querySelectorAll('.capacidad-btn').forEach(b => {
+        const cap = parseInt(b.dataset.cap);
+        const badge = b.querySelector('.plan-badge');
+        if (modoPrueba === '100gb') {
+          // Solo 100 GB disponible
+          if (cap !== 100) {
+            b.classList.add('bloqueado');
+            b.disabled = true;
+            b.setAttribute('aria-disabled','true');
+            if (badge) badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible';
+          } else {
+            b.classList.remove('bloqueado');
+            b.disabled = false;
+            b.removeAttribute('aria-disabled');
+            if (badge) badge.innerHTML = 'Tu plan';
+            b.querySelector('.plan-badge').className = 'plan-badge plan-actual';
+          }
+        } else {
+          // 1TB: 100/500/1024 disponibles, 2048 bloqueado
+          if (cap === 2048) {
+            b.classList.add('bloqueado');
+            b.disabled = true;
+            b.setAttribute('aria-disabled','true');
+            if (badge) badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible';
+          } else {
+            b.classList.remove('bloqueado');
+            b.disabled = false;
+            b.removeAttribute('aria-disabled');
+            if (badge) {
+              if (cap === capacidadSeleccionada) {
+                badge.innerHTML = 'Tu plan';
+                badge.className = 'plan-badge plan-actual';
+              } else {
+                badge.innerHTML = '<i class="fa-solid fa-unlock"></i> Seleccionar';
+                badge.className = 'plan-badge plan-upgrade';
+              }
+            }
+          }
+        }
+      });
+    }
+    aplicarModoPrueba();
 
     // Marcar boton activo segun capacidad persistida
     document.querySelectorAll('.capacidad-btn').forEach(b => {
