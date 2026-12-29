@@ -612,6 +612,9 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
       });
       panels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.tab === tab));
       setHashNoScroll('#' + tab);
+      if (tab === 'creador') {
+        try { renderSitioIframe(); } catch (e) { console.error('renderSitioIframe:', e); }
+      }
     }
 
     navItems.forEach(item => item.addEventListener('click', () => activarTabla(item.dataset.tab)));
@@ -676,7 +679,6 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     };
 
     // Navegación: "Crear página web" en Resumen → activa pestaña Creador
-    $('heroActionsCreador') && null;
     document.querySelectorAll('[data-tab="creador"]').forEach(btn => {
       btn.addEventListener('click', () => activarTabla('creador'));
     });
