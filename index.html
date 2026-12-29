@@ -896,10 +896,11 @@
 
     <div class="carrito-footer" id="carritoFooter">
       <div class="carrito-resumen">
-        <div class="resumen-fila">
+        <div class="resumen-fila resumen-total">
           <span data-i18n="carrito.totalCop">Total estimado (COP)</span>
           <strong id="totalCop">$0 COP</strong>
         </div>
+        <div class="resumen-divisor"></div>
         <div class="resumen-fila secundario">
           <span data-i18n="carrito.totalUsd">Equivalente (USD)</span>
           <span id="totalUsd">$0.00 USD</span>
@@ -913,7 +914,9 @@
         <button type="button" class="btn-cotizar-paquete" id="btnCotizarPaquete" aria-label="Solicitar cotización por WhatsApp">
           <i class="fab fa-whatsapp"></i> <span data-i18n="carrito.btnCotizar">Solicitar cotización</span>
         </button>
-        <button type="button" class="btn-vaciar-paquete" id="btnVaciarCarrito" data-i18n="carrito.btnVaciar">Vaciar paquete</button>
+        <div class="vaciar-wrapper">
+          <button type="button" class="btn-vaciar-paquete" id="btnVaciarCarrito" data-i18n="carrito.btnVaciar">Vaciar paquete</button>
+        </div>
       </div>
     </div>
   </aside>
@@ -1715,14 +1718,17 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
         }
         return `
           <div class="carrito-item">
-            <div class="carrito-item-info">
-              <span class="card-badge ${info.categoria}">${KloudI18n.t(info.badgeKey)}</span>
-              <strong>${nombre}</strong>
-              <span class="carrito-item-precio">${formatearMoneda(info.cop, 'COP')} ${formatearPeriodo(info.periodo)} · ≈ $${info.usd.toFixed(2)} USD</span>
-            </div>
             <button type="button" class="btn-quitar-item" onclick="quitarDelPaquete(${idx})" title="Quitar" aria-label="Quitar ${nombre}">
               <i class="fa-solid fa-trash-can"></i>
             </button>
+            <div class="carrito-item-info">
+              <span class="carrito-badge ${info.categoria}">${KloudI18n.t(info.badgeKey)}</span>
+              <strong class="carrito-item-titulo">${nombre}</strong>
+              <div class="carrito-item-precios">
+                <span class="carrito-item-precio-principal">${formatearMoneda(info.cop, 'COP')} <span class="carrito-item-periodo">${formatearPeriodo(info.periodo)}</span></span>
+                <span class="carrito-item-precio-usd">≈ $${info.usd.toFixed(2)} USD</span>
+              </div>
+            </div>
           </div>`;
       }).join('');
 
