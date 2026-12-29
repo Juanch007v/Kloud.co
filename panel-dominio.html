@@ -1208,12 +1208,17 @@ function syncSitioInputs(){
   $('codePanel').style.display = s.modo === 'codigo' ? 'flex' : 'none';
 }
 function initCreador(){
-  document.querySelectorAll('.modal.activo').forEach(m => m.classList.remove('activo'));
-  syncSitioInputs();
-  renderSitio();
-  toast('Constructor listo.');
-  $('btnCerrarPreview').onclick = () => { $('modalPreview').classList.remove('activo'); $('framePreview').src = 'about:blank'; };
-  $('modalPreview').addEventListener('click', e => { if (e.target === $('modalPreview')) { $('modalPreview').classList.remove('activo'); $('framePreview').src = 'about:blank'; } });
+  try {
+    document.querySelectorAll('.modal.activo').forEach(m => m.classList.remove('activo'));
+    syncSitioInputs();
+    renderSitio();
+    toast('Constructor listo.');
+    $('btnCerrarPreview').onclick = () => { $('modalPreview').classList.remove('activo'); $('framePreview').src = 'about:blank'; };
+    $('modalPreview').addEventListener('click', e => { if (e.target === $('modalPreview')) { $('modalPreview').classList.remove('activo'); $('framePreview').src = 'about:blank'; } });
+  } catch (e) {
+    console.error('initCreador:', e);
+    toast('Error iniciando el creador (ver consola).', 'warn');
+  }
 }
 
     const pasosTraslado = [
