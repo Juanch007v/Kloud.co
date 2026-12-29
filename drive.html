@@ -204,8 +204,9 @@
       capacidadSeleccionada = 100;
       try { localStorage.removeItem('kloudDriveCap'); } catch(e) {}
     } else {
-      try { const saved = localStorage.getItem('kloudDriveCap'); if (saved && PLANES_GB[parseInt(saved)]) capacidadSeleccionada = parseInt(saved); } catch(e) {}
-      if (!capacidadSeleccionada || !PLANES_GB[capacidadSeleccionada]) capacidadSeleccionada = 1024;
+      // En modo 1TB, forzar 1TB como plan principal al cargar (ignorar localStorage)
+      capacidadSeleccionada = 1024;
+      try { localStorage.setItem('kloudDriveCap', '1024'); } catch(e) {}
     }
 
     const $ = id => document.getElementById(id);
@@ -455,7 +456,7 @@
             b.classList.add('bloqueado');
             b.disabled = true;
             b.setAttribute('aria-disabled','true');
-            if (badge) badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible';
+            if (badge) { badge.innerHTML = '<i class="fa-solid fa-lock"></i> No disponible'; badge.className = 'plan-badge plan-upgrade'; }
           } else {
             b.classList.remove('bloqueado');
             b.disabled = false;
