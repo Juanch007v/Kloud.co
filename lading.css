@@ -2099,6 +2099,22 @@ html[data-theme="light"] .btn-volver:active {
 
 .btn-carrito-accion:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); }
 
+html[data-theme="light"] .carrito-vacio p { color: #0f172a; }
+html[data-theme="light"] .carrito-vacio span { color: #475569; }
+html[data-theme="light"] .carrito-vacio i { color: #94a3b8; }
+
+html[data-theme="light"] .btn-carrito-accion {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #0369a1;
+}
+
+html[data-theme="light"] .btn-carrito-accion:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #0284c7;
+}
+
 .btn-carrito-catalogo { background: #2563eb; border-color: #2563eb; }
 .btn-carrito-catalogo:hover { background: #1d4ed8; }
 
