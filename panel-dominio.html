@@ -613,7 +613,34 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
       panels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.tab === tab));
       setHashNoScroll('#' + tab);
       if (tab === 'creador') {
-        try { renderSitioIframe(); } catch (e) { console.error('renderSitioIframe:', e); }
+        console.log('[panel-dominio] activando creador');
+        // Cerrar modales abiertos que puedan bloquear clics
+        document.querySelectorAll('.modal.activo').forEach(m => m.classList.remove('activo'));
+        // Asegurar que estado.sitio existe con fallback demo
+        if (!estado || !estado.sitio) {
+          if (!estado) estado = {};
+          if (!estado.sitio) {
+            estado.sitio = {
+              publicado: true,
+              titulo: 'Mi Sitio Web',
+              subtitulo: 'Bienvenidos a mi pÃ¡gina en Kloud.co',
+              descripcion: 'Hosting rÃ¡pido, dominios seguros y soporte directo.',
+              color: '#38bdf8', subColor: '#94a3b8', descColor: '#cbd5e1',
+              alineacion: 'center', bloques: []
+            };
+            guardarEstado(estado);
+          }
+        }
+        try {
+          canvasEditMode = (editorView === 'canvas');
+          syncSitioInputs();
+          renderSitioIframe();
+          injectBlockControls();
+          console.log('[panel-dominio] creador inicializado OK, bloques:', (estado.sitio.bloques||[]).length);
+        } catch (e) {
+          console.error('[panel-dominio] ERROR al inicializar creador:', e);
+          toast('Error inicializando el constructor: ' + e.message, 'error');
+        }
       }
     }
 
@@ -905,8 +932,11 @@ ${bloquesHtml}
     function sitioDoc() { return iframeSitio.contentDocument || iframeSitio.contentWindow.document; }
     function renderSitioIframe() {
       try {
-      const html = generarHTMLSitio();
+      const iframeSitio = $('frameSitio');
+      if (!iframeSitio) { console.error('[renderSitioIframe] frameSitio no encontrado'); return; }
       const doc = sitioDoc();
+      if (!doc) { console.error('[renderSitioIframe] sitioDoc() retorno null'); return; }
+      const html = generarHTMLSitio();
       doc.open(); doc.write(html); doc.close();
       initSitioInline(doc);
       if (canvasEditMode) {
@@ -1919,6 +1949,8 @@ ${bloquesHtml}
       if (codeWrap) { codeWrap.style.display = (editorView === 'code') ? 'block' : 'none'; }
       if (editorView === 'code') syncCodeEditor();
       renderSitioIframe();
+      injectBlockControls();
+      console.log('[panel-dominio] builder init OK, bloques:', (estado.sitio.bloques||[]).length);
     } catch (e) {
       console.error('[panel-dominio] init builder error:', e);
       toast('Error inicializando el constructor: ' + e.message, 'error');
