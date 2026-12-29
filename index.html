@@ -569,7 +569,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-cloud-100gb">
                 <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html?plan=100gb'">Probar demo</button>
               </div>
             </div>
 </div>
@@ -603,7 +603,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-cloud-1tb">
                 <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html?plan=1tb'">Probar demo</button>
               </div>
             </div>
 </div>
@@ -2133,7 +2133,7 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
             const msg = card.querySelector('.cloud-msg');
             msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.cloud.cargando')}`;
             setTimeout(() => {
-              window.location.href = 'drive.html';
+              window.location.href = 'drive.html?plan=' + (capacidad === '1 TB' ? '1tb' : '100gb');
             }, 400);
           });
 
