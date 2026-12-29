@@ -49,6 +49,8 @@ const PEDIDOS_FILE = path.join(DATA_DIR, 'pedidos.json');
 const SERVIDORES_FILE = path.join(DATA_DIR, 'servidores.json');
 const WIREGUARD_KEYS_FILE = path.join(DATA_DIR, 'wireguard_keys.json');
 const SEGURIDAD_FILE = path.join(DATA_DIR, 'seguridad.json');
+const EVENTOS_FILE = path.join(DATA_DIR, 'eventos.json');
+const EVENTOS_MAX = 5000;
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const DB_MONGO = 'kloudco';
 const COL_PEDIDOS = 'pedidos';
@@ -172,6 +174,24 @@ function guardarPedidoJson(pedido) {
   const pedidos = leerPedidosJson();
   pedidos.push(pedido);
   fs.writeFileSync(PEDIDOS_FILE, JSON.stringify(pedidos, null, 2), 'utf8');
+}
+
+function leerEventosJson() {
+  ensureStorage();
+  try {
+    const arr = JSON.parse(fs.readFileSync(EVENTOS_FILE, 'utf8'));
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function guardarEventoJson(evento) {
+  ensureStorage();
+  const eventos = leerEventosJson();
+  eventos.push(evento);
+  if (eventos.length > EVENTOS_MAX) eventos.splice(0, eventos.length - EVENTOS_MAX);
+  fs.writeFileSync(EVENTOS_FILE, JSON.stringify(eventos, null, 2), 'utf8');
 }
 
 function generarClaveVpn() {
@@ -590,6 +610,70 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, { ok: true, id });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Captura pública ligera de eventos de tráfico (pageview/click). Sin IPs, sin cookies, mejor esfuerzo.
+  if (urlPath === '/api/eventos' && req.method === 'POST') {
+    if (!rateLimit(ipCliente(req), RATE_LIMIT_MAX_PUBLICO)) {
+      return sendJson(res, 429, { ok: false, error: 'Demasiadas solicitudes. Intente de nuevo más tarde.' });
+    }
+    try {
+      const data = await parseBody(req);
+      const evento = {
+        id: 'EVT-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5),
+        ts: new Date().toISOString(),
+        tipo: String(data.tipo || '').slice(0, 40) || 'evento',
+        page: String(data.page || '').slice(0, 300),
+        referrer: String(data.referrer || '').slice(0, 300),
+        utm_source: String(data.utm_source || '').slice(0, 60),
+        instagram: Boolean(data.instagram),
+        session_id: String(data.session_id || '').slice(0, 80),
+        elemento: String(data.elemento || '').slice(0, 160),
+        accion: String(data.accion || '').slice(0, 160),
+        plan: String(data.plan || '').slice(0, 40)
+      };
+      guardarEventoJson(evento);
+      return sendJson(res, 201, { ok: true, id: evento.id });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  // Estadísticas de tráfico y cotizaciones (solo administrador).
+  if (urlPath === '/api/estadisticas' && req.method === 'GET') {
+    if (!requireAdminToken(req, res)) return;
+    try {
+      const eventos = leerEventosJson();
+      const ahora = Date.now();
+      const ms7 = 7 * 24 * 60 * 60 * 1000;
+      const ms30 = 30 * 24 * 60 * 60 * 1000;
+      const pageviews = eventos.filter(e => e.tipo === 'pageview');
+      const pv7 = pageviews.filter(e => ahora - new Date(e.ts || 0).getTime() <= ms7).length;
+      const pv30 = pageviews.filter(e => ahora - new Date(e.ts || 0).getTime() <= ms30).length;
+      const instagram = eventos.filter(e => e.tipo === 'pageview' && (e.instagram || (e.utm_source && (e.utm_source === 'ig' || e.utm_source === 'instagram' || e.utm_source === 'instagram.com')))).length;
+      const porPagina = {};
+      for (const e of pageviews) { porPagina[e.page] = (porPagina[e.page] || 0) + 1; }
+      const paginasTop = Object.entries(porPagina).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([page, count]) => ({ page, count }));
+      const clics = eventos.filter(e => e.tipo === 'click');
+      const porClic = {};
+      for (const e of clics) { porClic[(e.elemento || 'desconocido') + '|' + (e.accion || '')] = (porClic[(e.elemento || 'desconocido') + '|' + (e.accion || '')] || 0) + 1; }
+      const clicsTop = Object.entries(porClic).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([key, count]) => { const [elemento, accion] = key.split('|'); return { elemento, accion, count }; });
+
+      const pedidos = await readPedidos();
+      return sendJson(res, 200, {
+        ok: true,
+        totalEventos: eventos.length,
+        pageviews7d: pv7,
+        pageviews30d: pv30,
+        visitasInstagram: instagram,
+        paginasTop: paginasTop,
+        clicsTop: clicsTop,
+        cotizacionesServidor: Array.isArray(pedidos) ? pedidos.length : 0,
+        storage: (await coleccionPedidos()) ? 'mongodb' : 'json'
+      });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
     }
   }
 
