@@ -6,7 +6,7 @@
       if (q) return q === 'en' ? 'en' : 'es';
     } catch {}
     try {
-      const ls = localStorage.getItem('kloud_lang') || localStorage.getItem('I18N_STORAGE_KEY');
+      const ls = localStorage.getItem('kloud_idioma_v1') || localStorage.getItem('kloud_lang') || localStorage.getItem('I18N_STORAGE_KEY');
       if (ls) return ls === 'en' ? 'en' : 'es';
     } catch {}
     const nav = (navigator.language || '').toLowerCase();
@@ -83,3 +83,4 @@
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
