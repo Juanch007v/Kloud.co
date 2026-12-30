@@ -1078,8 +1078,9 @@
     if (btnIdiomaToggle) {
         btnIdiomaToggle.addEventListener('click', () => {
           const nuevoLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
-          KloudI18n.setLang(nuevoLang);
-          document.getElementById('idiomaLabel').textContent = nuevoLang === 'es' ? 'ES' : 'EN';
+           KloudI18n.setLang(nuevoLang);
+           document.getElementById('idiomaLabel').textContent = nuevoLang === 'es' ? 'ES' : 'EN';
+           if (window.applyDemoI18n) window.applyDemoI18n();
         });
     }
 
@@ -2733,8 +2734,9 @@ wa.setAttribute('style', 'position:fixed!important;left:20px!important;bottom:20
       else init();
     })();
   </script>
-<script src="demo-i18n.js?v=86b95cb"></script>`n</body>
+<script src="demo-i18n.js?v=0e7ddb5"></script>`n</body>
 </html>
+
 
 
 
