@@ -127,6 +127,7 @@ const dict = {
       btnPedirServicio: 'Pedir este servicio',
       btnComprarAhora: 'Comprar ahora',
       btnPruebaCompra: 'Ver prueba de compra',
+      btnProbarDemo: 'Probar demo',
       etiquetaModoPrueba: 'Modo prueba'
     },
 
@@ -1003,6 +1004,7 @@ const dict = {
       btnPedirServicio: 'Order this service',
       btnComprarAhora: 'Buy now',
       btnPruebaCompra: 'View purchase demo',
+      btnProbarDemo: 'Try demo',
       etiquetaModoPrueba: 'Demo mode'
     },
 
@@ -1792,6 +1794,10 @@ function setLang(lang) {
   render();
 }
 
+window.applyLanguage = function(lang) {
+  if (lang) setLang(lang); else render();
+};
+
 function initI18n() {
   let guardado = null;
   try { guardado = localStorage.getItem(I18N_STORAGE_KEY); } catch {}
@@ -1912,4 +1918,4 @@ function formatearFecha(fecha, opts = {}) {
   return new Date(fecha).toLocaleDateString(locale, opts);
 }
 
-window.KloudI18n = { t, getLang, setLang, initI18n, render, formatearMoneda, formatearFecha, dict, get currentLang() { return currentLang; } };
+window.KloudI18n = { t, getLang, setLang, initI18n, render, applyLanguage: window.applyLanguage, formatearMoneda, formatearFecha, dict, get currentLang() { return currentLang; } };

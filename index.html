@@ -58,7 +58,7 @@
       html[data-theme="light"] .btn-cotizar { background: rgba(255,255,255,0.12) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.4) !important; }
       html[data-theme="light"] .btn-wa-card { background: rgba(255,255,255,0.12) !important; color: #4ade80 !important; border-color: rgba(74,222,128,0.4) !important; }
     </style>
-    <script src="js/i18n.js?v=20261229c"></script>
+    <script src="js/i18n.js?v=20261230a"></script>
     <script src="js/kloud-eventos.js?v=20261229d"></script>
 </head>
 <body class="layout-app">
@@ -432,7 +432,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-hosting-basico">
                 <a href="cotizacion.html?servicio=Hosting%20B%C3%A1sico" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -466,7 +466,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-hosting-pro">
                 <a href="cotizacion.html?servicio=Hosting%20Pro" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -501,7 +501,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-personal">
                 <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Personal')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Personal')"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -535,7 +535,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-familiar">
                 <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Familiar')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Familiar')"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -570,7 +570,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-cloud-100gb">
                 <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-demo-drive',accion:'abrir-drive',plan:'100gb'});window.location.href='drive.html?plan=100gb'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-demo-drive',accion:'abrir-drive',plan:'100gb'});window.location.href='drive.html?plan=100gb'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -604,7 +604,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-cloud-1tb">
                 <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-demo-drive',accion:'abrir-drive',plan:'1tb'});window.location.href='drive.html?plan=1tb'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-demo-drive',accion:'abrir-drive',plan:'1tb'});window.location.href='drive.html?plan=1tb'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -639,7 +639,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-dominio-com">
                 <a href="cotizacion.html?servicio=Dominio%20.com" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -673,7 +673,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-dominio-co">
                 <a href="cotizacion.html?servicio=Dominio%20.co" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -708,7 +708,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-certificado-ssl">
                 <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('Certificado SSL')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('Certificado SSL')"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -742,7 +742,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-antivirus-premium">
                 <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='demo-antivirus.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='demo-antivirus.html'"data-i18n="btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
