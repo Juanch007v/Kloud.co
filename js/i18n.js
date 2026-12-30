@@ -1787,7 +1787,7 @@ function getLang() {
 function setLang(lang) {
   if (!IDIOMAS.includes(lang)) return;
   currentLang = lang;
-  try { localStorage.setItem(I18N_STORAGE_KEY, lang); } catch {}
+  try { localStorage.setItem(I18N_STORAGE_KEY, lang); localStorage.setItem('kloud_lang', lang); } catch {}
   document.documentElement.lang = lang === 'es' ? 'es-CO' : 'en-US';
   const metaLocale = document.querySelector('meta[property="og:locale"]');
   if (metaLocale) metaLocale.setAttribute('content', lang === 'es' ? 'es_CO' : 'en_US');
@@ -1919,3 +1919,4 @@ function formatearFecha(fecha, opts = {}) {
 }
 
 window.KloudI18n = { t, getLang, setLang, initI18n, render, applyLanguage: window.applyLanguage, formatearMoneda, formatearFecha, dict, get currentLang() { return currentLang; } };
+
