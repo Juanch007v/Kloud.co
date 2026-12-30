@@ -13,74 +13,133 @@
     return nav.startsWith('en') ? 'en' : 'es';
   }
   const lang = detectLang();
-  try { localStorage.setItem('kloud_lang', lang); localStorage.setItem('I18N_STORAGE_KEY', lang); } catch {}
+  try { localStorage.setItem('kloud_lang', lang); localStorage.setItem('I18N_STORAGE_KEY', lang); localStorage.setItem('kloud_idioma_v1', lang); } catch {}
   document.documentElement.lang = lang === 'en' ? 'en' : 'es';
 
   const map = {
-    'Buscar en tu unidad...': { en: 'Search in your drive...' },
-    'Respaldo automÃ¡tico activo': { en: 'Automatic backup active' },
-    'Volver al inicio': { en: 'Back to home' },
-    'Mis archivos': { en: 'My files' },
-    'Credenciales S3': { en: 'S3 credentials' },
-    'Subir archivo': { en: 'Upload file' },
-    'Tu plan': { en: 'Your plan' },
-    'No disponible': { en: 'Not available' },
-    'Almacenamiento': { en: 'Storage' },
-    'usados de': { en: 'used of' },
-    'Carpeta': { en: 'Folder' },
-    'Subir': { en: 'Upload' },
-    'Resumen': { en: 'Summary' },
-    'Â¡Tu hosting estÃ¡ activo!': { en: 'Your hosting is active!' },
-    'Datos de tu cuenta de hosting': { en: 'Your hosting account details' },
-    'Recursos de tu plan': { en: 'Your plan resources' },
-    'usado': { en: 'used' },
-    'Subir archivos': { en: 'Upload files' },
-    'Ver mi sitio web': { en: 'View my website' }
+    'Buscar en tu unidad...': 'Search in your drive...',
+    'Respaldo automático activo': 'Automatic backup active',
+    'Volver al inicio': 'Back to home',
+    'Mis archivos': 'My files',
+    'Credenciales S3': 'S3 credentials',
+    'Subir archivo': 'Upload file',
+    'Tu plan': 'Your plan',
+    'No disponible': 'Not available',
+    'Almacenamiento': 'Storage',
+    'usados de': 'used of',
+    'Carpeta': 'Folder',
+    'Subir': 'Upload',
+    'Resumen': 'Summary',
+    '¡Tu hosting está activo!': 'Your hosting is active!',
+    'Datos de tu cuenta de hosting': 'Your hosting account details',
+    'Recursos de tu plan': 'Your plan resources',
+    'usado': 'used',
+    'Subir archivos': 'Upload files',
+    'Ver mi sitio web': 'View my website',
+    'Activo': 'Active',
+    'DEMO · SIMULACIÓN': 'DEMO · SIMULATION',
+    'Plan contratado': 'Contracted plan',
+    'Hosting Básico': 'Basic Hosting',
+    'Precio mensual': 'Monthly price',
+    'Orden de compra': 'Purchase order',
+    'Panel de control': 'Control panel',
+    'Usuario cPanel': 'cPanel user',
+    'Contraseña': 'Password',
+    '(enviada a tu correo)': '(sent to your email)',
+    'puerto 21': 'port 21',
+    'Dominio principal': 'Main domain',
+    'IP del servidor': 'Server IP',
+    'Certificado SSL': 'SSL certificate',
+    'Renovación': 'Renewal',
+    '(por mes)': '(per month)',
+    'Administrador de archivos': 'File manager',
+    'Bases de datos MySQL': 'MySQL databases',
+    'Cuentas de correo': 'Email accounts',
+    'Instalador de apps': 'App installer',
+    'Copias de seguridad': 'Backups',
+    'Cuentas FTP': 'FTP accounts',
+    'Tareas programadas': 'Scheduled tasks'
   };
 
-  function translateNode(node){
-    if (!node || !node.textContent) return;
-    const txt = node.textContent.trim();
-    if (map[txt] && map[txt][lang]) {
-      node.textContent = map[txt][lang];
-    }
-    if (node.placeholder && map[node.placeholder] && map[node.placeholder][lang]) {
-      node.placeholder = map[node.placeholder][lang];
-    }
-    if (node.title && map[node.title] && map[node.title][lang]) {
-      node.title = map[node.title][lang];
-    }
-    if (node.getAttribute && node.getAttribute('aria-label')) {
-      const a = node.getAttribute('aria-label');
-      if (map[a] && map[a][lang]) node.setAttribute('aria-label', map[a][lang]);
-    }
+  const partial = [
+    [/Se renueva el/g, 'Renews on'],
+    [/Orden/g, 'Order'],
+    [/Precio/g, 'Price'],
+    [/usado/g, 'used'],
+    [/puerto/g, 'port'],
+    [/enero/gi, 'January'],
+    [/febrero/gi, 'February'],
+    [/marzo/gi, 'March'],
+    [/abril/gi, 'April'],
+    [/mayo/gi, 'May'],
+    [/junio/gi, 'June'],
+    [/julio/gi, 'July'],
+    [/agosto/gi, 'August'],
+    [/septiembre/gi, 'September'],
+    [/octubre/gi, 'October'],
+    [/noviembre/gi, 'November'],
+    [/diciembre/gi, 'December']
+  ];
+
+  function translateText(t){
+    if (lang !== 'en') return t;
+    let out = t;
+    if (map[t.trim()]) out = map[t.trim()];
+    partial.forEach(([re, rep]) => { out = out.replace(re, rep); });
+    return out;
   }
 
   let count = 0;
-  function applyDemoI18n(){
-    const nodes = document.querySelectorAll('body *');
-    count = 0;
-    nodes.forEach(n => {
-      if (n.childNodes.length === 1 && n.childNodes[0].nodeType === 3) {
-        const before = n.textContent.trim();
-        translateNode(n);
-        if (n.textContent.trim() !== before) count++;
+  function translateNode(node){
+    if (!node) return;
+    if (node.nodeType === 3) {
+      const orig = node.nodeValue;
+      const trimmed = orig.trim();
+      if (trimmed && map[trimmed]) {
+        node.nodeValue = orig.replace(trimmed, map[trimmed]);
+        count++;
       } else {
-        translateNode(n);
+        let replaced = orig;
+        partial.forEach(([re, rep]) => { replaced = replaced.replace(re, rep); });
+        if (replaced !== orig) { node.nodeValue = replaced; count++; }
       }
-    });
-    console.debug('[demo-i18n] lang=', lang, 'translatedNodes=', count);
+    } else if (node.nodeType === 1) {
+      ['placeholder','title','aria-label'].forEach(attr => {
+        const v = node.getAttribute && node.getAttribute(attr);
+        if (v) {
+          const nv = translateText(v);
+          if (nv !== v) { node.setAttribute(attr, nv); count++; }
+        }
+      });
+      if (node.tagName === 'TITLE') {
+        const v = node.textContent;
+        const nv = translateText(v);
+        if (nv !== v) { node.textContent = nv; count++; }
+      }
+    }
+  }
+
+  function applyDemoI18n(){
+    count = 0;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false);
+    let n;
+    while (n = walker.nextNode()) translateNode(n);
+    console.debug('[demo-i18n] lang=', lang, 'replaced=', count);
   }
 
   function run(){ applyDemoI18n(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   window.addEventListener('load', run);
+  let scheduled = false;
   try {
-    const obs = new MutationObserver(() => applyDemoI18n());
-    obs.observe(document.body, { childList: true, subtree: true });
+    const obs = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; applyDemoI18n(); });
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   } catch {}
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
-
