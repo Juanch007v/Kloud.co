@@ -2939,12 +2939,12 @@ html[data-theme="light"] .carrito-header h3 span {
     .carrito-drawer { max-width: 100%; width: 100%; }
 
     /* Footer móvil */
-    .main-footer { padding: 14px 16px 80px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: left; gap: 6px 12px; }
-    .footer-container { grid-template-columns: 1fr; justify-items: stretch; text-align: left; gap: 6px 12px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; }
-    .footer-brand { justify-self: start; text-align: left; }
-    .copyright { justify-self: center; margin: 0; }
-    .footer-links { justify-self: end; justify-content: flex-end; flex-wrap: wrap; gap: 6px 12px; }
-    .footer-admin-link { margin-top: 0; text-align: left; min-height: auto; }
+    .main-footer { padding: 14px 16px 84px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; overflow-x: hidden; }
+    .footer-container { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; width: 100%; overflow-x: hidden; }
+    .footer-brand { text-align: left; }
+    .copyright { margin: 0; }
+    .footer-links { justify-content: flex-end; flex-wrap: wrap; gap: 6px 12px; }
+    .footer-admin-link { align-self: flex-end; margin-top: 0; text-align: right; min-height: auto; }
 
 /* Botón WhatsApp móvil */
     .btn-whatsapp-flotante {
