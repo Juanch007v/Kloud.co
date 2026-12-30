@@ -91,7 +91,7 @@
       </ul>
       <div class="idioma-toggle" aria-label="Selector de idioma">
         <button type="button" class="btn-idioma-toggle" id="btnIdiomaToggle" aria-label="Cambiar idioma">
-          <span class="idioma-label" id="idiomaLabel">ES</span>
+          <span class="idioma-label" id="idiomaLabel">EN</span>
         </button>
       </div>
       <div class="tema-toggle" aria-label="Selector de tema">
@@ -1083,7 +1083,7 @@
             KloudI18n.setLang(nextLang);
             document.documentElement.lang = nextLang === 'es' ? 'es-CO' : 'en-US';
             try { localStorage.setItem('kloud_idioma_v1', nextLang); } catch {}
-            document.getElementById('idiomaLabel').textContent = nextLang === 'es' ? 'ES' : 'EN';
+            document.getElementById('idiomaLabel').textContent = nextLang === 'es' ? 'EN' : 'ES';
             if (window.applyDemoI18n) window.applyDemoI18n(nextLang);
             const tituloDespues = document.querySelector('.card h3, .catalogo-card h3')?.textContent;
             console.log('langBefore=', langBefore, 'langAfter=', KloudI18n.currentLang, 'tituloAntes=', tituloAntes, 'tituloDespues=', tituloDespues);
@@ -2742,6 +2742,8 @@ wa.setAttribute('style', 'position:fixed!important;left:20px!important;bottom:20
   </script>
 <script src="demo-i18n.js?v=3df2b9b"></script>`n</body>
 </html>
+
+
 
 
 
