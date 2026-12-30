@@ -6,6 +6,8 @@
   <title>Kloud.co — Antivirus Premium</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #0a0b10;
@@ -260,8 +262,27 @@
     .detail-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .detail-hero .device-icon { width: 52px; height: 52px; font-size: 1.3rem; }
 
+    .map-shell { position: relative; display: grid; grid-template-columns: 1fr 320px; gap: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; overflow: hidden; }
+    .map-canvas { height: 420px; border-radius: 12px; background: #0f111a; border: 1px solid var(--border); }
+    .map-controls { position: absolute; top: 22px; left: 22px; z-index: 500; display: flex; gap: 6px; flex-wrap: wrap; }
+    .map-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; background: rgba(20,21,31,0.9); color: var(--text); border: 1px solid var(--border-strong); backdrop-filter: blur(6px); transition: 0.15s; }
+    .map-btn:hover { border-color: var(--violet-border); background: var(--violet-soft); }
+    .map-sheet { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 12px; max-height: 420px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+    .map-item { padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,0.03); cursor: pointer; transition: 0.15s; }
+    .map-item:hover, .map-item.active { border-color: var(--violet-border); background: var(--violet-soft); }
+    .map-item-name { font-size: 0.86rem; font-weight: 700; }
+    .map-item-sub { font-size: 0.7rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .map-item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .map-item-actions button { flex: 1; min-width: 60px; padding: 6px; border-radius: 8px; font-size: 0.66rem; font-weight: 600; cursor: pointer; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border-strong); }
+    .map-item-actions button:hover { border-color: var(--violet-border); background: var(--violet-soft); }
+    .map-note { font-size: 0.68rem; color: var(--muted-2); padding: 6px 4px; }
+    .pulse-ring { animation: pulse 1.4s ease-out infinite; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
     @media (max-width: 900px) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
+      .map-shell { grid-template-columns: 1fr; }
+      .map-canvas { height: 320px; }
+      .map-sheet { max-height: none; }
     }
     @media (max-width: 560px) {
       .kpis { grid-template-columns: 1fr; }
@@ -304,6 +325,18 @@
     </div>
     <section class="device-grid" id="deviceGrid"></section>
 
+    <div class="section-head" style="margin-top:22px;">
+      <div class="section-title"><i class="fa-solid fa-map-location-dot"></i> Mapa de dispositivos <span class="count-chip" id="mapCount">0</span></div>
+    </div>
+    <section class="map-shell">
+      <div class="map-controls">
+        <button class="map-btn" id="mapCenter"><i class="fa-solid fa-location-crosshairs"></i> Centrar en dispositivos</button>
+        <button class="map-btn" id="mapView"><i class="fa-solid fa-layer-group"></i> Alternar vista</button>
+        <button class="map-btn" id="mapMove"><i class="fa-solid fa-satellite-dish"></i> Simular movimiento</button>
+      </div>
+      <div id="map" class="map-canvas"></div>
+      <aside class="map-sheet" id="mapSheet"></aside>
+    </section>
     <div class="accordion" id="accordion">
       <div class="accordion-head" id="accordionHead">
         <i class="fa-solid fa-clock-rotate-left ico"></i>
@@ -522,6 +555,149 @@
 
     function encontrar(id) { return dispositivos.find(d => d.id === id); }
 
+    const MAP_CENTER = [4.7110, -74.0721];
+    let mapInstance = null, mapMarkers = {}, mapCircles = {}, mapSelected = null, satelliteMode = false;
+    const mapTileLight = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const mapTileDark = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+    let mapTileLayer = null;
+
+    function coordFor(d, i) {
+      const base = [4.7110 + (i * 0.004 - 0.006), -74.0721 + (i * 0.005 - 0.004)];
+      return base;
+    }
+    function deviceMeta(d) {
+      const locs = ['Casa', 'Oficina', 'En tránsito'];
+      const ups = ['Ahora', 'Hace 5 min', 'Hace 2 h'];
+      const bat = 40 + (d.nombre.length * 7 % 55);
+      const idx = dispositivos.indexOf(d);
+      return { loc: locs[idx % locs.length], up: ups[idx % ups.length], bat: bat, dist: (0.2 + idx * 0.35).toFixed(1) + ' km' };
+    }
+
+    function initMap() {
+      const el = document.getElementById('map');
+      if (!el || typeof L === 'undefined') return;
+      if (mapInstance) return;
+      mapInstance = L.map(el, { zoomControl: true }).setView(MAP_CENTER, 13);
+      mapTileLayer = L.tileLayer(mapTileDark, { attribution: '&copy; OSM/CartoDB' }).addTo(mapInstance);
+      renderMap();
+    }
+
+    function markerIcon(d) {
+      const info = tipoInfo(d.tipo);
+      return L.divIcon({
+        className: '',
+        html: '<div style="width:34px;height:34px;border-radius:50%;background:#14151f;border:2px solid ' + info.c + ';display:flex;align-items:center;justify-content:center;color:' + info.c + ';font-size:0.9rem;box-shadow:0 4px 12px rgba(0,0,0,0.5);"><i class="' + info.ic + '"></i></div>',
+        iconSize: [34, 34], iconAnchor: [17, 17]
+      });
+    }
+
+    function renderMap() {
+      if (!mapInstance) return;
+      Object.values(mapMarkers).forEach(m => mapInstance.removeLayer(m));
+      Object.values(mapCircles).forEach(c => mapInstance.removeLayer(c));
+      mapMarkers = {}; mapCircles = {};
+      dispositivos.forEach((d, i) => {
+        const c = coordFor(d, i);
+        const m = L.marker(c, { icon: markerIcon(d) }).addTo(mapInstance);
+        m.on('click', () => selectDevice(d.id));
+        mapMarkers[d.id] = m;
+        const circle = L.circle(c, { radius: 120, color: '#8b5cf6', fillColor: '#8b5cf6', fillOpacity: 0.08, weight: 1 }).addTo(mapInstance);
+        mapCircles[d.id] = circle;
+      });
+      document.getElementById('mapCount').textContent = String(dispositivos.length);
+      renderMapSheet();
+    }
+
+    function selectDevice(id) {
+      mapSelected = id;
+      const d = encontrar(id);
+      if (!d) return;
+      const i = dispositivos.indexOf(d);
+      const c = coordFor(d, i);
+      if (mapInstance) mapInstance.setView(c, 15, { animate: true });
+      document.querySelectorAll('.map-item').forEach(el => el.classList.toggle('active', el.dataset.id === id));
+      document.querySelectorAll('.device-card').forEach((el, idx) => {
+        // highlight by index not reliable; skip heavy
+      });
+      renderMapSheet();
+    }
+
+    function renderMapSheet() {
+      const sheet = document.getElementById('mapSheet');
+      if (!sheet) return;
+      if (dispositivos.length === 0) { sheet.innerHTML = '<div class="map-note">Sin dispositivos vinculados.</div>'; return; }
+      sheet.innerHTML = dispositivos.map(d => {
+        const m = deviceMeta(d);
+        const on = d.proteccionActiva;
+        return '<div class="map-item ' + (mapSelected === d.id ? 'active' : '') + '" data-id="' + d.id + '">' +
+          '<div class="map-item-name">' + esc(d.nombre) + '</div>' +
+          '<div class="map-item-sub">' + esc(d.tipo) + ' · ' + m.loc + ' · ' + m.up + '<br>Batería ' + m.bat + '% · IP ' + esc(d.ip) + ' · ~' + m.dist + '</div>' +
+          '<div class="map-item-actions">' +
+            '<button data-mapaction="sonido" data-id="' + d.id + '"><i class="fa-solid fa-volume-high"></i> Sonido</button>' +
+            '<button data-mapaction="perdido" data-id="' + d.id + '"><i class="fa-solid fa-lock"></i> ' + (on ? 'Modo perdido' : 'Desbloquear') + '</button>' +
+            '<button data-mapaction="scan" data-id="' + d.id + '"><i class="fa-solid fa-rotate"></i> Escanear</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') + '<div class="map-note">Coordenadas simuladas (demo). Sin claves ni APIs privadas.</div>';
+      sheet.querySelectorAll('.map-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          selectDevice(el.dataset.id);
+        });
+      });
+      sheet.querySelectorAll('[data-mapaction]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id; const act = btn.dataset.mapaction;
+          const d = encontrar(id); if (!d) return;
+          if (act === 'sonido') {
+            toast('Reproduciendo sonido en ' + d.nombre);
+            pushHistorial('fa-solid fa-volume-high', 'Sonido reproducido en ' + d.nombre, true);
+            const m = mapMarkers[id];
+            if (m) {
+              const el = m.getElement();
+              if (el) { el.classList.add('pulse-ring'); setTimeout(() => el.classList.remove('pulse-ring'), 1400); }
+            }
+          } else if (act === 'perdido') {
+            d.proteccionActiva = !d.proteccionActiva;
+            pushHistorial('fa-solid fa-lock', (d.proteccionActiva ? 'Desbloqueado' : 'Modo perdido activado') + ' en ' + d.nombre, d.proteccionActiva);
+            toast(d.proteccionActiva ? 'Desbloqueado' : 'Modo perdido activado');
+          } else if (act === 'scan') {
+            const i = dispositivos.indexOf(d);
+            const c = coordFor(d, i);
+            coordFor(d, i)[0] += (Math.random() - 0.5) * 0.001;
+            coordFor(d, i)[1] += (Math.random() - 0.5) * 0.001;
+            d.ultimoEscaneo = 'Ahora';
+            pushHistorial('fa-solid fa-rotate', 'Ubicación actualizada: ' + d.nombre, true);
+            toast('Ubicación actualizada');
+          }
+          persistir();
+          renderAll();
+          renderMap();
+          selectDevice(id);
+        });
+      });
+    }
+
+    document.getElementById('mapCenter').onclick = () => {
+      if (!mapInstance || dispositivos.length === 0) return;
+      const bounds = L.latLngBounds(dispositivos.map((d, i) => coordFor(d, i)));
+      mapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+    };
+    document.getElementById('mapView').onclick = () => {
+      if (!mapInstance) return;
+      satelliteMode = !satelliteMode;
+      if (mapTileLayer) mapInstance.removeLayer(mapTileLayer);
+      mapTileLayer = L.tileLayer(satelliteMode ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' : mapTileDark, { attribution: 'Tiles' }).addTo(mapInstance);
+      toast(satelliteMode ? 'Vista satélite' : 'Vista mapa');
+    };
+    document.getElementById('mapMove').onclick = () => {
+      dispositivos.forEach((d, i) => { coordFor(d, i)[0] += (Math.random()-0.5)*0.002; coordFor(d,i)[1] += (Math.random()-0.5)*0.002; });
+      renderMap();
+      toast('Movimiento simulado');
+    };
+
+    function renderAll() { renderKpis(); renderDevices(); renderActivity(); renderMap(); }
     function escanearDispositivo(id) {
       const d = encontrar(id);
       if (!d) return;
@@ -753,8 +929,8 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
 
     renderAll();
-  </script>
-<script src="demo-i18n.js?v=86b95cb"></script>`n</body>
+    setTimeout(initMap, 100);
+<script src="demo-i18n.js?v=86b95cb"></script></body>
 </html>
 
 
