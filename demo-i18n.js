@@ -140,16 +140,17 @@
   window.addEventListener('load', run);
   let scheduled = false;
   try {
-    const obs = new MutationObserver(() => {
+    /* const obs = new MutationObserver(() => {
       if (scheduled) return;
       scheduled = true;
       requestAnimationFrame(() => { scheduled = false; applyDemoI18n(); });
     });
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true }); */
   } catch {}
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
 
 
 
