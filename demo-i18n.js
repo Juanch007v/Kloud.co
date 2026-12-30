@@ -39,8 +39,12 @@
     'Activo': 'Active',
     'DEMO · SIMULACIÓN': 'DEMO · SIMULATION',
     'Plan contratado': 'Contracted plan',
-    'Hosting Básico': 'Hosting Basic',
-    'Precio mensual': 'Monthly price',
+    'Hosting Básico': 'Hosting Basic',\n    'Hosting Pro': 'Pro Hosting',
+    'VPN Personal': 'Personal VPN',
+    'VPN Familiar': 'Family VPN',
+    'Dominio .com': '.com Domain',
+    'Dominio .co': '.co Domain',
+    'Certificado SSL': 'SSL Certificate',    'Precio mensual': 'Monthly price',
     'Orden de compra': 'Purchase order',
     'Panel de control': 'Control panel',
     'Usuario cPanel': 'cPanel user',
@@ -146,4 +150,5 @@
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
 
