@@ -12,7 +12,7 @@
     const nav = (navigator.language || '').toLowerCase();
     return nav.startsWith('en') ? 'en' : 'es';
   }
-  const lang = detectLang();
+  let lang = detectLang();
   try { localStorage.setItem('kloud_lang', lang); localStorage.setItem('I18N_STORAGE_KEY', lang); localStorage.setItem('kloud_idioma_v1', lang); } catch {}
   document.documentElement.lang = lang === 'en' ? 'en' : 'es';
 
@@ -126,7 +126,7 @@
     }
   }
 
-  function applyDemoI18n(){
+  function applyDemoI18n(newLang){ if (newLang) { lang = newLang; window.demoLang = lang; try { document.documentElement.lang = lang === "en" ? "en" : "es"; } catch {} } 
     count = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false);
     let n;
@@ -150,5 +150,7 @@
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
+
 
 
