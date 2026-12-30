@@ -1249,12 +1249,12 @@ $('modoVisualCodigo').addEventListener('change', () => {
 });
 
 /* ---------- Acciones principales ---------- */
-$('btnGuardarBorrador').onclick = () => {
-  guardarEstado(estado);
-  $('canvasStatus').textContent = 'Cambios guardados';
-  $('canvasStatus').style.color = '#22c55e';
-  toast('Borrador guardado.');
-};
+$('btnGuardarBorrador').onclick = () => {
+  guardarEstado(estado);
+  $('canvasStatus').textContent = 'Borrador guardado en localStorage';
+  $('canvasStatus').style.color = '#22c55e';
+  toast('Borrador guardado en localStorage.');
+};
 $('btnPublicarSitio').onclick = () => {
   estado.sitio.publicado = true;
   guardarEstado(estado);
