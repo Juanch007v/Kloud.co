@@ -131,7 +131,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false);
     let n;
     while (n = walker.nextNode()) translateNode(n);
-    console.debug('[demo-i18n] lang=', lang, 'replaced=', count);
+    console.log("[demo-i18n] commit=3df2b9b lang=", lang, "replaced=", count);
   }
 
   function run(){ applyDemoI18n(); }
@@ -150,6 +150,7 @@
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
 
 
 
