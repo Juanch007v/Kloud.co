@@ -94,8 +94,7 @@
   }
 
   let count = 0;
-  function translateNode(node){
-    if (!node) return;
+  function translateNode(node){\n    if (lang !== 'en') return;\n    if (!node) return;
     if (node.nodeType === 3) {
       const orig = node.nodeValue;
       const trimmed = orig.trim();
@@ -147,3 +146,4 @@
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
