@@ -1077,12 +1077,14 @@
     const btnIdiomaToggle = document.getElementById('btnIdiomaToggle');
     if (btnIdiomaToggle) {
         btnIdiomaToggle.addEventListener('click', () => {
-          const nuevoLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
+            const nextLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
             const langBefore = KloudI18n.currentLang;
             const tituloAntes = document.querySelector('.card h3, .catalogo-card h3')?.textContent;
-            KloudI18n.setLang(nuevoLang);
-            document.getElementById('idiomaLabel').textContent = nuevoLang === 'es' ? 'ES' : 'EN';
-            if (window.applyDemoI18n) window.applyDemoI18n(nuevoLang);
+            KloudI18n.setLang(nextLang);
+            document.documentElement.lang = nextLang === 'es' ? 'es-CO' : 'en-US';
+            try { localStorage.setItem('kloud_idioma_v1', nextLang); } catch {}
+            document.getElementById('idiomaLabel').textContent = nextLang === 'es' ? 'ES' : 'EN';
+            if (window.applyDemoI18n) window.applyDemoI18n(nextLang);
             const tituloDespues = document.querySelector('.card h3, .catalogo-card h3')?.textContent;
             console.log('langBefore=', langBefore, 'langAfter=', KloudI18n.currentLang, 'tituloAntes=', tituloAntes, 'tituloDespues=', tituloDespues);
         });
