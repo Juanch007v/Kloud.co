@@ -98,6 +98,7 @@
         </div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn ghost btn-small" id="btnApiEstado">API: desconfigurada</button>
+          <span class="badge" id="estadoApiEventos" style="margin-left:8px;">Eventos: --</span>
           <button type="button" class="btn ghost btn-small" id="btnCerrar">Cerrar sesión</button>
         </div>
       </header>
@@ -112,6 +113,31 @@
         <div class="stat"><div class="valor" id="statRealizado">0</div><div class="label">Realizados</div></div>
         <div class="stat"><div class="valor" id="statPromedio">0</div><div class="label">Promedio</div></div>
       </div>
+
+      <!-- Tráfico y visitas (eventos de las páginas públicas) -->
+      <div class="aviso" id="avisoTrafico" style="margin-bottom:12px;"></div>
+      <div class="stats" id="statsTrafico">
+        <div class="stat"><div class="valor" id="trafPv7">0</div><div class="label">Visitas totales (7 días)</div><div class="sub" id="trafPv30sub">30 días: <span id="trafPv30">0</span></div></div>
+        <div class="stat"><div class="valor" id="trafIg">0</div><div class="label">Visitas desde Instagram</div><div class="sub" id="trafIgSub">utm_source / referrer instagram</div></div>
+        <div class="stat"><div class="valor" id="trafClics">0</div><div class="label">Clics clave</div><div class="sub" id="trafClicsSub">cotización · WhatsApp · drive</div></div>
+        <div class="stat"><div class="valor" id="trafServidor">0</div><div class="label">Cotizaciones en servidor</div><div class="sub" id="trafServidorSub">sincronizadas con la API</div></div>
+      </div>
+
+      <h2 style="font-size:17px;margin:22px 0 8px 0;">Páginas más vistas</h2>
+      <p class="sub" style="margin-bottom:10px;">Páginas públicas con mayor número de pageviews (últimos 30 días). Fuente: servidor de eventos.</p>
+      <div style="overflow:auto;border-radius:12px;border:1px solid #1e1e24;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:56%">Página</th>
+              <th style="width:22%">Visitas</th>
+              <th style="width:22%">Desde Instagram</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoPaginas"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="vacioTrafico" style="margin-top:14px;">Sin datos del servidor aún. Los eventos de tráfico se envían al cargar cada página pública y al hacer clic en cotización, WhatsApp o drive; aparecen aquí cuando el backend de eventos responde.</div>
 
       <div class="filtros">
         <input type="search" id="buscar" placeholder="Buscar por código, cliente, contacto o servicios...">
@@ -205,6 +231,7 @@
 
     // ==================== ESTADO ====================
     let cotizaciones = [];
+    let estadisticas = null;
     let filaSeleccionada = null;
 
     const $ = (sel) => document.querySelector(sel);
@@ -281,7 +308,37 @@
         if (!mapa[c.id]) mapa[c.id] = { ...c, origen: 'local' };
       }
       cotizaciones = Object.values(mapa).sort((a, b) => (b.fecha || '') - (a.fecha || ''));
+      estadisticas = await leerEstadisticasRemota();
       render();
+    }
+
+    async function leerEstadisticasRemota() {
+      if (!API_BASE_URL) return { ok: false, status: null, error: 'API_BASE_URL no configurada.' };
+      var controlador;
+      try {
+        controlador = new AbortController();
+        var temporizador = setTimeout(function () { controlador.abort(); }, 8000);
+        const base = API_BASE_URL.replace(/\/$/, '');
+        const res = await fetch(base + '/api/estadisticas', {
+          headers: { 'X-Admin-Token': CLAVE_ADMIN },
+          signal: controlador.signal
+        });
+        clearTimeout(temporizador);
+        if (!res.ok) {
+          return { ok: false, status: res.status, error: 'HTTP ' + res.status + ' (' + res.statusText + ')' };
+        }
+        const data = await res.json();
+        return data && data.ok ? { ok: true, data: data } : { ok: false, status: null, error: 'Respuesta inválida del servidor.' };
+      } catch (err) {
+        if (controlador && controlador.signal.aborted) {
+          return { ok: false, status: null, error: 'Tiempo de espera agotado (timeout) al consultar /api/estadisticas.' };
+        }
+        var motivo = String(err.name || err);
+        if (motivo.indexOf('Failed to fetch') !== -1 || motivo.indexOf('network') !== -1 || motivo.indexOf('TypeError') !== -1) {
+          return { ok: false, status: null, error: 'Error de red / CORS al contactar el backend (' + motivo + ').' };
+        }
+        return { ok: false, status: null, error: motivo || 'Error desconocido al consultar /api/estadisticas.' };
+      }
     }
 
     function leerLocal() {
@@ -366,6 +423,47 @@
       $('#statContactado').textContent = contactado;
       $('#statRealizado').textContent = realizado;
       $('#statPromedio').textContent = total ? moneda(Math.round(monto / total)) : '$0';
+
+      // --- Tráfico y visitas (solo servidor, nunca mezclado con cotizaciones locales) ---
+      const trafBox = $('#statsTrafico');
+      const vacioTrafico = $('#vacioTrafico');
+      const cuerpoPaginas = $('#cuerpoPaginas');
+      const estadoBadge = $('#estadoApiEventos');
+      const avisoTraf = $('#avisoTrafico');
+      if (estadisticas && estadisticas.ok) {
+        var d = estadisticas.data;
+        trafBox.style.display = 'grid';
+        vacioTrafico.style.display = 'none';
+        $('#trafPv7').textContent = d.pageviews7d || 0;
+        $('#trafPv30').textContent = d.pageviews30d || 0;
+        $('#trafIg').textContent = d.visitasInstagram || 0;
+        const totalClics = (d.clicsTop || []).reduce(function (s, c) { return s + c.count; }, 0);
+        $('#trafClics').textContent = totalClics;
+        $('#trafServidor').textContent = d.cotizacionesServidor || 0;
+        estadoBadge.textContent = 'Eventos: servidor (' + (d.storage || 'desconocido') + ')';
+        estadoBadge.className = 'badge';
+        avisoTraf.style.display = 'none';
+        cuerpoPaginas.innerHTML = '';
+        const paginas = (d.paginasTop || []).slice(0, 8);
+        if (paginas.length) {
+          for (const p of paginas) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td>' + escapar(p.page || '-') + '</td><td>' + (p.count || 0) + '</td><td>—</td>';
+            cuerpoPaginas.appendChild(tr);
+          }
+        } else {
+          cuerpoPaginas.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#9ca3af;padding:16px;">Sin pageviews registrados aún.</td></tr>';
+        }
+      } else {
+        trafBox.style.display = 'none';
+        vacioTrafico.style.display = 'block';
+        estadoBadge.textContent = 'Eventos: sin datos del servidor';
+        estadoBadge.className = 'badge';
+        avisoTraf.textContent = (estadisticas && estadisticas.error ? estadisticas.error : 'Sin datos del servidor aún. Configura API_BASE_URL y asegúrate de que /api/estadisticas responda; los datos de tráfico nunca se mezclan con las cotizaciones locales.');
+        avisoTraf.className = 'aviso';
+        avisoTraf.style.display = 'block';
+        cuerpoPaginas.innerHTML = '';
+      }
 
       const btnApi = $('#btnApiEstado');
       btnApi.textContent = API_BASE_URL ? ('API: ' + API_BASE_URL) : 'API: desconfigurada';

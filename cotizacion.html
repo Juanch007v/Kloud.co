@@ -17,10 +17,11 @@
     <meta name="twitter:description" content="Pide tu servicio Kloud.co en minutos: hosting, VPN, dominios, cloud y seguridad. Pagos por Nequi o Bancolombia." data-i18n="cotizacion.desc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=20261228w">
+    <link rel="stylesheet" href="lading.css?v=20261229d">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/i18n.js"></script>
+    <script src="js/kloud-eventos.js?v=20261229d"></script>
     <script>
       (function(){
         var t = (function(){ try { return localStorage.getItem('kloud_tema'); } catch(e){ return null; } })();
@@ -645,6 +646,8 @@
         return;
       }
       if (alertaInvalido) alertaInvalido.style.display = 'none';
+
+      kloudEventos&&kloudEventos.track('click',{elemento:'btn-cotizar-paquete',accion:'solicitar-cotizacion',servicios:Array.from(serviciosSeleccionados).join(',')});
 
       const ordenId = 'KLD-' + Date.now().toString(36).toUpperCase();
       const ahora = new Date();

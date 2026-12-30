@@ -849,6 +849,12 @@ body.layout-app {
     margin-bottom: 28px;
 }
 
+.cierre-btns .btn-pill-primary {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .cierre-meta {
     display: flex;
     flex-direction: column;
@@ -860,7 +866,10 @@ body.layout-app {
 /* =====================
    CATÁLOGO DE SERVICIOS
    ===================== */
+.seccion-destacados { scroll-margin-top: 80px; }
+
 .seccion-catalogo {
+    scroll-margin-top: 80px;
     max-width: 1180px;
     margin: 0 auto;
     padding: 64px 48px 80px;
@@ -1623,6 +1632,25 @@ body.layout-app {
 
 .btn-volver:hover { color: #ffffff; }
 
+html[data-theme="light"] .btn-volver {
+    color: #0284c7 !important;
+}
+
+html[data-theme="light"] .btn-volver:hover {
+    color: #0369a1 !important;
+}
+
+html[data-theme="light"] .btn-volver:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+html[data-theme="light"] .btn-volver:active {
+    color: #0369a1 !important;
+    transform: translateX(-2px);
+}
+
 .form-header { margin-bottom: 28px; }
 
 .form-header h2 {
@@ -2073,6 +2101,22 @@ body.layout-app {
 }
 
 .btn-carrito-accion:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); }
+
+html[data-theme="light"] .carrito-vacio p { color: #0f172a; }
+html[data-theme="light"] .carrito-vacio span { color: #475569; }
+html[data-theme="light"] .carrito-vacio i { color: #94a3b8; }
+
+html[data-theme="light"] .btn-carrito-accion {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #0369a1;
+}
+
+html[data-theme="light"] .btn-carrito-accion:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #0284c7;
+}
 
 .btn-carrito-catalogo { background: #2563eb; border-color: #2563eb; }
 .btn-carrito-catalogo:hover { background: #1d4ed8; }
@@ -2895,11 +2939,13 @@ html[data-theme="light"] .carrito-header h3 span {
     .carrito-drawer { max-width: 100%; width: 100%; }
 
     /* Footer móvil */
-    .main-footer { padding: 24px 16px 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-    .footer-container { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; display: flex; flex-direction: column; align-items: center; }
-    .footer-brand { justify-self: center; text-align: center; }
-    .copyright { justify-self: center; }
-    .footer-links { justify-self: center; justify-content: center; flex-wrap: wrap; gap: 10px 14px; }
+    .main-footer { padding: 14px 16px 92px !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; overflow-x: hidden !important; }
+    .footer-container { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; width: 100% !important; overflow-x: hidden !important; }
+    .footer-brand { text-align: left !important; }
+    .copyright { margin: 0 !important; font-size: 12.5px !important; }
+    .footer-links { justify-content: flex-start !important; flex-wrap: wrap !important; gap: 10px 14px !important; font-size: 13px !important; }
+    .footer-links a { font-size: 13px !important; }
+    .footer-admin-link { align-self: flex-start !important; margin-top: 10px !important; text-align: left !important; min-height: auto !important; }
 
 /* Botón WhatsApp móvil */
     .btn-whatsapp-flotante {
@@ -4098,8 +4144,7 @@ html[data-theme="light"] .card-desc { color: #dbeafe !important; }
 html[data-theme="light"] .card-features li { color: #e0f2fe !important; }
 html[data-theme="light"] .card-features li i { color: #bae6fd !important; }
 html[data-theme="light"] .card-badge { background: rgba(255,255,255,0.18) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.35) !important; }
-html[data-theme="light"] .btn-detalles { color: #e0f2fe !important; }
-html[data-theme="light"] .btn-detalles:hover { color: #ffffff !important; background: rgba(255,255,255,0.15) !important; }
+/* (old btn-detalles light rules removed) */
 html[data-theme="light"] .card-precio { border-top-color: rgba(255,255,255,0.25) !important; }
 html[data-theme="light"] .precio-principal { color: #ffffff !important; }
 html[data-theme="light"] .precio-principal span { color: #bae6fd !important; }
@@ -4198,6 +4243,85 @@ html[data-theme="light"] .btn-vaciar-paquete:hover {
 html[data-theme="light"] #btnVaciarCarrito:active,
 html[data-theme="light"] .btn-vaciar-paquete:active {
     transform: translateY(0) scale(0.98) !important;
+}
+
+/* =====================
+   MODAL DETALLES — MODO CLARO (paleta azul)
+   ===================== */
+html[data-theme="light"] .modal-box {
+    background: #f8fafc !important;
+    border: 1px solid #bae6fd !important;
+    color: #0f172a !important;
+    box-shadow: 0 24px 60px rgba(2,132,199,0.12) !important;
+}
+html[data-theme="light"] .modal-box h3 {
+    color: #0f172a !important;
+}
+html[data-theme="light"] .modal-cerrar {
+    color: #475569 !important;
+    border-color: #bae6fd !important;
+}
+html[data-theme="light"] .modal-cerrar:hover {
+    color: #0284c7 !important;
+    border-color: #0284c7 !important;
+    background: #eff6ff !important;
+}
+html[data-theme="light"] .modal-desc {
+    color: #475569 !important;
+}
+html[data-theme="light"] .modal-specs-box {
+    background: #eff6ff !important;
+    border: 1px solid #bae6fd !important;
+}
+html[data-theme="light"] .modal-specs-box h4 {
+    color: #0284c7 !important;
+}
+html[data-theme="light"] .modal-specs li {
+    color: #1e293b !important;
+}
+html[data-theme="light"] .modal-specs li i {
+    color: #0284c7 !important;
+}
+html[data-theme="light"] .modal-footer-info {
+    border-top: 1px solid #bae6fd !important;
+}
+html[data-theme="light"] .modal-precio strong {
+    color: #0f172a !important;
+}
+html[data-theme="light"] .modal-precio span,
+html[data-theme="light"] .modal-precio small {
+    color: #475569 !important;
+}
+html[data-theme="light"] .modal-overlay {
+    background: rgba(0,0,0,0.35) !important;
+}
+
+/* =====================
+   BOTÓN "DETALLES" — MODO CLARO (fondo azul sólido)
+   ===================== */
+html[data-theme="light"] .btn-link-subtle.btn-detalles,
+html[data-theme="light"] .btn-detalles {
+    background: #0284c7 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+}
+html[data-theme="light"] .btn-link-subtle.btn-detalles i,
+html[data-theme="light"] .btn-link-subtle.btn-detalles svg,
+html[data-theme="light"] .btn-detalles i,
+html[data-theme="light"] .btn-detalles svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+html[data-theme="light"] .btn-link-subtle.btn-detalles:hover,
+html[data-theme="light"] .btn-detalles:hover {
+    background: #0369a1 !important;
+    border-color: #0369a1 !important;
+    color: #ffffff !important;
+}
+html[data-theme="light"] .btn-link-subtle.btn-detalles:focus-visible,
+html[data-theme="light"] .btn-detalles:focus-visible {
+    outline: 2px solid #0284c7 !important;
+    outline-offset: 2px !important;
 }
 
 /* ============================================================

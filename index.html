@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Hosting, VPN, dominios y cloud en Colombia. Precios en COP y USD, activación el mismo día." data-i18n="meta.twitterDesc">
     <meta name="twitter:image" content="https://juanch007v.github.io/Kloud.co/logo-kloud-transparent.png">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="lading.css?v=paquete-v5">
+    <link rel="stylesheet" href="lading.css?v=paquete-v24">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
       html[data-theme="light"] .destacado-card { border-color: #cbd5e1 !important; background: #f8fafc !important; }
@@ -58,7 +58,8 @@
       html[data-theme="light"] .btn-cotizar { background: rgba(255,255,255,0.12) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.4) !important; }
       html[data-theme="light"] .btn-wa-card { background: rgba(255,255,255,0.12) !important; color: #4ade80 !important; border-color: rgba(74,222,128,0.4) !important; }
     </style>
-    <script src="js/i18n.js?v=20261228o"></script>
+    <script src="js/i18n.js?v=20261230b"></script>
+    <script src="js/kloud-eventos.js?v=20261229d"></script>
 </head>
 <body class="layout-app">
 
@@ -79,7 +80,7 @@
             Contacto <i class="fa-solid fa-chevron-down nav-chevron"></i>
           </a>
           <div class="dropdown-menu">
-            <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" data-i18n="nav.whatsapp">
+            <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" data-i18n="nav.whatsapp" data-kloud-tracked="1" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-navbar',accion:'abrir-whatsapp'})">
               <i class="fab fa-whatsapp"></i> Ir a WhatsApp
             </a>
             <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer" data-i18n="nav.instagram">
@@ -90,7 +91,7 @@
       </ul>
       <div class="idioma-toggle" aria-label="Selector de idioma">
         <button type="button" class="btn-idioma-toggle" id="btnIdiomaToggle" aria-label="Cambiar idioma">
-          <span class="idioma-label" id="idiomaLabel">ES</span>
+          <span class="idioma-label" id="idiomaLabel">EN</span>
         </button>
       </div>
       <div class="tema-toggle" aria-label="Selector de tema">
@@ -120,13 +121,13 @@
           <p class="hero-sub" data-i18n="hero.subtitulo">Hosting, VPN, dominios y cloud · Colombia</p>
           <div class="hero-btns">
             <a href="#catalogo" class="btn-pill-primary" data-go-tab="servicios" data-i18n="hero.btnVerServicios">Ver servicios</a>
-            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" aria-label="Solicitar cotización"><span data-i18n="hero.btnCotizacion">Solicitar cotización</span></a>
+            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" aria-label="Solicitar cotización" data-kloud-tracked="1" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-hero-cotizacion',accion:'ir-a-cotizador'})"><span data-i18n="hero.btnCotizacion">Solicitar cotización</span></a>
           </div>
         </div>
       </section>
 
       <!-- PLANES DESTACADOS (CARRUSEL HORIZONTAL) -->
-      <section class="seccion-destacados">
+      <section class="seccion-destacados" id="servicios">
         <div class="destacados-head">
           <div>
             <h3 data-i18n="destacados.titulo">Servicios destacados.</h3>
@@ -353,7 +354,7 @@
         <h3 data-i18n="cierre.titulo">Activación el mismo día.</h3>
         <p data-i18n="cierre.subtitulo">Cuéntanos qué proyecto tienes y armamos el plan que mejor te sirva.</p>
         <div class="cierre-btns">
-          <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-primary" aria-label="Solicitar cotización por WhatsApp"><i class="fab fa-whatsapp"></i> <span data-i18n="cierre.btnCotizacion">Solicitar cotización</span></a>
+            <a href="cotizacion.html" target="_blank" rel="noopener noreferrer" class="btn-pill-primary" aria-label="Solicitar cotización" data-kloud-tracked="1" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-cierre-cotizacion',accion:'ir-a-cotizador'})"><span data-i18n="cierre.btnCotizacion">Solicitar cotización</span></a>
           <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20los%20servicios%20de%20Kloud.co" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" data-i18n="cierre.btnWhatsApp">Escribir por WhatsApp</a>
           <a href="https://www.instagram.com/kloudcol/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline" data-i18n="cierre.btnInstagram">Ir a Instagram</a>
           <a href="mailto:juanjose.correa.villany@gmail.com?subject=Consulta%20Kloud.co" class="btn-pill-outline" data-i18n="cierre.btnCorreo">Enviar correo</a>
@@ -431,7 +432,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-hosting-basico">
                 <a href="cotizacion.html?servicio=Hosting%20B%C3%A1sico" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -465,7 +466,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-hosting-pro">
                 <a href="cotizacion.html?servicio=Hosting%20Pro" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-hosting.html'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -500,7 +501,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-personal">
                 <a href="cotizacion.html?servicio=VPN%20Personal" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Personal')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Personal')"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -534,7 +535,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-vpn-familiar">
                 <a href="cotizacion.html?servicio=VPN%20Familiar" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Familiar')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('VPN Familiar')"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -569,7 +570,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-cloud-100gb">
                 <a href="cotizacion.html?servicio=Cloud%20Storage%20100%20GB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-demo-drive',accion:'abrir-drive',plan:'100gb'});window.location.href='drive.html?plan=100gb'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -603,7 +604,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-cloud-1tb">
                 <a href="cotizacion.html?servicio=Cloud%20Storage%201%20TB" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='drive.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="kloudEventos&&kloudEventos.track('click',{elemento:'btn-demo-drive',accion:'abrir-drive',plan:'1tb'});window.location.href='drive.html?plan=1tb'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -638,7 +639,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-dominio-com">
                 <a href="cotizacion.html?servicio=Dominio%20.com" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -672,7 +673,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-dominio-co">
                 <a href="cotizacion.html?servicio=Dominio%20.co" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='panel-dominio.html'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -707,7 +708,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-certificado-ssl">
                 <a href="cotizacion.html?servicio=Certificado%20SSL" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('Certificado SSL')">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="abrirDemoServicio('Certificado SSL')"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -741,7 +742,7 @@
               </div>
               <div class="solicitar-opciones" id="opciones-antivirus-premium">
                 <a href="cotizacion.html?servicio=Antivirus%20Premium" target="_blank" rel="noopener noreferrer" class="solicitar-opcion"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="catalogo.btnPedirServicio">Pedir este servicio</span></a>
-                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='demo-antivirus.html'">Probar demo</button>
+                <button type="button" class="solicitar-opcion btn-probar-demo-menu" onclick="window.location.href='demo-antivirus.html'"data-i18n="catalogo.btnProbarDemo">Probar demo</button>
               </div>
             </div>
 </div>
@@ -804,7 +805,9 @@
             <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Kloud.co"
                target="_blank"
                rel="noopener noreferrer"
-               class="btn-contacto-wa" data-i18n="contacto.btnAbrirWA">
+               class="btn-contacto-wa" data-i18n="contacto.btnAbrirWA"
+               data-kloud-tracked="1"
+               onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-contacto',accion:'abrir-whatsapp'})">
               <i class="fab fa-whatsapp"></i> Abrir WhatsApp
             </a>
           </div>
@@ -911,7 +914,7 @@
         <button type="button" class="btn-pagar-paquete" id="btnAbrirPago" style="width:100%;padding:12px 16px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:600;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">
           <i class="fa-solid fa-credit-card"></i> <span data-i18n="carrito.btnPagarAhora">Pagar ahora (Nequi / Bancolombia)</span>
         </button>
-        <button type="button" class="btn-cotizar-paquete" id="btnCotizarPaquete" aria-label="Solicitar cotización por WhatsApp">
+        <button type="button" class="btn-cotizar-paquete" id="btnCotizarPaquete" aria-label="Solicitar cotización">
           <i class="fab fa-whatsapp"></i> <span data-i18n="carrito.btnCotizar">Solicitar cotización</span>
         </button>
         <div class="vaciar-wrapper">
@@ -1074,9 +1077,16 @@
     const btnIdiomaToggle = document.getElementById('btnIdiomaToggle');
     if (btnIdiomaToggle) {
         btnIdiomaToggle.addEventListener('click', () => {
-          const nuevoLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
-          KloudI18n.setLang(nuevoLang);
-          document.getElementById('idiomaLabel').textContent = nuevoLang === 'es' ? 'ES' : 'EN';
+            const nextLang = KloudI18n.currentLang === 'es' ? 'en' : 'es';
+            const langBefore = KloudI18n.currentLang;
+            const tituloAntes = document.querySelector('.card h3, .catalogo-card h3')?.textContent;
+            KloudI18n.setLang(nextLang);
+            document.documentElement.lang = nextLang === 'es' ? 'es-CO' : 'en-US';
+            try { localStorage.setItem('kloud_idioma_v1', nextLang); } catch {}
+            document.getElementById('idiomaLabel').textContent = nextLang === 'es' ? 'EN' : 'ES';
+            if (window.applyDemoI18n) window.applyDemoI18n(nextLang);
+            const tituloDespues = document.querySelector('.card h3, .catalogo-card h3')?.textContent;
+            console.log('langBefore=', langBefore, 'langAfter=', KloudI18n.currentLang, 'tituloAntes=', tituloAntes, 'tituloDespues=', tituloDespues);
         });
     }
 
@@ -1695,8 +1705,28 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
           catalogoVacio.addEventListener('click', (e) => {
             e.preventDefault();
             cerrarCarrito();
-            const seccion = document.getElementById('catalogo');
-            if (seccion) seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const servicios = document.getElementById('servicios');
+            const catalogo = document.getElementById('catalogo');
+            const hash = location.hash.replace('#', '').toLowerCase();
+            const rectServ = servicios ? servicios.getBoundingClientRect() : null;
+            const rectCat = catalogo ? catalogo.getBoundingClientRect() : null;
+            const enServicios = (rectServ && rectServ.top > -120 && rectServ.top < 120 && rectServ.bottom !== 0) || hash === 'servicios';
+            const enCatalogo = (rectCat && rectCat.top > -120 && rectCat.top < 120 && rectCat.bottom !== 0) || hash === 'catalogo';
+            const yaServicios = enServicios || enCatalogo;
+            if (servicios) {
+              const destino = yaServicios ? (catalogo || servicios) : servicios;
+              const offset = yaServicios ? 140 : 80;
+              const direccion = yaServicios ? 1 : -1;
+              if (!yaServicios) {
+                activarVista('inicio');
+              }
+              setTimeout(() => {
+                const rect = destino.getBoundingClientRect();
+                window.scrollTo({ top: window.scrollY + rect.top + direccion * offset, behavior: 'smooth' });
+              }, 200);
+            } else {
+              window.location.href = 'index.html#catalogo';
+            }
           });
         }
         return;
@@ -1811,6 +1841,7 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
     guardarYRenderizarPaquete();
 
     function cotizarWhatsApp(servicio) {
+      kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp',accion:'cotizar-por-whatsapp',servicio:servicio});
       const lang = KloudI18n.getLang();
       const prefix = lang === 'es' ? 'Hola, me interesa cotizar: ' : 'Hi, I would like to request a quote for: ';
       const msg = encodeURIComponent(prefix + servicio);
@@ -2113,7 +2144,7 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
             const msg = card.querySelector('.cloud-msg');
             msg.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${t('simulacion.cloud.cargando')}`;
             setTimeout(() => {
-              window.location.href = 'drive.html';
+              window.location.href = 'drive.html?plan=' + (capacidad === '1 TB' ? '1tb' : '100gb');
             }, 400);
           });
 
@@ -2597,11 +2628,13 @@ body.querySelector('.btn-demo-vpn-ext').onclick = () => {
   <button id="kc-btn-emergency" aria-label="Abrir chat Kloud" title="Asistente Kloud" style="display:none;position:fixed!important;bottom:24px!important;right:24px!important;width:56px!important;height:56px!important;background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#000!important;border:0!important;border-radius:50%!important;font-size:14px!important;font-weight:700!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(56,189,248,0.35)!important;z-index:2147483647!important;pointer-events:auto!important;"><i class="fa-solid fa-comments" style="color:#000;"></i></button>
   <script src="kloud-chat.js?v=20261224d"></script>
 <!-- WHATSAPP FLOTANTE -->
-  <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Kloud.co"
-     class="btn-whatsapp-flotante"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="Contáctanos por WhatsApp">
+      <a href="https://wa.me/573001234567?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Kloud.co"
+         class="btn-whatsapp-flotante"
+         target="_blank"
+         rel="noopener noreferrer"
+         title="Contáctanos por WhatsApp"
+         data-kloud-tracked="1"
+         onclick="kloudEventos&&kloudEventos.track('click',{elemento:'whatsapp-flotante',accion:'abrir-whatsapp'})">
     <i class="fab fa-whatsapp"></i>
     <span class="wa-tooltip" data-i18n="wa.tooltip">Escríbenos</span>
   </a>
@@ -2707,6 +2740,12 @@ wa.setAttribute('style', 'position:fixed!important;left:20px!important;bottom:20
       else init();
     })();
   </script>
-</body>
+<script src="demo-i18n.js?v=3df2b9b"></script>`n</body>
 </html>
+
+
+
+
+
+
 

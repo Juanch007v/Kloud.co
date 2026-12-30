@@ -90,7 +90,7 @@ const dict = {
     cierre: {
       titulo: 'Activación el mismo día.',
       subtitulo: 'Cuéntanos qué proyecto tienes y armamos el plan que mejor te sirva.',
-      btnCotizacion: 'Solicitar cotización por WhatsApp',
+      btnCotizacion: 'Solicitar cotización',
       btnWhatsApp: 'Escribir por WhatsApp',
       btnInstagram: 'Ir a Instagram',
       btnCorreo: 'Enviar correo',
@@ -127,6 +127,7 @@ const dict = {
       btnPedirServicio: 'Pedir este servicio',
       btnComprarAhora: 'Comprar ahora',
       btnPruebaCompra: 'Ver prueba de compra',
+      btnProbarDemo: 'Probar demo',
       etiquetaModoPrueba: 'Modo prueba'
     },
 
@@ -194,7 +195,7 @@ const dict = {
       cerrar: 'Cerrar',
       verCatalogo: 'Ver catálogo',
       omitidos: 'Se omitieron {n} servicios no válidos.',
-      btnCotizar: 'Solicitar cotización por WhatsApp'
+      btnCotizar: 'Solicitar cotización'
     },
 
     // ---------- WhatsApp flotante ----------
@@ -966,8 +967,8 @@ const dict = {
     cierre: {
       titulo: 'Same-day activation.',
       subtitulo: 'Tell us about your project and we will build the plan that suits you best.',
-      btnCotizacion: 'Request a quote via WhatsApp',
-      btnWhatsApp: 'Message on WhatsApp',
+      btnCotizacion: 'Request a quote',
+      btnWhatsApp: 'Message',
       btnInstagram: 'Go to Instagram',
       btnCorreo: 'Send email',
       email: 'juanjose.correa.villany@gmail.com',
@@ -1003,6 +1004,7 @@ const dict = {
       btnPedirServicio: 'Order this service',
       btnComprarAhora: 'Buy now',
       btnPruebaCompra: 'View purchase demo',
+      btnProbarDemo: 'Try demo',
       etiquetaModoPrueba: 'Demo mode'
     },
 
@@ -1070,7 +1072,7 @@ const dict = {
       cerrar: 'Close',
       verCatalogo: 'View catalog',
       omitidos: '{n} invalid services were skipped.',
-      btnCotizar: 'Request a quote via WhatsApp'
+      btnCotizar: 'Request a quote',
     },
 
     // ---------- WhatsApp flotante ----------
@@ -1785,12 +1787,16 @@ function getLang() {
 function setLang(lang) {
   if (!IDIOMAS.includes(lang)) return;
   currentLang = lang;
-  try { localStorage.setItem(I18N_STORAGE_KEY, lang); } catch {}
+  try { localStorage.setItem(I18N_STORAGE_KEY, lang); localStorage.setItem('kloud_lang', lang); } catch {}
   document.documentElement.lang = lang === 'es' ? 'es-CO' : 'en-US';
   const metaLocale = document.querySelector('meta[property="og:locale"]');
   if (metaLocale) metaLocale.setAttribute('content', lang === 'es' ? 'es_CO' : 'en_US');
   render();
 }
+
+window.applyLanguage = function(lang) {
+  if (lang) setLang(lang); else render();
+};
 
 function initI18n() {
   let guardado = null;
@@ -1912,4 +1918,5 @@ function formatearFecha(fecha, opts = {}) {
   return new Date(fecha).toLocaleDateString(locale, opts);
 }
 
-window.KloudI18n = { t, getLang, setLang, initI18n, render, formatearMoneda, formatearFecha, dict, get currentLang() { return currentLang; } };
+window.KloudI18n = { t, getLang, setLang, initI18n, render, applyLanguage: window.applyLanguage, formatearMoneda, formatearFecha, dict, get currentLang() { return currentLang; } };
+
