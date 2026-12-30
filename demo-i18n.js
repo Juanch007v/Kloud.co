@@ -58,8 +58,7 @@
     'Instalador de apps': 'App installer',
     'Copias de seguridad': 'Backups',
     'Cuentas FTP': 'FTP accounts',
-    'Tareas programadas': 'Scheduled tasks'
-  };
+    'Tareas programadas': 'Scheduled tasks',\n    'Hosting Básico': 'Basic Hosting',\n    'Seguridad y Respaldo Gestionado': 'Managed Security & Backup',\n    'Garantía y respaldo: activación original verificada, soporte técnico durante el año y reposición de licencia sin costo en caso de fallas.': 'Warranty & support: verified original activation, year-round technical support, and free license replacement in case of issues.',\n    '/ mes': '/ mo',\n    '/ año': '/ yr'\n  };
 
   const partial = [
     [/Se renueva el/g, 'Renews on'],
@@ -143,3 +142,4 @@
   window.applyDemoI18n = applyDemoI18n;
   window.demoLang = lang;
 })();
+
