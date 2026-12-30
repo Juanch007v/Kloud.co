@@ -102,6 +102,46 @@
     .progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 8px; }
     .progress-fill { height: 100%; width: 0%; background: #38bdf8; transition: width 0.3s ease; }
     .progress-text { font-size: 0.8rem; color: #94a3b8; }
+    .plan-seleccion { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: #94a3b8; }
+    .plan-seleccion select { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.35); background: rgba(56,189,248,0.1); color: #fff; font-size: 0.8rem; font-weight: 600; outline: none; cursor: pointer; }
+    .plan-seleccion select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+    .pill-pro { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.15); color: #7dd3fc; font-weight: 700; }
+    .grid-recursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .resource-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+    .resource-card.pro { border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.06); }
+    .resource-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+    .resource-label { font-size: 0.78rem; color: #94a3b8; }
+    .resource-value { font-size: 0.92rem; color: #f8fafc; font-weight: 700; margin-top: 3px; }
+    .resource-foot { display: flex; justify-content: space-between; gap: 10px; font-size: 0.72rem; color: #64748b; margin-top: 6px; }
+    .resource-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 8px; }
+    .resource-bar-fill { height: 100%; width: 0; background: #38bdf8; transition: width 0.3s ease; }
+    .resource-bar-fill.pro { background: #22c55e; }
+    .plan-card { position: relative; background: #111827; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .plan-card.activ { border-color: rgba(56,189,248,0.65); box-shadow: 0 0 0 1px rgba(56,189,248,0.25), 0 12px 30px rgba(56,189,248,0.12); }
+    .plan-card.pro { border-color: rgba(34,197,94,0.35); }
+    .plan-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .plan-card h4 { font-size: 1.05rem; margin: 0; }
+    .plan-precio { font-size: 1.25rem; font-weight: 800; color: #f8fafc; }
+    .plan-precio span { font-size: 0.78rem; font-weight: 500; color: #94a3b8; }
+    .plan-card ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 0.84rem; line-height: 1.7; }
+    .plan-card li.pro-item { color: #86efac; }
+    .plan-badge { font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.3); font-weight: 700; white-space: nowrap; }
+    .plan-badge.activ { background: rgba(56,189,248,0.15); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+    .tabla-comparativa th:first-child, .tabla-comparativa td:first-child { color: #cbd5e1; }
+    .tabla-comparativa td { vertical-align: top; }
+    .tabla-comparativa .pro-col { background: rgba(56,189,248,0.05); }
+    .beneficios-pro { background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(34,197,94,0.06)); border: 1px solid rgba(56,189,248,0.25); border-radius: 14px; padding: 18px; }
+    .beneficios-pro h4 { margin: 0 0 6px; font-size: 1.05rem; }
+    .beneficios-pro p { margin: 0 0 12px; font-size: 0.86rem; color: #cbd5e1; line-height: 1.6; }
+    .beneficios-pro ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 0.86rem; line-height: 1.7; }
+    .beneficios-pro .pro-tag { color: #7dd3fc; font-weight: 700; }
+    .dominios-list { display: flex; flex-direction: column; gap: 10px; }
+    .dominio-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; flex-wrap: wrap; }
+    .dominio-info { min-width: 0; }
+    .dominio-info strong { color: #f8fafc; font-size: 0.92rem; }
+    .dominio-info small { display: block; color: #94a3b8; font-size: 0.75rem; margin-top: 3px; }
+    .dominio-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    @media (max-width: 760px) { .plan-seleccion { width: 100%; } .plan-seleccion select { flex: 1; } }
     @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
   </style>
 </head>
@@ -110,9 +150,14 @@
     <div class="brand"><i class="fa-solid fa-server"></i> cPanel Hosting Kloud.co</div>
     <div class="topbar-right">
       <a href="index.html#catalogo" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+      <label class="plan-seleccion">Plan <select id="selectorPlan" aria-label="Seleccionar plan de prueba">
+        <option value="Hosting Básico">Hosting Básico</option>
+        <option value="Hosting Pro">Hosting Pro</option>
+      </select></label>
       <span class="pill"><i class="fa-solid fa-globe"></i> <code id="topDominio"></code></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Activo</span>
       <span class="pill demo">DEMO · SIMULACIÓN</span>
+      <button type="button" class="btn-sm" id="btnCompararPlanes" data-tab="planes"><i class="fa-solid fa-scale-balanced"></i> Comparar planes</button>
       <button type="button" class="btn-sm" id="btnVerLogs" data-tab="logs"><i class="fa-solid fa-file-lines"></i> Ver logs</button>
       <button type="button" class="btn-sm" id="btnTerminal" data-tab="terminal"><i class="fa-solid fa-terminal"></i> Terminal</button>
     </div>
@@ -121,6 +166,7 @@
   <div class="layout">
     <aside class="sidebar">
       <button class="nav-item" data-tab="resumen" aria-selected="true"><i class="fa-solid fa-gauge"></i> Resumen</button>
+      <button class="nav-item" data-tab="planes"><i class="fa-solid fa-scale-balanced"></i> Planes y límites</button>
       <button class="nav-item" data-tab="archivos"><i class="fa-solid fa-folder-open"></i> Administrador de archivos</button>
       <button class="nav-item" data-tab="bases"><i class="fa-solid fa-database"></i> Bases de datos MySQL</button>
       <button class="nav-item" data-tab="correos"><i class="fa-solid fa-envelope"></i> Cuentas de correo</button>
@@ -128,6 +174,7 @@
       <button class="nav-item" data-tab="backups"><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</button>
       <button class="nav-item" data-tab="ftp"><i class="fa-solid fa-cloud-arrow-up"></i> Cuentas FTP</button>
       <button class="nav-item" data-tab="cron"><i class="fa-solid fa-clock"></i> Tareas programadas</button>
+      <button class="nav-item" data-tab="dominios"><i class="fa-solid fa-globe"></i> Dominios incluidos</button>
       <div class="sidebar-footer">
         <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Recursos de tu plan</div>
         <div class="bar"><div class="bar-fill" id="barDisco"></div></div>
@@ -150,6 +197,7 @@
           </div>
         </div>
         <div class="demo-msg" id="demoMsg"></div>
+        <div class="alert info" id="alertPlanActivo"></div>
         <section class="section-card">
           <div class="section-header"><h3><i class="fa-solid fa-key"></i> Datos de tu cuenta de hosting</h3></div>
           <div class="section-body">
@@ -166,6 +214,68 @@
               <div><span class="label">Certificado SSL</span><span class="valor"><i class="fa-solid fa-lock" style="color:#22c55e;"></i> Activo · HTTPS</span></div>
               <div><span class="label">Renovación</span><span class="valor" id="datoRenovacion"></span></div>
             </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Planes y límites -->
+      <section class="tabpanel" role="tabpanel" data-tab="planes" id="planes">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-scale-balanced"></i> Comparativa de planes</h3></div>
+          <div class="section-body">
+            <div class="grid-cards" id="gridPlanes"></div>
+            <div class="tabla-wrap" style="margin-top:16px;">
+              <table class="tabla-comparativa">
+                <thead><tr><th>Característica</th><th>Hosting Básico</th><th class="pro-col">Hosting Pro</th></tr></thead>
+                <tbody>
+                  <tr><td>Precio mensual</td><td>$31.500 COP (≈ $8.99 USD)</td><td class="pro-col">$70.000 COP (≈ $19.99 USD)</td></tr>
+                  <tr><td>Almacenamiento SSD NVMe</td><td>5 GB</td><td class="pro-col">20 GB</td></tr>
+                  <tr><td>Dominios incluidos</td><td>1 dominio</td><td class="pro-col">Hasta 5 dominios</td></tr>
+                  <tr><td>Cuentas de correo</td><td>Hasta 5</td><td class="pro-col">Ilimitadas</td></tr>
+                  <tr><td>Bases de datos MySQL</td><td>1</td><td class="pro-col">5</td></tr>
+                  <tr><td>Sitios web</td><td>1</td><td class="pro-col">5</td></tr>
+                  <tr><td>Ancho de banda</td><td>1 TB/mes</td><td class="pro-col">5 TB/mes</td></tr>
+                  <tr><td>Certificado SSL</td><td>1 gratis</td><td class="pro-col">Ilimitados</td></tr>
+                  <tr><td>Copias de seguridad</td><td>Bajo solicitud</td><td class="pro-col">Automáticas diarias</td></tr>
+                  <tr><td>SSH / SFTP</td><td>SFTP</td><td class="pro-col">SSH y SFTP</td></tr>
+                  <tr><td>Soporte</td><td>Estándar</td><td class="pro-col">Prioritario</td></tr>
+                  <tr><td>CDN</td><td>—</td><td class="pro-col">Gratuito</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-gem"></i> Beneficios que hacen diferente a Hosting Pro</h3></div>
+          <div class="section-body">
+            <div id="beneficiosPro"></div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-gauge-high"></i> Recursos y límites del plan activo</h3></div>
+          <div class="section-body">
+            <div class="grid-recursos" id="gridRecursos"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Dominios incluidos -->
+      <section class="tabpanel" role="tabpanel" data-tab="dominios" id="dominios">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-globe"></i> Dominios incluidos en tu plan</h3><span class="pill" id="limiteDominiosPill"></span></div>
+          <div class="section-body">
+            <div class="form-row" style="margin-bottom:14px;">
+              <div class="form-group" style="min-width:240px;">
+                <label>Nombre del dominio adicional (demo)</label>
+                <input type="text" id="nuevoDominioHosting" placeholder="ej: cliente2.com">
+              </div>
+              <button type="button" class="btn-sm verde" id="btnAgregarDominioHosting"><i class="fa-solid fa-plus"></i> Agregar dominio</button>
+            </div>
+            <div class="dominios-list" id="listaDominiosHosting"></div>
+            <div class="empty" id="emptyDominiosHosting"><i class="fa-solid fa-globe"></i> No hay dominios registrados.</div>
+            <div class="alert info" style="margin-top:14px;"><strong>Límite del plan:</strong> Hosting Básico incluye 1 dominio; Hosting Pro incluye hasta 5 dominios.</div>
           </div>
         </section>
       </section>
@@ -211,8 +321,7 @@
       <!-- Cuentas de correo -->
       <section class="tabpanel" role="tabpanel" data-tab="correos" id="correos">
         <section class="section-card">
-          <div class="section-header">
-            <h3><i class="fa-solid fa-envelope"></i> Cuentas de correo corporativo</h3>
+          <div class="section-header"><h3><i class="fa-solid fa-envelope"></i> Cuentas de correo corporativo</h3><span class="pill" id="limiteCorreosPill"></span></div>
             <div class="form-row" style="gap:8px;">
               <div class="form-group" style="min-width:200px;">
                 <label>Nuevo correo</label>
@@ -248,6 +357,7 @@
         <section class="section-card">
           <div class="section-header"><h3><i class="fa-solid fa-clock-rotate-left"></i> Copias de seguridad</h3></div>
           <div class="section-body">
+            <div class="alert info" id="estadoBackups"></div>
             <div class="form-row" style="gap:8px;">
               <button type="button" class="btn-sm verde" id="btnCrearBackup"><i class="fa-solid fa-download"></i> Generar respaldo completo</button>
               <button type="button" class="btn-sm" id="btnRestaurarBackup"><i class="fa-solid fa-upload"></i> Restaurar respaldo</button>
@@ -427,8 +537,44 @@
     /* ---------- Datos del plan ---------- */
     const params = new URLSearchParams(location.search);
     const PLANES = {
-      'Hosting Básico': { precio: '$31.500 COP / mes · ≈ $8.99 USD', gb: '5 GB', dominios: '1 dominio incluido', correos: 'Hasta 5', respaldo: 'Bajo solicitud', maxCorreos: 5 },
-      'Hosting Pro': { precio: '$70.000 COP / mes · ≈ $19.99 USD', gb: '20 GB', dominios: 'Hasta 5 dominios', correos: 'Ilimitadas', respaldo: 'Copias de seguridad automáticas diarias', maxCorreos: Infinity }
+      'Hosting Básico': {
+        precio: '$31.500 COP / mes · ≈ $8.99 USD',
+        gb: '5 GB', dominios: '1 dominio incluido', correos: 'Hasta 5', respaldo: 'Bajo solicitud',
+        maxCorreos: 5, maxDominios: 1, maxBD: 1, maxSitios: 1, anchoBanda: '1 TB/mes',
+        etiqueta: 'Ideal para páginas personales y portafolios',
+        soporte: 'Estándar',
+        pro: false,
+        incluye: [
+          '5 GB de almacenamiento SSD NVMe',
+          '1 dominio incluido',
+          'Certificado SSL HTTPS gratuito',
+          'Hasta 5 cuentas de correo corporativo',
+          '1 base de datos MySQL',
+          '1 sitio web',
+          'Respaldo bajo solicitud',
+          'SFTP y soporte estándar'
+        ]
+      },
+      'Hosting Pro': {
+        precio: '$70.000 COP / mes · ≈ $19.99 USD',
+        gb: '20 GB', dominios: 'Hasta 5 dominios', correos: 'Ilimitadas', respaldo: 'Copias de seguridad automáticas diarias',
+        maxCorreos: Infinity, maxDominios: 5, maxBD: 5, maxSitios: 5, anchoBanda: '5 TB/mes',
+        etiqueta: 'Para tiendas, emprendimientos y proyectos con alto tráfico',
+        soporte: 'Prioritario',
+        pro: true,
+        incluye: [
+          '20 GB de almacenamiento SSD NVMe',
+          'Hasta 5 dominios alojados',
+          'Certificados SSL ilimitados',
+          'Cuentas de correo corporativo ilimitadas',
+          'Hasta 5 bases de datos MySQL',
+          'Hasta 5 sitios web',
+          'Copias de seguridad automáticas diarias',
+          'SSH y SFTP',
+          'Soporte prioritario por WhatsApp y correo',
+          'CDN gratuito'
+        ]
+      }
     };
     const planNombre = PLANES[params.get('plan')] ? params.get('plan') : 'Hosting Básico';
     const esPro = planNombre === 'Hosting Pro';
@@ -453,7 +599,6 @@
     $('barDisco').style.width = '3%';
     $('ftpUsuario').textContent = usuarioHosting;
     $('dominioCorreo').textContent = dominio;
-
     /* ---------- Mensajes demo ---------- */
     function mostrarMensaje(texto) {
       $('demoMsg').textContent = '✓ ' + texto;
@@ -468,15 +613,18 @@
     function guardarEstado(e) { localStorage.setItem(STORAGE_KEY, JSON.stringify(e)); }
     let estado = cargarEstado();
     if (!estado.archivos) estado.archivos = [
-      { nombre: 'index.html', tipo: 'archivo', tamano: '2.1 KB', fecha: new Date().toLocaleDateString('es-CO') },
-      { nombre: 'css', tipo: 'carpeta', tamano: '-', fecha: new Date().toLocaleDateString('es-CO') },
-      { nombre: 'img', tipo: 'carpeta', tamano: '-', fecha: new Date().toLocaleDateString('es-CO') }
+      { nombre: 'index.html', tipo: 'archivo', tamano: '2.1 KB', bytes: 2150, fecha: new Date().toLocaleDateString('es-CO') },
+      { nombre: 'css', tipo: 'carpeta', tamano: '-', bytes: 0, fecha: new Date().toLocaleDateString('es-CO') },
+      { nombre: 'img', tipo: 'carpeta', tamano: '-', bytes: 0, fecha: new Date().toLocaleDateString('es-CO') }
     ];
     if (!estado.bases) estado.bases = [];
     if (!estado.correos) estado.correos = [`info@${dominio}`];
     if (!estado.backups) estado.backups = [];
     if (!estado.ftp) estado.ftp = [{ usuario: usuarioHosting, clave: '••••••••••' }];
     if (!estado.cron) estado.cron = [];
+    if (!estado.dominios) estado.dominios = [
+      { nombre: dominio, esPrincipal: true, creado: new Date().toISOString(), vence: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() }
+    ];
     if (!estado.logs) estado.logs = [
       { nivel: 'info', texto: 'Inicio de sesión cPanel', hora: new Date().toLocaleString('es-CO') },
       { nivel: 'ok', texto: 'Subida de archivo index.html', hora: new Date().toLocaleString('es-CO') },
@@ -486,8 +634,20 @@
     ];
     guardarEstado(estado);
 
+    /* ---------- Plan activo (init) ---------- */
+    $('selectorPlan').value = planNombre;
+    $('alertPlanActivo').textContent = esPro
+      ? 'Estás usando Hosting Pro: 20 GB de almacenamiento, hasta 5 dominios, correos ilimitados y copias automáticas diarias.'
+      : 'Estás en Hosting Básico: 5 GB y 1 dominio incluido. Cambia a Hosting Pro para ampliar recursos y activar backups automáticos.';
+    $('limiteDominiosPill').textContent = `Límite: ${plan.maxDominios} dominio${plan.maxDominios === 1 ? '' : 's'}`;
+    $('limiteCorreosPill').textContent = `Correos: ${plan.maxCorreos === Infinity ? 'ilimitados' : plan.maxCorreos}`;
+    $('estadoBackups').textContent = esPro
+      ? 'Copias de seguridad automáticas diarias activadas (demo). El plan Básico solo genera respaldos bajo solicitud.'
+      : 'Los respaldos se generan bajo solicitud en el plan Básico. Hosting Pro incluye copias automáticas diarias.';
+    actualizarDisco();
+
     /* ---------- Sistema de pestañas (SPA) ---------- */
-    const TABS = ['resumen','archivos','bases','correos','apps','backups','ftp','cron','logs','terminal'];
+    const TABS = ['resumen','planes','dominios','archivos','bases','correos','apps','backups','ftp','cron','logs','terminal'];
     const navItems = document.querySelectorAll('.nav-item[data-tab]');
     const topbarButtons = document.querySelectorAll('.btn-sm[data-tab]');
     const panels = document.querySelectorAll('.tabpanel');
@@ -531,6 +691,14 @@
       });
     });
 
+    $('selectorPlan').addEventListener('change', (e) => {
+      const nueva = e.target.value;
+      if (!PLANES[nueva] || nueva === planNombre) return;
+      const url = new URL(location.href);
+      url.searchParams.set('plan', nueva);
+      location.href = url.toString();
+    });
+
     // Activar pestaña por hash al cargar
     const hashInicial = location.hash.replace('#', '');
     if (hashInicial && TABS.includes(hashInicial)) {
@@ -543,6 +711,156 @@
     });
 
     function escapar(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+    /* ---------- Planes y límites ---------- */
+    function cambiarPlanHosting(nombre) {
+      if (!PLANES[nombre]) return;
+      const url = new URL(location.href);
+      url.searchParams.set('plan', nombre);
+      location.href = url.toString();
+    }
+    function renderPlanes() {
+      const grid = $('gridPlanes');
+      grid.innerHTML = Object.entries(PLANES).map(([nombre, p]) => {
+        const activo = nombre === planNombre;
+        const partes = p.precio.split(' · ');
+        return `
+          <div class="plan-card ${activo ? 'activ' : ''} ${p.pro ? 'pro' : ''}">
+            <div class="plan-card-head">
+              <div>
+                <h4>${nombre} ${activo ? '<span class="plan-badge activ">Activo</span>' : ''}</h4>
+                <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">${p.etiqueta}</div>
+              </div>
+              ${p.pro ? '<span class="plan-badge">Recomendado</span>' : ''}
+            </div>
+            <div>
+              <div class="plan-precio">${partes[0]} <span>${partes[1] || ''}</span></div>
+            </div>
+            <ul>${p.incluye.map(x => '<li>' + escapar(x) + '</li>').join('')}</ul>
+            <button type="button" class="btn ${activo ? 'btn-sm' : 'primary'}" onclick="cambiarPlanHosting('${nombre}')" ${activo ? 'disabled' : ''}>${activo ? 'Plan activo' : 'Probar este plan (demo)'}</button>
+          </div>`;
+      }).join('');
+    }
+    function renderBeneficiosPro() {
+      const cont = $('beneficiosPro');
+      if (!cont) return;
+      if (esPro) {
+        cont.innerHTML = `
+          <div class="beneficios-pro">
+            <h4><i class="fa-solid fa-gem" style="color:#38bdf8;"></i> Hosting Pro activo</h4>
+            <p>Tu plan incluye los recursos y beneficios completos que lo diferencian del Básico:</p>
+            <ul>
+              <li><span class="pro-tag">20 GB</span> de almacenamiento SSD NVMe (4× el plan Básico).</li>
+              <li>Hasta 5 dominios, 5 bases de datos y 5 sitios web.</li>
+              <li>Correos ilimitados y certificados SSL ilimitados.</li>
+              <li>Copias de seguridad automáticas diarias.</li>
+              <li>SSH y SFTP, soporte prioritario y CDN gratuita.</li>
+            </ul>
+          </div>`;
+      } else {
+        cont.innerHTML = `
+          <div class="beneficios-pro">
+            <h4><i class="fa-solid fa-rocket" style="color:#38bdf8;"></i> Pasa a Hosting Pro para el plan completo</h4>
+            <p>El Básico está pensado para páginas personales. Pro desbloquea:</p>
+            <ul>
+              <li>20 GB de almacenamiento (de 5 GB) y hasta 5 dominios.</li>
+              <li>Correos y bases de datos ampliados hasta ilimitados o 5.</li>
+              <li>Copias de seguridad automáticas diarias en lugar de bajo solicitud.</li>
+              <li>SSH, soporte prioritario y CDN gratuita.</li>
+            </ul>
+            <button type="button" class="btn primary" onclick="cambiarPlanHosting('Hosting Pro')"><i class="fa-solid fa-arrow-right"></i> Probar Hosting Pro (demo)</button>
+          </div>`;
+      }
+    }
+    function tamanoArchivo(f) {
+      if (typeof f.bytes === 'number') return f.bytes;
+      if (!f.tamano) return 0;
+      const m = String(f.tamano).match(/^([\d.,]+)\s*(KB|MB|GB)$/i);
+      if (!m) return 0;
+      const n = parseFloat(m[1].replace(',', '.'));
+      const unit = m[2].toUpperCase();
+      if (unit === 'KB') return n * 1024;
+      if (unit === 'MB') return n * 1024 * 1024;
+      return n * 1024 * 1024 * 1024;
+    }
+    function calcularDisco() { return estado.archivos.reduce((a, f) => a + tamanoArchivo(f), 0); }
+    function actualizarDisco() {
+      const bytes = calcularDisco();
+      const gb = bytes / (1024 * 1024 * 1024);
+      const totalGb = parseFloat(plan.gb);
+      const pct = totalGb > 0 ? Math.min(100, (gb / totalGb) * 100) : 0;
+      const texto = `${gb.toFixed(2)} GB / ${plan.gb} · ${pct.toFixed(0)}% usado`;
+      if ($('storageText')) $('storageText').textContent = texto;
+      if ($('barDisco')) $('barDisco').style.width = pct + '%';
+      if ($('barDiscoPlan')) $('barDiscoPlan').style.width = pct + '%';
+    }
+    function renderRecursos() {
+      const cont = $('gridRecursos');
+      const usadoDisco = calcularDisco();
+      const totalDisco = parseFloat(plan.gb) * 1024 * 1024 * 1024;
+      const pctDisco = totalDisco > 0 ? Math.min(100, (usadoDisco / totalDisco) * 100) : 0;
+      const correosUsados = estado.correos.length;
+      const correosLimite = plan.maxCorreos === Infinity ? null : plan.maxCorreos;
+      const pctCorreos = correosLimite ? Math.min(100, (correosUsados / correosLimite) * 100) : 0;
+      const recursos = [
+        { label: 'Almacenamiento SSD NVMe', value: plan.gb, usado: (usadoDisco / (1024 * 1024 * 1024)).toFixed(2) + ' GB de ' + plan.gb, pct: pctDisco },
+        { label: 'Ancho de banda', value: plan.anchoBanda, usado: 'Uso demo sin límite simulado', pct: 0 },
+        { label: 'Dominios incluidos', value: plan.dominios, usado: estado.dominios.length + ' de ' + plan.maxDominios, pct: (estado.dominios.length / plan.maxDominios) * 100 },
+        { label: 'Cuentas de correo', value: plan.correos, usado: correosUsados + (correosLimite ? ' de ' + correosLimite : ' ilimitadas'), pct: pctCorreos },
+        { label: 'Bases de datos MySQL', value: plan.maxBD + ' disponibles', usado: estado.bases.length + ' creadas', pct: (estado.bases.length / plan.maxBD) * 100 },
+        { label: 'Sitios web', value: plan.maxSitios + ' disponibles', usado: '1 publicado (demo)', pct: (1 / plan.maxSitios) * 100 },
+        { label: 'Copias de seguridad', value: plan.respaldo, usado: estado.backups.length + ' respaldos', pct: 0 },
+        { label: 'Soporte', value: plan.soporte, usado: esPro ? 'Prioritario por WhatsApp y correo' : 'Estándar', pct: 0 }
+      ];
+      cont.innerHTML = recursos.map(r => `
+        <div class="resource-card">
+          <div class="resource-top">
+            <div><div class="resource-label">${escapar(r.label)}</div><div class="resource-value">${escapar(r.value)}</div></div>
+            <span class="pill pill-pro">Pro</span>
+          </div>
+          <div class="resource-foot"><span>${escapar(r.usado)}</span><span>${r.pct > 0 ? Math.round(r.pct) + '%' : '—'}</span></div>
+          ${r.pct > 0 ? `<div class="resource-bar"><div class="resource-bar-fill" style="width:${r.pct}%"></div></div>` : ''}
+        </div>`).join('');
+    }
+    function renderDominios() {
+      const cont = $('listaDominiosHosting');
+      const empty = $('emptyDominiosHosting');
+      if (!cont || !empty) return;
+      cont.innerHTML = '';
+      if (!estado.dominios.length) { cont.style.display = 'none'; empty.style.display = 'block'; return; }
+      empty.style.display = 'none'; cont.style.display = 'block';
+      estado.dominios.forEach((d, i) => {
+        const row = document.createElement('div');
+        row.className = 'dominio-row';
+        row.innerHTML = `
+          <div class="dominio-info">
+            <strong>${escapar(d.nombre)} ${d.esPrincipal ? '<span class="badge badge-ok">Principal</span>' : ''}</strong>
+            <small>Creado: ${new Date(d.creado).toLocaleDateString('es-CO')} · Vence: ${new Date(d.vence).toLocaleDateString('es-CO')}</small>
+          </div>
+          <div class="dominio-actions">
+            ${!d.esPrincipal ? '<button class="btn-sm rojo" onclick="eliminarDominioHosting(' + i + ')"><i class="fa-solid fa-trash"></i></button>' : ''}
+            <button class="btn-sm" onclick="renovarDominioHosting(' + i + ')"><i class="fa-solid fa-rotate-right"></i> Renovar</button>
+          </div>`;
+        cont.appendChild(row);
+      });
+    }
+    window.renovarDominioHosting = function(i) {
+      const d = estado.dominios[i];
+      if (!d) return;
+      d.vence = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+      guardarEstado(estado);
+      renderDominios();
+      mostrarMensaje('Dominio "' + d.nombre + '" renovado por un año (demo).');
+    };
+    window.eliminarDominioHosting = function(i) {
+      const d = estado.dominios[i];
+      if (!d || d.esPrincipal) { mostrarMensaje('El dominio principal no se puede eliminar.'); return; }
+      if (!confirm('¿Eliminar ' + d.nombre + ' de la lista? (demo)')) return;
+      estado.dominios.splice(i, 1);
+      guardarEstado(estado);
+      renderDominios();
+      mostrarMensaje('Dominio eliminado de la lista (demo).');
+    };
 
     /* ---------- Administrador de archivos ---------- */
     function renderArchivos() {
@@ -576,6 +894,8 @@
       estado.archivos.splice(i, 1);
       guardarEstado(estado);
       renderArchivos();
+      actualizarDisco();
+      renderRecursos();
       mostrarMensaje('Archivo eliminado (demo).');
     };
     window.abrirArchivo = function(i) {
@@ -592,10 +912,12 @@
       const files = $('inputSubirArchivo').files;
       if (files.length === 0) return;
       Array.from(files).forEach(file => {
-        estado.archivos.unshift({ nombre: file.name, tipo: 'archivo', tamano: (file.size/1024).toFixed(1) + ' KB', fecha: new Date().toLocaleDateString('es-CO') });
+        estado.archivos.unshift({ nombre: file.name, tipo: 'archivo', tamano: (file.size/1024).toFixed(1) + ' KB', bytes: file.size, fecha: new Date().toLocaleDateString('es-CO') });
       });
       guardarEstado(estado);
       renderArchivos();
+      actualizarDisco();
+      renderRecursos();
       $('modalSubir').classList.remove('activo');
       mostrarMensaje(files.length + ' archivo(s) subido(s) al servidor (demo).');
     };
@@ -604,9 +926,11 @@
     $('confirmarCarpeta').onclick = () => {
       const nom = $('inputNuevaCarpeta').value.trim();
       if (!nom) return;
-      estado.archivos.push({ nombre: nom, tipo: 'carpeta', tamano: '-', fecha: new Date().toLocaleDateString('es-CO') });
+      estado.archivos.push({ nombre: nom, tipo: 'carpeta', tamano: '-', bytes: 0, fecha: new Date().toLocaleDateString('es-CO') });
       guardarEstado(estado);
       renderArchivos();
+      actualizarDisco();
+      renderRecursos();
       $('modalCarpeta').classList.remove('activo');
       mostrarMensaje('Carpeta "' + nom + '" creada (demo).');
     };
@@ -680,8 +1004,7 @@
       renderCorreos();
       mostrarMensaje('Cuenta de correo eliminada (demo).');
     };
-    $('btnCrearCorreo').onclick = () => {
-      const nom = $('nuevoCorreo').value.trim().toLowerCase();
+    $('btnCrearCorreo').onclick = () => {      const nom = $('nuevoCorreo').value.trim().toLowerCase();
       if (!nom || !/^[a-z0-9._-]+$/.test(nom)) { mostrarMensaje('Usa solo letras, números, puntos y guiones.'); return; }
       if (estado.correos.length >= plan.maxCorreos && plan.maxCorreos !== Infinity) { mostrarMensaje('Límite de correos alcanzado en tu plan (demo).'); return; }
       const correo = nom + '@' + dominio;
@@ -690,6 +1013,18 @@
       renderCorreos();
       $('nuevoCorreo').value = '';
       mostrarMensaje('Correo ' + correo + ' creado (demo).');
+    };
+
+    $('btnAgregarDominioHosting').onclick = () => {
+      const nom = $('nuevoDominioHosting').value.trim().toLowerCase();
+      if (!/^[a-z0-9.-]+\.(com|co)$/.test(nom)) { mostrarMensaje('Ingresa un dominio válido terminado en .com o .co.'); return; }
+      if (estado.dominios.length >= plan.maxDominios) { mostrarMensaje('Límite de dominios alcanzado en tu plan (' + plan.maxDominios + ').'); return; }
+      if (estado.dominios.some(d => d.nombre === nom)) { mostrarMensaje('Ese dominio ya está en la lista.'); return; }
+      estado.dominios.push({ nombre: nom, esPrincipal: false, creado: new Date().toISOString(), vence: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() });
+      guardarEstado(estado);
+      renderDominios();
+      $('nuevoDominioHosting').value = '';
+      mostrarMensaje('Dominio ' + nom + ' agregado (demo).');
     };
 
     /* ---------- Instalador de apps ---------- */
@@ -919,6 +1254,13 @@
     renderFTP();
     renderCron();
     renderLogs();
+    renderPlanes();
+    renderBeneficiosPro();
+    renderRecursos();
+    renderDominios();
   </script>
-</body>
+<script src="demo-i18n.js?v=86b95cb"></script></body>
 </html>
+
+
+

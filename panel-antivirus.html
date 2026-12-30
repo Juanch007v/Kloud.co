@@ -35,6 +35,66 @@
     .history-item { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; justify-content: space-between; font-size: 0.75rem; }
     input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; font-size: 0.85rem; box-sizing: border-box; }
     @media (max-width: 640px) { .device-grid { grid-template-columns: 1fr; } .device-btns button { flex: 1 1 45%; } }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .stat-label { font-size: 0.72rem; color: #94a3b8; }
+    .stat-value { font-size: 1.1rem; font-weight: 700; color: #f8fafc; }
+    .ops-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .mapa-card, .live-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .mapa-header, .live-header { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .mapa-header h4, .live-header h4 { margin: 0; font-size: 0.9rem; color: #f8fafc; }
+    .mapa-body { position: relative; height: 320px; padding: 10px; }
+    .mapa-wrap { position: relative; width: 100%; height: 100%; }
+    .mapa-wrap svg { width: 100%; height: 100%; display: block; }
+    .mapa-grid { stroke: rgba(255,255,255,0.05); stroke-width: 1; }
+    .mapa-continente { fill: rgba(139,92,246,0.09); stroke: rgba(139,92,246,0.35); stroke-width: 1.5; }
+    .mapa-nodo { cursor: pointer; position: absolute; transform: translate(-50%, -50%); }
+    .mapa-nodo .mapa-dot { display: block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 3px rgba(139,92,246,0.25); }
+    .mapa-nodo.online .mapa-dot { background: #22c55e; }
+    .mapa-nodo.mantenimiento .mapa-dot { background: #fbbf24; }
+    .mapa-nodo.offline .mapa-dot { background: #64748b; opacity: 0.55; }
+    .mapa-pulse-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; border: 2px solid #8b5cf6; animation: mapaPulse 2.4s ease-out infinite; pointer-events: none; }
+    @keyframes mapaPulse { 0% { width: 12px; height: 12px; opacity: 0.7; } 70% { width: 44px; height: 44px; opacity: 0; } 100% { opacity: 0; } }
+    .mapa-label { position: absolute; font-size: 0.72rem; color: #94a3b8; pointer-events: none; white-space: nowrap; }
+    .mapa-legend { padding: 8px 14px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; gap: 12px; font-size: 0.72rem; color: #cbd5e1; flex-wrap: wrap; }
+    .leg-item { display: flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .live-feed { overflow-y: auto; height: 250px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .live-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.78rem; color: #cbd5e1; border-left: 3px solid transparent; padding-left: 8px; }
+    .live-item.info { border-left-color: #38bdf8; }
+    .live-item.ok { border-left-color: #22c55e; }
+    .live-item.warn { border-left-color: #fbbf24; }
+    .live-item.err { border-left-color: #ef4444; }
+    .live-item .live-icon { font-size: 0.85rem; margin-top: 2px; flex-shrink: 0; }
+    .live-item .live-text { line-height: 1.5; }
+    .live-item .live-time { margin-left: auto; font-size: 0.68rem; color: #64748b; margin-top: 2px; }
+    .live-footer { padding: 6px 14px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.7rem; color: #94a3b8; }
+    .det-table-wrap { overflow-x: auto; margin-top: 10px; }
+    table.det-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; color: #cbd5e1; }
+    table.det-table th { text-align: left; font-size: 0.7rem; color: #94a3b8; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    table.det-table td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
+    table.det-table tr:hover { background: rgba(255,255,255,0.03); }
+    .det-severidad { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
+    .det-sev-critica { background: rgba(239,68,68,0.12); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+    .det-sev-alta { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.3); }
+    .det-sev-media { background: rgba(56,189,248,0.12); color: #7dd3fc; border-color: rgba(56,189,248,0.3); }
+    .det-estado { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
+    .det-estado-activa { background: rgba(239,68,68,0.12); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+    .det-estado-enlinea { background: rgba(34,197,94,0.12); color: #22c55e; border-color: rgba(34,197,94,0.3); }
+    .det-estado-mantenimiento { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.3); }
+    .det-estado-fuera { background: rgba(100,116,139,0.12); color: #94a3b8; border-color: rgba(100,116,139,0.3); }
+    .det-estado-neutralizada { background: rgba(34,197,94,0.12); color: #22c55e; border-color: rgba(34,197,94,0.3); }
+    .det-actions { display: flex; gap: 6px; }
+    .det-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .det-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .det-filters button { padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.08); color: #c4b5fd; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .det-filters button.activo { background: #8b5cf6; color: #fff; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+    .modal.activo { display: flex; }
+    .modal-card { background: #111827; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; width: 460px; max-width: 92vw; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .modal-card h4 { font-size: 1.05rem; margin-bottom: 18px; color: #f8fafc; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+    @media (max-width: 760px) { .ops-grid { grid-template-columns: 1fr; } .det-actions button { flex: 1 1 0; } }
   </style>
 </head>
 <body>
@@ -48,6 +108,61 @@
   </div>
 
   <div class="main" id="app"></div>
+
+  <!-- Modal: Detalle de detección -->
+  <div class="modal" id="modalDeteccion">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-bug-slash"></i> Detalle de detección</h4>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Servidor</label><span id="detServidor" style="color:#f8fafc;font-weight:600;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Tipo de amenaza</label><span id="detTipo" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Severidad</label><span id="detSeveridad" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Estado</label><span id="detEstado" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Archivo</label><span id="detArchivo" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>IP origen</label><span id="detIp" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Fecha</label><span id="detFecha" style="color:#f8fafc;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarDeteccion">Cerrar</button>
+        <button type="button" class="btn btn-danger" id="btnNeutralizarDeteccion"><i class="fa-solid fa-shield-halved"></i> Neutralizar amenaza</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Estado del servidor -->
+  <div class="modal" id="modalServidor">
+    <div class="modal-card">
+      <h4><i class="fa-solid fa-server"></i> Servidor <span id="svrNombre"></span></h4>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Región</label><span id="svrRegion" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Estado</label><span id="svrEstado" style="color:#f8fafc;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Amenazas detectadas</label><span id="svrAmenazas" style="color:#f8fafc;font-weight:600;"></span>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Último escaneo</label><span id="svrUltimo" style="color:#f8fafc;"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cerrarServidor">Cerrar</button>
+        <button type="button" class="btn btn-primary" id="btnEscanearServidor"><i class="fa-solid fa-magnifying-glass"></i> Escanear servidor</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const VIOLET = '#8b5cf6';
@@ -79,6 +194,144 @@
 
     let dispositivos = cargarDispositivos(licencia);
     let historial = cargarHistorial(licencia);
+
+    const SERVIDORES = [
+      { id: 's1', nombre: 'Nodo Bogotá-1', region: 'Bogotá, CO', pais: 'CO', estado: 'online', amenazas: 0, ultimo: 'Ahora', x: '22%', y: '48%' },
+      { id: 's2', nombre: 'Nodo Medellín-2', region: 'Medellín, CO', pais: 'CO', estado: 'online', amenazas: 0, ultimo: 'Ahora', x: '35%', y: '55%' },
+      { id: 's3', nombre: 'Nodo Cali-3', region: 'Cali, CO', pais: 'CO', estado: 'mantenimiento', amenazas: 0, ultimo: 'Hace 2h', x: '42%', y: '60%' },
+      { id: 's4', nombre: 'Nodo EE.UU. Este', region: 'Virginia, EE.UU.', pais: 'US', estado: 'online', amenazas: 0, ultimo: 'Ahora', x: '78%', y: '40%' },
+      { id: 's5', nombre: 'Nodo Europa Oeste', region: 'Fráncfort, DE', pais: 'DE', estado: 'offline', amenazas: 0, ultimo: 'Fuera de servicio', x: '58%', y: '35%' },
+      { id: 's6', nombre: 'Nodo México', region: 'Ciudad de México, MX', pais: 'MX', estado: 'online', amenazas: 0, ultimo: 'Ahora', x: '28%', y: '30%' },
+    ];
+
+    let detecciones = [];
+    let actividad = [];
+    let liveInterval = null;
+    let filtroEstadoActual = 'todos';
+
+    function ahoraStr() { return new Date().toLocaleString('es-CO'); }
+
+    function escaparHtml(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function registrarActividad(tipo, texto, clase = 'info') {
+      actividad.unshift({ tipo, texto, clase, fecha: ahoraStr() });
+      if (actividad.length > 60) actividad.pop();
+    }
+
+    function agregarDeteccion(servidorNombre, tipo, severidad, archivo, ip) {
+      const d = { id: 'det' + Date.now(), servidor: servidorNombre, tipo, severidad, estado: 'activa', archivo, ip, fecha: ahoraStr() };
+      detecciones.unshift(d);
+      const s = SERVIDORES.find(x => x.nombre === servidorNombre);
+      if (s) s.amenazas += 1;
+      registrarActividad('err', `Amenaza ${severidad} en ${servidorNombre}: ${archivo}`, 'err');
+    }
+
+    function neutralizarDeteccion(id) {
+      const d = detecciones.find(x => x.id === id);
+      if (!d) return;
+      d.estado = 'neutralizada';
+      const s = SERVIDORES.find(x => x.nombre === d.servidor);
+      if (s && s.amenazas > 0) s.amenazas -= 1;
+      registrarActividad('ok', `Amenaza neutralizada: ${d.archivo} en ${d.servidor}`, 'ok');
+    }
+
+     function renderMapa() {
+       const wrap = document.getElementById('mapaNodes');
+       if (!wrap) return;
+       wrap.innerHTML = SERVIDORES.map(s => {
+         const pulse = s.estado === 'online' ? '<span class="mapa-pulse-ring"></span>' : '';
+         return `<div class="mapa-nodo ${s.estado}" style="left:${s.x};top:${s.y};" onclick="abrirServidor('${s.id}')" title="${escaparHtml(s.nombre)}">
+  ${pulse}
+  <span class="mapa-dot"></span>
+  <div class="mapa-label" style="left:16px;top:-22px;">${escaparHtml(s.nombre)}</div>
+</div>`;
+       }).join('');
+     }
+
+    function renderActividad() {
+      const cont = document.getElementById('liveFeed');
+      if (!cont) return;
+      cont.innerHTML = actividad.slice(0, 12).map(a => `
+        <div class="live-item ${a.clase}">
+          <div class="live-icon"><i class="fa-solid fa-${a.clase === 'err' ? 'circle-exclamation' : a.clase === 'ok' ? 'check' : 'info'}"></i></div>
+          <div class="live-text">${escaparHtml(a.texto)}</div>
+          <div class="live-time">${a.fecha}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderDeteccionesTabla() {
+      const cont = document.getElementById('deteccionesBody');
+      if (!cont) return;
+      const filtro = filtroEstadoActual;
+      const busqueda = document.getElementById('buscarDeteccion') ? document.getElementById('buscarDeteccion').value.toLowerCase() : '';
+      const filtradas = detecciones.filter(d => {
+        const stOk = filtro === 'todos' || d.estado === filtro;
+        const txOk = !busqueda || d.servidor.toLowerCase().includes(busqueda) || d.tipo.toLowerCase().includes(busqueda) || d.archivo.toLowerCase().includes(busqueda);
+        return stOk && txOk;
+      });
+      cont.innerHTML = filtradas.map(d => `
+        <tr>
+          <td>${d.fecha}</td>
+          <td><strong>${escaparHtml(d.servidor)}</strong></td>
+          <td>${escaparHtml(d.tipo)}</td>
+          <td><span class="det-severidad det-sev-${d.severidad}">${d.severidad}</span></td>
+          <td><span class="det-estado det-estado-${d.estado}">${d.estado}</span></td>
+          <td>${escaparHtml(d.archivo)}</td>
+          <td>${d.ip}</td>
+          <td class="det-actions">
+            <button class="btn-sm" onclick="verDeteccion('${d.id}')" title="Ver detalle"><i class="fa-solid fa-eye"></i></button>
+            ${d.estado === 'activa' ? `<button class="btn-sm btn-danger" onclick="neutralizarDeteccion('${d.id}')" title="Neutralizar"><i class="fa-solid fa-shield-halved"></i></button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+      const el = document.getElementById('contDetecciones');
+      if (el) el.textContent = detecciones.length;
+    }
+
+    function abrirServidor(id) {
+      const s = SERVIDORES.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('svrNombre').textContent = s.nombre;
+      document.getElementById('svrRegion').textContent = s.region;
+      document.getElementById('svrEstado').textContent = s.estado;
+      document.getElementById('svrAmenazas').textContent = s.amenazas;
+      document.getElementById('svrUltimo').textContent = s.ultimo;
+      document.getElementById('modalServidor').classList.add('activo');
+    }
+
+    function verDeteccion(id) {
+      const d = detecciones.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById('detServidor').textContent = d.servidor;
+      document.getElementById('detTipo').textContent = d.tipo;
+      document.getElementById('detSeveridad').textContent = d.severidad;
+      document.getElementById('detEstado').textContent = d.estado;
+      document.getElementById('detArchivo').textContent = d.archivo;
+      document.getElementById('detIp').textContent = d.ip;
+      document.getElementById('detFecha').textContent = d.fecha;
+      const btn = document.getElementById('btnNeutralizarDeteccion');
+      btn.style.display = d.estado === 'activa' ? 'inline-flex' : 'none';
+      btn.onclick = () => { neutralizarDeteccion(id); renderDeteccionesTabla(); document.getElementById('modalDeteccion').classList.remove('activo'); };
+      document.getElementById('modalDeteccion').classList.add('activo');
+    }
+
+    function exportarDeteccionesCSV() {
+      const filas = detecciones.map(d => `"${d.fecha}","${d.servidor}","${d.tipo}","${d.severidad}","${d.estado}","${d.archivo}","${d.ip}"`).join('\n');
+      const csv = 'Fecha,Servidor,Tipo,Severidad,Estado,Archivo,IP\n' + filas;
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'detecciones-kloud.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function seedDetecciones() {
+      if (detecciones.length > 0) return;
+      agregarDeteccion('Nodo Bogotá-1', 'Trojan.Gen', 'critica', 'C:\\Windows\\Temp\\svchost.exe', '192.168.1.45');
+      agregarDeteccion('Nodo EE.UU. Este', 'Phishing.URL', 'alta', 'http://dominio-falso.co/login', '203.0.113.45');
+      agregarDeteccion('Nodo México', 'Adware.Generic', 'media', 'C:\\Users\\Usuario\\Descargas\\instalador.exe', '192.168.1.82');
+    }
 
     const app = document.getElementById('app');
 
@@ -133,6 +386,45 @@
           <button type="button" id="btn-restablecer" class="btn btn-ghost" style="font-size:0.8rem;"><i class="fa-solid fa-rotate-left"></i> Restablecer demo</button>
         </div>
 
+        <div class="ops-grid">
+          <div class="mapa-card">
+            <div class="mapa-header">
+              <h4><i class="fa-solid fa-globe"></i> Mapa de servidores</h4>
+              <div style="display:flex;gap:6px;">
+                <span class="pill pill-activo" style="font-size:0.68rem;"><i class="fa-solid fa-circle"></i> <span id="mapaOnline">0</span> online</span>
+                <span class="pill pill-pausado" style="font-size:0.68rem;"><i class="fa-solid fa-circle-notch"></i> <span id="mapaMantenimiento">0</span> mantenimiento</span>
+                <span class="pill pill-pendiente" style="font-size:0.68rem;"><i class="fa-solid fa-triangle-exclamation"></i> <span id="mapaFuera">0</span> fuera</span>
+              </div>
+            </div>
+            <div class="mapa-body">
+              <div class="mapa-wrap">
+                <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+                  <rect class="mapa-grid" x="0" y="0" width="1000" height="600" fill="none"/>
+                  <line class="mapa-grid" x1="0" y1="200" x2="1000" y2="200"></line>
+                  <line class="mapa-grid" x1="0" y1="400" x2="1000" y2="400"></line>
+                  <line class="mapa-grid" x1="333" y1="0" x2="333" y2="600"></line>
+                  <line class="mapa-grid" x1="666" y1="0" x2="666" y2="600"></line>
+                </svg>
+                <div id="mapaNodes" style="position:absolute;inset:0;"></div>
+              </div>
+            </div>
+            <div class="mapa-legend">
+              <div class="leg-item"><div class="leg-dot" style="background:#22c55e;"></div><span>Online</span></div>
+              <div class="leg-item"><div class="leg-dot" style="background:#fbbf24;"></div><span>Mantenimiento</span></div>
+              <div class="leg-item"><div class="leg-dot" style="background:#64748b;"></div><span>Fuera de servicio</span></div>
+              <div class="leg-item"><div class="leg-dot" style="background:#8b5cf6;"></div><span>Actividad (pulso)</span></div>
+            </div>
+          </div>
+          <div class="live-card">
+            <div class="live-header">
+              <h4><i class="fa-solid fa-feed"></i> Actividad en tiempo real</h4>
+              <button type="button" id="btnExportarCSV" class="btn btn-ghost" style="font-size:0.7rem;padding:4px 8px;border-color:${VIOLET_BORDER};color:${VIOLET};"><i class="fa-solid fa-download"></i> CSV</button>
+            </div>
+            <div class="live-feed" id="liveFeed"></div>
+            <div class="live-footer"><span id="contActividad">0 eventos</span> · <span id="contDetecciones">0 detecciones</span></div>
+          </div>
+        </div>
+
         <div class="device-grid">
           ${dispositivos.map(d => `
             <div class="device-card">
@@ -156,6 +448,40 @@
               </div>
             </div>
           `).join('')}
+        </div>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:0.8rem;color:#cbd5e1;font-weight:600;">Detecciones de amenazas</div>
+            <div class="det-toolbar">
+              <div class="det-filters">
+                <button class="det-filters activo" data-estado="todos">Todas</button>
+                <button class="det-filters" data-estado="activas">Activas</button>
+                <button class="det-filters" data-estado="neutralizada">Neutralizadas</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="buscarDeteccion" placeholder="Buscar servidor, archivo, tipo…" style="width:230px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.14);background:#0f172a;color:#e2e8f0;font-size:0.75rem;">
+                <button type="button" id="btnExportarDetecciones" class="btn btn-ghost" style="font-size:0.7rem;padding:4px 8px;border-color:${VIOLET_BORDER};color:${VIOLET};"><i class="fa-solid fa-download"></i> Exportar</button>
+              </div>
+            </div>
+          </div>
+          <div class="det-table-wrap">
+            <table class="det-table">
+              <thead>
+                <tr>
+                  <th style="width:16%;">Fecha</th>
+                  <th style="width:16%;">Servidor</th>
+                  <th style="width:13%;">Tipo</th>
+                  <th style="width:11%;">Severidad</th>
+                  <th style="width:13%;">Estado</th>
+                  <th style="width:17%;">Archivo</th>
+                  <th style="width:10%;">IP</th>
+                  <th style="width:4%;text-align:center;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="deteccionesBody"></tbody>
+            </table>
+          </div>
         </div>
 
         <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;">
@@ -197,6 +523,10 @@
       document.getElementById('btn-restablecer').onclick = () => {
         dispositivos = [...DISPOSITIVOS_INICIALES];
         historial = [...HISTORIAL_INICIAL];
+        detecciones = [];
+        actividad = [];
+        SERVIDORES.forEach(s => { s.amenazas = 0; });
+        filtroEstadoActual = 'todos';
         guardarDispositivos(licencia, dispositivos);
         guardarHistorial(licencia, historial);
         render();
@@ -259,9 +589,63 @@
           }
         };
       });
+
+      // --- Inicializar módulos de mapa, actividad y detecciones ---
+      seedDetecciones();
+      renderMapa();
+      renderActividad();
+      renderDeteccionesTabla();
+
+      document.getElementById('btnExportarCSV').onclick = exportarDeteccionesCSV;
+      document.getElementById('btnExportarDetecciones').onclick = exportarDeteccionesCSV;
+
+      document.querySelectorAll('.det-filters').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.det-filters').forEach(b => b.classList.remove('activo'));
+          btn.classList.add('activo');
+          filtroEstadoActual = btn.dataset.estado || 'todos';
+          renderDeteccionesTabla();
+        };
+      });
+
+      document.getElementById('buscarDeteccion').addEventListener('input', () => {
+        renderDeteccionesTabla();
+      });
+
+      document.getElementById('cerrarDeteccion').onclick = () => { document.getElementById('modalDeteccion').classList.remove('activo'); };
+      document.getElementById('cerrarServidor').onclick = () => { document.getElementById('modalServidor').classList.remove('activo'); };
+      document.getElementById('btnEscanearServidor').onclick = () => {
+        const nombre = document.getElementById('svrNombre').textContent;
+        const s = SERVIDORES.find(x => x.nombre === nombre);
+        if (s) { s.ultimo = 'Ahora'; s.amenazas = 0; renderMapa(); renderDeteccionesTabla(); registrarActividad('ok', 'Escaneo completado en ' + nombre, 'ok'); renderActividad(); }
+        document.getElementById('modalServidor').classList.remove('activo');
+      };
+
+      document.getElementById('modalDeteccion').addEventListener('click', e => { if (e.target === document.getElementById('modalDeteccion')) document.getElementById('modalDeteccion').classList.remove('activo'); });
+      document.getElementById('modalServidor').addEventListener('click', e => { if (e.target === document.getElementById('modalServidor')) document.getElementById('modalServidor').classList.remove('activo'); });
+
+      // Tick en vivo: actividad simulada periódica
+      if (liveInterval) clearInterval(liveInterval);
+      liveInterval = setInterval(() => {
+        const servidores = SERVIDORES.filter(s => s.estado === 'online');
+        if (servidores.length && Math.random() < 0.35) {
+          const s = servidores[Math.floor(Math.random() * servidores.length)];
+          const tipos = ['Malware.Generic', 'Phishing.URL', 'Adware.Generic', 'Ransomware.Gen', 'Spyware.Tracker'];
+          const sevs = ['critica','alta','media'];
+          const tipo = tipos[Math.floor(Math.random() * tipos.length)];
+          const severidad = sevs[Math.floor(Math.random() * sevs.length)];
+          agregarDeteccion(s.nombre, tipo, severidad, 'archivo_' + Math.floor(Math.random() * 10000) + '.exe', '192.168.' + Math.floor(1 + Math.random() * 254) + '.' + Math.floor(1 + Math.random() * 254));
+          renderMapa();
+          renderActividad();
+          renderDeteccionesTabla();
+        }
+      }, 4000);
+
     }
 
     render();
   </script>
-</body>
+<script src="demo-i18n.js?v=86b95cb"></script></body>
 </html>
+
+

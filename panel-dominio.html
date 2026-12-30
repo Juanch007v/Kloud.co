@@ -1,9 +1,9 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Dominios ‚Äî Kloud.co (Demo)</title>
+  <title>Panel de Dominios ó Kloud.co (Demo)</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -201,6 +201,17 @@
     @media (max-width: 1100px) { .tabla-creador { grid-template-columns: 1fr; } .tools-scroll { max-height: 360px; } }
     @media (max-width: 760px) { .tabla-creador { grid-template-columns: 1fr; } .col-tools { order: 2; } .col-canvas { order: 1; } }
     @media (max-width: 760px) { .layout { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); } .modal-card { width: 90vw; } }
+    .det-table-wrap { overflow-x: auto; margin-top: 10px; }
+    table.det-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; color: #cbd5e1; }
+    table.det-table th { text-align: left; font-size: 0.7rem; color: #94a3b8; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    table.det-table td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
+    table.det-table tr:hover { background: rgba(255,255,255,0.03); }
+    .det-actions { display: flex; gap: 6px; }
+    .det-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .det-estado { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
+    .det-estado-enlinea { background: rgba(34,197,94,0.12); color: #22c55e; border-color: rgba(34,197,94,0.3); }
+    .det-estado-pendiente { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.3); }
+    .det-estado-fuera { background: rgba(100,116,139,0.12); color: #94a3b8; border-color: rgba(100,116,139,0.3); }
   </style>
   <link rel="stylesheet" href="lading.css?v=creador-v1">
 </head>
@@ -211,7 +222,7 @@
       <a href="index.html#catalogo" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
       <span class="pill"><code id="topDominio"></code></span>
       <span class="pill activo"><i class="fa-solid fa-circle-check"></i> Registrado</span>
-      <span class="pill demo">DEMO ¬∑ SIMULACI√ìN</span>
+      <span class="pill demo">DEMO ∑ SIMULACI”N</span>
     </div>
   </header>
 
@@ -219,8 +230,10 @@
     <aside class="sidebar">
       <button class="nav-item" data-tab="resumen" aria-selected="true"><i class="fa-solid fa-gauge"></i> Resumen</button>
       <button class="nav-item" data-tab="dns"><i class="fa-solid fa-table-list"></i> DNS y Nameservers</button>
-      <button class="nav-item" data-tab="creador"><i class="fa-solid fa-paintbrush"></i> Creador de p√°ginas</button>
-      <button class="nav-item" data-tab="traslado"><i class="fa-solid fa-share-nodes"></i> Trasladar p√°gina existente</button>
+      <button class="nav-item" data-tab="creador"><i class="fa-solid fa-paintbrush"></i> Creador de p·ginas</button>
+      <button class="nav-item" data-tab="traslado"><i class="fa-solid fa-share-nodes"></i> Trasladar p·gina existente</button>
+      <button class="nav-item" data-tab="buscar"><i class="fa-solid fa-magnifying-glass"></i> Buscar dominio</button>
+      <button class="nav-item" data-tab="mis-dominios"><i class="fa-solid fa-layer-group"></i> Mis dominios</button>
       <div class="sidebar-footer">
         <div style="font-weight:600;color:#cbd5e1;margin-bottom:6px;">Nameservers</div>
         <code>ns1.kloud.co</code><br>
@@ -238,7 +251,7 @@
             <p id="heroVencimiento"></p>
           </div>
           <div class="hero-actions">
-            <button type="button" class="btn primary" data-tab="creador"><i class="fa-solid fa-paintbrush"></i> Crear p√°gina web</button>
+            <button type="button" class="btn primary" data-tab="creador"><i class="fa-solid fa-paintbrush"></i> Crear p·gina web</button>
             <button type="button" class="btn" id="btnComprobarDNS"><i class="fa-solid fa-satellite-dish"></i> Comprobar DNS</button>
           </div>
         </div>
@@ -270,7 +283,7 @@
           </div>
           <div class="section-body">
             <div id="listaDNS"></div>
-            <p style="font-size:0.78rem;color:#94a3b8;margin-top:10px;">La gesti√≥n DNS est√° incluida sin costo. Estos registros apuntan tu dominio a tu hosting Kloud.co.</p>
+            <p style="font-size:0.78rem;color:#94a3b8;margin-top:10px;">La gestiÛn DNS est· incluida sin costo. Estos registros apuntan tu dominio a tu hosting Kloud.co.</p>
           </div>
         </section>
         <section class="section-card">
@@ -282,28 +295,28 @@
               <div><span class="label">Estado</span><span class="valor"><span class="badge badge-ok">Activos</span></span></div>
             </div>
             <div class="switch-row">
-              <div>Propagaci√≥n autom√°tica<small>Los cambios de DNS se aplican en la red global en minutos.</small></div>
+              <div>PropagaciÛn autom·tica<small>Los cambios de DNS se aplican en la red global en minutos.</small></div>
               <label class="conmutador"><input type="checkbox" checked><span class="pista"></span></label>
             </div>
           </div>
         </section>
       </section>
 
-      <!-- Creador de p√°ginas -->
+      <!-- Creador de p·ginas -->
       <section class="tabpanel" role="tabpanel" data-tab="creador" id="creador">
         <section class="section-card creador-card">
           <div class="section-header creador-head">
             <div class="creador-titulo">
-              <h2><i class="fa-solid fa-paintbrush"></i> Creador de p√°ginas</h2>
-              <p>Dise√±a, personaliza y publica tu sitio web en segundos</p>
+              <h2><i class="fa-solid fa-paintbrush"></i> Creador de p·ginas</h2>
+              <p>DiseÒa, personaliza y publica tu sitio web en segundos</p>
             </div>
             <div class="creador-acciones">
               <button type="button" class="btn-sm" id="btnPrevisualizar" title="Previsualizar en pantalla completa"><i class="fa-solid fa-eye"></i> Previsualizar</button>
-              <button type="button" class="btn-sm" id="btnVerCodigo" title="Ver c√≥digo HTML generado"><i class="fa-solid fa-code"></i> Ver c√≥digo HTML</button>
+              <button type="button" class="btn-sm" id="btnVerCodigo" title="Ver cÛdigo HTML generado"><i class="fa-solid fa-code"></i> Ver cÛdigo HTML</button>
               <button type="button" class="btn publicar" id="btnPublicarSitio" title="Publicar sitio web"><i class="fa-solid fa-paper-plane"></i> Publicar sitio web</button>
               <button type="button" class="btn-sm" id="btnGuardarBorrador" title="Guardar borrador"><i class="fa-solid fa-floppy-disk"></i> Guardar borrador</button>
             </div>
-            <span class="badge badge-ok" style="font-size:0.65rem;margin-left:10px;">DEMO ¬∑ v1.0</span>
+            <span class="badge badge-ok" style="font-size:0.65rem;margin-left:10px;">DEMO ∑ v1.0</span>
           </div>
           <div id="tabla-creador" class="tabla-creador">
             <!-- Columna Izquierda: Panel de herramientas (~30%) -->
@@ -314,47 +327,47 @@
                   <div class="card-header" onclick="toggleCard('cardPlantillas')">
                     <span class="card-badge"><i class="fa-solid fa-layer-group"></i></span>
                     <span class="card-title">Plantillas &amp; Estilos</span>
-                    <span class="card-arrow" id="arrPlantillas">‚ñº</span>
+                    <span class="card-arrow" id="arrPlantillas">?</span>
                   </div>
                   <div class="card-body" id="bodyPlantillas">
                     <div class="template-carousel">
                       <div class="template-thumb active" data-tpl="landing-tech" onclick="seleccionarPlantilla('landing-tech', this)">
-                        <div class="thumb-img">üöÄ</div>
-                        <div class="thumb-label">Landing Tecnol√≥gica</div>
+                        <div class="thumb-img">??</div>
+                        <div class="thumb-label">Landing TecnolÛgica</div>
                         <div class="thumb-ring"></div>
                       </div>
                       <div class="template-thumb" data-tpl="portafolio" onclick="seleccionarPlantilla('portafolio', this)">
-                        <div class="thumb-img">üñºÔ∏è</div>
+                        <div class="thumb-img">???</div>
                         <div class="thumb-label">Portafolio Profesional</div>
                       </div>
                       <div class="template-thumb" data-tpl="negocio" onclick="seleccionarPlantilla('negocio', this)">
-                        <div class="thumb-img">üè¢</div>
+                        <div class="thumb-img">??</div>
                         <div class="thumb-label">Negocio Local</div>
                       </div>
                       <div class="template-thumb" data-tpl="tienda" onclick="seleccionarPlantilla('tienda', this)">
-                        <div class="thumb-img">üõçÔ∏è</div>
-                        <div class="thumb-label">Tienda B√°sica</div>
+                        <div class="thumb-img">???</div>
+                        <div class="thumb-label">Tienda B·sica</div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Contenido del Sitio (Acorde√≥n) -->
+                <!-- Contenido del Sitio (AcordeÛn) -->
                 <div class="tool-card expanded" id="cardContenido">
                   <div class="card-header" onclick="toggleCard('cardContenido')">
                     <span class="card-badge"><i class="fa-solid fa-file-circle-plus"></i></span>
                     <span class="card-title">Contenido del Sitio</span>
-                    <span class="card-arrow" id="arrContenido">‚ñº</span>
+                    <span class="card-arrow" id="arrContenido">?</span>
                   </div>
                   <div class="card-body accordion" id="bodyContenido">
                     <div class="accordion-item">
                       <button class="accordion-header" onclick="toggleAccordion(this)">
-                        <span>Encabezado (Hero)</span><span class="acc-arrow">‚ñº</span>
+                        <span>Encabezado (Hero)</span><span class="acc-arrow">?</span>
                       </button>
                       <div class="accordion-body">
-                        <div class="form-group"><label><i class="fa-solid fa-font"></i> T√≠tulo principal</label><input type="text" id="sitioTitulo" value="Tu nube, tus reglas."></div>
-                        <div class="form-group"><label><i class="fa-solid fa-paragraph"></i> Subt√≠tulo</label><input type="text" id="sitioSubtitulo" value="Soluciones digitales y hosting cloud en Colombia"></div>
-                        <div class="form-group"><label><i class="fa-solid fa-tag"></i> Texto del bot√≥n</label><input type="text" id="btnTextoHero" value="Ver servicios"></div>
+                        <div class="form-group"><label><i class="fa-solid fa-font"></i> TÌtulo principal</label><input type="text" id="sitioTitulo" value="Tu nube, tus reglas."></div>
+                        <div class="form-group"><label><i class="fa-solid fa-paragraph"></i> SubtÌtulo</label><input type="text" id="sitioSubtitulo" value="Soluciones digitales y hosting cloud en Colombia"></div>
+                        <div class="form-group"><label><i class="fa-solid fa-tag"></i> Texto del botÛn</label><input type="text" id="btnTextoHero" value="Ver servicios"></div>
                         <div class="form-group"><label><i class="fa-solid fa-palette"></i> Color principal</label>
                           <div class="color-row">
                             <input type="color" id="colorPrincipal" value="#0284c7">
@@ -369,20 +382,20 @@
                     </div>
                     <div class="accordion-item">
                       <button class="accordion-header" onclick="toggleAccordion(this)">
-                        <span>Servicios / Caracter√≠sticas</span><span class="acc-arrow">‚ñº</span>
+                        <span>Servicios / CaracterÌsticas</span><span class="acc-arrow">?</span>
                       </button>
                       <div class="accordion-body">
-                        <div class="form-group"><label>Tarjeta 1 ‚Äî T√≠tulo</label><input type="text" id="srv1Titulo" value="Hosting Cloud"></div>
-                        <div class="form-group"><label>Descripci√≥n</label><input type="text" id="srv1Desc" value="Almacenamiento en la nube escalable y r√°pido."></div>
-                        <div class="form-group"><label>Tarjeta 2 ‚Äî T√≠tulo</label><input type="text" id="srv2Titulo" value="Dominios .co"></div>
-                        <div class="form-group"><label>Descripci√≥n</label><input type="text" id="srv2Desc" value="Tu dominio colombiano con soporte local."></div>
-                        <div class="form-group"><label>Tarjeta 3 ‚Äî T√≠tulo</label><input type="text" id="srv3Titulo" value="Servidor VPS"></div>
-                        <div class="form-group"><label>Descripci√≥n</label><input type="text" id="srv3Desc" value="Servidores privados con recursos dedicados."></div>
+                        <div class="form-group"><label>Tarjeta 1 ó TÌtulo</label><input type="text" id="srv1Titulo" value="Hosting Cloud"></div>
+                        <div class="form-group"><label>DescripciÛn</label><input type="text" id="srv1Desc" value="Almacenamiento en la nube escalable y r·pido."></div>
+                        <div class="form-group"><label>Tarjeta 2 ó TÌtulo</label><input type="text" id="srv2Titulo" value="Dominios .co"></div>
+                        <div class="form-group"><label>DescripciÛn</label><input type="text" id="srv2Desc" value="Tu dominio colombiano con soporte local."></div>
+                        <div class="form-group"><label>Tarjeta 3 ó TÌtulo</label><input type="text" id="srv3Titulo" value="Servidor VPS"></div>
+                        <div class="form-group"><label>DescripciÛn</label><input type="text" id="srv3Desc" value="Servidores privados con recursos dedicados."></div>
                       </div>
                     </div>
                     <div class="accordion-item">
                       <button class="accordion-header" onclick="toggleAccordion(this)">
-                        <span>Acerca de nosotros</span><span class="acc-arrow">‚ñº</span>
+                        <span>Acerca de nosotros</span><span class="acc-arrow">?</span>
                       </button>
                       <div class="accordion-body">
                         <div class="form-group"><label>Texto</label><textarea id="txtAcerca" rows="3">Somos Kloud.co, tu proveedor de cloud y hosting en Colombia.</textarea></div>
@@ -390,7 +403,7 @@
                     </div>
                     <div class="accordion-item">
                       <button class="accordion-header" onclick="toggleAccordion(this)">
-                        <span>Contacto &amp; Redes</span><span class="acc-arrow">‚ñº</span>
+                        <span>Contacto &amp; Redes</span><span class="acc-arrow">?</span>
                       </button>
                       <div class="accordion-body">
                         <div class="row2">
@@ -403,21 +416,21 @@
                     </div>
                     <div class="accordion-item">
                       <button class="accordion-header" onclick="toggleAccordion(this)">
-                        <span>Pie de p√°gina (Footer)</span><span class="acc-arrow">‚ñº</span>
+                        <span>Pie de p·gina (Footer)</span><span class="acc-arrow">?</span>
                       </button>
                       <div class="accordion-body">
-                        <div class="form-group"><label>Texto del footer</label><input type="text" id="txtFooter" value="¬© 2026 Kloud.co Hosting Cloud. Todos los derechos reservados."></div>
+                        <div class="form-group"><label>Texto del footer</label><input type="text" id="txtFooter" value="© 2026 Kloud.co Hosting Cloud. Todos los derechos reservados."></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- A√±adir Bloque (+) -->
+                <!-- AÒadir Bloque (+) -->
                 <div class="tool-card" id="cardBloques">
                   <div class="card-header" onclick="toggleCard('cardBloques')">
                     <span class="card-badge"><i class="fa-solid fa-plus-square"></i></span>
-                    <span class="card-title">A√±adir Bloque (+)</span>
-                    <span class="card-arrow" id="arrBloques">‚ñº</span>
+                    <span class="card-title">AÒadir Bloque (+)</span>
+                    <span class="card-arrow" id="arrBloques">?</span>
                   </div>
                   <div class="card-body" id="bodyBloques">
                     <div class="quick-blocks">
@@ -430,12 +443,12 @@
                   </div>
                 </div>
 
-                <!-- Configuraci√≥n SEO -->
+                <!-- ConfiguraciÛn SEO -->
                 <div class="tool-card" id="cardSeo">
                   <div class="card-header" onclick="toggleCard('cardSeo')">
                     <span class="card-badge"><i class="fa-solid fa-magnifying-glass"></i></span>
-                    <span class="card-title">Configuraci√≥n SEO</span>
-                    <span class="card-arrow" id="arrSeo">‚ñº</span>
+                    <span class="card-title">ConfiguraciÛn SEO</span>
+                    <span class="card-arrow" id="arrSeo">?</span>
                   </div>
                   <div class="card-body" id="bodySeo">
                     <div class="form-group"><label><i class="fa-solid fa-globe"></i> Dominio</label>
@@ -446,19 +459,19 @@
               </div>
             </aside>
 
-            <!-- Columna Derecha: Lienzo de previsualizaci√≥n (~70%) -->
+            <!-- Columna Derecha: Lienzo de previsualizaciÛn (~70%) -->
             <section class="col-canvas">
               <div class="canvas-topbar">
                 <div class="view-btns">
                   <button type="button" class="view-btn active" data-view="desktop" onclick="setView(this, 'desktop')"><i class="fa-solid fa-desktop"></i> Escritorio</button>
                   <button type="button" class="view-btn" data-view="tablet" onclick="setView(this, 'tablet')"><i class="fa-solid fa-tablet"></i> Tablet</button>
-                  <button type="button" class="view-btn" data-view="mobile" onclick="setView(this, 'mobile')"><i class="fa-solid fa-mobile-screen-button"></i> M√≥vil</button>
+                  <button type="button" class="view-btn" data-view="mobile" onclick="setView(this, 'mobile')"><i class="fa-solid fa-mobile-screen-button"></i> MÛvil</button>
                 </div>
                 <div class="modo-switch">
                   <label class="switch" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
                     <input type="checkbox" id="modoVisualCodigo">
                     <span class="slider"></span>
-                    <span id="modoTexto">Visual</span> / <span>C√≥digo</span>
+                    <span id="modoTexto">Visual</span> / <span>CÛdigo</span>
                   </label>
                 </div>
                 <div class="zoom">Zoom: <span id="zoomVal">100%</span></div>
@@ -469,8 +482,8 @@
               </div>
               <div id="codePanel" style="display:none;flex:1;min-height:0;background:#0b1120;border:1px solid rgba(255,255,255,0.09);border-top:none;border-radius:0 0 12px 12px;overflow:hidden;display:flex;flex-direction:column;">
                 <div style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.72rem;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;">
-                  <span>C√≥digo HTML del sitio</span>
-                  <button type="button" class="btn-sm" id="btnCopiarCodigoPanel" title="Copiar c√≥digo"><i class="fa-solid fa-copy"></i> Copiar</button>
+                  <span>CÛdigo HTML del sitio</span>
+                  <button type="button" class="btn-sm" id="btnCopiarCodigoPanel" title="Copiar cÛdigo"><i class="fa-solid fa-copy"></i> Copiar</button>
                 </div>
                 <textarea id="codigoPanelText" style="flex:1;width:100%;background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:0.8rem;border:none;outline:none;padding:12px;resize:none;line-height:1.5;"></textarea>
               </div>
@@ -478,10 +491,10 @@
           </div>
         </section>
       </section>
-<!-- Trasladar p√°gina existente -->
+<!-- Trasladar p·gina existente -->
       <section class="tabpanel" role="tabpanel" data-tab="traslado" id="traslado">
         <section class="section-card">
-          <div class="section-header"><h3><i class="fa-solid fa-share-nodes"></i> Trasladar p√°gina existente</h3></div>
+          <div class="section-header"><h3><i class="fa-solid fa-share-nodes"></i> Trasladar p·gina existente</h3></div>
           <div class="section-body">
             <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:14px;">Migra tu sitio web de otro proveedor a Kloud.co. Ingresa los datos de tu dominio actual y simulamos el traslado paso a paso.</p>
             <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
@@ -490,8 +503,8 @@
                 <input type="text" id="trasladoDominio" placeholder="ej: mi-sitio.com" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
               <div class="form-group" style="width:100%; box-sizing:border-box; min-width:0;">
-                <label>C√≥digo EPP / Auth</label>
-                <input type="text" id="trasladoEpp" placeholder="C√≥digo de autorizaci√≥n" style="width:100%; box-sizing:border-box; min-width:0;">
+                <label>CÛdigo EPP / Auth</label>
+                <input type="text" id="trasladoEpp" placeholder="CÛdigo de autorizaciÛn" style="width:100%; box-sizing:border-box; min-width:0;">
               </div>
             </div>
             <div class="form-row" style="margin-bottom:14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
@@ -515,6 +528,66 @@
           </div>
         </section>
       </section>
+      <section class="tabpanel" role="tabpanel" data-tab="buscar" id="buscar">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-magnifying-glass"></i> Buscar disponibilidad de dominio</h3></div>
+          <div class="section-body">
+            <div class="form-row" style="margin-bottom:14px;">
+              <div class="form-group" style="flex:1;min-width:0;">
+                <label>Nombre del dominio</label>
+                <input type="text" id="buscarNombre" placeholder="ej: mi-negocio" style="width:100%;box-sizing:border-box;min-width:0;">
+              </div>
+              <div class="form-group" style="min-width:150px;">
+                <label>ExtensiÛn</label>
+                <select id="buscarExt" style="width:100%;box-sizing:border-box;min-width:0;">
+                  <option value=".com">.com</option>
+                  <option value=".co">.co</option>
+                </select>
+              </div>
+              <button type="button" class="btn primary" id="btnBuscarDisponible"><i class="fa-solid fa-search"></i> Buscar</button>
+            </div>
+            <div id="buscarResultado" style="margin-top:14px;"></div>
+          </div>
+        </section>
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-tag"></i> Precios .com y .co</h3></div>
+          <div class="section-body">
+            <div class="datos-grid">
+              <div><span class="label">.com (aÒo)</span><span class="valor">$45.500 COP ∑ ? $12.99 USD</span></div>
+              <div><span class="label">.co (aÒo)</span><span class="valor">$66.500 COP ∑ ? $18.99 USD</span></div>
+              <div><span class="label">Privacidad WHOIS</span><span class="valor">Incluida sin costo</span></div>
+              <div><span class="label">RenovaciÛn autom·tica</span><span class="valor">Desde Mis dominios</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="tabpanel" role="tabpanel" data-tab="mis-dominios" id="mis-dominios">
+        <section class="section-card">
+          <div class="section-header"><h3><i class="fa-solid fa-layer-group"></i> Mis dominios</h3></div>
+          <div class="section-body">
+            <div class="det-toolbar" style="margin-bottom:10px;">
+              <input type="text" id="filtroMisDominios" placeholder="Buscar dominioÖ" style="width:270px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.14);background:#0f172a;color:#e2e8f0;font-size:0.75rem;">
+              <button type="button" class="btn btn-ghost" id="btnAgregarDominio" style="font-size:0.75rem;padding:6px 10px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.1);color:#38bdf8;"><i class="fa-solid fa-plus"></i> Agregar dominio</button>
+            </div>
+            <div class="det-table-wrap">
+              <table class="det-table">
+                <thead>
+                  <tr>
+                    <th style="width:26%;">Dominio</th>
+                    <th style="width:12%;">ExtensiÛn</th>
+                    <th style="width:14%;">Estado</th>
+                    <th style="width:18%;">Vence</th>
+                    <th style="width:18%;">Precio/aÒo</th>
+                    <th style="width:12%;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="misDominiosBody"></tbody>
+              </table>
+            </div>
+            <p id="misDominiosVacio" style="font-size:0.78rem;color:#94a3b8;margin-top:10px;display:none;">No tienes dominios registrados a˙n.</p>
+          </div>
+        </section>
+      </section>
     </main>
   </div>
 
@@ -528,7 +601,7 @@
           <option value="A">A (Apuntar a IP)</option>
           <option value="CNAME">CNAME (Apuntar a dominio)</option>
           <option value="MX">MX (Servidor de correo)</option>
-          <option value="TXT">TXT (Verificaci√≥n / SPF)</option>
+          <option value="TXT">TXT (VerificaciÛn / SPF)</option>
         </select>
       </div>
       <div class="form-group" style="margin-top:14px;">
@@ -562,29 +635,29 @@
       <span style="font-size:0.78rem;color:#94a3b8;">Vista:</span>
       <button type="button" class="pill pv-device active" data-device="desktop" style="border-color:rgba(34,197,94,0.4);background:rgba(34,197,94,0.12);color:#22c55e;"><i class="fa-solid fa-desktop"></i> Escritorio</button>
       <button type="button" class="pill pv-device" data-device="tablet" style="border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#38bdf8;"><i class="fa-solid fa-tablet"></i> Tablet</button>
-      <button type="button" class="pill pv-device" data-device="mobile" style="border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.12);color:#c4b5fd;"><i class="fa-solid fa-mobile-screen"></i> M√≥vil</button>
+      <button type="button" class="pill pv-device" data-device="mobile" style="border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.12);color:#c4b5fd;"><i class="fa-solid fa-mobile-screen"></i> MÛvil</button>
     </div>
     <div id="previewContainer" style="width:100%;height:82vh;max-width:1200px;background:#0b1120;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;">
       <iframe id="framePreview" style="width:100%;height:100%;border:none;background:#fff;"></iframe>
     </div>
     <div style="margin-top:12px;z-index:55;">
       <button type="button" class="btn" id="btnPreviewExport" style="padding:8px 16px;border-radius:8px;border:1px solid rgba(139,92,246,0.4);background:rgba(139,92,246,0.12);color:#c4b5fd;font-weight:600;"><i class="fa-solid fa-download"></i> Exportar HTML</button>
-      <button type="button" class="btn" id="btnPreviewApply" style="padding:8px 16px;margin-left:8px;border-radius:8px;border:none;background:#8b5cf6;color:#fff;font-weight:600;"><i class="fa-solid fa-code"></i> Abrir en C√≥digo</button>
+      <button type="button" class="btn" id="btnPreviewApply" style="padding:8px 16px;margin-left:8px;border-radius:8px;border:none;background:#8b5cf6;color:#fff;font-weight:600;"><i class="fa-solid fa-code"></i> Abrir en CÛdigo</button>
     </div>
   </div>
 </div>
 
-<!-- ===== PANEL: C√ìDIGO / TERMINAL (dentro del creador) ===== -->
-<!-- ===== MODAL: C√ìDIGO HTML GENERADO ===== -->
+<!-- ===== PANEL: C”DIGO / TERMINAL (dentro del creador) ===== -->
+<!-- ===== MODAL: C”DIGO HTML GENERADO ===== -->
 <div class="modal" id="modalCodigoHTML">
   <div class="modal-card modal-codigo">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <h4 style="margin:0;color:#f8fafc;"><i class="fa-solid fa-code"></i> C√≥digo HTML generado</h4>
+      <h4 style="margin:0;color:#f8fafc;"><i class="fa-solid fa-code"></i> CÛdigo HTML generado</h4>
       <button type="button" id="btnCerrarCodigoModal" style="background:transparent;border:none;color:#9ca3af;font-size:1.25rem;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="codigo-toolbar">
       <span style="font-size:0.72rem;color:#94a3b8;">index.html (vista previa del sitio)</span>
-      <button type="button" class="btn-sm" id="btnCopiarCodigo"><i class="fa-solid fa-copy"></i> Copiar c√≥digo</button>
+      <button type="button" class="btn-sm" id="btnCopiarCodigo"><i class="fa-solid fa-copy"></i> Copiar cÛdigo</button>
     </div>
     <div class="codigo-frame-wrap"><pre id="codigoHTMLText"></pre></div>
     <div class="modal-actions" style="justify-content:flex-end;margin-top:16px;">
@@ -596,15 +669,15 @@
 <div class="modal" id="modalCode">
   <div class="modal-card" style="width:95vw;max-width:1300px;max-height:95vh;display:flex;flex-direction:column;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <h4 style="margin:0;color:#f8fafc;"><i class="fa-solid fa-code"></i> C√≥digo / Terminal</h4>
+      <h4 style="margin:0;color:#f8fafc;"><i class="fa-solid fa-code"></i> CÛdigo / Terminal</h4>
       <button type="button" id="btnCerrarCode" style="background:transparent;border:none;color:#9ca3af;font-size:1.25rem;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn-sm" id="btnCodeSync" title="Sincronizar vista previa con el c√≥digo"><i class="fa-solid fa-refresh"></i> Sincronizar</button>
+        <button type="button" class="btn-sm" id="btnCodeSync" title="Sincronizar vista previa con el cÛdigo"><i class="fa-solid fa-refresh"></i> Sincronizar</button>
         <button type="button" class="btn-sm" id="btnCodePreview" title="Abrir vista previa"><i class="fa-solid fa-eye"></i> Previsualizar</button>
         <button type="button" class="btn-sm verde" id="btnCodeExport" title="Exportar archivo HTML"><i class="fa-solid fa-download"></i> Exportar HTML</button>
-        <button type="button" class="btn-sm rojo" id="btnCodeReset" title="Restablecer c√≥digo por defecto"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        <button type="button" class="btn-sm rojo" id="btnCodeReset" title="Restablecer cÛdigo por defecto"><i class="fa-solid fa-rotate-left"></i> Reset</button>
       </div>
       <div style="flex:1;display:flex;gap:10px;overflow:hidden;background:#0b1120;border:1px solid rgba(255,255,255,0.08);border-radius:10px;">
         <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
@@ -634,19 +707,19 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
 window.addEventListener("error",function(e){console.error("[panel-dominio] error global:",e.message,e.filename,e.lineno);});
     console.log('[panel-dominio] script iniciado', location.href);
     /* ========================================================================
-       CONFIGURACI√ìN INICIAL Y DATOS DEL DOMINIO
+       CONFIGURACI”N INICIAL Y DATOS DEL DOMINIO
        ======================================================================== */
     /* ========================================================================
-       HIDRATACI√ìN DE DATOS DEL DOMINIO (con fallback demo)
+       HIDRATACI”N DE DATOS DEL DOMINIO (con fallback demo)
        Lee de query params, hash, sessionStorage y localStorage. Si falta todo,
-       aplica un objeto demo coherente (DEMO ¬∑ SIMULACI√ìN) y rellena banner +
+       aplica un objeto demo coherente (DEMO ∑ SIMULACI”N) y rellena banner +
        campos de registro sin dejar huecos. Todo protegido con try/catch.
        ======================================================================== */
     const DEMO_DEFAULT = {
       dominio: 'mi-proyecto.com',
       plan: 'Dominio .com',
       orden: 'KLD-' + String(Math.floor(1000 + Math.random() * 9000)),
-      precio: '$45.500 COP / a√±o ¬∑ ‚âà $12.99 USD',
+      precio: '$45.500 COP / aÒo ∑ ò $12.99 USD',
       registrado: new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }),
       vence: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }),
       registradoRaw: new Date(),
@@ -654,8 +727,8 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     };
 
     const PLANES = {
-      'Dominio .com': { precio: '$45.500 COP / a√±o ¬∑ ‚âà $12.99 USD', ext: '.com', nota: 'extensi√≥n comercial' },
-      'Dominio .co': { precio: '$66.500 COP / a√±o ¬∑ ‚âà $18.99 USD', ext: '.co', nota: 'extensi√≥n colombiana' }
+      'Dominio .com': { precio: '$45.500 COP / aÒo ∑ ò $12.99 USD', ext: '.com', nota: 'extensiÛn comercial' },
+      'Dominio .co': { precio: '$66.500 COP / aÒo ∑ ò $18.99 USD', ext: '.co', nota: 'extensiÛn colombiana' }
     };
 
     const $ = id => document.getElementById(id);
@@ -676,7 +749,7 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
           if (d && (d.dominio || d.plan || d.orden)) return d;
         }
       } catch (e) {
-        console.error('hidrataci√≥n URL/storage:', e);
+        console.error('hidrataciÛn URL/storage:', e);
       }
       return null;
     }
@@ -701,28 +774,28 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
 
       $('topDominio').textContent = d;
       $('heroDominio').textContent = d;
-      $('heroDetalle').textContent = `Orden ${o} ¬∑ Plan ${pn} (${p.nota}) ¬∑ Registrado`;
-      $('heroVencimiento').textContent = `Vence el ${formatoFecha(v)} ¬∑ Precio ${p.precio}`;
+      $('heroDetalle').textContent = `Orden ${o} ∑ Plan ${pn} (${p.nota}) ∑ Registrado`;
+      $('heroVencimiento').textContent = `Vence el ${formatoFecha(v)} ∑ Precio ${p.precio}`;
       $('datoDominio').textContent = d;
       $('datoPlan').textContent = pn;
       $('datoOrden').textContent = o;
       $('datoPrecio').textContent = p.precio;
       $('datoRegistro').textContent = formatoFecha(h);
-      $('datoVencimiento').textContent = `${formatoFecha(v)} (por a√±o)`;
+      $('datoVencimiento').textContent = `${formatoFecha(v)} (por aÒo)`;
     } catch (e) {
-      console.error('hidrataci√≥n dominio:', e);
+      console.error('hidrataciÛn dominio:', e);
     }
 
     function mostrarMensaje(texto) {
-      $('demoMsg').textContent = '‚úì ' + texto;
+      $('demoMsg').textContent = '? ' + texto;
       $('demoMsg').style.color = '#22c55e';
       setTimeout(() => { $('demoMsg').textContent = ''; }, 4000);
     }
 
     /* ========================================================================
-       SISTEMA DE PESTA√ëAS (SPA)
+       SISTEMA DE PESTA—AS (SPA)
        ======================================================================== */
-    const TABS = ['resumen','dns','creador','traslado'];
+    const TABS = ['resumen','dns','creador','traslado','buscar','mis-dominios'];
     const navItems = document.querySelectorAll('.nav-item[data-tab]');
     const panels = document.querySelectorAll('.tabpanel');
 
@@ -748,7 +821,7 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
       }
     }
 
-    // Delegaci√≥n de eventos en document para cambios de pesta√±a
+    // DelegaciÛn de eventos en document para cambios de pestaÒa
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.nav-item[data-tab], [data-tab="creador"], .btn.primary[data-tab="creador"]');
       if (!btn) return;
@@ -757,7 +830,7 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
       e.preventDefault();
       activarTabla(tab);
     });
-    // Activar pesta√±a por hash al cargar (sin requerir clic previo)
+    // Activar pestaÒa por hash al cargar (sin requerir clic previo)
     const hashInicial = location.hash.replace('#', '');
     if (hashInicial && TABS.includes(hashInicial)) activarTabla(hashInicial);
     window.addEventListener('hashchange', () => { const h = location.hash.replace('#',''); if (h && TABS.includes(h)) activarTabla(h); });
@@ -786,11 +859,11 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
        RESUMEN
        ======================================================================== */
     $('btnComprobarDNS').onclick = () => {
-      mostrarMensaje(`Comprobando propagaci√≥n de ${dominio} en el mundo (demo)‚Ä¶`);
+      mostrarMensaje(`Comprobando propagaciÛn de ${dominio} en el mundo (demo)Ö`);
       setTimeout(() => mostrarMensaje(`DNS propagado: ${dominio} resuelve correctamente.`), 1500);
     };
 
-    // Navegaci√≥n: "Crear p√°gina web" en Resumen ‚Üí activa pesta√±a Creador
+    // NavegaciÛn: "Crear p·gina web" en Resumen ? activa pestaÒa Creador
     document.querySelectorAll('[data-tab="creador"]').forEach(btn => {
       btn.addEventListener('click', () => activarTabla('creador'));
     });
@@ -808,7 +881,7 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
           <div class="file-info">
             <span style="font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(56,189,248,0.15);color:#38bdf8;margin-right:8px;">${d.tipo}</span>
             <strong>${escapar(d.nombre)}</strong>
-            <small>${d.tipo === 'MX' ? 'prioridad 10 ‚Üí ' : ''}${escapar(d.valor)}</small>
+            <small>${d.tipo === 'MX' ? 'prioridad 10 ? ' : ''}${escapar(d.valor)}</small>
           </div>
           <div style="display:flex;gap:6px;">
             <button class="btn-sm rojo" onclick="eliminarDNS(${i})" title="Eliminar"><i class="fa-solid fa-trash" style="color:#fca5a5;"></i></button>
@@ -841,7 +914,7 @@ window.addEventListener("error",function(e){console.error("[panel-dominio] error
     renderDNS();
 
     /* ========================================================================
-   CREADOR DE P√ÅGINAS ‚Äî EDITOR VISUAL INTERACTIVO
+   CREADOR DE P¡GINAS ó EDITOR VISUAL INTERACTIVO
    ======================================================================== */
 const DEFAULT_SITIO = {
   plantilla: 'landing-tech',
@@ -851,14 +924,14 @@ const DEFAULT_SITIO = {
   color: '#0284c7',
   fondoHero: '#0a0f1d',
   servicios: [
-    { titulo: 'Hosting Cloud', desc: 'Almacenamiento en la nube escalable y r√°pido.' },
+    { titulo: 'Hosting Cloud', desc: 'Almacenamiento en la nube escalable y r·pido.' },
     { titulo: 'Dominios .co', desc: 'Tu dominio colombiano con soporte local.' },
     { titulo: 'Servidor VPS', desc: 'Servidores privados con recursos dedicados.' }
   ],
   acerca: 'Somos Kloud.co, tu proveedor de cloud y hosting en Colombia.',
   contacto: { email: 'soporte@kloud.co', whatsapp: '+57 300 000 0000' },
   redes: { fb: '#', ig: '#' },
-  footer: '¬© 2026 Kloud.co Hosting Cloud. Todos los derechos reservados.',
+  footer: '© 2026 Kloud.co Hosting Cloud. Todos los derechos reservados.',
   dominio: 'tusitio.com',
   vista: 'desktop',
   modo: 'visual'
@@ -1047,7 +1120,7 @@ function renderSitio() {
   doc.open(); doc.write(generarSitioHTML()); doc.close();
 }
 
-/* Sincronizaci√≥n de ediciones hechas directamente dentro del iframe */
+/* SincronizaciÛn de ediciones hechas directamente dentro del iframe */
 window.__sitioInput = function(el) {
   const s = estado.sitio;
   const field = el.dataset.field;
@@ -1126,7 +1199,7 @@ function toggleCard(id){
   const expanded = card.classList.toggle('expanded');
   card.classList.toggle('collapsed', !expanded);
   if(body) body.style.display = expanded ? 'block' : 'none';
-  if(arrow) arrow.textContent = expanded ? '‚ñº' : '‚ñ≤';
+  if(arrow) arrow.textContent = expanded ? '?' : '?';
 }
 function toggleAccordion(btn){
   const item = btn.closest('.accordion-item');
@@ -1134,7 +1207,7 @@ function toggleAccordion(btn){
   const body = item.querySelector('.accordion-body');
   const arrow = item.querySelector('.acc-arrow');
   if(body) body.style.display = collapsed ? 'none' : 'block';
-  if(arrow) arrow.textContent = collapsed ? '‚ñº' : '‚ñ≤';
+  if(arrow) arrow.textContent = collapsed ? '?' : '?';
 }
 function seleccionarPlantilla(tpl, el){
   estado.sitio.plantilla = tpl;
@@ -1146,7 +1219,7 @@ function seleccionarPlantilla(tpl, el){
 function agregarBloque(tipo){
   const nombres = { tarjetas:'Tarjetas', testimonios:'Testimonios', formulario:'Formulario', mapa:'Mapa', faq:'Preguntas frecuentes' };
   if(tipo === 'tarjetas' && estado.sitio.servicios) {
-    estado.sitio.servicios.push({ titulo: 'Nueva tarjeta', desc: 'Descripci√≥n de la nueva caracter√≠stica.' });
+    estado.sitio.servicios.push({ titulo: 'Nueva tarjeta', desc: 'DescripciÛn de la nueva caracterÌstica.' });
     marcarSinGuardar();
     renderSitio();
     toast('Tarjeta agregada.');
@@ -1200,7 +1273,7 @@ $('btnVerCodigo').onclick = () => {
 };
 $('btnCopiarCodigo').onclick = async () => {
   await navigator.clipboard.writeText($('codigoHTMLText').textContent);
-  toast('C√≥digo HTML copiado al portapapeles.');
+  toast('CÛdigo HTML copiado al portapapeles.');
 };
 $('btnAplicarCodigo').onclick = () => {
   try {
@@ -1211,17 +1284,17 @@ $('btnAplicarCodigo').onclick = () => {
     marcarSinGuardar();
     renderSitio();
     $('modalCodigoHTML').classList.remove('activo');
-    toast('C√≥digo aplicado al sitio.');
+    toast('CÛdigo aplicado al sitio.');
   } catch(err) {
-    toast('Error aplicando el c√≥digo.', 'warn');
+    toast('Error aplicando el cÛdigo.', 'warn');
   }
 };
 $('btnCopiarCodigoPanel').onclick = async () => {
   await navigator.clipboard.writeText(generarSitioHTML());
-  toast('C√≥digo copiado al portapapeles.');
+  toast('CÛdigo copiado al portapapeles.');
 };
 
-/* ---------- Inicializaci√≥n del constructor ---------- */
+/* ---------- InicializaciÛn del constructor ---------- */
 function syncSitioInputs(){
   $('sitioTitulo').value = s.titulo;
   $('sitioSubtitulo').value = s.subtitulo;
@@ -1260,19 +1333,19 @@ function initCreador(){
 }
 
     const pasosTraslado = [
-      'Validando c√≥digo EPP/Auth‚Ä¶',
-      'Contactando con registrador de origen‚Ä¶',
-      'Descargando zona DNS actual‚Ä¶',
-      'Creando registros DNS en Kloud.co‚Ä¶',
-      'Actualizando nameservers‚Ä¶',
-      'Esperando propagaci√≥n global‚Ä¶',
+      'Validando cÛdigo EPP/AuthÖ',
+      'Contactando con registrador de origenÖ',
+      'Descargando zona DNS actualÖ',
+      'Creando registros DNS en Kloud.coÖ',
+      'Actualizando nameserversÖ',
+      'Esperando propagaciÛn globalÖ',
       'Traslado completado exitosamente.'
     ];
     let trasladoIdx = 0;
     $('btnIniciarTraslado').onclick = () => {
       const dom = $('trasladoDominio').value.trim();
       const epp = $('trasladoEpp').value.trim();
-      if (!dom || !epp) { mostrarMensaje('Ingresa dominio y c√≥digo EPP.'); return; }
+      if (!dom || !epp) { mostrarMensaje('Ingresa dominio y cÛdigo EPP.'); return; }
       const progreso = $('trasladoProgress');
       const fill = $('trasladoFill');
       const texto = $('trasladoTexto');
@@ -1302,7 +1375,104 @@ function initCreador(){
       }, 700);
     };
 
+    /* ========================================================================
+       B⁄SQUEDA DE DOMINIOS Y MIS DOMINIOS
+       ======================================================================== */
+    const PRECIOS_DOMINIO = { '.com': { precio: '$45.500 COP / aÒo ∑ ? $12.99 USD' }, '.co': { precio: '$66.500 COP / aÒo ∑ ? $18.99 USD' } };
+
+    const MIS_DOMINIOS_KEY = 'kloudMisDominios_' + ordenId;
+    function cargarMisDominios() { try { const d = JSON.parse(localStorage.getItem(MIS_DOMINIOS_KEY)); return Array.isArray(d) ? d : []; } catch { return []; } }
+    function guardarMisDominios(d) { localStorage.setItem(MIS_DOMINIOS_KEY, JSON.stringify(d)); }
+    let misDominios = cargarMisDominios();
+
+    function precioDominio(ext) { return PRECIOS_DOMINIO[ext] ? PRECIOS_DOMINIO[ext].precio : '-'; }
+
+    function buscarDisponible() {
+      const nombre = $('buscarNombre') ? $('buscarNombre').value.trim() : '';
+      const ext = $('buscarExt') ? $('buscarExt').value : '.com';
+      const res = $('buscarResultado');
+      if (!res) return;
+      if (!nombre) { res.innerHTML = ''; return; }
+      const disponible = nombre.length >= 3 && Math.random() > 0.35;
+      const yaTengo = misDominios.some(m => m.nombre === nombre && m.ext === ext);
+      let html = '';
+      if (yaTengo) {
+        html = '<div class="alert warn"><i class="fa-solid fa-triangle-exclamation"></i> Ya tienes registrado <strong>' + escapar(nombre + ext) + '</strong>.</div>';
+      } else if (disponible) {
+        html = '<div class="alert success"><i class="fa-solid fa-circle-check"></i> <strong>' + escapar(nombre + ext) + '</strong> est· disponible. ' + precioDominio(ext) + '</div>' +
+          '<div class="form-row" style="margin-top:10px;">' +
+          '<button type="button" class="btn btn-primary" onclick="registrarDominio(\'' + escapar(nombre) + '\',\'' + escapar(ext) + '\')"><i class="fa-solid fa-plus"></i> Registrar ahora</button>' +
+          '</div>';
+      } else {
+        html = '<div class="alert warn"><i class="fa-solid fa-triangle-exclamation"></i> <strong>' + escapar(nombre + ext) + '</strong> no est· disponible. Prueba con .co o otro nombre.</div>';
+      }
+      res.innerHTML = html;
+    }
+
+    window.registrarDominio = function(nombre, ext) {
+      const d = { nombre, ext, estado: 'activo', vence: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(), precio: precioDominio(ext), autoRenovar: false, registrado: new Date().toISOString() };
+      misDominios.push(d);
+      guardarMisDominios(misDominios);
+      $('buscarResultado').innerHTML = '<div class="alert success"><i class="fa-solid fa-circle-check"></i> ' + escapar(nombre + ext) + ' registrado correctamente.</div>';
+      renderMisDominios();
+      mostrarMensaje('Dominio ' + nombre + ext + ' registrado (demo).');
+    };
+
+    function renderMisDominios() {
+      const cont = $('misDominiosBody');
+      const vacio = $('misDominiosVacio');
+      if (!cont) return;
+      const filtro = $('filtroMisDominios') ? $('filtroMisDominios').value.toLowerCase() : '';
+      const lista = misDominios.filter(m => !filtro || m.nombre.toLowerCase().includes(filtro) || m.ext.toLowerCase().includes(filtro));
+      cont.innerHTML = lista.map(m => {
+        const vence = new Date(m.vence);
+        const vencido = vence < new Date();
+        const estadoCls = vencido ? 'det-estado-fuera' : (m.estado === 'activo' ? 'det-estado-enlinea' : 'det-estado-pendiente');
+        const estadoTxt = vencido ? 'Vencido' : (m.estado === 'activo' ? 'Activo' : 'Pendiente');
+        return '<tr>' +
+          '<td><strong>' + escapar(m.nombre) + '</strong><span class="pill" style="font-size:0.65rem;margin-left:6px;">' + escapar(m.ext) + '</span></td>' +
+          '<td>' + escapar(m.ext) + '</td>' +
+          '<td><span class="det-estado ' + estadoCls + '">' + estadoTxt + '</span></td>' +
+          '<td>' + vence.toLocaleDateString('es-CO') + '</td>' +
+          '<td>' + escapar(m.precio) + '</td>' +
+          '<td class="det-actions">' +
+          '<button class="btn-sm ' + (vencido ? 'verde' : 'rojo') + '" onclick="renovarDominio(\'' + escapar(m.nombre) + '\',\'' + escapar(m.ext) + '\')" title="Renovar"><i class="fa-solid fa-rotate-right"></i> Renovar</button>' +
+          '<button class="btn-sm rojo" onclick="eliminarDominio(\'' + escapar(m.nombre) + '\',\'' + escapar(m.ext) + '\')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>' +
+          '</td>' +
+          '</tr>';
+      }).join('');
+      if (vacio) vacio.style.display = lista.length === 0 ? 'block' : 'none';
+      const wrap = cont.parentElement;
+      if (wrap) wrap.style.display = lista.length ? '' : 'none';
+    }
+
+    window.renovarDominio = function(nombre, ext) {
+      const m = misDominios.find(x => x.nombre === nombre && x.ext === ext);
+      if (!m) return;
+      m.vence = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+      m.estado = 'activo';
+      guardarMisDominios(misDominios);
+      renderMisDominios();
+      mostrarMensaje(m.nombre + m.ext + ' renovado por 1 aÒo (demo).');
+    };
+
+    window.eliminarDominio = function(nombre, ext) {
+      if (!confirm('øEliminar ' + nombre + ext + ' de tu cuenta?')) return;
+      misDominios = misDominios.filter(x => !(x.nombre === nombre && x.ext === ext));
+      guardarMisDominios(misDominios);
+      renderMisDominios();
+      mostrarMensaje('Dominio eliminado (demo).');
+    };
+
+    $('btnBuscarDisponible').onclick = buscarDisponible;
+    if ($('buscarNombre')) $('buscarNombre').addEventListener('keypress', e => { if (e.key === 'Enter') buscarDisponible(); });
+    if ($('btnAgregarDominio')) $('btnAgregarDominio').onclick = () => { activarTabla('buscar'); };
+
+    renderMisDominios();
+
   })();
 </script>
-</body>
+<script src="demo-i18n.js?v=86b95cb"></script></body>
 </html>
+
+
